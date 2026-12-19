@@ -27,7 +27,7 @@ namespace WorldMap.EditorTools
         public const string TextureFolder = "Assets/WorldMap/Resources/World";
         const string SessionKey = "WorldMap.SetupChecked";
 
-        static ProjectSetup()
+        static WorldMapSetup()
         {
             EditorApplication.delayCall += () =>
             {
