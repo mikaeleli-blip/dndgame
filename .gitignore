@@ -30,3 +30,6 @@ crashlytics-build.properties
 /Tools/WorldGen/obj/
 /Tools/WorldGen/out/
 !/Tools/WorldGen/WorldGen.csproj
+/Tools/D20Tests/bin/
+/Tools/D20Tests/obj/
+!/Tools/D20Tests/D20Tests.csproj

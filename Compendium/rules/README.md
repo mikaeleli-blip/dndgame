@@ -2,7 +2,7 @@
 
 [Compendium](../README.md) · [Source and license](../SOURCES.md)
 
-Start with the [quick reference](quick-reference.md) for resolution examples, advancement and gear rules.
+Start with [Rolling a d20](d20.md) for checks, attacks, saves, initiative and death saves. The [quick reference](quick-reference.md) covers advancement and gear rules.
 
 ## [Combat](combat.md)
 

@@ -1,5 +1,38 @@
 # dndgame
 
+## Roll a d20 in Unity
+
+With the world map running, click **d20** in the upper left or press **F8**. Choose a roll type and normal, advantage or disadvantage. Use the − and + buttons to set your **total modifier** and the target. Press **Enter** or click **Roll d20**. Close with **Esc** or **F8**.
+
+For example, choose Check, +6 and DC 15. A kept 9 succeeds. Select Advantage to roll two dice and keep the higher. If both advantage and disadvantage apply, select Normal. The panel keeps the last three results for this session. Clear removes them.
+
+| Roll | What to enter | Result |
+| --- | --- | --- |
+| Check | Full check bonus and DC | Success or failure, plus a passive score preview |
+| Attack | Attack bonus and AC | Hit, miss or critical hit |
+| Save | Full saving throw bonus and DC | Success or failure |
+| Initiative | Dexterity modifier and other applicable bonuses | Total for turn order |
+| Death save | Applicable special modifiers only, normally +0 | One success, one or two failures, or regain 1 HP |
+
+Each type remembers its own settings. The panel uses a modifier range of −30 to +50 and a target range of 0 to 60. It resolves individual rolls. Track HP, death save marks, damage, turn order and feature-specific overrides separately. See [the 2014 rules](Compendium/rules/d20.md) and [source credits](Compendium/SOURCES.md).
+
+### Reuse and test
+
+[D20.cs](Assets/Adventure/D20.cs) has no Unity dependency. Call `D20.Roll` with a die function returning 1 through 20 inclusive, or supply fixed faces to `D20.Resolve`. Passing both advantage flags cancels them. Supply a second face only when exactly one flag is set.
+
+```csharp
+using Adventure;
+
+// Keep 14, add 3, hit AC 17.
+var attack = D20.Resolve(RollKind.Attack, 3, 17, true, false, 8, 14);
+// A level 5 character with Dexterity 16 and proficiency has a +6 bonus.
+int modifier = D20.AbilityModifier(16) + D20.ProficiencyBonus(5);
+var check = D20.Roll(RollKind.Check, modifier, 15, false, false,
+    () => UnityEngine.Random.Range(1, 21));
+```
+
+Run `dotnet run --project Tools/D20Tests` with the .NET 10 SDK to test the resolver without Unity. The [panel](Assets/Adventure/D20Panel.cs) installs on the map camera after scene load. To reuse the map without the roller, copy only the map folders as described below.
+
 ## Adventure reference
 
 Browse the [fifth-edition compendium](Compendium/README.md) for
@@ -16,7 +49,7 @@ world as a Unity map: 8192 × 4096 km of 3D terrain (1 km heightmap) with coasts
 lakes, rivers, forests, deserts and snowy peaks, that fades into a parchment map as you zoom out, and a strategy-map
 camera to move around it.
 
-It is static: no clock, weather, clouds, simulation or UI. The terrain is coloured for high summer
+The map stays static while you roll. The terrain is coloured for high summer
 (`WorldBootstrap.DayOfYear`, one number to change).
 
 ## Open it
@@ -50,8 +83,11 @@ For your own code (namespace `WorldMap`, units are km, x east, z north):
 | Rotate | Q / E or drag with the middle mouse button, R = north up |
 | Whole world | Home |
 | Map mode | P: Auto (parchment when zoomed out) / Terrain / Parchment |
+| Dice | F8 to toggle, Enter to roll while open, Esc to close |
 
 ## Layout
+- `Assets/Adventure` – d20 rules and manual dice panel
+- `Tools/D20Tests` – standalone resolver checks
 - `Assets/WorldMap/Scripts` – world loading and queries (`WorldData`), terrain and river rendering, the map camera,
   the bootstrap
 - `Assets/WorldMap/Editor` – first-open setup (URP, scene) and texture import settings

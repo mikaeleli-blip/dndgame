@@ -4,6 +4,8 @@
 
 ## Resolve a roll
 
+See [Rolling a d20](d20.md) for target numbers, selecting dice and worked examples.
+
 | Question | Roll | Target |
 | --- | --- | --- |
 | Can I do it? | d20 + ability modifier + applicable proficiency | Difficulty Class (DC) |

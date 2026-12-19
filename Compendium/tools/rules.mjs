@@ -92,7 +92,7 @@ export function build({ read, write, doc }) {
   doc('rules/README.md', [
     '# Rules • 2014',
     '[Compendium](../README.md) · [Source and license](../SOURCES.md)',
-    'Start with the [quick reference](quick-reference.md) for resolution examples, advancement and gear rules.',
+    'Start with [Rolling a d20](d20.md) for checks, attacks, saves, initiative and death saves. The [quick reference](quick-reference.md) covers advancement and gear rules.',
     ...toc,
     '## Reference tables',
     '[Conditions and exhaustion](conditions.md) · [Abilities](abilities.json) · [Skills](skills.json) · [Damage types](damage-types.json) · [Condition data](conditions.json)'

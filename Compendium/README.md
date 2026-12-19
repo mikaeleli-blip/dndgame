@@ -5,7 +5,7 @@ Open a section to browse the rules on GitHub. Each catalog includes JSON for lat
 
 | Section | Inside | Try it |
 | --- | --- | --- |
-| [Rules](rules/README.md) | Checks, combat, travel, rests, hazards, spellcasting, gear and conditions | [Quick reference](rules/quick-reference.md) · [Damage and healing](rules/combat.md#damage-and-healing) |
+| [Rules](rules/README.md) | Checks, combat, travel, rests, hazards, spellcasting, gear and conditions | [Rolling a d20](rules/d20.md) · [Quick reference](rules/quick-reference.md) · [Damage and healing](rules/combat.md#damage-and-healing) |
 | [Spellbook](spells/README.md) | 319 spell cards, from cantrips through level 9, and eight schools | [Fireball](spells/level-3.md#fireball) · [Shield](spells/level-1.md#shield) |
 | [Equipment](equipment/README.md) | 237 entries including 37 weapons, 13 armor and shield options, packs, tools, mounts and vehicles | [Weapons](equipment/README.md#weapons) · [Armor](equipment/README.md#armor-and-shields) |
 | [Magic items](items/README.md) | 240 main entries and 126 variants, with rarity and attunement | [Potions](items/README.md#potions) · [Wands](items/README.md#wands) |

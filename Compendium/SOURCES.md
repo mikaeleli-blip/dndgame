@@ -12,6 +12,8 @@ The import uses the English 2014 files in [5e-bits/5e-database at a6212be](https
 
 ## Changes
 
+The [d20 reference](rules/d20.md) and the accompanying Unity roller adapt the SRD 5.1 rules on ability scores, combat and saving throws. The examples, interface and implementation are original to this project.
+
 The collection reorganizes and adapts that material into local identifiers, typed relationships, level and category groups, Markdown guides and design notes. It excludes the setting appendix and monster statistics. The quick reference includes original examples. Corrections to the transcription include the Life Domain's Guardian of Faith, equipment lots and weights, missing magic shields, spell metadata and several item statistics. See the [conversion scripts](tools/) for the specific changes.
 
 The [race](characters/races/README.md) and [class](characters/classes/README.md) guides draw on SRD 5.1 pp. 3–59. They summarize mechanics and include worked examples. Class references also reproduce feature rules and link to spell cards. The character data omits racial alignment defaults and replaces subclass flavor text with mechanical summaries. The [character corrections](tools/characters.mjs) include dwarf speed, breath weapon widths, starting quivers, Circle Spells, rage uses, Wild Shape, rogue improvements, Metamagic and invocations.

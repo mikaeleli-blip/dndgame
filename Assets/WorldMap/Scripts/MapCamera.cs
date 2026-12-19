@@ -118,7 +118,7 @@ namespace WorldMap
                     Focus += new Vector2(dragAnchor.x - p.x, dragAnchor.z - p.z);
                 }
             }
-            if (Input.GetMouseButtonDown(2)) { rotating = true; rotateStartX = Input.mousePosition.x; rotateStartYaw = Yaw; }
+            if (Input.GetMouseButtonDown(2) && !overUI) { rotating = true; rotateStartX = Input.mousePosition.x; rotateStartYaw = Yaw; }
             if (Input.GetMouseButtonUp(2)) rotating = false;
             if (rotating) Yaw = rotateStartYaw + (Input.mousePosition.x - rotateStartX) * 0.25f;
 
