@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "proficiency.light-armor",
+    "name": "Light Armor",
+    "type": "Armor",
+    "classes": [
+      "class.barbarian",
+      "class.bard",
+      "class.cleric",
+      "class.druid",
+      "class.ranger",
+      "class.rogue",
+      "class.warlock"
+    ],
+    "races": [],
+    "reference": "category.light-armor"
+  },
+  {
+    "id": "proficiency.medium-armor",
+    "name": "Medium Armor",
+    "type": "Armor",
+    "classes": [
+      "class.barbarian",
+      "class.cleric",
+      "class.druid",
+      "class.ranger"
+    ],
+    "races": [],
+    "reference": "category.medium-armor"
+  },
+  {
+    "id": "proficiency.heavy-armor",
+    "name": "Heavy Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "category.heavy-armor"
+  },
+  {
+    "id": "proficiency.all-armor",
+    "name": "All armor",
+    "type": "Armor",
+    "classes": [
+      "class.fighter",
+      "class.paladin"
+    ],
+    "races": [],
+    "reference": "category.armor"
+  },
+  {
+    "id": "proficiency.padded-armor",
+    "name": "Padded Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.padded-armor"
+  },
+  {
+    "id": "proficiency.leather-armor",
+    "name": "Leather Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.leather-armor"
+  },
+  {
+    "id": "proficiency.studded-leather-armor",
+    "name": "Studded Leather Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.studded-leather-armor"
+  },
+  {
+    "id": "proficiency.hide-armor",
+    "name": "Hide Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.hide-armor"
+  },
+  {
+    "id": "proficiency.chain-shirt",
+    "name": "Chain Shirt",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.chain-shirt"
+  },
+  {
+    "id": "proficiency.scale-mail",
+    "name": "Scale Mail",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.scale-mail"
+  },
+  {
+    "id": "proficiency.breastplate",
+    "name": "Breastplate",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.breastplate"
+  },
+  {
+    "id": "proficiency.half-plate-armor",
+    "name": "Half Plate Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.half-plate-armor"
+  },
+  {
+    "id": "proficiency.ring-mail",
+    "name": "Ring Mail",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.ring-mail"
+  },
+  {
+    "id": "proficiency.chain-mail",
+    "name": "Chain Mail",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.chain-mail"
+  },
+  {
+    "id": "proficiency.splint-armor",
+    "name": "Splint Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.splint-armor"
+  },
+  {
+    "id": "proficiency.plate-armor",
+    "name": "Plate Armor",
+    "type": "Armor",
+    "classes": [],
+    "races": [],
+    "reference": "gear.plate-armor"
+  },
+  {
+    "id": "proficiency.shields",
+    "name": "Shields",
+    "type": "Armor",
+    "classes": [
+      "class.barbarian",
+      "class.cleric",
+      "class.druid",
+      "class.fighter",
+      "class.paladin",
+      "class.ranger"
+    ],
+    "races": [],
+    "reference": "gear.shield"
+  },
+  {
+    "id": "proficiency.simple-weapons",
+    "name": "Simple Weapons",
+    "type": "Weapons",
+    "classes": [
+      "class.barbarian",
+      "class.bard",
+      "class.cleric",
+      "class.fighter",
+      "class.monk",
+      "class.paladin",
+      "class.ranger",
+      "class.rogue",
+      "class.warlock"
+    ],
+    "races": [],
+    "reference": "category.simple-weapons"
+  },
+  {
+    "id": "proficiency.martial-weapons",
+    "name": "Martial Weapons",
+    "type": "Weapons",
+    "classes": [
+      "class.barbarian",
+      "class.fighter",
+      "class.paladin",
+      "class.ranger"
+    ],
+    "races": [],
+    "reference": "category.martial-weapons"
+  },
+  {
+    "id": "proficiency.clubs",
+    "name": "Clubs",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.club"
+  },
+  {
+    "id": "proficiency.daggers",
+    "name": "Daggers",
+    "type": "Weapons",
+    "classes": [
+      "class.druid",
+      "class.sorcerer",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "gear.dagger"
+  },
+  {
+    "id": "proficiency.greatclubs",
+    "name": "Greatclubs",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.greatclub"
+  },
+  {
+    "id": "proficiency.handaxes",
+    "name": "Handaxes",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "race.dwarf"
+    ],
+    "reference": "gear.handaxe"
+  },
+  {
+    "id": "proficiency.javelins",
+    "name": "Javelins",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.javelin"
+  },
+  {
+    "id": "proficiency.light-hammers",
+    "name": "Light hammers",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "race.dwarf"
+    ],
+    "reference": "gear.light-hammer"
+  },
+  {
+    "id": "proficiency.maces",
+    "name": "Maces",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.mace"
+  },
+  {
+    "id": "proficiency.quarterstaffs",
+    "name": "Quarterstaffs",
+    "type": "Weapons",
+    "classes": [
+      "class.druid",
+      "class.sorcerer",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "gear.quarterstaff"
+  },
+  {
+    "id": "proficiency.sickles",
+    "name": "Sickles",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.sickle"
+  },
+  {
+    "id": "proficiency.spears",
+    "name": "Spears",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.spear"
+  },
+  {
+    "id": "proficiency.crossbows-light",
+    "name": "Crossbows, light",
+    "type": "Weapons",
+    "classes": [
+      "class.sorcerer",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "gear.crossbow-light"
+  },
+  {
+    "id": "proficiency.darts",
+    "name": "Darts",
+    "type": "Weapons",
+    "classes": [
+      "class.druid",
+      "class.sorcerer",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "gear.dart"
+  },
+  {
+    "id": "proficiency.shortbows",
+    "name": "Shortbows",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "subrace.high-elf"
+    ],
+    "reference": "gear.shortbow"
+  },
+  {
+    "id": "proficiency.slings",
+    "name": "Slings",
+    "type": "Weapons",
+    "classes": [
+      "class.druid",
+      "class.sorcerer",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "gear.sling"
+  },
+  {
+    "id": "proficiency.battleaxes",
+    "name": "Battleaxes",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "race.dwarf"
+    ],
+    "reference": "gear.battleaxe"
+  },
+  {
+    "id": "proficiency.flails",
+    "name": "Flails",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.flail"
+  },
+  {
+    "id": "proficiency.glaives",
+    "name": "Glaives",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.glaive"
+  },
+  {
+    "id": "proficiency.greataxes",
+    "name": "Greataxes",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.greataxe"
+  },
+  {
+    "id": "proficiency.greatswords",
+    "name": "Greatswords",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.greatsword"
+  },
+  {
+    "id": "proficiency.halberds",
+    "name": "Halberds",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.halberd"
+  },
+  {
+    "id": "proficiency.lances",
+    "name": "Lances",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.lance"
+  },
+  {
+    "id": "proficiency.longswords",
+    "name": "Longswords",
+    "type": "Weapons",
+    "classes": [
+      "class.bard",
+      "class.rogue"
+    ],
+    "races": [
+      "subrace.high-elf"
+    ],
+    "reference": "gear.longsword"
+  },
+  {
+    "id": "proficiency.mauls",
+    "name": "Mauls",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.maul"
+  },
+  {
+    "id": "proficiency.morningstars",
+    "name": "Morningstars",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.morningstar"
+  },
+  {
+    "id": "proficiency.pikes",
+    "name": "Pikes",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.pike"
+  },
+  {
+    "id": "proficiency.rapiers",
+    "name": "Rapiers",
+    "type": "Weapons",
+    "classes": [
+      "class.bard",
+      "class.rogue"
+    ],
+    "races": [],
+    "reference": "gear.rapier"
+  },
+  {
+    "id": "proficiency.scimitars",
+    "name": "Scimitars",
+    "type": "Weapons",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.scimitar"
+  },
+  {
+    "id": "proficiency.shortswords",
+    "name": "Shortswords",
+    "type": "Weapons",
+    "classes": [
+      "class.bard",
+      "class.monk",
+      "class.rogue"
+    ],
+    "races": [
+      "subrace.high-elf"
+    ],
+    "reference": "gear.shortsword"
+  },
+  {
+    "id": "proficiency.tridents",
+    "name": "Tridents",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.trident"
+  },
+  {
+    "id": "proficiency.war-picks",
+    "name": "War picks",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.war-pick"
+  },
+  {
+    "id": "proficiency.warhammers",
+    "name": "Warhammers",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "race.dwarf"
+    ],
+    "reference": "gear.warhammer"
+  },
+  {
+    "id": "proficiency.whips",
+    "name": "Whips",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.whip"
+  },
+  {
+    "id": "proficiency.blowguns",
+    "name": "Blowguns",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.blowgun"
+  },
+  {
+    "id": "proficiency.hand-crossbows",
+    "name": "Hand crossbows",
+    "type": "Weapons",
+    "classes": [
+      "class.bard",
+      "class.rogue"
+    ],
+    "races": [],
+    "reference": "gear.crossbow-hand"
+  },
+  {
+    "id": "proficiency.crossbows-heavy",
+    "name": "Crossbows, heavy",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.crossbow-heavy"
+  },
+  {
+    "id": "proficiency.longbows",
+    "name": "Longbows",
+    "type": "Weapons",
+    "classes": [],
+    "races": [
+      "subrace.high-elf"
+    ],
+    "reference": "gear.longbow"
+  },
+  {
+    "id": "proficiency.nets",
+    "name": "Nets",
+    "type": "Weapons",
+    "classes": [],
+    "races": [],
+    "reference": "gear.net"
+  },
+  {
+    "id": "proficiency.alchemists-supplies",
+    "name": "Alchemist's Supplies",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.alchemists-supplies"
+  },
+  {
+    "id": "proficiency.brewers-supplies",
+    "name": "Brewer's Supplies",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.brewers-supplies"
+  },
+  {
+    "id": "proficiency.calligraphers-supplies",
+    "name": "Calligrapher's Supplies",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.calligraphers-supplies"
+  },
+  {
+    "id": "proficiency.carpenters-tools",
+    "name": "Carpenter's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.carpenters-tools"
+  },
+  {
+    "id": "proficiency.cartographers-tools",
+    "name": "Cartographer's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.cartographers-tools"
+  },
+  {
+    "id": "proficiency.cobblers-tools",
+    "name": "Cobbler's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.cobblers-tools"
+  },
+  {
+    "id": "proficiency.cooks-utensils",
+    "name": "Cook's utensils",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.cooks-utensils"
+  },
+  {
+    "id": "proficiency.glassblowers-tools",
+    "name": "Glassblower's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.glassblowers-tools"
+  },
+  {
+    "id": "proficiency.jewelers-tools",
+    "name": "Jeweler's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.jewelers-tools"
+  },
+  {
+    "id": "proficiency.leatherworkers-tools",
+    "name": "Leatherworker's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.leatherworkers-tools"
+  },
+  {
+    "id": "proficiency.masons-tools",
+    "name": "Mason's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.masons-tools"
+  },
+  {
+    "id": "proficiency.painters-supplies",
+    "name": "Painter's Supplies",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.painters-supplies"
+  },
+  {
+    "id": "proficiency.potters-tools",
+    "name": "Potter's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.potters-tools"
+  },
+  {
+    "id": "proficiency.smiths-tools",
+    "name": "Smith's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.smiths-tools"
+  },
+  {
+    "id": "proficiency.tinkers-tools",
+    "name": "Tinker's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.tinkers-tools"
+  },
+  {
+    "id": "proficiency.weavers-tools",
+    "name": "Weaver's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.weavers-tools"
+  },
+  {
+    "id": "proficiency.woodcarvers-tools",
+    "name": "Woodcarver's Tools",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.woodcarvers-tools"
+  },
+  {
+    "id": "proficiency.disguise-kit",
+    "name": "Disguise Kit",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.disguise-kit"
+  },
+  {
+    "id": "proficiency.forgery-kit",
+    "name": "Forgery Kit",
+    "type": "Artisan's Tools",
+    "classes": [],
+    "races": [],
+    "reference": "gear.forgery-kit"
+  },
+  {
+    "id": "proficiency.dice-set",
+    "name": "Dice Set",
+    "type": "Gaming Sets",
+    "classes": [],
+    "races": [],
+    "reference": "gear.dice-set"
+  },
+  {
+    "id": "proficiency.playing-card-set",
+    "name": "Playing Card Set",
+    "type": "Gaming Sets",
+    "classes": [],
+    "races": [],
+    "reference": "gear.playing-card-set"
+  },
+  {
+    "id": "proficiency.bagpipes",
+    "name": "Bagpipes",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.bagpipes"
+  },
+  {
+    "id": "proficiency.drum",
+    "name": "Drum",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.drum"
+  },
+  {
+    "id": "proficiency.dulcimer",
+    "name": "Dulcimer",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.dulcimer"
+  },
+  {
+    "id": "proficiency.flute",
+    "name": "Flute",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.flute"
+  },
+  {
+    "id": "proficiency.lute",
+    "name": "Lute",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.lute"
+  },
+  {
+    "id": "proficiency.lyre",
+    "name": "Lyre",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.lyre"
+  },
+  {
+    "id": "proficiency.horn",
+    "name": "Horn",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.horn"
+  },
+  {
+    "id": "proficiency.pan-flute",
+    "name": "Pan flute",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.pan-flute"
+  },
+  {
+    "id": "proficiency.shawm",
+    "name": "Shawm",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.shawm"
+  },
+  {
+    "id": "proficiency.viol",
+    "name": "Viol",
+    "type": "Musical Instruments",
+    "classes": [],
+    "races": [],
+    "reference": "gear.viol"
+  },
+  {
+    "id": "proficiency.herbalism-kit",
+    "name": "Herbalism Kit",
+    "type": "Other",
+    "classes": [
+      "class.druid"
+    ],
+    "races": [],
+    "reference": "gear.herbalism-kit"
+  },
+  {
+    "id": "proficiency.navigators-tools",
+    "name": "Navigator's Tools",
+    "type": "Other",
+    "classes": [],
+    "races": [],
+    "reference": "gear.navigators-tools"
+  },
+  {
+    "id": "proficiency.poisoners-kit",
+    "name": "Poisoner's Kit",
+    "type": "Other",
+    "classes": [],
+    "races": [],
+    "reference": "gear.poisoners-kit"
+  },
+  {
+    "id": "proficiency.thieves-tools",
+    "name": "Thieves' Tools",
+    "type": "Other",
+    "classes": [
+      "class.rogue"
+    ],
+    "races": [],
+    "reference": "gear.thieves-tools"
+  },
+  {
+    "id": "proficiency.land-vehicles",
+    "name": "Land Vehicles",
+    "type": "Vehicles",
+    "classes": [],
+    "races": [],
+    "reference": "category.land-vehicles"
+  },
+  {
+    "id": "proficiency.water-vehicles",
+    "name": "Water Vehicles",
+    "type": "Vehicles",
+    "classes": [],
+    "races": [],
+    "reference": "category.waterborne-vehicles"
+  },
+  {
+    "id": "proficiency.saving-throw-str",
+    "name": "Saving Throw: STR",
+    "type": "Saving Throws",
+    "classes": [
+      "class.barbarian",
+      "class.fighter",
+      "class.monk",
+      "class.ranger"
+    ],
+    "races": [],
+    "reference": "ability.str"
+  },
+  {
+    "id": "proficiency.saving-throw-dex",
+    "name": "Saving Throw: DEX",
+    "type": "Saving Throws",
+    "classes": [
+      "class.bard",
+      "class.monk",
+      "class.ranger",
+      "class.rogue"
+    ],
+    "races": [],
+    "reference": "ability.dex"
+  },
+  {
+    "id": "proficiency.saving-throw-con",
+    "name": "Saving Throw: CON",
+    "type": "Saving Throws",
+    "classes": [
+      "class.barbarian",
+      "class.fighter",
+      "class.sorcerer"
+    ],
+    "races": [],
+    "reference": "ability.con"
+  },
+  {
+    "id": "proficiency.saving-throw-int",
+    "name": "Saving Throw: INT",
+    "type": "Saving Throws",
+    "classes": [
+      "class.druid",
+      "class.rogue",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "ability.int"
+  },
+  {
+    "id": "proficiency.saving-throw-wis",
+    "name": "Saving Throw: WIS",
+    "type": "Saving Throws",
+    "classes": [
+      "class.cleric",
+      "class.druid",
+      "class.paladin",
+      "class.warlock",
+      "class.wizard"
+    ],
+    "races": [],
+    "reference": "ability.wis"
+  },
+  {
+    "id": "proficiency.saving-throw-cha",
+    "name": "Saving Throw: CHA",
+    "type": "Saving Throws",
+    "classes": [
+      "class.bard",
+      "class.cleric",
+      "class.paladin",
+      "class.sorcerer",
+      "class.warlock"
+    ],
+    "races": [],
+    "reference": "ability.cha"
+  },
+  {
+    "id": "proficiency.skill-acrobatics",
+    "name": "Skill: Acrobatics",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.acrobatics"
+  },
+  {
+    "id": "proficiency.skill-animal-handling",
+    "name": "Skill: Animal Handling",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.animal-handling"
+  },
+  {
+    "id": "proficiency.skill-arcana",
+    "name": "Skill: Arcana",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.arcana"
+  },
+  {
+    "id": "proficiency.skill-athletics",
+    "name": "Skill: Athletics",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.athletics"
+  },
+  {
+    "id": "proficiency.skill-deception",
+    "name": "Skill: Deception",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.deception"
+  },
+  {
+    "id": "proficiency.skill-history",
+    "name": "Skill: History",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.history"
+  },
+  {
+    "id": "proficiency.skill-insight",
+    "name": "Skill: Insight",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.insight"
+  },
+  {
+    "id": "proficiency.skill-intimidation",
+    "name": "Skill: Intimidation",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.intimidation"
+  },
+  {
+    "id": "proficiency.skill-investigation",
+    "name": "Skill: Investigation",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.investigation"
+  },
+  {
+    "id": "proficiency.skill-medicine",
+    "name": "Skill: Medicine",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.medicine"
+  },
+  {
+    "id": "proficiency.skill-nature",
+    "name": "Skill: Nature",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.nature"
+  },
+  {
+    "id": "proficiency.skill-perception",
+    "name": "Skill: Perception",
+    "type": "Skills",
+    "classes": [],
+    "races": [
+      "race.elf"
+    ],
+    "reference": "skill.perception"
+  },
+  {
+    "id": "proficiency.skill-performance",
+    "name": "Skill: Performance",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.performance"
+  },
+  {
+    "id": "proficiency.skill-persuasion",
+    "name": "Skill: Persuasion",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.persuasion"
+  },
+  {
+    "id": "proficiency.skill-religion",
+    "name": "Skill: Religion",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.religion"
+  },
+  {
+    "id": "proficiency.skill-sleight-of-hand",
+    "name": "Skill: Sleight of Hand",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.sleight-of-hand"
+  },
+  {
+    "id": "proficiency.skill-stealth",
+    "name": "Skill: Stealth",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.stealth"
+  },
+  {
+    "id": "proficiency.skill-survival",
+    "name": "Skill: Survival",
+    "type": "Skills",
+    "classes": [],
+    "races": [],
+    "reference": "skill.survival"
+  }
+]

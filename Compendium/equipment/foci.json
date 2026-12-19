@@ -1,0 +1,173 @@
+[
+  {
+    "id": "gear.amulet",
+    "name": "Amulet",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
+      "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+    ],
+    "gearCategory": "Holy Symbols"
+  },
+  {
+    "id": "gear.crystal",
+    "name": "Crystal",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+    ],
+    "gearCategory": "Arcane Foci"
+  },
+  {
+    "id": "gear.orb",
+    "name": "Orb",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+    ],
+    "gearCategory": "Arcane Foci"
+  },
+  {
+    "id": "gear.rod",
+    "name": "Rod",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+    ],
+    "gearCategory": "Arcane Foci"
+  },
+  {
+    "id": "gear.staff",
+    "name": "Staff",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "description": [
+      "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+    ],
+    "gearCategory": "Arcane Foci"
+  },
+  {
+    "id": "gear.wand",
+    "name": "Wand",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "An arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus."
+    ],
+    "gearCategory": "Arcane Foci"
+  },
+  {
+    "id": "gear.sprig-of-mistletoe",
+    "name": "Sprig of mistletoe",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+    ],
+    "gearCategory": "Druidic Foci"
+  },
+  {
+    "id": "gear.totem",
+    "name": "Totem",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+    ],
+    "gearCategory": "Druidic Foci"
+  },
+  {
+    "id": "gear.wooden-staff",
+    "name": "Wooden staff",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "description": [
+      "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+    ],
+    "gearCategory": "Druidic Foci"
+  },
+  {
+    "id": "gear.yew-wand",
+    "name": "Yew wand",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus."
+    ],
+    "gearCategory": "Druidic Foci"
+  },
+  {
+    "id": "gear.emblem",
+    "name": "Emblem",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
+      "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+    ],
+    "gearCategory": "Holy Symbols"
+  },
+  {
+    "id": "gear.reliquary",
+    "name": "Reliquary",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.",
+      "Appendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+    ],
+    "gearCategory": "Holy Symbols"
+  }
+]

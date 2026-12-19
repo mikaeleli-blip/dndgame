@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gear.arrow",
+    "name": "Arrow",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "gearCategory": "Ammunition",
+    "bundleSize": 20
+  },
+  {
+    "id": "gear.blowgun-needle",
+    "name": "Blowgun needle",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "gearCategory": "Ammunition",
+    "bundleSize": 50
+  },
+  {
+    "id": "gear.crossbow-bolt",
+    "name": "Crossbow bolt",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1.5,
+    "gearCategory": "Ammunition",
+    "bundleSize": 20
+  },
+  {
+    "id": "gear.sling-bullet",
+    "name": "Sling bullet",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 4,
+      "unit": "cp"
+    },
+    "weightLb": 1.5,
+    "gearCategory": "Ammunition",
+    "bundleSize": 20
+  }
+]

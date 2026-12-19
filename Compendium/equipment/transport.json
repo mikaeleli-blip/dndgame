@@ -1,0 +1,151 @@
+[
+  {
+    "id": "gear.bit-and-bridle",
+    "name": "Bit and bridle",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.carriage",
+    "name": "Carriage",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weightLb": 600,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.cart",
+    "name": "Cart",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 200,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.chariot",
+    "name": "Chariot",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 250,
+      "unit": "gp"
+    },
+    "weightLb": 100,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.animal-feed-1-day",
+    "name": "Animal Feed (1 day)",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 10,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.saddle-exotic",
+    "name": "Saddle, Exotic",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 60,
+      "unit": "gp"
+    },
+    "weightLb": 40,
+    "description": [
+      "An exotic saddle is required for riding any aquatic or flying mount."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.saddle-military",
+    "name": "Saddle, Military",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 30,
+    "description": [
+      "A military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.saddle-pack",
+    "name": "Saddle, Pack",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 15,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.saddle-riding",
+    "name": "Saddle, Riding",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 25,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.saddlebags",
+    "name": "Saddlebags",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 4,
+      "unit": "gp"
+    },
+    "weightLb": 8,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.sled",
+    "name": "Sled",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 300,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.stabling-1-day",
+    "name": "Stabling (1 day)",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 0,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  },
+  {
+    "id": "gear.wagon",
+    "name": "Wagon",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 35,
+      "unit": "gp"
+    },
+    "weightLb": 400,
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles"
+  }
+]

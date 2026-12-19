@@ -1,0 +1,260 @@
+[
+  {
+    "id": "gear.padded-armor",
+    "name": "Padded Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 8,
+    "armorCategory": "Light",
+    "armorClass": {
+      "base": 11,
+      "addDexterity": true,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": true,
+    "donTime": "1 minute",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.leather-armor",
+    "name": "Leather Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "armorCategory": "Light",
+    "armorClass": {
+      "base": 11,
+      "addDexterity": true,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "1 minute",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.studded-leather-armor",
+    "name": "Studded Leather Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 45,
+      "unit": "gp"
+    },
+    "weightLb": 13,
+    "armorCategory": "Light",
+    "armorClass": {
+      "base": 12,
+      "addDexterity": true,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "1 minute",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.hide-armor",
+    "name": "Hide Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 12,
+    "armorCategory": "Medium",
+    "armorClass": {
+      "base": 12,
+      "addDexterity": true,
+      "maxDexterityBonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "5 minutes",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.chain-shirt",
+    "name": "Chain Shirt",
+    "category": "armor",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 20,
+    "armorCategory": "Medium",
+    "armorClass": {
+      "base": 13,
+      "addDexterity": true,
+      "maxDexterityBonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "5 minutes",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.scale-mail",
+    "name": "Scale Mail",
+    "category": "armor",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 45,
+    "armorCategory": "Medium",
+    "armorClass": {
+      "base": 14,
+      "addDexterity": true,
+      "maxDexterityBonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": true,
+    "donTime": "5 minutes",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.breastplate",
+    "name": "Breastplate",
+    "category": "armor",
+    "cost": {
+      "quantity": 400,
+      "unit": "gp"
+    },
+    "weightLb": 20,
+    "armorCategory": "Medium",
+    "armorClass": {
+      "base": 14,
+      "addDexterity": true,
+      "maxDexterityBonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "5 minutes",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.half-plate-armor",
+    "name": "Half Plate Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 750,
+      "unit": "gp"
+    },
+    "weightLb": 40,
+    "armorCategory": "Medium",
+    "armorClass": {
+      "base": 15,
+      "addDexterity": true,
+      "maxDexterityBonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": true,
+    "donTime": "5 minutes",
+    "doffTime": "1 minute"
+  },
+  {
+    "id": "gear.ring-mail",
+    "name": "Ring Mail",
+    "category": "armor",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weightLb": 40,
+    "armorCategory": "Heavy",
+    "armorClass": {
+      "base": 14,
+      "addDexterity": false,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": true,
+    "donTime": "10 minutes",
+    "doffTime": "5 minutes"
+  },
+  {
+    "id": "gear.chain-mail",
+    "name": "Chain Mail",
+    "category": "armor",
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "weightLb": 55,
+    "armorCategory": "Heavy",
+    "armorClass": {
+      "base": 16,
+      "addDexterity": false,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 13,
+    "stealthDisadvantage": true,
+    "donTime": "10 minutes",
+    "doffTime": "5 minutes"
+  },
+  {
+    "id": "gear.splint-armor",
+    "name": "Splint Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weightLb": 60,
+    "armorCategory": "Heavy",
+    "armorClass": {
+      "base": 17,
+      "addDexterity": false,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 15,
+    "stealthDisadvantage": true,
+    "donTime": "10 minutes",
+    "doffTime": "5 minutes"
+  },
+  {
+    "id": "gear.plate-armor",
+    "name": "Plate Armor",
+    "category": "armor",
+    "cost": {
+      "quantity": 1500,
+      "unit": "gp"
+    },
+    "weightLb": 65,
+    "armorCategory": "Heavy",
+    "armorClass": {
+      "base": 18,
+      "addDexterity": false,
+      "maxDexterityBonus": null
+    },
+    "strengthMinimum": 15,
+    "stealthDisadvantage": true,
+    "donTime": "10 minutes",
+    "doffTime": "5 minutes"
+  },
+  {
+    "id": "gear.shield",
+    "name": "Shield",
+    "category": "armor",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "armorCategory": "Shield",
+    "armorClass": {
+      "bonus": 2
+    },
+    "strengthMinimum": 0,
+    "stealthDisadvantage": false,
+    "donTime": "1 action",
+    "doffTime": "1 action"
+  }
+]

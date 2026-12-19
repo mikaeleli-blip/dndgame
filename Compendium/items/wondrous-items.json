@@ -1,0 +1,2836 @@
+[
+  {
+    "id": "item.amulet-of-health",
+    "name": "Amulet of Health",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Your Constitution score is 19 while you wear this amulet. It has no effect on you if your Constitution is already 19 or higher"
+    ]
+  },
+  {
+    "id": "item.amulet-of-proof-against-detection-and-location",
+    "name": "Amulet of Proof against Detection and Location",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this amulet, you are hidden from divination magic. You can't be targeted by such magic or perceived through magical scrying sensors."
+    ]
+  },
+  {
+    "id": "item.amulet-of-the-planes",
+    "name": "Amulet of the Planes",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this amulet, you can use an action to name a location that you are familiar with on another plane of existence. Then make a DC 15 Intelligence check. On a successful check, you cast the plane shift spell. On a failure, you and each creature and object within 15 feet of you travel to a random destination. Roll a d100. On a 1-60, you travel to a random location on the plane you named. On a 61-100, you travel to a randomly determined plane of existence."
+    ]
+  },
+  {
+    "id": "item.apparatus-of-the-crab",
+    "name": "Apparatus of the Crab",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This item first appears to be a Large sealed iron barrel weighing 500 pounds. The barrel has a hidden catch, which can be found with a successful DC 20 Intelligence (Investigation) check. Releasing the catch unlocks a hatch at one end of the barrel, allowing two Medium or smaller creatures to crawl inside. Ten levers are set in a row at the far end, each in a neutral position, able to move either up or down. When certain levers are used, the apparatus transforms to resemble a giant lobster.",
+      "The apparatus of the Crab is a Large object with the following statistics:",
+      "Armor Class: 20",
+      "Hit Points: 200",
+      "Speed: 30 ft., swim 30 ft. (or 0 ft. for both if the legs and tail aren't extended)",
+      "Damage Immunities: poison, psychic",
+      "To be used as a vehicle, the apparatus requires one pilot. While the apparatus's hatch is closed, the compartment is airtight and watertight. The compartment holds enough air for 10 hours of breathing, divided by the number of breathing creatures inside.",
+      "The apparatus floats on water. It can also go underwater to a depth of 900 feet. Below that, the vehicle takes 2d6 bludgeoning damage per minute from pressure.",
+      "A creature in the compartment can use an action to move as many as two of the apparatus's levers up or down. After each use, a lever goes back to its neutral position. Each lever, from left to right, functions as shown in the Apparatus of the Crab Levers table.",
+      "Apparatus of the Crab Levers",
+      "| Lever | Up | Down |",
+      "|---|---|---|",
+      "| 1 | Legs and tail extend, allowing the apparatus to walk and swim. | Legs and tail retract, reducing the apparatus's speed to 0 and making it unable to benefit from bonuses to speed. |",
+      "| 2 | Forward window shutter opens. | Forward window shutter closes. |",
+      "| 3 | Side window shutters open (two per side). | Side window shutters close (two per side). |",
+      "| 4 | Two claws extend from the front sides of the apparatus. | The claws retract. |",
+      "| 5 | Each extended claw makes the following melee weapon attack: +8 to hit, reach 5 ft., one target. Hit: 7 (2d6) bludgeoning damage. | Each extended claw makes the following melee weapon attack: +8 to hit, reach 5 ft., one target. Hit: The target is grappled (escape DC 15). |",
+      "| 6 | The apparatus walks or swims forward. | The apparatus walks or swims backward. |",
+      "| 7 | The apparatus turns 90 degrees left. | The apparatus turns 90 degrees right. |",
+      "| 8 | Eyelike fixtures emit bright light in a 30-foot radius and dim light for an additional 30 feet. | The light turns off. |",
+      "| 9 | The apparatus sinks as much as 20 feet in liquid. | The apparatus rises up to 20 feet in liquid. |",
+      "| 10 | The rear hatch unseals and opens. |  The rear hatch closes and seals. |"
+    ]
+  },
+  {
+    "id": "item.bag-of-beans",
+    "name": "Bag of Beans",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Inside this heavy cloth bag are 3d4 dry beans. The bag weighs 1/2 pound plus 1/4 pound for each bean it contains.",
+      "If you dump the bag's contents out on the ground,  they explode in a 10-foot radius, extending from the beans. Each creature in the area, including you, must  make a DC 15 Dexterity saving throw, taking 5d4 fire  damage on a failed save, or half as much damage on  a successful one. The fire ignites flammable objects  in the area that aren't being worn or carried.",
+      "If you remove a bean from the bag, plant it in dirt  or sand, and then water it, the bean produces an  effect 1 minute later from the ground where it was  planted. The GM can choose an effect from the  following table, determine it randomly, or create an  effect.",
+      "| d100 | Effect |",
+      "|---|---|",
+      "| 01 | 5d4 toadstools sprout. If a creature eats a toadstool, roll any die. On an odd roll, the eater must succeed on a DC 15 Constitution saving throw or take 5d6 poison damage and become poisoned for 1 hour. On an even roll, the eater gains 5d6 temporary hit points for 1 hour. |",
+      "| 02-10 | A geyser erupts and spouts water, beer, berry juice, tea, vinegar, wine, or oil (GM's choice) 30 feet into the air for 1d12 rounds. |",
+      "| 11-20 | A treant sprouts. There's a 50 percent chance that the treant is chaotic evil and attacks. |",
+      "| 21-30 | An animate, immobile stone statue in your likeness rises. It makes verbal threats against you. If you leave it and others come near, it describes you as the most heinous of villains and directs the newcomers to find and attack you. If you are on the same plane of existence as the statue, it knows where you are. The statue becomes inanimate after 24 hours. |",
+      "| 31-40 | A campfire with blue flames springs forth and burns for 24 hours (or until it is extinguished). |",
+      "| 41-50 | 1d6 + 6 shriekers sprout |",
+      "| 51-60 | 1d4 + 8 bright pink toads crawl forth. Whenever a toad is touched, it transforms into a Large or smaller monster of the GM's choice. The monster remains for 1 minute, then disappears in a puff of bright pink smoke. |",
+      "| 61-70 | A hungry bulette burrows up and attacks. |",
+      "| 71-80 | A fruit tree grows. It has 1d10 + 20 fruit, 1d8 of which act as randomly determined magic potions, while one acts as an ingested poison of the GM's choice. The tree vanishes after 1 hour. Picked fruit remains, retaining any magic for 30 days. |",
+      "| 81-90 | A nest of 1d4 + 3 eggs springs up. Any creature that eats an egg must make a DC 20 Constitution saving throw. On a successful save, a creature permanently increases its lowest ability score by 1, randomly choosing among equally low scores. On a failed save, the creature takes 10d6 force damage from an internal magical explosion. |",
+      "| 91-99 | A pyramid with a 60-foot-square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the GM's choice. |",
+      "| 100 | A giant beanstalk sprouts, growing to a height of the GM's choice. The top leads where the GM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence. |"
+    ]
+  },
+  {
+    "id": "item.bag-of-devouring",
+    "name": "Bag of Devouring",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This bag superficially resembles a bag of holding but is a feeding orifice for a gigantic extradimensional creature. Turning the bag inside out closes the orifice.",
+      "The extradimensional creature attached to the bag can sense whatever is placed inside the bag. Animal or vegetable matter placed wholly in the bag is devoured and lost forever. When part of a living creature is placed in the bag, as happens when someone reaches inside it, there is a 50 percent chance that the creature is pulled inside the bag. A creature inside the bag can use its action to try to escape with a successful DC 15 Strength check. Another creature can use its action to reach into the bag to pull a creature out, doing so with a successful DC 20 Strength check (provided it isn't pulled inside the bag first). Any creature that starts its turn inside the bag is devoured, its body destroyed.",
+      "Inanimate objects can be stored in the bag, which can hold a cubic foot of such material. However, once each day, the bag swallows any objects inside it and spits them out into another plane of existence. The GM determines the time and plane.",
+      "If the bag is pierced or torn, it is destroyed, and anything contained within it is transported to a random location on the Astral Plane."
+    ]
+  },
+  {
+    "id": "item.bag-of-holding",
+    "name": "Bag of Holding",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This bag has an interior space considerably larger than its outside dimensions, roughly 2 feet in diameter at the mouth and 4 feet deep. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 15 pounds, regardless of its contents. Retrieving an item from the bag requires an action.",
+      "If the bag is overloaded, pierced, or torn, it ruptures and is destroyed, and its contents are scattered in the Astral Plane. If the bag is turned inside out, its contents spill forth, unharmed, but the bag must be put right before it can be used again. Breathing creatures inside the bag can survive up to a number of minutes equal to 10 divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.",
+      "Placing a bag of holding inside an extradimensional space created by a Handy Haversack, Portable Hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened."
+    ]
+  },
+  {
+    "id": "item.bag-of-tricks",
+    "name": "Bag of Tricks",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.bag-of-tricks-gray",
+      "item.bag-of-tricks-rust",
+      "item.bag-of-tricks-tan"
+    ],
+    "description": [
+      "This ordinary bag, made from gray, rust, or tan cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.",
+      "You can use an action to pull the fuzzy object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d8 and consulting the table that corresponds to the bag's color. The creature vanishes at the next dawn or when it is reduced to 0 hit points.",
+      "The creature is friendly to you and your companions, and it acts on Your Turn. You can use a Bonus Action to Command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to Attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its Nature.",
+      "Once three fuzzy Objects have been pulled from the bag, the bag can't be used again until the next dawn.",
+      "Gray Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Weasel |",
+      "| 02 | Giant Rat |",
+      "| 03 | Badger |",
+      "| 04 | Boar |",
+      "| 05 | Panther |",
+      "| 06 | Giant Badger |",
+      "| 07 | Dire Wolf |",
+      "| 08 | Giant Elk |",
+      "Rust Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Rat |",
+      "| 02 | Owl |",
+      "| 03 | Mastiff |",
+      "| 04 | Goat |",
+      "| 05 | Giant Goat |",
+      "| 06 | Giant Boar |",
+      "| 07 | Lion |",
+      "| 08 | Brown Bear |",
+      "Tan Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Jackal |",
+      "| 02 | Ape |",
+      "| 03 | Baboon |",
+      "| 04 | Axe Beak |",
+      "| 05 | Black Bear |",
+      "| 06 | Giant Weasel |",
+      "| 07 | Giant Hyena |",
+      "| 08 | Tiger |"
+    ]
+  },
+  {
+    "id": "item.bag-of-tricks-gray",
+    "name": "Gray Bag of Tricks",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.bag-of-tricks",
+    "variantIds": [],
+    "description": [
+      "This ordinary bag, made from gray cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.",
+      "You can use an action to pull the fuzzy object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d8 and consulting the table that corresponds to the bag's color. The creature vanishes at the next dawn or when it is reduced to 0 Hit Points.",
+      "The creature is friendly to you and your companions, and it acts on Your Turn. You can use a Bonus Action to Command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to Attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its Nature.",
+      "Once three fuzzy Objects have been pulled from the bag, the bag can't be used again until the next dawn.",
+      "Gray Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Weasel |",
+      "| 02 | Giant Rat |",
+      "| 03 | Badger |",
+      "| 04 | Boar |",
+      "| 05 | Panther |",
+      "| 06 | Giant Badger |",
+      "| 07 | Dire Wolf |",
+      "| 08 | Giant Elk |"
+    ]
+  },
+  {
+    "id": "item.bag-of-tricks-rust",
+    "name": "Rust Bag of Tricks",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.bag-of-tricks",
+    "variantIds": [],
+    "description": [
+      "This ordinary bag, made from rust cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.",
+      "You can use an action to pull the fuzzy object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d8 and consulting the table that corresponds to the bag's color. The creature vanishes at the next dawn or when it is reduced to 0 Hit Points.",
+      "The creature is friendly to you and your companions, and it acts on Your Turn. You can use a Bonus Action to Command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to Attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its Nature.",
+      "Once three fuzzy Objects have been pulled from the bag, the bag can't be used again until the next dawn.",
+      "Rust Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Rat |",
+      "| 02 | Owl |",
+      "| 03 | Mastiff |",
+      "| 04 | Goat |",
+      "| 05 | Giant Goat |",
+      "| 06 | Giant Boar |",
+      "| 07 | Lion |",
+      "| 08 | Brown Bear |"
+    ]
+  },
+  {
+    "id": "item.bag-of-tricks-tan",
+    "name": "Tan Bag of Tricks",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.bag-of-tricks",
+    "variantIds": [],
+    "description": [
+      "This ordinary bag, made from tan cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.",
+      "You can use an action to pull the fuzzy object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d8 and consulting the table that corresponds to the bag's color. The creature vanishes at the next dawn or when it is reduced to 0 Hit Points.",
+      "The creature is friendly to you and your companions, and it acts on Your Turn. You can use a Bonus Action to Command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to Attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its Nature.",
+      "Once three fuzzy Objects have been pulled from the bag, the bag can't be used again until the next dawn.",
+      "Tan Bag:",
+      "| d8 | Creature |",
+      "|---|---|",
+      "| 01 | Jackal |",
+      "| 02 | Ape |",
+      "| 03 | Baboon |",
+      "| 04 | Axe Beak |",
+      "| 05 | Black Bear |",
+      "| 06 | Giant Weasel |",
+      "| 07 | Giant Hyena |",
+      "| 08 | Tiger |"
+    ]
+  },
+  {
+    "id": "item.bead-of-force",
+    "name": "Bead of Force",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This small black Sphere measures 3/4 of an inch in diameter and weighs an ounce. Typically, 1d4 + 4 beads of force are found together.",
+      "You can use an action to throw the bead up to 60 feet. The bead explodes on impact and is destroyed. Each creature within a 10-foot radius of where the bead landed must succeed on a DC 15 Dexterity saving throw or take 5d4 force damage. A Sphere of transparent force then encloses the area for 1 minute. Any creature that failed the save and is completely within the area is trapped inside this Sphere. Creatures that succeeded on the save, or are partially within the area, are pushed away from the center of the Sphere until they are no longer inside it. Only breathable air can pass through the sphere's wall. No Attack or other Effect can.",
+      "An enclosed creature can use its action to push against the sphere's wall, moving the Sphere up to half the creature's walking speed. The Sphere can be picked up, and its magic causes it to weigh only 1 pound, regardless of the weight of creatures inside."
+    ]
+  },
+  {
+    "id": "item.belt-of-dwarvenkind",
+    "name": "Belt of Dwarvenkind",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, you gain the following benefits:",
+      "Your Constitution score increases by 2, to a maximum of 20.",
+      "You have advantage on Charisma (Persuasion) checks made to interact with Dwarves.",
+      "In addition, while attuned to the belt, you have a 50 percent chance each day at dawn of growing a full beard if you're capable of growing one, or a visibly thicker beard if you already have one.",
+      "If you aren't a dwarf, you gain the following additional benefits while wearing the belt:",
+      "You have advantage on Saving Throws against poison, and you have Resistance against poison damage.",
+      "You can speak, read, and write Dwarvish."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength",
+    "name": "Belt of Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Varies",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [
+      "item.belt-of-giant-strength-hill",
+      "item.belt-of-giant-strength-stone",
+      "item.belt-of-giant-strength-frost",
+      "item.belt-of-giant-strength-fire",
+      "item.belt-of-giant-strength-cloud",
+      "item.belt-of-giant-strength-storm"
+    ],
+    "description": [
+      "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you.",
+      "Six varieties of this belt exist, corresponding with and having rarity according to The Six kinds of true Giants. The belt of Stone Giant Strength and the belt of Frost Giant Strength look different, but they have the same Effect.",
+      "| Type | Strength | Rarity |",
+      "|---|---|---|",
+      "| Hill Giant | 21 | Rare |",
+      "| Stone Giant / Frost Giant | 23 | Very Rare |",
+      "| Fire Giant | 25 | Very Rare |",
+      "| Cloud Giant | 27 | Legendary |",
+      "| Storm Giant | 29 | Legendary |"
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-hill",
+    "name": "Belt of Hill Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to a 21. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-stone",
+    "name": "Belt of Stone Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to a 23. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-frost",
+    "name": "Belt of Frost Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to 23. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-fire",
+    "name": "Belt of Fire Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to 25. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-cloud",
+    "name": "Belt of Cloud Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to 27. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.belt-of-giant-strength-storm",
+    "name": "Belt of Storm Giant Strength",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.belt-of-giant-strength",
+    "variantIds": [],
+    "description": [
+      "While wearing this belt, your Strength score changes to 29. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ]
+  },
+  {
+    "id": "item.boots-of-elvenkind",
+    "name": "Boots of Elvenkind",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on Dexterity (Stealth) checks that rely on moving silently."
+    ]
+  },
+  {
+    "id": "item.boots-of-levitation",
+    "name": "Boots of Levitation",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these boots, you can use an action to cast the levitate spell on yourself at will."
+    ]
+  },
+  {
+    "id": "item.boots-of-speed",
+    "name": "Boots of Speed",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these boots, you can use a bonus action and click the boots' heels together. If you do, the boots double your walking speed, and any creature that makes an opportunity attack against you has disadvantage on the attack roll. If you click your heels together again, you end the effect.",
+      "When the boots' property has been used for a total of 10 minutes, the magic ceases to function until you finish a long rest."
+    ]
+  },
+  {
+    "id": "item.boots-of-striding-and-springing",
+    "name": "Boots of Striding and Springing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these boots, your walking speed becomes 30 feet, unless your walking speed is higher, and your speed isn't reduced if you are encumbered or wearing heavy armor. In addition, you can jump three times the normal distance, though you can't jump farther than your remaining movement would allow."
+    ]
+  },
+  {
+    "id": "item.boots-of-the-winterlands",
+    "name": "Boots of the Winterlands",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These furred boots are snug and feel quite warm. While you wear them, you gain the following benefits:",
+      "* You have resistance to cold damage.",
+      "* You ignore difficult terrain created by ice or snow.",
+      "* You can tolerate temperatures as low as -50 degrees Fahrenheit without any additional protection. If you wear heavy clothes, you can tolerate temperatures as low as -100 degrees Fahrenheit."
+    ]
+  },
+  {
+    "id": "item.bowl-of-commanding-water-elementals",
+    "name": "Bowl of Commanding Water Elementals",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While this bowl is filled with water, you can use an action to speak the bowl's command word and summon a water elemental, as if you had cast the conjure elemental spell. The bowl can't be used this way again until the next dawn.",
+      "The bowl is about 1 foot in diameter and half as deep. It weighs 3 pounds and holds about 3 gallons."
+    ]
+  },
+  {
+    "id": "item.bracers-of-archery",
+    "name": "Bracers of Archery",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing these bracers, you have proficiency with the longbow and shortbow, and you gain a +2 bonus to damage rolls on ranged attacks made with such weapons."
+    ]
+  },
+  {
+    "id": "item.bracers-of-defense",
+    "name": "Bracers of Defense",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing these bracers, you gain a +2 bonus to AC if you are wearing no armor and using no shield."
+    ]
+  },
+  {
+    "id": "item.brazier-of-commanding-fire-elementals",
+    "name": "Brazier of Commanding Fire Elementals",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While a fire burns in this brass brazier, you can use an action to speak the brazier's command word and summon a fire elemental, as if you had cast the conjure elemental spell. The brazier can't be used this way again until the next dawn.",
+      "The brazier weighs 5 pounds."
+    ]
+  },
+  {
+    "id": "item.brooch-of-shielding",
+    "name": "Brooch of Shielding",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this brooch, you have resistance to force damage, and you have immunity to damage from the magic missile spell."
+    ]
+  },
+  {
+    "id": "item.broom-of-flying",
+    "name": "Broom of Flying",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This wooden broom, which weighs 3 pounds, functions like a mundane broom until you stand astride it and speak its command word. It then hovers beneath you and can be ridden in the air. It has a flying speed of 50 feet. It can carry up to 400 pounds, but its flying speed becomes 30 feet while carrying over 200 pounds. The broom stops hovering when you land.",
+      "You can send the broom to travel alone to a destination within 1 mile of you if you speak the command word, name the location, and are familiar with that place. The broom comes back to you when you speak another command word, provided that the broom is still within 1 mile of you."
+    ]
+  },
+  {
+    "id": "item.candle-of-invocation",
+    "name": "Candle of Invocation",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This slender taper is dedicated to a deity and shares that deity's alignment. The candle's alignment can be detected with the detect evil and good spell. The GM chooses the god and associated alignment or determines the alignment randomly.",
+      "| d20 | Alignment |",
+      "|---|---|",
+      "| 1-2 | Chaotic evil |",
+      "| 3-4 | Chaotic neutral |",
+      "| 5-7 | Chaotic good |",
+      "| 8-9 | Neutral evil |",
+      "| 10-11 | Neutral |",
+      "| 12-13 | Neutral good |",
+      "| 14-15 | Lawful evil |",
+      "| 16-17 | Lawful neutral |",
+      "| 18-20 | Lawful good |",
+      "The candle's magic is activated when the candle is lit, which requires an action. After burning for 4 hours, the candle is destroyed. You can snuff it out early for use at a later time. Deduct the time it burned in increments of 1 minute from the candle's total burn time.",
+      "While lit, the candle sheds dim light in a 30-foot radius. Any creature within that light whose alignment matches that of the candle makes attack rolls, saving throws, and ability checks with advantage. In addition, a cleric or druid in the light whose alignment matches the candle's can cast 1stlevel spells he or she has prepared without expending spell slots, though the spell's effect is as if cast with a 1st-level slot.",
+      "Alternatively, when you light the candle for the first time, you can cast the gate spell with it. Doing so destroys the candle."
+    ]
+  },
+  {
+    "id": "item.cape-of-the-mountebank",
+    "name": "Cape of the Mountebank",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This cape smells faintly of brimstone. While wearing it, you can use it to cast the dimension door spell as an action. This property of the cape can't be used again until the next dawn.",
+      "When you disappear, you leave behind a cloud of smoke, and you appear in a similar cloud of smoke at your destination. The smoke lightly obscures the space you left and the space you appear in, and it dissipates at the end of your next turn. A light or stronger wind disperses the smoke."
+    ]
+  },
+  {
+    "id": "item.carpet-of-flying",
+    "name": "Carpet of Flying",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.carpet-of-flying-3x5",
+      "item.carpet-of-flying-4x6",
+      "item.carpet-of-flying-5x7",
+      "item.carpet-of-flying-6x9"
+    ],
+    "description": [
+      "You can speak the carpet's command word as an  action to make the carpet hover and fly. It moves according to your spoken directions, provided that you are within 30 feet of it.",
+      "Four sizes of carpet of flying exist. The GM chooses the size of a given carpet or determines it randomly.",
+      "| d100 | Size | Capacity | Flying Speed |",
+      "|---|---|---|---|",
+      "| 01-20 | 3 ft. × 5 ft. | 200 lb. | 80 feet |",
+      "| 21-55 | 4 ft. × 6 ft. | 400 lb. | 60 feet |",
+      "| 56-80 | 5 ft. × 7 ft. | 600 lb. | 40 feet |",
+      "| 81-100 | 6 ft. × 9 ft. | 800 lb. | 30 feet |",
+      "A carpet can carry up to twice the weight shown on the table, but it flies at half speed if it carries more than its normal capacity."
+    ]
+  },
+  {
+    "id": "item.carpet-of-flying-3x5",
+    "name": "Carpet of Flying (3 ft. × 5 ft.)",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.carpet-of-flying",
+    "variantIds": [],
+    "description": [
+      "You can speak the carpet's command word as an  action to make the carpet hover and fly. It moves according to your spoken directions, provided that you are within 30 feet of it.",
+      "This carpet is 3 feet by 5 feet and has a flying speed of 80 feet. It can carry up to 400 pounds, but its flying speed becomes 40 feet while carrying over 200 pounds."
+    ]
+  },
+  {
+    "id": "item.carpet-of-flying-4x6",
+    "name": "Carpet of Flying (4 ft. × 6 ft.)",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.carpet-of-flying",
+    "variantIds": [],
+    "description": [
+      "You can speak the carpet's command word as an  action to make the carpet hover and fly. It moves according to your spoken directions, provided that you are within 30 feet of it.",
+      "This carpet is 4 feet by 6 feet and has a flying speed of 60 feet. It can carry up to 800 pounds, but its flying speed becomes 30 feet while carrying over 400 pounds."
+    ]
+  },
+  {
+    "id": "item.carpet-of-flying-5x7",
+    "name": "Carpet of Flying (5 ft. × 7 ft.)",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.carpet-of-flying",
+    "variantIds": [],
+    "description": [
+      "You can speak the carpet's command word as an  action to make the carpet hover and fly. It moves according to your spoken directions, provided that you are within 30 feet of it.",
+      "This carpet is 5 feet by 7 feet and has a flying speed of 40 feet. It can carry up to 1200 pounds, but its flying speed becomes 20 feet while carrying over 600 pounds."
+    ]
+  },
+  {
+    "id": "item.carpet-of-flying-6x9",
+    "name": "Carpet of Flying (6 ft. × 9 ft.)",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.carpet-of-flying",
+    "variantIds": [],
+    "description": [
+      "You can speak the carpet's command word as an  action to make the carpet hover and fly. It moves according to your spoken directions, provided that you are within 30 feet of it.",
+      "This carpet is 6 feet by 9 feet and has a flying speed of 30 feet. It can carry up to 1600 pounds, but its flying speed becomes 15 feet while carrying over 800 pounds."
+    ]
+  },
+  {
+    "id": "item.censer-of-controlling-air-elementals",
+    "name": "Censer of Controlling Air Elementals",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While incense is burning in this censer, you can use an action to speak the censer's command word and summon an air elemental, as if you had cast the conjure elemental spell. The censer can't be used this way again until the next dawn.",
+      "This 6-inch-wide, 1-foot-high vessel resembles a chalice with a decorated lid. It weighs 1 pound."
+    ]
+  },
+  {
+    "id": "item.chime-of-opening",
+    "name": "Chime of Opening",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This hollow metal tube measures about 1 foot long and weighs 1 pound. You can strike it as an action, pointing it at an object within 120 feet of you that can be opened, such as a door, lid, or lock. The chime issues a clear tone, and one lock or latch on the object opens unless the sound can't reach the object. If no locks or latches remain, the object itself opens.",
+      "The chime can be used ten times. After the tenth time, it cracks and becomes useless."
+    ]
+  },
+  {
+    "id": "item.circlet-of-blasting",
+    "name": "Circlet of Blasting",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this circlet, you can use an action to cast the scorching ray spell with it. When you make the spell's attacks, you do so with an attack bonus of +5. The circlet can't be used this way again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.cloak-of-arachnida",
+    "name": "Cloak of Arachnida",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This fine garment is made of black silk interwoven with faint silvery threads. While wearing it, you gain the following benefits:",
+      "* You have resistance to poison damage.",
+      "* You have a climbing speed equal to your walking speed.",
+      "* You can move up, down, and across vertical surfaces and upside down along ceilings, while leaving your hands free.",
+      "* You can't be caught in webs of any sort and can move through webs as if they were difficult terrain.",
+      "* You can use an action to cast the web spell (save DC 13). The web created by the spell fills twice its normal area. Once used, this property of the cloak can't be used again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.cloak-of-displacement",
+    "name": "Cloak of Displacement",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear this cloak, it projects an illusion that makes you appear to be standing in a place near your actual location, causing any creature to have disadvantage on attack rolls against you. If you take damage, the property ceases to function until the start of your next turn. This property is suppressed while you are incapacitated, restrained, or otherwise unable to move."
+    ]
+  },
+  {
+    "id": "item.cloak-of-elvenkind",
+    "name": "Cloak of Elvenkind",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear this cloak with its hood up, Wisdom (Perception) checks made to see you have disadvantage, and you have advantage on Dexterity (Stealth) checks made to hide, as the cloak's color shifts to camouflage you. Pulling the hood up or down requires an action."
+    ]
+  },
+  {
+    "id": "item.cloak-of-protection",
+    "name": "Cloak of Protection",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You gain a +1 bonus to AC and saving throws while you wear this cloak."
+    ]
+  },
+  {
+    "id": "item.cloak-of-the-bat",
+    "name": "Cloak of the Bat",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this cloak, you have advantage on Dexterity (Stealth) checks. In an area of dim light or darkness, you can grip the edges of the cloak with both hands and use it to fly at a speed of 40 feet. If you ever fail to grip the cloak's edges while flying in this way, or if you are no longer in dim light or darkness, you lose this flying speed.",
+      "While wearing the cloak in an area of dim light or darkness, you can use your action to cast polymorph on yourself, transforming into a bat. While you are in the form of the bat, you retain your Intelligence, Wisdom, and Charisma scores. The cloak can't be used this way again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.cloak-of-the-manta-ray",
+    "name": "Cloak of the Manta Ray",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this cloak with its hood up, you can breathe underwater, and you have a swimming speed of 60 feet. Pulling the hood up or down requires an action."
+    ]
+  },
+  {
+    "id": "item.crystal-ball",
+    "name": "Crystal Ball",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [
+      "item.crystal-ball-of-mind-reading",
+      "item.crystal-ball-of-telepathy",
+      "item.crystal-ball-of-true-seeing"
+    ],
+    "description": [
+      "The typical crystal ball, a very rare item, is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
+      "The following crystal ball variants are legendary items and have additional properties.",
+      "***Crystal Ball of Mind Reading.*** You can use an action to cast the detect thoughts spell (save DC 17) while you are scrying with the crystal ball, targeting creatures you can see within 30 feet of the spell's sensor. You don't need to concentrate on this detect thoughts to maintain it during its duration, but it ends if scrying ends.",
+      "***Crystal Ball of Telepathy.*** While scrying with the crystal ball, you can communicate telepathically with creatures you can see within 30 feet of the spell's sensor. You can also use an action to cast the suggestion spell (save DC 17) through the sensor on one of those creatures. You don't need to concentrate on this suggestion to maintain it during its duration, but it ends if scrying ends. Once used, the suggestion power of the crystal ball can't be used again until the next dawn.",
+      "***Crystal Ball of True Seeing.*** While scrying with the crystal ball, you have truesight with a radius of 120 feet centered on the spell's sensor."
+    ]
+  },
+  {
+    "id": "item.crystal-ball-of-mind-reading",
+    "name": "Crystal Ball of Mind Reading",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.crystal-ball",
+    "variantIds": [],
+    "description": [
+      "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
+      "***Crystal Ball of Mind Reading.*** You can use an action to cast the detect thoughts spell (save DC 17) while you are scrying with the crystal ball, targeting creatures you can see within 30 feet of the spell's sensor. You don't need to concentrate on this detect thoughts to maintain it during its duration, but it ends if scrying ends."
+    ]
+  },
+  {
+    "id": "item.crystal-ball-of-telepathy",
+    "name": "Crystal Ball of Telepathy",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.crystal-ball",
+    "variantIds": [],
+    "description": [
+      "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
+      "***Crystal Ball of Telepathy.*** While scrying with the crystal ball, you can communicate telepathically with creatures you can see within 30 feet of the spell's sensor. You can also use an action to cast the suggestion spell (save DC 17) through the sensor on one of those creatures. You don't need to concentrate on this suggestion to maintain it during its duration, but it ends if scrying ends. Once used, the suggestion power of the crystal ball can't be used again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.crystal-ball-of-true-seeing",
+    "name": "Crystal Ball of True Seeing",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.crystal-ball",
+    "variantIds": [],
+    "description": [
+      "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
+      "***Crystal Ball of True Seeing.*** While scrying with the crystal ball, you have truesight with a radius of 120 feet centered on the spell's sensor."
+    ]
+  },
+  {
+    "id": "item.cube-of-force",
+    "name": "Cube of Force",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This cube is about an inch across. Each face has a distinct marking on it that can be pressed. The cube starts with 36 charges, and it regains 1d20 expended charges daily at dawn.",
+      "You can use an action to press one of the cube's faces, expending a number of charges based on the chosen face, as shown in the Cube of Force Faces table. Each face has a different effect. If the cube has insufficient charges remaining, nothing happens. Otherwise, a barrier of invisible force springs into existence, forming a cube 15 feet on a side. The barrier is centered on you, moves with you, and lasts for 1 minute, until you use an action to press the cube's sixth face, or the cube runs out of charges. You can change the barrier's effect by pressing a different face of the cube and expending the requisite number of charges, resetting the duration.",
+      "If your movement causes the barrier to come into contact with a solid object that can't pass through the cube, you can't move any closer to that object as long as the barrier remains.",
+      "Cube of Force Faces",
+      "| Face | Charges | Effect |",
+      "|---|---|---|",
+      "| 1 | 1 | Gases, wind, and fog can't pass through the barrier.",
+      "| 2 | 2 | Nonliving matter can't pass through the barrier. Walls, floors, and ceilings can pass through at your discretion.",
+      "| 3 | 3 | Living matter can't pass through the barrier.",
+      "| 4 | 4 | Spell effects can't pass through the barrier.",
+      "| 5 | 5 | Nothing can pass through the barrier. Walls, floors, and ceilings can pass through at your discretion.",
+      "| 6 | 0 | The barrier deactivates.",
+      "The cube loses charges when the barrier is targeted by certain spells or comes into contact with certain spell or magic item effects, as shown in the table below.",
+      "| Spell or Item | Charges Lost |",
+      "|---|---|",
+      "| Disintegrate | 1d12 |",
+      "| Horn of blasting | 1d10 |",
+      "| Passwall | 1d6 |",
+      "| Prismatic spray | 1d20 |",
+      "| Wall of fire | 1d4 |"
+    ]
+  },
+  {
+    "id": "item.cubic-gate",
+    "name": "Cubic Gate",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the GM.",
+      "You can use an action to press one side of the cube to cast the gate spell with it, opening a portal to the plane keyed to that side. Alternatively, if you use an action to press one side twice, you can cast the plane shift spell (save DC 17) with the cube and transport the targets to the plane keyed to that side.",
+      "The cube has 3 charges. Each use of the cube expends 1 charge. The cube regains 1d3 expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.decanter-of-endless-water",
+    "name": "Decanter of Endless Water",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This stoppered flask sloshes when shaken, as if it contains water. The decanter weighs 2 pounds.",
+      "You can use an action to remove the stopper and speak one of three command words, whereupon an amount of fresh water or salt water (your choice) pours out of the flask. The water stops pouring out at the start of your next turn. Choose from the following options:",
+      "\"Stream\" produces 1 gallon of water.",
+      "\"Fountain\" produces 5 gallons of water.",
+      "\"Geyser\" produces 30 gallons of water that gushes forth in a geyser 30 feet long and 1 foot wide. As a bonus action while holding the decanter, you can aim the geyser at a creature you can see within 30 feet of you. The target must succeed on a DC 13 Strength saving throw or take 1d4 bludgeoning damage and fall prone. Instead of a creature, you can target an object that isn't being worn or carried and that weighs no more than 200 pounds. The object is either knocked over or pushed up to 15 feet away from you."
+    ]
+  },
+  {
+    "id": "item.deck-of-illusions",
+    "name": "Deck of Illusions",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This box contains a set of parchment cards. A full deck has 34 cards. A deck found as treasure is usually missing 1d20 - 1 cards.",
+      "The magic of the deck functions only if cards are drawn at random (you can use an altered deck of playing cards to simulate the deck). You can use an action to draw a card at random from the deck and throw it to the ground at a point within 30 feet of you.",
+      "An illusion of one or more creatures forms over the thrown card and remains until dispelled. An illusory creature appears real, of the appropriate size, and behaves as if it were a real creature except that it can do no harm. While you are within 120 feet of the illusory creature and can see it, you can use an action to move it magically anywhere within 30 feet of its card. Any physical interaction with the illusory creature reveals it to be an illusion, because objects pass through it. Someone who uses an action to visually inspect the creature identifies it as illusory with a successful DC 15 Intelligence (Investigation) check. The creature then appears translucent.",
+      "The illusion lasts until its card is moved or the illusion is dispelled. When the illusion ends, the image on its card disappears, and that card can't be used again.",
+      "| Playing Card | Illusion |",
+      "|---|---|",
+      "| Ace of hearts | Red dragon |",
+      "| King of hearts | Knight and four guards |",
+      "| Queen of hearts | Succubus or incubus |",
+      "| Jack of hearts | Druid |",
+      "| Ten of hearts | Cloud giant |",
+      "| Nine of hearts | Ettin |",
+      "| Eight of hearts | Bugbear |",
+      "| Two of hearts | Goblin |",
+      "| Ace of diamonds | Beholder |",
+      "| King of diamonds | Archmage and mage apprentice |",
+      "| Queen of diamonds | Night hag |",
+      "| Jack of diamonds | Assassin |",
+      "| Ten of diamonds | Fire giant |",
+      "| Nine of diamonds | Ogre mage |",
+      "| Eight of diamonds | Gnoll |",
+      "| Two of diamonds | Kobold |",
+      "| Ace of spades | Lich |",
+      "| King of spades | Priest and two acolytes |",
+      "| Queen of spades | Medusa |",
+      "| Jack of spades | Veteran |",
+      "| Ten of spades | Frost giant |",
+      "| Nine of spades | Troll |",
+      "| Eight of spades | Hobgoblin |",
+      "| Two of spades | Goblin |",
+      "| Ace of clubs | Iron golem |",
+      "| King of clubs | Bandit captain and three bandits |",
+      "| Queen of clubs | Erinyes |",
+      "| Jack of clubs | Berserker |",
+      "| Ten of clubs | Hill giant |",
+      "| Nine of clubs | Ogre |",
+      "| Eight of clubs | Orc |",
+      "| Two of clubs | Kobold |",
+      "| Jokers (2) | You (the deck's owner) |"
+    ]
+  },
+  {
+    "id": "item.deck-of-many-things",
+    "name": "Deck of Many Things",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Usually found in a box or pouch, this deck contains a number of cards made of ivory or vellum. Most (75 percent) of these decks have only thirteen cards, but the rest have twenty-two.",
+      "Before you draw a card, you must declare how many cards you intend to draw and then draw them randomly (you can use an altered deck of playing cards to simulate the deck). Any cards drawn in excess of this number have no effect. Otherwise, as soon as you draw a card from the deck, its magic takes effect. You must draw each card no more than 1 hour after the previous draw. If you fail to draw the chosen number, the remaining number of cards fly from the deck on their own and take effect all at once.",
+      "Once a card is drawn, it fades from existence. Unless the card is the Fool or the Jester, the card reappears in the deck, making it possible to draw the same card twice.",
+      "| Playing Card | Card |",
+      "|---|---|",
+      "| Ace of diamonds | Vizier* |",
+      "| King of diamonds | Sun |",
+      "| Queen of diamonds | Moon |",
+      "| Jack of diamonds | Star |",
+      "| Two of diamonds | Comet* |",
+      "| Ace of hearts | The Fates* |",
+      "| King of hearts | Throne |",
+      "| Queen of hearts | Key |",
+      "| Jack of hearts | Knight |",
+      "| Two of hearts | Gem* |",
+      "| Ace of clubs | Talons* |",
+      "| King of clubs | The Void |",
+      "| Queen of clubs | Flames |",
+      "| Jack of clubs | Skull |",
+      "| Two of clubs | Idiot* |",
+      "| Ace of spades | Donjon* |",
+      "| King of spades | Ruin |",
+      "| Queen of spades | Euryale |",
+      "| Jack of spades | Rogue |",
+      "| Two of spades | Balance* |",
+      "| Joker (with TM) | Fool* |",
+      "| Joker (without TM) | Jester |",
+      "* Found only in a deck with twenty-two cards",
+      "***Balance.*** Your mind suffers a wrenching alteration, causing your alignment to change. Lawful becomes chaotic, good becomes evil, and vice versa. If you are true neutral or unaligned, this card has no effect on you.",
+      "***Comet.*** If you single-handedly defeat the next hostile monster or group of monsters you encounter, you gain experience points enough to gain one level. Otherwise, this card has no effect.",
+      "***Donjon.*** You disappear and become entombed in a state of suspended animation in an extradimensional sphere. Everything you were wearing and carrying stays behind in the space you occupied when you disappeared. You remain imprisoned until you are found and removed from the sphere. You can't be located by any divination magic, but a wish spell can reveal the location of your prison. You draw no more cards.",
+      "***Euryale.*** The card's medusa-like visage curses you. You take a -2 penalty on saving throws while cursed in this way. Only a god or the magic of The Fates card can end this curse.",
+      "**The Fates.** Reality's fabric unravels and spins anew, allowing you to avoid or erase one event as if it never happened. You can use the card's magic as soon as you draw the card or at any other time before you die.",
+      "***Flames.*** A powerful devil becomes your enemy. The devil seeks your ruin and plagues your life, savoring your suffering before attempting to slay you. This enmity lasts until either you or the devil dies.",
+      "***Fool.*** You lose 10,000 XP, discard this card, and draw from the deck again, counting both draws as one of your declared draws. If losing that much XP would cause you to lose a level, you instead lose an amount that leaves you with just enough XP to keep your level.",
+      "***Gem.*** Twenty-five pieces of jewelry worth 2,000 gp each or fifty gems worth 1,000 gp each appear at your feet.",
+      "***Idiot.*** Permanently reduce your Intelligence by 1d4 + 1 (to a minimum score of 1). You can draw one additional card beyond your declared draws.",
+      "***Jester.*** You gain 10,000 XP, or you can draw two additional cards beyond your declared draws.",
+      "***Key.*** A rare or rarer magic weapon with which you are proficient appears in your hands. The GM chooses the weapon.",
+      "***Knight.*** You gain the service of a 4th-level fighter who appears in a space you choose within 30 feet of you. The fighter is of the same race as you and serves you loyally until death, believing the fates have drawn him or her to you. You control this character.",
+      "***Moon.*** You are granted the ability to cast the wish spell 1d3 times.",
+      "***Rogue.*** A nonplayer character of the GM's choice becomes hostile toward you. The identity of your new enemy isn't known until the NPC or someone else reveals it. Nothing less than a wish spell or divine intervention can end the NPC's hostility toward you.",
+      "***Ruin.*** All forms of wealth that you carry or own, other than magic items, are lost to you. Portable property vanishes. Businesses, buildings, and land you own are lost in a way that alters reality the least. Any documentation that proves you should own something lost to this card also disappears.",
+      "***Skull.*** You summon an avatar of death-a ghostly humanoid skeleton clad in a tattered black robe and carrying a spectral scythe. It appears in a space of the GM's choice within 10 feet of you and attacks you, warning all others that you must win the battle alone. The avatar fights until you die or it drops to 0 hit points, whereupon it disappears. If anyone tries to help you, the helper summons its own avatar of death. A creature slain by an avatar of death can't be restored to life."
+    ]
+  },
+  {
+    "id": "item.dimensional-shackles",
+    "name": "Dimensional Shackles",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You can use an action to place these shackles on an incapacitated creature. The shackles adjust to fit a creature of Small to Large size. In addition to serving as mundane manacles, the shackles prevent a creature bound by them from using any method of extradimensional movement, including teleportation or travel to a different plane of existence. They don't prevent the creature from passing through an interdimensional portal.",
+      "You and any creature you designate when you use the shackles can use an action to remove them. Once every 30 days, the bound creature can make a DC 30 Strength (Athletics) check. On a success, the creature breaks free and destroys the shackles."
+    ]
+  },
+  {
+    "id": "item.dust-of-disappearance",
+    "name": "Dust of Disappearance",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become invisible for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature."
+    ]
+  },
+  {
+    "id": "item.dust-of-dryness",
+    "name": "Dust of Dryness",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This small packet contains 1d6 + 4 pinches of dust. You can use an action to sprinkle a pinch of it over water. The dust turns a cube of water 15 feet on a side into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible.",
+      "Someone can use an action to smash the pellet against a hard surface, causing the pellet to shatter and release the water the dust absorbed. Doing so ends that pellet's magic.",
+      "An elemental composed mostly of water that is exposed to a pinch of the dust must make a DC 13 Constitution saving throw, taking 10d6 necrotic damage on a failed save, or half as much damage on a successful one."
+    ]
+  },
+  {
+    "id": "item.dust-of-sneezing-and-choking",
+    "name": "Dust of Sneezing and Choking",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Found in a small container, this powder resembles very fine sand. It appears to be dust of disappearance, and an identify spell reveals it to be such. There is enough of it for one use.",
+      "When you use an action to throw a handful of the dust into the air, you and each creature that needs to breathe within 30 feet of you must succeed on a DC 15 Constitution saving throw or become unable to breathe, while sneezing uncontrollably. A creature affected in this way is incapacitated and suffocating. As long as it is conscious, a creature can repeat the saving throw at the end of each of its turns, ending the effect on it on a success. The lesser restoration spell can also end the effect on a creature."
+    ]
+  },
+  {
+    "id": "item.efficient-quiver",
+    "name": "Efficient Quiver",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Each of the quiver's three compartments connects to an extradimensional space that allows the quiver to hold numerous items while never weighing more than 2 pounds. The shortest compartment can hold up to sixty arrows, bolts, or similar objects. The midsize compartment holds up to eighteen javelins or similar objects. The longest compartment holds up to six long objects, such as bows, quarterstaffs, or spears.",
+      "You can draw any item the quiver contains as if doing so from a regular quiver or scabbard."
+    ]
+  },
+  {
+    "id": "item.efreeti-bottle",
+    "name": "Efreeti Bottle",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This painted brass bottle weighs 1 pound. When you use an action to remove the stopper, a cloud of thick smoke flows out of the bottle. At the end of your turn, the smoke disappears with a flash of harmless fire, and an efreeti appears in an unoccupied space within 30 feet of you.",
+      "The first time the bottle is opened, the GM rolls to determine what happens.",
+      "| d100 | Effect |",
+      "|---|---|",
+      "| 01-10 | The efreeti attacks you. After fighting for 5 rounds, the efreeti disappears, and the bottle loses its magic. |",
+      "| 11-90 | The efreeti serves you for 1 hour, doing as you command. Then the efreeti returns to the bottle, and a new stopper contains it. The stopper can't be removed for 24 hours. The next two times the bottle is opened, the same effect occurs. If the bottle is opened a fourth time, the efreeti escapes and disappears, and the bottle loses its magic. |",
+      "| 91-100 | The efreeti can cast the wish spell three times for you. It disappears when it grants the final wish or after 1 hour, and the bottle loses its magic. |"
+    ]
+  },
+  {
+    "id": "item.elemental-gem",
+    "name": "Elemental Gem",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.elemental-gem-air",
+      "item.elemental-gem-earth",
+      "item.elemental-gem-fire",
+      "item.elemental-gem-water"
+    ],
+    "description": [
+      "This gem contains a mote of elemental energy. When you use an action to break the gem, an elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost. The type of gem determines the elemental summoned by the spell.",
+      "| Gem | Summoned Elemental |",
+      "|---|---|",
+      "| Blue sapphire | Air elemental |",
+      "| Yellow diamond | Earth elemental |",
+      "| Red corundum | Fire elemental |",
+      "| Emerald | Water elemental |"
+    ]
+  },
+  {
+    "id": "item.elemental-gem-air",
+    "name": "Air Elemental Gem",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.elemental-gem",
+    "variantIds": [],
+    "description": [
+      "This blue sapphire contains a mote of elemental energy. When you use an action to break the gem, an air elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
+    ]
+  },
+  {
+    "id": "item.elemental-gem-earth",
+    "name": "Earth Elemental Gem",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.elemental-gem",
+    "variantIds": [],
+    "description": [
+      "This yellow diamond contains a mote of elemental energy. When you use an action to break the gem, an earth elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
+    ]
+  },
+  {
+    "id": "item.elemental-gem-fire",
+    "name": "Fire Elemental Gem",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.elemental-gem",
+    "variantIds": [],
+    "description": [
+      "This red corundum contains a mote of elemental energy. When you use an action to break the gem, a fire elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
+    ]
+  },
+  {
+    "id": "item.elemental-gem-water",
+    "name": "Water Elemental Gem",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.elemental-gem",
+    "variantIds": [],
+    "description": [
+      "This emerald contains a mote of elemental energy. When you use an action to break the gem, a water elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
+    ]
+  },
+  {
+    "id": "item.eversmoking-bottle",
+    "name": "Eversmoking Bottle",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Smoke leaks from the lead-stoppered mouth of this brass bottle, which weighs 1 pound. When you use an action to remove the stopper, a cloud of thick smoke pours out in a 60-foot radius from the bottle. The cloud's area is heavily obscured. Each minute the bottle remains open and within the cloud, the radius increases by 10 feet until it reaches its maximum radius of 120 feet.",
+      "The cloud persists as long as the bottle is open. Closing the bottle requires you to speak its command word as an action. Once the bottle is closed, the cloud disperses after 10 minutes. A moderate wind (11 to 20 miles per hour) can also disperse the smoke after 1 minute, and a strong wind (21 or more miles per hour) can do so after 1 round."
+    ]
+  },
+  {
+    "id": "item.eyes-of-charming",
+    "name": "Eyes of Charming",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the charm person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.eyes-of-minute-seeing",
+    "name": "Eyes of Minute Seeing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These crystal lenses fit over the eyes. While wearing them, you can see much better than normal out to a range of 1 foot. You have advantage on Intelligence (Investigation) checks that rely on sight while searching an area or studying an object within that range."
+    ]
+  },
+  {
+    "id": "item.eyes-of-the-eagle",
+    "name": "Eyes of the Eagle",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These crystal lenses fit over the eyes. While wearing them, you have advantage on Wisdom (Perception) checks that rely on sight. In conditions of clear visibility, you can make out details of even extremely distant creatures and objects as small as 2 feet across."
+    ]
+  },
+  {
+    "id": "item.feather-token",
+    "name": "Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.feather-token-anchor",
+      "item.feather-token-bird",
+      "item.feather-token-fan",
+      "item.feather-token-swan-boat",
+      "item.feather-token-tree",
+      "item.feather-token-whip"
+    ],
+    "description": [
+      "This tiny object looks like a feather. Different types of feather tokens exist, each with a different single use effect. The GM chooses the kind of token or determines it randomly.",
+      "| d100 | Feather Token |",
+      "|---|---|",
+      "| 01-20 | Anchor |",
+      "| 21-35 | Bird |",
+      "| 36-50 | Fan |",
+      "| 51-65 | Swan boat |",
+      "| 66-90 | Tree |",
+      "| 91-100 | Whip |",
+      "***Anchor.*** You can use an action to touch the token to a boat or ship. For the next 24 hours, the vessel can't be moved by any means. Touching the token to the vessel again ends the effect. When the effect ends, the token disappears.",
+      "***Bird.*** You can use an action to toss the token 5 feet into the air. The token disappears and an enormous, multicolored bird takes its place. The bird has the statistics of a roc, but it obeys your simple commands and can't attack. It can carry up to 500 pounds while flying at its maximum speed (16 miles an hour for a maximum of 144 miles per day, with a one-hour rest for every 3 hours of flying), or 1,000 pounds at half that speed. The bird disappears after flying its maximum distance for a day or if it drops to 0 hit points. You can dismiss the bird as an action.",
+      "***Fan.*** If you are on a boat or ship, you can use an action to toss the token up to 10 feet in the air. The token disappears, and a giant flapping fan takes its place. The fan floats and creates a wind strong enough to fill the sails of one ship, increasing its speed by 5 miles per hour for 8 hours. You can dismiss the fan as an action.",
+      "***Swan Boat.*** You can use an action to touch the token to a body of water at least 60 feet in diameter. The token disappears, and a 50-foot-long, 20-foot wide boat shaped like a swan takes its place. The boat is self-propelled and moves across water at a speed of 6 miles per hour. You can use an action while on the boat to command it to move or to turn up to 90 degrees. The boat can carry up to thirty-two Medium or smaller creatures. A Large creature counts as four Medium creatures, while a Huge creature counts as nine. The boat remains for 24 hours and then disappears. You can dismiss the boat as an action.",
+      "***Tree.*** You must be outdoors to use this token. You can use an action to touch it to an unoccupied space on the ground. The token disappears, and in its place a nonmagical oak tree springs into existence. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius.",
+      "***Whip.*** You can use an action to throw the token to a point within 10 feet of you. The token disappears, and a floating whip takes its place. You can then use a bonus action to make a melee spell attack against a creature within 10 feet of the whip, with an attack bonus of +9. On a hit, the target takes 1d6 + 5 force damage.",
+      "As a bonus action on your turn, you can direct the whip to fly up to 20 feet and repeat the attack against a creature within 10 feet of it. The whip disappears after 1 hour, when you use an action to dismiss it, or when you are incapacitated or die."
+    ]
+  },
+  {
+    "id": "item.feather-token-anchor",
+    "name": "Anchor Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "You can use an action to touch the token to a boat or ship. For the next 24 hours, the vessel can't be moved by any means. Touching the token to the vessel again ends the effect. When the effect ends, the token disappears."
+    ]
+  },
+  {
+    "id": "item.feather-token-bird",
+    "name": "Bird Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "You can use an action to toss the token 5 feet into the air. The token disappears and an enormous, multicolored bird takes its place. The bird has the statistics of a roc, but it obeys your simple commands and can't attack. It can carry up to 500 pounds while flying at its maximum speed (16 miles an hour for a maximum of 144 miles per day, with a one-hour rest for every 3 hours of flying), or 1,000 pounds at half that speed. The bird disappears after flying its maximum distance for a day or if it drops to 0 hit points. You can dismiss the bird as an action."
+    ]
+  },
+  {
+    "id": "item.feather-token-fan",
+    "name": "Fan Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "If you are on a boat or ship, you can use an action to toss the token up to 10 feet in the air. The token disappears, and a giant flapping fan takes its place. The fan floats and creates a wind strong enough to fill the sails of one ship, increasing its speed by 5 miles per hour for 8 hours. You can dismiss the fan as an action."
+    ]
+  },
+  {
+    "id": "item.feather-token-swan-boat",
+    "name": "Swan Boat Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "You can use an action to touch the token to a body of water at least 60 feet in diameter. The token disappears, and a 50-foot-long, 20-foot wide boat shaped like a swan takes its place. The boat is self-propelled and moves across water at a speed of 6 miles per hour. You can use an action while on the boat to command it to move or to turn up to 90 degrees. The boat can carry up to thirty-two Medium or smaller creatures. A Large creature counts as four Medium creatures, while a Huge creature counts as nine. The boat remains for 24 hours and then disappears. You can dismiss the boat as an action."
+    ]
+  },
+  {
+    "id": "item.feather-token-tree",
+    "name": "Tree Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "You must be outdoors to use this token. You can use an action to touch it to an unoccupied space on the ground. The token disappears, and in its place a nonmagical oak tree springs into existence. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius."
+    ]
+  },
+  {
+    "id": "item.feather-token-whip",
+    "name": "Whip Feather Token",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.feather-token",
+    "variantIds": [],
+    "description": [
+      "This tiny object looks like a feather.",
+      "You can use an action to throw the token to a point within 10 feet of you. The token disappears, and a floating whip takes its place. You can then use a bonus action to make a melee spell attack against a creature within 10 feet of the whip, with an attack bonus of +9. On a hit, the target takes 1d6 + 5 force damage.",
+      "As a bonus action on your turn, you can direct the whip to fly up to 20 feet and repeat the attack against a creature within 10 feet of it. The whip disappears after 1 hour, when you use an action to dismiss it, or when you are incapacitated or die."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power",
+    "name": "Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Varies",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.figurine-of-wondrous-power-bronze-griffon",
+      "item.figurine-of-wondrous-power-ebony-fly",
+      "item.figurine-of-wondrous-power-golden-lions",
+      "item.figurine-of-wondrous-power-ivory-goats",
+      "item.figurine-of-wondrous-power-marble-elephant",
+      "item.figurine-of-wondrous-power-obsidian-steed",
+      "item.figurine-of-wondrous-power-onyx-dog",
+      "item.figurine-of-wondrous-power-serpentine-owl",
+      "item.figurine-of-wondrous-power-silver-raven"
+    ],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Bronze Griffon (Rare).*** This bronze statuette is of a griffon rampant. It can become a griffon for up to 6 hours. Once it has been used, it can't be used again until 5 days have passed.",
+      "***Ebony Fly (Rare).*** This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can't be used again until 2 days have passed.",
+      "Giant Fly",
+      "Large beast, unaligned",
+      "Armor Class 11",
+      "Hit Points 19 (3d10 + 3)",
+      "Speed 30 ft., fly 60 ft.",
+      "| STR | DEX | CON | INT | WIS | CHA |",
+      "|---|---|---|---|---|---|",
+      "| 14 (+2) | 13 (+1) | 13 (+1) | 2 (-4) | 10 (+0) | 3 (-4) |",
+      "Senses darkvision 60 ft., passive Perception 10",
+      "Languages -",
+      "***Golden Lions (Rare).*** These gold statuettes of lions are always created in pairs. You can use one figurine or both simultaneously. Each can become a lion for up to 1 hour. Once a lion has been used, it can't be used again until 7 days have passed.",
+      "***Ivory Goats (Rare).*** These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:",
+      "The goat of traveling can become a Large goat with the same statistics as a riding horse. It has 24 charges, and each hour or portion thereof it spends in beast form costs 1 charge. While it has charges, you can use it as often as you wish. When it runs out of charges, it reverts to a figurine and can't be used again until 7 days have passed, when it regains all its charges.",
+      "The goat of travail becomes a giant goat for up to 3 hours. Once it has been used, it can't be used again until 30 days have passed.",
+      "The goat of terror becomes a giant goat for up to 3 hours. The goat can't attack, but you can remove its horns and use them as weapons. One horn becomes a +1 lance, and the other becomes a +2 longsword. Removing a horn requires an action, and the weapons disappear and the horns return when the goat reverts to figurine form. In addition, the goat radiates a 30-foot-radius aura of terror while you are riding it. Any creature hostile to you that starts its turn in the aura must succeed on a DC 15 Wisdom saving throw or be frightened of the goat for 1 minute, or until the goat reverts to figurine form. The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once it successfully saves against the effect, a creature is immune to the goat's aura for the next 24 hours. Once the figurine has been used, it can't be used again until 15 days have passed.",
+      "***Marble Elephant (Rare).*** This marble statuette is about 4 inches high and long. It can become an elephant for up to 24 hours. Once it has been used, it can't be used again until 7 days have passed.",
+      "***Obsidian Steed (Very Rare).*** This polished obsidian horse can become a nightmare for up to 24 hours. The nightmare fights only to defend itself. Once it has been used, it can't be used again until 5 days have passed.",
+      "If you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form.",
+      "***Onyx Dog (Rare).*** This onyx statuette of a dog can become a mastiff for up to 6 hours. The mastiff has an Intelligence of 8 and can speak Common. It also has darkvision out to a range of 60 feet and can see invisible creatures and objects within that range. Once it has been used, it can't be used again until 7 days have passed.",
+      "***Serpentine Owl (Rare).*** This serpentine statuette of an owl can become a giant owl for up to 8 hours. Once it has been used, it can't be used again until 2 days have passed. The owl can telepathically communicate with you at any range if you and it are on the same plane of existence.",
+      "***Silver Raven (Uncommon).*** This silver statuette of a raven can become a raven for up to 12 hours. Once it has been used, it can't be used again until 2 days have passed. While in raven form, the figurine allows you to cast the animal messenger spell on it at will."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-bronze-griffon",
+    "name": "Bronze Griffon Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Bronze Griffon.*** This bronze statuette is of a griffon rampant. It can become a griffon for up to 6 hours. Once it has been used, it can't be used again until 5 days have passed."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-ebony-fly",
+    "name": "Ebony Fly Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Ebony Fly.*** This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can't be used again until 2 days have passed.",
+      "Giant Fly",
+      "Large beast, unaligned",
+      "Armor Class 11",
+      "Hit Points 19 (3d10 + 3)",
+      "Speed 30 ft., fly 60 ft.",
+      "| STR | DEX | CON | INT | WIS | CHA |",
+      "|---|---|---|---|---|---|",
+      "| 14 (+2) | 13 (+1) | 13 (+1) | 2 (-4) | 10 (+0) | 3 (-4) |",
+      "Senses darkvision 60 ft., passive Perception 10",
+      "Languages -"
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-golden-lions",
+    "name": "Golden Lions Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Golden Lions.*** These gold statuettes of lions are always created in pairs. You can use one figurine or both simultaneously. Each can become a lion for up to 1 hour. Once a lion has been used, it can't be used again until 7 days have passed."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-ivory-goats",
+    "name": "Ivory Goats Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Ivory Goats.*** These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:",
+      "The goat of traveling can become a Large goat with the same statistics as a riding horse. It has 24 charges, and each hour or portion thereof it spends in beast form costs 1 charge. While it has charges, you can use it as often as you wish. When it runs out of charges, it reverts to a figurine and can't be used again until 7 days have passed, when it regains all its charges.",
+      "The goat of travail becomes a giant goat for up to 3 hours. Once it has been used, it can't be used again until 30 days have passed.",
+      "The goat of terror becomes a giant goat for up to 3 hours. The goat can't attack, but you can remove its horns and use them as weapons. One horn becomes a +1 lance, and the other becomes a +2 longsword. Removing a horn requires an action, and the weapons disappear and the horns return when the goat reverts to figurine form. In addition, the goat radiates a 30-foot-radius aura of terror while you are riding it. Any creature hostile to you that starts its turn in the aura must succeed on a DC 15 Wisdom saving throw or be frightened of the goat for 1 minute, or until the goat reverts to figurine form. The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once it successfully saves against the effect, a creature is immune to the goat's aura for the next 24 hours. Once the figurine has been used, it can't be used again until 15 days have passed."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-marble-elephant",
+    "name": "Marble Elephant Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Marble Elephant.*** This marble statuette is about 4 inches high and long. It can become an elephant for up to 24 hours. Once it has been used, it can't be used again until 7 days have passed."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-obsidian-steed",
+    "name": "Obsidian Steed Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Obsidian Steed.*** This polished obsidian horse can become a nightmare for up to 24 hours. The nightmare fights only to defend itself. Once it has been used, it can't be used again until 5 days have passed.",
+      "If you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-onyx-dog",
+    "name": "Onyx Dog Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Onyx Dog.*** This onyx statuette of a dog can become a mastiff for up to 6 hours. The mastiff has an Intelligence of 8 and can speak Common. It also has darkvision out to a range of 60 feet and can see invisible creatures and objects within that range. Once it has been used, it can't be used again until 7 days have passed."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-serpentine-owl",
+    "name": "Serpentine Owl Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Serpentine Owl.*** This serpentine statuette of an owl can become a giant owl for up to 8 hours. Once it has been used, it can't be used again until 2 days have passed. The owl can telepathically communicate with you at any range if you and it are on the same plane of existence."
+    ]
+  },
+  {
+    "id": "item.figurine-of-wondrous-power-silver-raven",
+    "name": "Silver Raven Figurine of Wondrous Power",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.figurine-of-wondrous-power",
+    "variantIds": [],
+    "description": [
+      "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
+      "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      "***Silver Raven.*** This silver statuette of a raven can become a raven for up to 12 hours. Once it has been used, it can't be used again until 2 days have passed. While in raven form, the figurine allows you to cast the animal messenger spell on it at will."
+    ]
+  },
+  {
+    "id": "item.folding-boat",
+    "name": "Folding Boat",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This object appears as a wooden box that measures 12 inches long, 6 inches wide, and 6 inches deep. It weighs 4 pounds and floats. It can be opened to store items inside. This item also has three command words, each requiring you to use an action to speak it.",
+      "One command word causes the box to unfold into a boat 10 feet long, 4 feet wide, and 2 feet deep. The boat has one pair of oars, an anchor, a mast, and a lateen sail. The boat can hold up to four Medium creatures comfortably.",
+      "The second command word causes the box to unfold into a ship 24 feet long, 8 feet wide, and 6 feet deep. The ship has a deck, rowing seats, five sets of oars, a steering oar, an anchor, a deck cabin, and a mast with a square sail. The ship can hold fifteen Medium creatures comfortably.",
+      "When the box becomes a vessel, its weight becomes that of a normal vessel its size, and anything that was stored in the box remains in the boat.",
+      "The third command word causes the folding boat to fold back into a box, provided that no creatures are aboard. Any objects in the vessel that can't fit inside the box remain outside the box as it folds. Any objects in the vessel that can fit inside the box do so."
+    ]
+  },
+  {
+    "id": "item.gauntlets-of-ogre-power",
+    "name": "Gauntlets of Ogre Power",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher."
+    ]
+  },
+  {
+    "id": "item.gem-of-brightness",
+    "name": "Gem of Brightness",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This prism has 50 charges. While you are holding it, you can use an action to speak one of three command words to cause one of the following effects:",
+      "The first command word causes the gem to shed bright light in a 30-foot radius and dim light for an additional 30 feet. This effect doesn't expend a charge. It lasts until you use a bonus action to repeat the command word or until you use another function of the gem.",
+      "The second command word expends 1 charge and causes the gem to fire a brilliant beam of light at one creature you can see within 60 feet of you. The creature must succeed on a DC 15 Constitution saving throw or become blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+      "The third command word expends 5 charges and causes the gem to flare with blinding light in a 30 foot cone originating from it. Each creature in the cone must make a saving throw as if struck by the beam created with the second command word.",
+      "When all of the gem's charges are expended, the gem becomes a nonmagical jewel worth 50 gp."
+    ]
+  },
+  {
+    "id": "item.gem-of-seeing",
+    "name": "Gem of Seeing",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This gem has 3 charges. As an action, you can speak the gem's command word and expend 1 charge. For the next 10 minutes, you have truesight out to 120 feet when you peer through the gem.",
+      "The gem regains 1d3 expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.gloves-of-missile-snaring",
+    "name": "Gloves of Missile Snaring",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These gloves seem to almost meld into your hands when you don them. When a ranged weapon attack hits you while you're wearing them, you can use your reaction to reduce the damage by 1d10 + your Dexterity modifier, provided that you have a free hand. If you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in that hand."
+    ]
+  },
+  {
+    "id": "item.gloves-of-swimming-and-climbing",
+    "name": "Gloves of Swimming and Climbing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing these gloves, climbing and swimming don't cost you extra movement, and you gain a +5 bonus to Strength (Athletics) checks made to climb or swim."
+    ]
+  },
+  {
+    "id": "item.goggles-of-night",
+    "name": "Goggles of Night",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing these dark lenses, you have darkvision out to a range of 60 feet. If you already have darkvision, wearing the goggles increases its range by 60 feet."
+    ]
+  },
+  {
+    "id": "item.handy-haversack",
+    "name": "Handy Haversack",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This backpack has a central pouch and two side pouches, each of which is an extradimensional space. Each side pouch can hold up to 20 pounds of material, not exceeding a volume of 2 cubic feet. The large central pouch can hold up to 8 cubic feet or 80 pounds of material. The backpack always weighs 5 pounds, regardless of its contents.",
+      "Placing an object in the haversack follows the normal rules for interacting with objects. Retrieving an item from the haversack requires you to use an action. When you reach into the haversack for a specific item, the item is always magically on top.",
+      "The haversack has a few limitations. If it is overloaded, or if a sharp object pierces it or tears it, the haversack ruptures and is destroyed. If the haversack is destroyed, its contents are lost forever, although an artifact always turns up again somewhere. If the haversack is turned inside out, its contents spill forth, unharmed, and the haversack must be put right before it can be used again. If a breathing creature is placed within the haversack, the creature can survive for up to 10 minutes, after which time it begins to suffocate.",
+      "Placing the haversack inside an extradimensional space created by a bag of holding, portable hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened."
+    ]
+  },
+  {
+    "id": "item.hat-of-disguise",
+    "name": "Hat of Disguise",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this hat, you can use an action to cast the disguise self spell from it at will. The spell ends if the hat is removed."
+    ]
+  },
+  {
+    "id": "item.headband-of-intellect",
+    "name": "Headband of Intellect",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Your Intelligence score is 19 while you wear this headband. It has no effect on you if your Intelligence is already 19 or higher."
+    ]
+  },
+  {
+    "id": "item.helm-of-brilliance",
+    "name": "Helm of Brilliance",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This dazzling helm is set with 1d10 diamonds, 2d10 rubies, 3d10 fire opals, and 4d10 opals. Any gem pried from the helm crumbles to dust. When all the gems are removed or destroyed, the helm loses its magic.",
+      "You gain the following benefits while wearing it:",
+      "You can use an action to cast one of the following spells (save DC 18), using one of the helm's gems of the specified type as a component: daylight (opal), fireball (fire opal), prismatic spray (diamond), or wall of fire (ruby). The gem is destroyed when the spell is cast and disappears from the helm.",
+      "As long as it has at least one diamond, the helm emits dim light in a 30-foot radius when at least one undead is within that area. Any undead that starts its turn in that area takes 1d6 radiant damage.",
+      "As long as the helm has at least one ruby, you have resistance to fire damage.",
+      "As long as the helm has at least one fire opal, you can use an action and speak a command word to cause one weapon you are holding to burst into flames. The flames emit bright light in a 10-foot radius and dim light for an additional 10 feet. The flames are harmless to you and the weapon. When you hit with an attack using the blazing weapon, the target takes an extra 1d6 fire damage. The flames last until you use a bonus action to speak the command word again or until you drop or stow the weapon.",
+      "Roll a d20 if you are wearing the helm and take fire damage as a result of failing a saving throw against a spell. On a roll of 1, the helm emits beams of light from its remaining gems. Each creature within 60 feet of the helm other than you must succeed on a DC 17 Dexterity saving throw or be struck by a beam, taking radiant damage equal to the number of gems in the helm. The helm and its gems are then destroyed."
+    ]
+  },
+  {
+    "id": "item.helm-of-comprehending-languages",
+    "name": "Helm of Comprehending Languages",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this helm, you can use an action to cast the comprehend languages spell from it at will."
+    ]
+  },
+  {
+    "id": "item.helm-of-telepathy",
+    "name": "Helm of Telepathy",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this helm, you can use an action to cast the detect thoughts spell (save DC 13) from it. As long as you maintain concentration on the spell, you can use a bonus action to send a telepathic message to a creature you are focused on. It can reply-using a bonus action to do so-while your focus on it continues.",
+      "While focusing on a creature with detect thoughts, you can use an action to cast the suggestion spell (save DC 13) from the helm on that creature. Once used, the suggestion property can't be used again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.helm-of-teleportation",
+    "name": "Helm of Teleportation",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This helm has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the teleport spell from it. The helm regains 1d3",
+      "expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.horn-of-blasting",
+    "name": "Horn of Blasting",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You can use an action to speak the horn's command word and then blow the horn, which emits a thunderous blast in a 30-foot cone that is audible 600 feet away. Each creature in the cone must make a DC 15 Constitution saving throw. On a failed save, a creature takes 5d6 thunder damage and is deafened for 1 minute. On a successful save, a creature takes half as much damage and isn't deafened. Creatures and objects made of glass or crystal have disadvantage on the saving throw and take 10d6 thunder damage instead of 5d6.",
+      "Each use of the horn's magic has a 20 percent chance of causing the horn to explode. The explosion deals 10d6 fire damage to the blower and destroys the horn."
+    ]
+  },
+  {
+    "id": "item.horn-of-valhalla",
+    "name": "Horn of Valhalla",
+    "category": "wondrous-items",
+    "rarity": "Varies",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.horn-of-valhalla-silver",
+      "item.horn-of-valhalla-brass",
+      "item.horn-of-valhalla-bronze",
+      "item.horn-of-valhalla-iron"
+    ],
+    "description": [
+      "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      "Four types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.",
+      "| d100 | Horn Type | Berserkers Summoned | Requirement |",
+      "|---|---|---|---|",
+      "| 01-40 | Silver | 2d4 + 2 | None |",
+      "| 41-75 | Brass | 3d4 + 3 | Proficiency with all simple weapons |",
+      "| 76-90 | Bronze | 4d4 + 4 | Proficiency with all medium armor |",
+      "| 91-00 | Iron | 5d4 + 5 | Proficiency with all martial weapons |",
+      "If you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands."
+    ]
+  },
+  {
+    "id": "item.horn-of-valhalla-silver",
+    "name": "Silver Horn of Valhalla",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.horn-of-valhalla",
+    "variantIds": [],
+    "description": [
+      "You can use an action to blow this horn. In response, 2d4 + 2 warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      "The summoned berserkers are friendly to you and your companions and follow your commands."
+    ]
+  },
+  {
+    "id": "item.horn-of-valhalla-brass",
+    "name": "Brass Horn of Valhalla",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.horn-of-valhalla",
+    "variantIds": [],
+    "description": [
+      "You can use an action to blow this horn. In response, 3d4 + 3 warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      "If you blow the horn without having proficiency with all simple weapons, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands."
+    ]
+  },
+  {
+    "id": "item.horn-of-valhalla-bronze",
+    "name": "Bronze Horn of Valhalla",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.horn-of-valhalla",
+    "variantIds": [],
+    "description": [
+      "You can use an action to blow this horn. In response, 4d4 + 4 warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      "If you blow the horn without having proficiency with all medium armor, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands."
+    ]
+  },
+  {
+    "id": "item.horn-of-valhalla-iron",
+    "name": "Iron Horn of Valhalla",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": "item.horn-of-valhalla",
+    "variantIds": [],
+    "description": [
+      "You can use an action to blow this horn. In response, 5d4 + 5 warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      "If you blow the horn without having proficiency with all martial weapons, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands."
+    ]
+  },
+  {
+    "id": "item.horseshoes-of-a-zephyr",
+    "name": "Horseshoes of a Zephyr",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These iron horseshoes come in a set of four. While all four shoes are affixed to the hooves of a horse or similar creature, they allow the creature to move normally while floating 4 inches above the ground. This effect means the creature can cross or stand above nonsolid or unstable surfaces, such as water or lava. The creature leaves no tracks and ignores difficult terrain. In addition, the creature can move at normal speed for up to 12 hours a day without suffering exhaustion from a forced march."
+    ]
+  },
+  {
+    "id": "item.horseshoes-of-speed",
+    "name": "Horseshoes of Speed",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "These iron horseshoes come in a set of four. While all four shoes are affixed to the hooves of a horse or similar creature, they increase the creature's walking speed by 30 feet."
+    ]
+  },
+  {
+    "id": "item.instant-fortress",
+    "name": "Instant Fortress",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You can use an action to place this 1-inch metal cube on the ground and speak its command word. The cube rapidly grows into a fortress that remains until you use an action to speak the command word that dismisses it, which works only if the fortress is empty.",
+      "The fortress is a square tower, 20 feet on a side and 30 feet high, with arrow slits on all sides and a battlement atop it. Its interior is divided into two floors, with a ladder running along one wall to connect them. The ladder ends at a trapdoor leading to the roof. When activated, the tower has a small door on the side facing you. The door opens only at your command, which you can speak as a bonus action. It is immune to the knock spell and similar magic, such as that of a chime of opening.",
+      "Each creature in the area where the fortress appears must make a DC 15 Dexterity saving throw, taking 10d10 bludgeoning damage on a failed save, or half as much damage on a successful one. In either case, the creature is pushed to an unoccupied space outside but next to the fortress. Objects in the area that aren't being worn or carried take this damage and are pushed automatically.",
+      "The tower is made of adamantine, and its magic prevents it from being tipped over. The roof, the door, and the walls each have 100 hit points,",
+      "immunity to damage from nonmagical weapons excluding siege weapons, and resistance to all other damage. Only a wish spell can repair the fortress (this use of the spell counts as replicating a spell of 8th level or lower). Each casting of wish causes the roof, the door, or one wall to regain 50 hit points."
+    ]
+  },
+  {
+    "id": "item.ioun-stone",
+    "name": "Ioun Stone",
+    "category": "wondrous-items",
+    "rarity": "Varies",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [
+      "item.ioun-stone-of-absorption",
+      "item.ioun-stone-of-agility",
+      "item.ioun-stone-of-awareness",
+      "item.ioun-stone-of-fortitude",
+      "item.ioun-stone-of-greater-absorption",
+      "item.ioun-stone-of-insight",
+      "item.ioun-stone-of-intellect",
+      "item.ioun-stone-of-leadership",
+      "item.ioun-stone-of-mastery",
+      "item.ioun-stone-of-protection",
+      "item.ioun-stone-of-regeneration",
+      "item.ioun-stone-of-reserve",
+      "item.ioun-stone-of-strength",
+      "item.ioun-stone-of-sustenance"
+    ],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Absorption (Very Rare).*** While this pale lavender ellipsoid orbits your head, you can use your reaction to cancel a spell of 4th level or lower cast by a creature you can see and targeting only you.",
+      "Once the stone has canceled 20 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+      "***Agility (Very Rare).*** Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head.",
+      "***Awareness (Rare).*** You can't be surprised while this dark blue rhomboid orbits your head.",
+      "***Fortitude (Very Rare).*** Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head.",
+      "***Greater Absorption (Legendary).*** While this marbled lavender and green ellipsoid orbits your head, you can use your reaction to cancel a spell of 8th level or lower cast by a creature you can see and targeting only you.",
+      "Once the stone has canceled 50 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+      "***Insight (Very Rare).*** Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head.",
+      "***Intellect (Very Rare).*** Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head.",
+      "***Leadership (Very Rare).*** Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head.",
+      "***Mastery (Legendary).*** Your proficiency bonus increases by 1 while this pale green prism orbits your head.",
+      "***Protection (Rare).*** You gain a +1 bonus to AC while this dusty rose prism orbits your head.",
+      "***Regeneration (Legendary).*** You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point.",
+      "***Reserve (Rare).*** This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4 - 1 levels of stored spells chosen by the GM.",
+      "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
+      "While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.",
+      "***Strength (Very Rare).*** Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head.",
+      "***Sustenance (Rare).*** You don't need to eat or drink while this clear spindle orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-absorption",
+    "name": "Ioun Stone of Absorption",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Absorption.*** While this pale lavender ellipsoid orbits your head, you can use your reaction to cancel a spell of 4th level or lower cast by a creature you can see and targeting only you.",
+      "Once the stone has canceled 20 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-agility",
+    "name": "Ioun Stone of Agility",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Agility.*** Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-awareness",
+    "name": "Ioun Stone of Awareness",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Awareness.*** You can't be surprised while this dark blue rhomboid orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-fortitude",
+    "name": "Ioun Stone of Fortitude",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Fortitude.*** Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-greater-absorption",
+    "name": "Ioun Stone of Greater Absorption",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Greater Absorption.*** While this marbled lavender and green ellipsoid orbits your head, you can use your reaction to cancel a spell of 8th level or lower cast by a creature you can see and targeting only you.",
+      "Once the stone has canceled 50 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-insight",
+    "name": "Ioun Stone of Insight",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Insight.*** Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-intellect",
+    "name": "Ioun Stone of Intellect",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Intellect.*** Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-leadership",
+    "name": "Ioun Stone of Leadership",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Leadership.*** Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-mastery",
+    "name": "Ioun Stone of Mastery",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Mastery.*** Your proficiency bonus increases by 1 while this pale green prism orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-protection",
+    "name": "Ioun Stone of Protection",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Protection.*** You gain a +1 bonus to AC while this dusty rose prism orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-regeneration",
+    "name": "Ioun Stone of Regeneration",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Regeneration.*** You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-reserve",
+    "name": "Ioun Stone of Reserve",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Reserve.*** This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4 - 1 levels of stored spells chosen by the GM.",
+      "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
+      "While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-strength",
+    "name": "Ioun Stone of Strength",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Strength.*** Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head."
+    ]
+  },
+  {
+    "id": "item.ioun-stone-of-sustenance",
+    "name": "Ioun Stone of Sustenance",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": "item.ioun-stone",
+    "variantIds": [],
+    "description": [
+      "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.",
+      "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
+      "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
+      "***Sustenance.*** You don't need to eat or drink while this clear spindle orbits your head."
+    ]
+  },
+  {
+    "id": "item.iron-bands-of-binding",
+    "name": "Iron Bands of Binding",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This rusty iron sphere measures 3 inches in diameter and weighs 1 pound. You can use an action to speak the command word and throw the sphere at a Huge or smaller creature you can see within 60 feet of you. As the sphere moves through the air, it opens into a tangle of metal bands.",
+      "Make a ranged attack roll with an attack bonus equal to your Dexterity modifier plus your proficiency bonus. On a hit, the target is restrained until you take a bonus action to speak the command word again to release it. Doing so, or missing with the attack, causes the bands to contract and become a sphere once more.",
+      "A creature, including the one restrained, can use an action to make a DC 20 Strength check to break the iron bands. On a success, the item is destroyed, and the restrained creature is freed. If the check fails, any further attempts made by that creature automatically fail until 24 hours have elapsed.",
+      "Once the bands are used, they can't be used again until the next dawn."
+    ]
+  },
+  {
+    "id": "item.iron-flask",
+    "name": "Iron Flask",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This iron bottle has a brass stopper. You can use an action to speak the flask's command word, targeting a creature that you can see within 60 feet of you. If the target is native to a plane of existence other than the one you're on, the target must succeed on a DC 17 Wisdom saving throw or be trapped in the flask. If the target has been trapped by the flask before, it has advantage on the saving throw. Once trapped, a creature remains in the flask until released. The flask can hold only one creature at a time. A creature trapped in the flask doesn't need to breathe, eat, or drink and doesn't age.",
+      "You can use an action to remove the flask's stopper and release the creature the flask contains. The creature is friendly to you and your companions for 1 hour and obeys your commands for that duration. If you give no commands or give it a command that is likely to result in its death, it defends itself but otherwise takes no actions. At the end of the duration, the creature acts in accordance with its normal disposition and alignment.",
+      "An identify spell reveals that a creature is inside the flask, but the only way to determine the type of creature is to open the flask. A newly discovered bottle might already contain a creature chosen by the GM or determined randomly.",
+      "| d100 | Contents |",
+      "|---|---|",
+      "| 1-50 | Empty |",
+      "| 51-54 | Demon (type 1) |",
+      "| 55-58 | Demon (type 2) |",
+      "| 59-62 | Demon (type 3) |",
+      "| 63-64 | Demon (type 4) |",
+      "| 65 | Demon (type 5) |",
+      "| 66 | Demon (type 6) |",
+      "| 67 | Deva |",
+      "| 68-69 | Devil (greater) |",
+      "| 70-73 | Devil (lesser) |",
+      "| 74-75 | Djinni |",
+      "| 76-77 | Efreeti |",
+      "| 78-83 | Elemental (any) |",
+      "| 84-86 | Invisible stalker |",
+      "| 87-90 | Night hag |",
+      "| 91 | Planetar |",
+      "| 92-95 | Salamander |",
+      "| 96 | Solar |",
+      "| 97-99 | Succubus/incubus |",
+      "| 100 | Xorn |"
+    ]
+  },
+  {
+    "id": "item.lantern-of-revealing",
+    "name": "Lantern of Revealing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While lit, this hooded lantern burns for 6 hours on 1 pint of oil, shedding bright light in a 30-foot radius and dim light for an additional 30 feet. Invisible creatures and objects are visible as long as they are in the lantern's bright light. You can use an action to lower the hood, reducing the light to dim light in a 5 foot radius."
+    ]
+  },
+  {
+    "id": "item.mantle-of-spell-resistance",
+    "name": "Mantle of Spell Resistance",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You have advantage on saving throws against spells while you wear this cloak."
+    ]
+  },
+  {
+    "id": "item.manual-of-bodily-health",
+    "name": "Manual of Bodily Health",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book contains health and diet tips, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Constitution score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.manual-of-gainful-exercise",
+    "name": "Manual of Gainful Exercise",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book describes fitness exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Strength score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.manual-of-golems",
+    "name": "Manual of Golems",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.manual-of-golems-clay",
+      "item.manual-of-golems-flesh",
+      "item.manual-of-golems-iron",
+      "item.manual-of-golems-stone"
+    ],
+    "description": [
+      "This tome contains information and incantations necessary to make a particular type of golem. The GM chooses the type or determines it randomly. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
+      "| d20 | Golem | Time | Cost |",
+      "|---|---|---|---|",
+      "| 1-5 | Clay | 30 days | 65,000 gp |",
+      "| 6-17 | Flesh | 60 days | 50,000 gp |",
+      "| 18 | Iron | 120 days | 100,000 gp |",
+      "| 19-20 | Stone | 90 days | 80,000 gp |",
+      "To create a golem, you must spend the time shown on the table, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay the specified cost to purchase supplies.",
+      "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
+    ]
+  },
+  {
+    "id": "item.manual-of-golems-clay",
+    "name": "Manual of Clay Golems",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.manual-of-golems",
+    "variantIds": [],
+    "description": [
+      "This tome contains information and incantations necessary to make a clay golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
+      "To create a golem, you must spend 30 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 65,000 gp to purchase supplies.",
+      "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
+    ]
+  },
+  {
+    "id": "item.manual-of-golems-flesh",
+    "name": "Manual of Flesh Golems",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.manual-of-golems",
+    "variantIds": [],
+    "description": [
+      "This tome contains information and incantations necessary to make a flesh golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
+      "To create a golem, you must spend 60 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 50,000 gp to purchase supplies.",
+      "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
+    ]
+  },
+  {
+    "id": "item.manual-of-golems-iron",
+    "name": "Manual of Iron Golems",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.manual-of-golems",
+    "variantIds": [],
+    "description": [
+      "This tome contains information and incantations necessary to make an iron golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
+      "To create a golem, you must spend 120 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 100,000 gp to purchase supplies.",
+      "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
+    ]
+  },
+  {
+    "id": "item.manual-of-golems-stone",
+    "name": "Manual of Stone Golems",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.manual-of-golems",
+    "variantIds": [],
+    "description": [
+      "This tome contains information and incantations necessary to make a stone golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
+      "To create a golem, you must spend 90 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 80,000 gp to purchase supplies.",
+      "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
+    ]
+  },
+  {
+    "id": "item.manual-of-quickness-of-action",
+    "name": "Manual of Quickness of Action",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book contains coordination and balance exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Dexterity score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.marvelous-pigments",
+    "name": "Marvelous Pigments",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Typically found in 1d4 pots inside a fine wooden box with a brush (weighing 1 pound in total), these pigments allow you to create three-dimensional objects by painting them in two dimensions. The paint flows from the brush to form the desired object as you concentrate on its image.",
+      "Each pot of paint is sufficient to cover 1,000 square feet of a surface, which lets you create inanimate objects or terrain features-such as a door, a pit, flowers, trees, cells, rooms, or weapons- that are up to 10,000 cubic feet. It takes 10 minutes to cover 100 square feet.",
+      "When you complete the painting, the object or terrain feature depicted becomes a real, nonmagical object. Thus, painting a door on a wall creates an actual door that can be opened to whatever is beyond. Painting a pit on a floor creates a real pit, and its depth counts against the total area of objects you create.",
+      "Nothing created by the pigments can have a value greater than 25 gp. If you paint an object of greater value (such as a diamond or a pile of gold), the object looks authentic, but close inspection reveals it is made from paste, bone, or some other worthless material.",
+      "If you paint a form of energy such as fire or lightning, the energy appears but dissipates as soon as you complete the painting, doing no harm to anything."
+    ]
+  },
+  {
+    "id": "item.medallion-of-thoughts",
+    "name": "Medallion of Thoughts",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "The medallion has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the detect thoughts spell (save DC 13) from it. The medallion regains 1d3 expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.mirror-of-life-trapping",
+    "name": "Mirror of Life Trapping",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "When this 4-foot-tall mirror is viewed indirectly, its surface shows faint images of creatures. The mirror weighs 50 pounds, and it has AC 11, 10 hit points, and vulnerability to bludgeoning damage. It shatters and is destroyed when reduced to 0 hit points.",
+      "If the mirror is hanging on a vertical surface and you are within 5 feet of it, you can use an action to speak its command word and activate it. It remains activated until you use an action to speak the command word again.",
+      "Any creature other than you that sees its reflection in the activated mirror while within 30 feet of it must succeed on a DC 15 Charisma saving throw or be trapped, along with anything it is wearing or carrying, in one of the mirror's twelve extradimensional cells. This saving throw is made with advantage if the creature knows the mirror's nature, and constructs succeed on the saving throw automatically.",
+      "An extradimensional cell is an infinite expanse filled with thick fog that reduces visibility to 10 feet. Creatures trapped in the mirror's cells don't age, and they don't need to eat, drink, or sleep. A creature trapped within a cell can escape using magic that permits planar travel. Otherwise, the creature is confined to the cell until freed.",
+      "If the mirror traps a creature but its twelve extradimensional cells are already occupied, the mirror frees one trapped creature at random to accommodate the new prisoner. A freed creature appears in an unoccupied space within sight of the mirror but facing away from it. If the mirror is shattered, all creatures it contains are freed and appear in unoccupied spaces near it.",
+      "While within 5 feet of the mirror, you can use an action to speak the name of one creature trapped in it or call out a particular cell by number. The creature named or contained in the named cell appears as an image on the mirror's surface. You and the creature can then communicate normally.",
+      "In a similar way, you can use an action to speak a second command word and free one creature trapped in the mirror. The freed creature appears, along with its possessions, in the unoccupied space nearest to the mirror and facing away from it."
+    ]
+  },
+  {
+    "id": "item.necklace-of-adaptation",
+    "name": "Necklace of Adaptation",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this necklace, you can breathe normally in any environment, and you have advantage on saving throws made against harmful gases and vapors (such as cloudkill and stinking cloud effects, inhaled poisons, and the breath weapons of some dragons)."
+    ]
+  },
+  {
+    "id": "item.necklace-of-fireballs",
+    "name": "Necklace of Fireballs",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This necklace has 1d6 + 3 beads hanging from it. You can use an action to detach a bead and throw it up to 60 feet away. When it reaches the end of its trajectory, the bead detonates as a 3rd-level fireball spell (save DC 15).",
+      "You can hurl multiple beads, or even the whole necklace, as one action. When you do so, increase the level of the fireball by 1 for each bead beyond the first."
+    ]
+  },
+  {
+    "id": "item.necklace-of-prayer-beads",
+    "name": "Necklace of Prayer Beads",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This necklace has 1d4 + 2 magic beads made from aquamarine, black pearl, or topaz. It also has many nonmagical beads made from stones such as amber, bloodstone, citrine, coral, jade, pearl, or quartz. If a magic bead is removed from the necklace, that bead loses its magic.",
+      "Six types of magic beads exist. The GM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
+      "| d20 | Bead of... | Spell |",
+      "|---|---|---|",
+      "| 1-6 | Blessing | Bless |",
+      "| 7-12 | Curing | Cure wounds (2nd level) or lesser restoration |",
+      "| 13-16 | Favor | Greater restoration |",
+      "| 17-18 | Smiting | Branding smite |",
+      "| 19 | Summons | Planar ally |",
+      "| 20 | Wind walking | Wind walk |"
+    ],
+    "attunementCondition": "by a cleric, druid, or paladin"
+  },
+  {
+    "id": "item.orb-of-dragonkind",
+    "name": "Orb of Dragonkind",
+    "category": "wondrous-items",
+    "rarity": "Artifact",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "Ages past, elves and humans waged a terrible war against evil dragons. When the world seemed doomed, powerful wizards came together and worked their greatest magic, forging five Orbs of Dragonkind (or Dragon Orbs) to help them defeat the dragons. One orb was taken to each of the five wizard towers, and there they were used to speed the war toward a victorious end. The wizards used the orbs to lure dragons to them, then destroyed the dragons with powerful magic.",
+      "As the wizard towers fell in later ages, the orbs were destroyed or faded into legend, and only three are thought to survive. Their magic has been warped and twisted over the centuries, so although their primary purpose of calling dragons still functions, they also allow some measure of control over dragons.",
+      "Each orb contains the essence of an evil dragon, a presence that resents any attempt to coax magic from it. Those lacking in force of personality might find themselves enslaved to an orb.",
+      "An orb is an etched crystal globe about 10 inches in diameter. When used, it grows to about 20 inches in diameter, and mist swirls inside it.",
+      "While attuned to an orb, you can use an action to peer into the orb's depths and speak its command word. You must then make a DC 15 Charisma check. On a successful check, you control the orb for as long as you remain attuned to it. On a failed check, you become charmed by the orb for as long as you remain attuned to it.",
+      "While you are charmed by the orb, you can't voluntarily end your attunement to it, and the orb casts suggestion on you at will (save DC 18), urging you to work toward the evil ends it desires. The dragon essence within the orb might want many things: the annihilation of a particular people, freedom from the orb, to spread suffering in the world, to advance the worship of Tiamat, or something else the GM decides.",
+      "***Random Properties.*** An Orb of Dragonkind has the following random properties:",
+      "2 minor beneficial properties",
+      "1 minor detrimental property",
+      "1 major detrimental property",
+      "***Spells.*** The orb has 7 charges and regains 1d4 + 3 expended charges daily at dawn. If you control the orb, you can use an action and expend 1 or more charges to cast one of the following spells (save DC 18) from it: cure wounds (5th-level version, 3 charges), daylight (1 charge), death ward (2 charges), or scrying (3 charges).",
+      "You can also use an action to cast the detect magic spell from the orb without using any charges.",
+      "***Call Dragons.*** While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as Tiamat are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour.",
+      "***Destroying an Orb.*** An Orb of Dragonkind appears fragile but is impervious to most damage, including the attacks and breath weapons of dragons. A disintegrate spell or one good hit from a +3 magic weapon is sufficient to destroy an orb, however."
+    ]
+  },
+  {
+    "id": "item.pearl-of-power",
+    "name": "Pearl of Power",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While this pearl is on your person, you can use an action to speak its command word and regain one expended spell slot. If the expended slot was of 4th level or higher, the new slot is 3rd level. Once you use the pearl, it can't be used again until the next dawn."
+    ],
+    "attunementCondition": "by a spellcaster"
+  },
+  {
+    "id": "item.periapt-of-health",
+    "name": "Periapt of Health",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You are immune to contracting any disease while you wear this pendant. If you are already infected with a disease, the effects of the disease are suppressed you while you wear the pendant."
+    ]
+  },
+  {
+    "id": "item.periapt-of-proof-against-poison",
+    "name": "Periapt of Proof against Poison",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This delicate silver chain has a brilliant-cut black gem pendant. While you wear it, poisons have no effect on you. You are immune to the poisoned condition and have immunity to poison damage."
+    ]
+  },
+  {
+    "id": "item.periapt-of-wound-closure",
+    "name": "Periapt of Wound Closure",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores."
+    ]
+  },
+  {
+    "id": "item.pipes-of-haunting",
+    "name": "Pipes of Haunting",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You must be proficient with wind instruments to use these pipes. They have 3 charges. You can use an action to play them and expend 1 charge to create an eerie, spellbinding tune. Each creature within 30 feet of you that hears you play must succeed on a DC 15 Wisdom saving throw or become frightened of you for 1 minute. If you wish, all creatures in the area that aren't hostile toward you automatically succeed on the saving throw. A creature that fails the saving throw can repeat it at the end of each of its turns, ending the effect on itself on a success. A creature that succeeds on its saving throw is immune to the effect of these pipes for 24 hours. The pipes regain 1d3 expended charges daily at dawn."
+    ]
+  },
+  {
+    "id": "item.pipes-of-the-sewers",
+    "name": "Pipes of the Sewers",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "You must be proficient with wind instruments to use these pipes. While you are attuned to the pipes, ordinary rats and giant rats are indifferent toward you and will not attack you unless you threaten or harm them.",
+      "The pipes have 3 charges. If you play the pipes as an action, you can use a bonus action to expend 1 to 3 charges, calling forth one swarm of rats with each expended charge, provided that enough rats are within half a mile of you to be called in this fashion (as determined by the GM). If there aren't enough rats to form a swarm, the charge is wasted. Called swarms move toward the music by the shortest available route but aren't under your control otherwise. The pipes regain 1d3 expended charges daily at dawn.",
+      "Whenever a swarm of rats that isn't under another creature's control comes within 30 feet of you while you are playing the pipes, you can make a Charisma check contested by the swarm's Wisdom check. If you lose the contest, the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours. If you win the contest, the swarm is swayed by the pipes' music and becomes friendly to you and your companions for as long as you continue to play the pipes each round as an action. A friendly swarm obeys your commands. If you issue no commands to a friendly swarm, it defends itself but otherwise takes no actions. If a friendly swarm starts its turn and can't hear the pipes' music, your control over that swarm ends, and the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours."
+    ]
+  },
+  {
+    "id": "item.portable-hole",
+    "name": "Portable Hole",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This fine black cloth, soft as silk, is folded up to the dimensions of a handkerchief. It unfolds into a circular sheet 6 feet in diameter.",
+      "You can use an action to unfold a portable hole and place it on or against a solid surface, whereupon the portable hole creates an extradimensional hole 10 feet deep. The cylindrical space within the hole exists on a different plane, so it can't be used to create open passages. Any creature inside an open portable hole can exit the hole by climbing out of it.",
+      "You can use an action to close a portable hole by taking hold of the edges of the cloth and folding it up. Folding the cloth closes the hole, and any creatures or objects within remain in the extradimensional space. No matter what's in it, the hole weighs next to nothing.",
+      "If the hole is folded up, a creature within the hole's extradimensional space can use an action to make a DC 10 Strength check. On a successful check, the creature forces its way out and appears within 5 feet of the portable hole or the creature carrying it. A breathing creature within a closed portable hole can survive for up to 10 minutes, after which time it begins to suffocate.",
+      "Placing a portable hole inside an extradimensional space created by a bag of holding, handy haversack, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened."
+    ]
+  },
+  {
+    "id": "item.restorative-ointment",
+    "name": "Restorative Ointment",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This glass jar, 3 inches in diameter, contains 1d4 + 1 doses of a thick mixture that smells faintly of aloe. The jar and its contents weigh 1/2 pound.",
+      "As an action, one dose of the ointment can be swallowed or applied to the skin. The creature that receives it regains 2d8 + 2 hit points, ceases to be poisoned, and is cured of any disease."
+    ]
+  },
+  {
+    "id": "item.robe-of-eyes",
+    "name": "Robe of Eyes",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This robe is adorned with eyelike patterns. While you wear the robe, you gain the following benefits:",
+      "The robe lets you see in all directions, and you have advantage on Wisdom (Perception) checks that rely on sight.",
+      "You have darkvision out to a range of 120 feet.",
+      "You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.",
+      "The eyes on the robe can't be closed or averted. Although you can close or avert your own eyes, you are never considered to be doing so while wearing this robe.",
+      "A light spell cast on the robe or a daylight spell cast within 5 feet of the robe causes you to be blinded for 1 minute. At the end of each of your turns, you can make a Constitution saving throw (DC 11 for light or DC 15 for daylight), ending the blindness on a success."
+    ]
+  },
+  {
+    "id": "item.robe-of-scintillating-colors",
+    "name": "Robe of Scintillating Colors",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This robe has 3 charges, and it regains 1d3 expended charges daily at dawn. While you wear it, you can use an action and expend 1 charge to cause the garment to display a shifting pattern of dazzling hues until the end of your next turn. During this time, the robe sheds bright light in a 30-foot radius and dim light for an additional 30 feet. Creatures that can see you have disadvantage on attack rolls against you. In addition, any creature in the bright light that can see you when the robe's power is activated must succeed on a DC 15 Wisdom saving throw or become stunned until the effect ends."
+    ]
+  },
+  {
+    "id": "item.robe-of-stars",
+    "name": "Robe of Stars",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This black or dark blue robe is embroidered with small white or silver stars. You gain a +1 bonus to saving throws while you wear it.",
+      "Six stars, located on the robe's upper front portion, are particularly large. While wearing this robe, you can use an action to pull off one of the stars and use it to cast magic missile as a 5th-level spell. Daily at dusk, 1d6 removed stars reappear on the robe.",
+      "While you wear the robe, you can use an action to enter the Astral Plane along with everything you are wearing and carrying. You remain there until you use an action to return to the plane you were on. You reappear in the last space you occupied, or if that space is occupied, the nearest unoccupied space."
+    ]
+  },
+  {
+    "id": "item.robe-of-the-archmagi",
+    "name": "Robe of the Archmagi",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This elegant garment is made from exquisite cloth of white, gray, or black and adorned with silvery runes. The robe's color corresponds to the alignment for which the item was created. A white robe was made for good, gray for neutral, and black for evil. You can't attune to a robe of the archmagi that doesn't correspond to your alignment.",
+      "You gain these benefits while wearing the robe:",
+      "If you aren't wearing armor, your base Armor Class is 15 + your Dexterity modifier.",
+      "You have advantage on saving throws against spells and other magical effects.",
+      "Your spell save DC and spell attack bonus each increase by 2."
+    ],
+    "attunementCondition": "by a sorcerer, warlock, or wizard"
+  },
+  {
+    "id": "item.robe-of-useful-items",
+    "name": "Robe of Useful Items",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This robe has cloth patches of various shapes and colors covering it. While wearing the robe, you can use an action to detach one of the patches, causing it to become the object or creature it represents. Once the last patch is removed, the robe becomes an ordinary garment.",
+      "The robe has two of each of the following patches:",
+      "Dagger",
+      "Bullseye lantern (filled and lit)",
+      "Steel mirror",
+      "10-foot pole",
+      "Hempen rope (50 feet, coiled)",
+      "Sack",
+      "In addition, the robe has 4d4 other patches. The GM chooses the patches or determines them randomly.",
+      "| d100 | Patch |",
+      "|---|---|",
+      "| 01-08 | Bag of 100 gp |",
+      "| 09-15 | Silver coffer (1 foot long, 6 inches wide and deep) worth 500 gp |",
+      "| 16-22 | Iron door (up to 10 feet wide and 10 feet high, barred on one side of your choice), which you can place in an opening you can reach; it conforms to fit the opening, attaching and hinging itself |",
+      "| 23-30 | 10 gems worth 100 gp each |",
+      "| 31-44 | Wooden ladder (24 feet long) 45-51 A riding horse with saddle bags |",
+      "| 52-59 | Pit (a cube 10 feet on a side), which you can place on the ground within 10 feet of you |",
+      "| 60-68 | 4 potions of healing |",
+      "| 69-75 | Rowboat (12 feet long) |",
+      "| 76-83 | Spell scroll containing one spell of 1st to 3rd level |",
+      "| 84-90 | 2 mastiffs |",
+      "| 91-96 | Window (2 feet by 4 feet, up to 2 feet deep), which you can place on a vertical surface you can reach |",
+      "| 97-100 | Portable ram |"
+    ]
+  },
+  {
+    "id": "item.rope-of-climbing",
+    "name": "Rope of Climbing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This 60-foot length of silk rope weighs 3 pounds and can hold up to 3,000 pounds. If you hold one end of the rope and use an action to speak the command word, the rope animates. As a bonus action, you can command the other end to move toward a destination you choose. That end moves 10 feet on your turn when you first command it and 10 feet on each of your turns until reaching its destination, up to its maximum length away, or until you tell it to stop. You can also tell the rope to fasten itself securely to an object or to unfasten itself, to knot or unknot itself, or to coil itself for carrying.",
+      "If you tell the rope to knot, large knots appear at 1 foot intervals along the rope. While knotted, the rope shortens to a 50-foot length and grants advantage on checks made to climb it.",
+      "The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed."
+    ]
+  },
+  {
+    "id": "item.rope-of-entanglement",
+    "name": "Rope of Entanglement",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This rope is 30 feet long and weighs 3 pounds. If you hold one end of the rope and use an action to speak its command word, the other end darts forward to entangle a creature you can see within 20 feet of you. The target must succeed on a DC 15 Dexterity saving throw or become restrained.",
+      "You can release the creature by using a bonus action to speak a second command word. A target restrained by the rope can use an action to make a DC 15 Strength or Dexterity check (target's choice). On a success, the creature is no longer restrained by the rope.",
+      "The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed."
+    ]
+  },
+  {
+    "id": "item.scarab-of-protection",
+    "name": "Scarab of Protection",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "If you hold this beetle-shaped medallion in your hand for 1 round, an inscription appears on its surface revealing its magical nature. It provides two benefits while it is on your person:",
+      "You have advantage on saving throws against spells.",
+      "The scarab has 12 charges. If you fail a saving throw against a necromancy spell or a harmful effect originating from an undead creature, you can use your reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into powder and is destroyed when its last charge is expended."
+    ]
+  },
+  {
+    "id": "item.slippers-of-spider-climbing",
+    "name": "Slippers of Spider Climbing",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these light shoes, you can move up, down, and across vertical surfaces and upside down along ceilings, while leaving your hands free. You have a climbing speed equal to your walking speed. However, the slippers don't allow you to move this way on a slippery surface, such as one covered by ice or oil."
+    ]
+  },
+  {
+    "id": "item.sovereign-glue",
+    "name": "Sovereign Glue",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This viscous, milky-white substance can form a permanent adhesive bond between any two objects. It must be stored in a jar or flask that has been coated inside with oil of slipperiness. When found, a container contains 1d6 + 1 ounces.",
+      "One ounce of the glue can cover a 1-foot square surface. The glue takes 1 minute to set. Once it has done so, the bond it creates can be broken only by the application of universal solvent or oil of etherealness, or with a wish spell."
+    ]
+  },
+  {
+    "id": "item.sphere-of-annihilation",
+    "name": "Sphere of Annihilation",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This 2-foot-diameter black sphere is a hole in the multiverse, hovering in space and stabilized by a magical field surrounding it.",
+      "The sphere obliterates all matter it passes through and all matter that passes through it. Artifacts are the exception. Unless an artifact is susceptible to damage from a sphere of annihilation, it passes through the sphere unscathed. Anything else that touches the sphere but isn't wholly engulfed and obliterated by it takes 4d10 force damage.",
+      "The sphere is stationary until someone controls it. If you are within 60 feet of an uncontrolled sphere, you can use an action to make a DC 25 Intelligence (Arcana) check. On a success, the sphere levitates in one direction of your choice, up to a number of feet equal to 5 × your Intelligence modifier (minimum 5 feet). On a failure, the sphere moves 10 feet toward you. A creature whose space the sphere enters must succeed on a DC 13 Dexterity saving throw or be touched by it, taking 4d10 force damage.",
+      "If you attempt to control a sphere that is under another creature's control, you make an Intelligence (Arcana) check contested by the other creature's Intelligence (Arcana) check. The winner of the contest gains control of the sphere and can levitate it as normal.",
+      "If the sphere comes into contact with a planar portal, such as that created by the gate spell, or an extradimensional space, such as that within a portable hole, the GM determines randomly what happens, using the following table.",
+      "| d100 | Result |",
+      "|---|---|",
+      "| 01-50 | The sphere is destroyed. |",
+      "| 51-85 | The sphere moves through the portal or into the extradimensional space. |",
+      "| 86-00 | A spatial rift sends each creature and object within 180 feet of the sphere, including the sphere, to a random plane of existence. |"
+    ]
+  },
+  {
+    "id": "item.stone-of-controlling-earth-elementals",
+    "name": "Stone of Controlling Earth Elementals",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "If the stone is touching the ground, you can use an action to speak its command word and summon an earth elemental, as if you had cast the conjure elemental spell. The stone can't be used this way again until the next dawn. The stone weighs 5 pounds."
+    ]
+  },
+  {
+    "id": "item.stone-of-good-luck-luckstone",
+    "name": "Stone of Good Luck (Luckstone)",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws."
+    ]
+  },
+  {
+    "id": "item.talisman-of-pure-good",
+    "name": "Talisman of Pure Good",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This talisman is a mighty symbol of goodness. A creature that is neither good nor evil in alignment takes 6d6 radiant damage upon touching the talisman. An evil creature takes 8d6 radiant damage upon touching the talisman. Either sort of creature takes the damage again each time it ends its turn holding or carrying the talisman.",
+      "If you are a good cleric or paladin, you can use the talisman as a holy symbol, and you gain a +2 bonus to spell attack rolls while you wear or hold it.",
+      "The talisman has 7 charges. If you are wearing or holding it, you can use an action to expend 1 charge from it and choose one creature you can see on the ground within 120 feet of you. If the target is of evil alignment, a flaming fissure opens under it. The target must succeed on a DC 20 Dexterity saving throw or fall into the fissure and be destroyed, leaving no remains. The fissure then closes, leaving no trace of its existence. When you expend the last charge, the talisman disperses into motes of golden light and is destroyed."
+    ],
+    "attunementCondition": "by a creature of good alignment"
+  },
+  {
+    "id": "item.talisman-of-the-sphere",
+    "name": "Talisman of the Sphere",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "When you make an Intelligence (Arcana) check to control a sphere of annihilation while you are holding this talisman, you double your proficiency bonus on the check. In addition, when you start your turn with control over a sphere of annihilation, you can use an action to levitate it 10 feet plus a number of additional feet equal to 10 × your Intelligence modifier."
+    ]
+  },
+  {
+    "id": "item.talisman-of-ultimate-evil",
+    "name": "Talisman of Ultimate Evil",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This item symbolizes unrepentant evil. A creature that is neither good nor evil in alignment takes 6d6 necrotic damage upon touching the talisman. A good creature takes 8d6 necrotic damage upon touching the talisman. Either sort of creature takes the damage again each time it ends its turn holding or carrying the talisman.",
+      "If you are an evil cleric or paladin, you can use the talisman as a holy symbol, and you gain a +2 bonus to spell attack rolls while you wear or hold it.",
+      "The talisman has 6 charges. If you are wearing or holding it, you can use an action to expend 1 charge from the talisman and choose one creature you can see on the ground within 120 feet of you. If the target is of good alignment, a flaming fissure opens under it. The target must succeed on a DC 20 Dexterity saving throw or fall into the fissure and be destroyed, leaving no remains. The fissure then closes, leaving no trace of its existence. When you expend the last charge, the talisman dissolves into foul-smelling slime and is destroyed."
+    ],
+    "attunementCondition": "by a creature of evil alignment"
+  },
+  {
+    "id": "item.tome-of-clear-thought",
+    "name": "Tome of Clear Thought",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book contains memory and logic exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Intelligence score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.tome-of-leadership-and-influence",
+    "name": "Tome of Leadership and Influence",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book contains guidelines for influencing and charming others, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Charisma score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.tome-of-understanding",
+    "name": "Tome of Understanding",
+    "category": "wondrous-items",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This book contains intuition and insight exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Wisdom score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ]
+  },
+  {
+    "id": "item.universal-solvent",
+    "name": "Universal Solvent",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This tube holds milky liquid with a strong alcohol smell. You can use an action to pour the contents of the tube onto a surface within reach. The liquid instantly dissolves up to 1 square foot of adhesive it touches, including sovereign glue."
+    ]
+  },
+  {
+    "id": "item.well-of-many-worlds",
+    "name": "Well of Many Worlds",
+    "category": "wondrous-items",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "This fine black cloth, soft as silk, is folded up to the dimensions of a handkerchief. It unfolds into a circular sheet 6 feet in diameter.",
+      "You can use an action to unfold and place the well of many worlds on a solid surface, whereupon it creates a two-way portal to another world or plane of existence. Each time the item opens a portal, the GM decides where it leads. You can use an action to close an open portal by taking hold of the edges of the cloth and folding it up. Once well of many worlds has opened a portal, it can't do so again for 1d8 hours."
+    ]
+  },
+  {
+    "id": "item.wind-fan",
+    "name": "Wind Fan",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While holding this fan, you can use an action to cast the gust of wind spell (save DC 13) from it. Once used, the fan shouldn't be used again until the next dawn. Each time it is used again before then, it has a cumulative 20 percent chance of not working and tearing into useless, nonmagical tatters."
+    ]
+  },
+  {
+    "id": "item.winged-boots",
+    "name": "Winged Boots",
+    "category": "wondrous-items",
+    "rarity": "Uncommon",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While you wear these boots, you have a flying speed equal to your walking speed. You can use the boots to fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you are flying when the duration expires, you descend at a rate of 30 feet per round until you land.",
+      "The boots regain 2 hours of flying capability for every 12 hours they aren't in use."
+    ]
+  },
+  {
+    "id": "item.wings-of-flying",
+    "name": "Wings of Flying",
+    "category": "wondrous-items",
+    "rarity": "Rare",
+    "attunement": "required",
+    "parentId": null,
+    "variantIds": [],
+    "description": [
+      "While wearing this cloak, you can use an action to speak its command word. This turns the cloak into a pair of bat wings or bird wings on your back for 1 hour or until you repeat the command word as an action. The wings give you a flying speed of 60 feet. When they disappear, you can't use them again for 1d12 hours."
+    ]
+  }
+]

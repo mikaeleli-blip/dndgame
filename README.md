@@ -1,5 +1,15 @@
 # dndgame
 
+## Adventure reference
+
+Browse the [fifth-edition compendium](Compendium/README.md) for
+[rules](Compendium/rules/README.md), [spells](Compendium/spells/README.md),
+[equipment](Compendium/equipment/README.md), [magic items](Compendium/items/README.md)
+and [characters](Compendium/characters/README.md). These are design references and JSON catalogs.
+See [sources and licenses](Compendium/SOURCES.md).
+
+## World map
+
 Built on the standalone **world map** (from the simulation project's `map-only` branch): the hand-drawn fantasy
 world as a Unity map: 8192 × 4096 km of 3D terrain (1 km heightmap) with coasts,
 lakes, rivers, forests, deserts and snowy peaks, that fades into a parchment map as you zoom out, and a strategy-map

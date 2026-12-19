@@ -1,0 +1,220 @@
+[
+  {
+    "id": "item.spell-scroll",
+    "name": "Spell Scroll",
+    "category": "scroll",
+    "rarity": "Varies",
+    "attunement": "none",
+    "parentId": null,
+    "variantIds": [
+      "item.spell-scroll-cantrip",
+      "item.spell-scroll-1st",
+      "item.spell-scroll-2nd",
+      "item.spell-scroll-3rd",
+      "item.spell-scroll-4th",
+      "item.spell-scroll-5th",
+      "item.spell-scroll-6th",
+      "item.spell-scroll-7th",
+      "item.spell-scroll-8th",
+      "item.spell-scroll-9th"
+    ],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      "Spell Scroll (table)",
+      "| Spell Level | Rarity | Save DC | Attack Bonus |",
+      "|---|---|---|---|",
+      "| Cantrip | Common | 13 | +5 |",
+      "| 1st | Common | 13 | +5 |",
+      "| 2nd | Uncommon | 13 | +5 |",
+      "| 3rd | Uncommon | 15 | +7 |",
+      "| 4th | Rare | 15 | +7 |",
+      "| 5th | Rare | 17 | +9 |",
+      "| 6th | Very rare | 17 | +9 |",
+      "| 7th | Very rare | 18 | +10 |",
+      "| 8th | Very rare | 18 | +10 |",
+      "| 9th | Legendary | 19 | +11 |",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ]
+  },
+  {
+    "id": "item.spell-scroll-cantrip",
+    "name": "Spell Scroll (Cantrip)",
+    "category": "scroll",
+    "rarity": "Common",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 0. Save DC 13. Spell attack bonus +5."
+    ],
+    "spellLevel": 0,
+    "saveDc": 13,
+    "attackBonus": 5
+  },
+  {
+    "id": "item.spell-scroll-1st",
+    "name": "Spell Scroll (1st)",
+    "category": "scroll",
+    "rarity": "Common",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 1. Save DC 13. Spell attack bonus +5.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 11. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 1,
+    "saveDc": 13,
+    "attackBonus": 5
+  },
+  {
+    "id": "item.spell-scroll-2nd",
+    "name": "Spell Scroll (2nd)",
+    "category": "scroll",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 2. Save DC 13. Spell attack bonus +5.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 12. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 2,
+    "saveDc": 13,
+    "attackBonus": 5
+  },
+  {
+    "id": "item.spell-scroll-3rd",
+    "name": "Spell Scroll (3rd)",
+    "category": "scroll",
+    "rarity": "Uncommon",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 3. Save DC 15. Spell attack bonus +7.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 13. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 3,
+    "saveDc": 15,
+    "attackBonus": 7
+  },
+  {
+    "id": "item.spell-scroll-4th",
+    "name": "Spell Scroll (4th)",
+    "category": "scroll",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 4. Save DC 15. Spell attack bonus +7.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 14. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 4,
+    "saveDc": 15,
+    "attackBonus": 7
+  },
+  {
+    "id": "item.spell-scroll-5th",
+    "name": "Spell Scroll (5th)",
+    "category": "scroll",
+    "rarity": "Rare",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 5. Save DC 17. Spell attack bonus +9.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 15. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 5,
+    "saveDc": 17,
+    "attackBonus": 9
+  },
+  {
+    "id": "item.spell-scroll-6th",
+    "name": "Spell Scroll (6th)",
+    "category": "scroll",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 6. Save DC 17. Spell attack bonus +9.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 16. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 6,
+    "saveDc": 17,
+    "attackBonus": 9
+  },
+  {
+    "id": "item.spell-scroll-7th",
+    "name": "Spell Scroll (7th)",
+    "category": "scroll",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 7. Save DC 18. Spell attack bonus +10.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 17. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 7,
+    "saveDc": 18,
+    "attackBonus": 10
+  },
+  {
+    "id": "item.spell-scroll-8th",
+    "name": "Spell Scroll (8th)",
+    "category": "scroll",
+    "rarity": "Very Rare",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 8. Save DC 18. Spell attack bonus +10.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 18. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 8,
+    "saveDc": 18,
+    "attackBonus": 10
+  },
+  {
+    "id": "item.spell-scroll-9th",
+    "name": "Spell Scroll (9th)",
+    "category": "scroll",
+    "rarity": "Legendary",
+    "attunement": "none",
+    "parentId": "item.spell-scroll",
+    "variantIds": [],
+    "description": [
+      "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell's normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+      "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect.",
+      "Spell level 9. Save DC 19. Spell attack bonus +11.",
+      "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 19. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
+    ],
+    "spellLevel": 9,
+    "saveDc": 19,
+    "attackBonus": 11
+  }
+]

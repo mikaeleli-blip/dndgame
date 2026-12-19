@@ -1,0 +1,40 @@
+# Adventure compendium
+
+**Fifth edition • 2014 • SRD 5.1**
+Open a section to browse the rules on GitHub. Each catalog includes JSON for later game development.
+
+| Section | Inside | Try it |
+| --- | --- | --- |
+| [Rules](rules/README.md) | Checks, combat, travel, rests, hazards, spellcasting, gear and conditions | [Quick reference](rules/quick-reference.md) · [Damage and healing](rules/combat.md#damage-and-healing) |
+| [Spellbook](spells/README.md) | 319 spell cards, from cantrips through level 9, and eight schools | [Fireball](spells/level-3.md#fireball) · [Shield](spells/level-1.md#shield) |
+| [Equipment](equipment/README.md) | 237 entries including 37 weapons, 13 armor and shield options, packs, tools, mounts and vehicles | [Weapons](equipment/README.md#weapons) · [Armor](equipment/README.md#armor-and-shields) |
+| [Magic items](items/README.md) | 240 main entries and 126 variants, with rarity and attunement | [Potions](items/README.md#potions) · [Wands](items/README.md#wands) |
+| [Characters](characters/README.md) | 12 classes, levels 1–20, subclasses, features, races, backgrounds and proficiencies | [Wizard progression](characters/levels/wizard.json) · [Fighter features](characters/features/fighter.json) |
+
+This is a design reference. It sits outside Unity's Assets folder. The map runs independently. Spell effects, combat, inventory state, campaign geography and religions are outside this data layer. Coverage follows the open SRD selection, with no bestiary or setting appendix. See [sources, changes and licenses](SOURCES.md).
+
+## Use the data
+
+Each JSON file is an array of definitions. Resolve references by exact `id` across files. Names are display text. For example, `spell.shield`, `gear.shield` and `item.shield` identify a spell, mundane gear and a family of enchanted shields. Never infer a rule from a shared display name.
+
+- **Spell detail** displays the casting requirements and text together. Use tags for search. Read the higher-level text before designing a scaled effect.
+- **Inventory** would store a definition ID plus quantity, owner and any changing state. A pack's contents use gear IDs. A specific magic item may point to a parent for common rules.
+- **Character options** reference classes, levels, features, proficiencies and equipment choices. Follow the prerequisites on subclass spells before treating a spell as available.
+
+All measurements retain the tabletop units. The map uses kilometers. No conversion or map placement happens here.
+
+## Maintain the collection
+
+From the repository root with Node.js 24, run `node Compendium/tools/check.mjs` offline. No packages are required.
+
+To regenerate, make changes in [tools](tools/) and use a separate checkout of the pinned transcription. This rewrites generated JSON, chapter text and indexes. Keep hand-authored guides and notices under version control.
+
+```sh
+git clone https://github.com/5e-bits/5e-database.git ../5e-database
+git -C ../5e-database checkout a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f
+node Compendium/tools/build.mjs ../5e-database
+node Compendium/tools/check.mjs
+git diff -- Compendium
+```
+
+To rebuild one section, append `rules`, `equipment`, `items` or `spells` to the build command. The rules step includes characters.

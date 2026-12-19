@@ -1,0 +1,598 @@
+[
+  {
+    "id": "level.cleric-1",
+    "name": "Cleric 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.spellcasting-cleric",
+      "feature.divine-domain",
+      "feature.domain-spells-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 0,
+      "destroyUndeadCr": 0
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.life-1",
+    "name": "Life 1",
+    "level": 1,
+    "features": [
+      "feature.bonus-proficiency",
+      "feature.disciple-of-life"
+    ],
+    "class": "class.cleric",
+    "subclass": "subclass.life"
+  },
+  {
+    "id": "level.cleric-2",
+    "name": "Cleric 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.channel-divinity-1-rest",
+      "feature.channel-divinity-turn-undead",
+      "feature.divine-domain-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 1,
+      "destroyUndeadCr": 0
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.life-2",
+    "name": "Life 2",
+    "level": 2,
+    "features": [
+      "feature.channel-divinity-preserve-life"
+    ],
+    "class": "class.cleric",
+    "subclass": "subclass.life"
+  },
+  {
+    "id": "level.cleric-3",
+    "name": "Cleric 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.domain-spells-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 1,
+      "destroyUndeadCr": 0
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-4",
+    "name": "Cleric 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.cleric-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 1,
+      "destroyUndeadCr": 0
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-5",
+    "name": "Cleric 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.domain-spells-3",
+      "feature.destroy-undead-cr-1-2-or-below"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 1,
+      "destroyUndeadCr": 0.5
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-6",
+    "name": "Cleric 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.channel-divinity-2-rest",
+      "feature.divine-domain-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 0.5
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.life-6",
+    "name": "Life 6",
+    "level": 6,
+    "features": [
+      "feature.blessed-healer"
+    ],
+    "class": "class.cleric",
+    "subclass": "subclass.life"
+  },
+  {
+    "id": "level.cleric-7",
+    "name": "Cleric 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.domain-spells-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 0.5
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-8",
+    "name": "Cleric 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.cleric-ability-score-improvement-2",
+      "feature.destroy-undead-cr-1-or-below",
+      "feature.divine-domain-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 1
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.life-8",
+    "name": "Life 8",
+    "level": 8,
+    "features": [
+      "feature.divine-strike"
+    ],
+    "class": "class.cleric",
+    "subclass": "subclass.life"
+  },
+  {
+    "id": "level.cleric-9",
+    "name": "Cleric 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.domain-spells-5"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 1
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-10",
+    "name": "Cleric 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.divine-intervention"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 1
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-11",
+    "name": "Cleric 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.destroy-undead-cr-2-or-below"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 2
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-12",
+    "name": "Cleric 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.cleric-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 2
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-13",
+    "name": "Cleric 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 2
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-14",
+    "name": "Cleric 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.destroy-undead-cr-3-or-below"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 3
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-15",
+    "name": "Cleric 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 3
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-16",
+    "name": "Cleric 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.cleric-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 3
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-17",
+    "name": "Cleric 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.destroy-undead-cr-4-or-below",
+      "feature.divine-domain-improvement-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 2,
+      "destroyUndeadCr": 4
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.life-17",
+    "name": "Life 17",
+    "level": 17,
+    "features": [
+      "feature.supreme-healing"
+    ],
+    "class": "class.cleric",
+    "subclass": "subclass.life"
+  },
+  {
+    "id": "level.cleric-18",
+    "name": "Cleric 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.channel-divinity-3-rest"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 3,
+      "destroyUndeadCr": 4
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-19",
+    "name": "Cleric 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.cleric-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 3,
+      "destroyUndeadCr": 4
+    },
+    "class": "class.cleric"
+  },
+  {
+    "id": "level.cleric-20",
+    "name": "Cleric 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.divine-intervention-improvement"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 2,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "channelDivinityCharges": 3,
+      "destroyUndeadCr": 4
+    },
+    "class": "class.cleric"
+  }
+]

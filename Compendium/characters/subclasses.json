@@ -1,0 +1,690 @@
+[
+  {
+    "id": "subclass.berserker",
+    "name": "Berserker",
+    "class": "class.barbarian",
+    "subclassFlavor": "Primal Path",
+    "description": [
+      "For some barbarians, rage is a means to an end--that end being violence. The Path of the Berserker is a path of untrammeled fury, slick with blood. As you enter the berserker's rage, you thrill in the chaos of battle, heedless of your own health or well-being."
+    ]
+  },
+  {
+    "id": "subclass.lore",
+    "name": "Lore",
+    "class": "class.bard",
+    "subclassFlavor": "Bard College",
+    "description": [
+      "Bards of the College of Lore know something about most things, collecting bits of knowledge from sources as diverse as scholarly tomes and peasant tales. Whether singing folk ballads in taverns or elaborate compositions in royal courts, these bards use their gifts to hold audiences spellbound. When the applause dies down, the audience members might find themselves questioning everything they held to be true, from their faith in the priesthood of the local temple to their loyalty to the king. The loyalty of these bards lies in the pursuit of beauty and truth, not in fealty to a monarch or following the tenets of a deity. A noble who keeps such a bard as a herald or advisor knows that the bard would rather be honest than politic. The college's members gather in libraries and sometimes in actual colleges, complete with classrooms and dormitories, to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority."
+    ]
+  },
+  {
+    "id": "subclass.life",
+    "name": "Life",
+    "class": "class.cleric",
+    "subclassFlavor": "Divine Domain",
+    "description": [
+      "The Life domain focuses on the vibrant positive energy--one of the fundamental forces of the universe--that sustains all life. The gods of life promote vitality and health through healing the sick and wounded, caring for those in need, and driving away the forces of death and undeath. Almost any non-evil deity can claim influence over this domain, particularly agricultural deities, sun gods, gods of healing or endurance, and gods of home and community."
+    ],
+    "spells": [
+      {
+        "prerequisites": [
+          "level.cleric-1"
+        ],
+        "spell": "spell.bless"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-1"
+        ],
+        "spell": "spell.cure-wounds"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-3"
+        ],
+        "spell": "spell.lesser-restoration"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-3"
+        ],
+        "spell": "spell.spiritual-weapon"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-5"
+        ],
+        "spell": "spell.beacon-of-hope"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-5"
+        ],
+        "spell": "spell.revivify"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-7"
+        ],
+        "spell": "spell.death-ward"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-7"
+        ],
+        "spell": "spell.guardian-of-faith"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-9"
+        ],
+        "spell": "spell.mass-cure-wounds"
+      },
+      {
+        "prerequisites": [
+          "level.cleric-9"
+        ],
+        "spell": "spell.raise-dead"
+      }
+    ]
+  },
+  {
+    "id": "subclass.land",
+    "name": "Land",
+    "class": "class.druid",
+    "subclassFlavor": "Druid Circle",
+    "description": [
+      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+    ],
+    "spells": [
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.hold-person"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.spike-growth"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.sleet-storm"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.slow"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.ice-storm"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.commune-with-nature"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-arctic"
+        ],
+        "spell": "spell.cone-of-cold"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.mirror-image"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.misty-step"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.water-breathing"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.water-walk"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.control-water"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.conjure-elemental"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-coast"
+        ],
+        "spell": "spell.scrying"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.blur"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.silence"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.create-food-and-water"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.protection-from-energy"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.blight"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.hallucinatory-terrain"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.insect-plague"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-desert"
+        ],
+        "spell": "spell.wall-of-stone"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.barkskin"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.spider-climb"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.call-lightning"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.plant-growth"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.divination"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.commune-with-nature"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-forest"
+        ],
+        "spell": "spell.tree-stride"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.invisibility"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.pass-without-trace"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.daylight"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.haste"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.divination"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.dream"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-grassland"
+        ],
+        "spell": "spell.insect-plague"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.spider-climb"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.spike-growth"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.lightning-bolt"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.meld-into-stone"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.stone-shape"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.stoneskin"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.passwall"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-mountain"
+        ],
+        "spell": "spell.wall-of-stone"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.acid-arrow"
+      },
+      {
+        "prerequisites": [
+          "level.druid-3",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.darkness"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.water-walk"
+      },
+      {
+        "prerequisites": [
+          "level.druid-5",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.stinking-cloud"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.druid-7",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.locate-creature"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.insect-plague"
+      },
+      {
+        "prerequisites": [
+          "level.druid-9",
+          "feature.circle-of-the-land-swamp"
+        ],
+        "spell": "spell.scrying"
+      }
+    ]
+  },
+  {
+    "id": "subclass.champion",
+    "name": "Champion",
+    "class": "class.fighter",
+    "subclassFlavor": "Martial Archetype",
+    "description": [
+      "The archetypal Champion focuses on the development of raw physical power honed to deadly perfection. Those who model themselves on this archetype combine rigorous training with physical excellence to deal devastating blows."
+    ]
+  },
+  {
+    "id": "subclass.open-hand",
+    "name": "Open Hand",
+    "class": "class.monk",
+    "subclassFlavor": "Monastic Tradition",
+    "description": [
+      "Monks of the Way of the Open Hand are the ultimate masters of martial arts combat, whether armed or unarmed. They learn techniques to push and trip their opponents, manipulate ki to heal damage to their bodies, and practice advanced meditation that can protect them from harm."
+    ]
+  },
+  {
+    "id": "subclass.devotion",
+    "name": "Devotion",
+    "class": "class.paladin",
+    "subclassFlavor": "Sacred Oath",
+    "description": [
+      "The Oath of Devotion binds a paladin to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these paladins meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels--the perfect servants of good--as their ideals, and incorporate images of angelic wings into their helmets or coats of arms."
+    ],
+    "spells": [
+      {
+        "prerequisites": [
+          "level.paladin-3"
+        ],
+        "spell": "spell.protection-from-evil-and-good"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-3"
+        ],
+        "spell": "spell.sanctuary"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-5"
+        ],
+        "spell": "spell.lesser-restoration"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-5"
+        ],
+        "spell": "spell.zone-of-truth"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-9"
+        ],
+        "spell": "spell.beacon-of-hope"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-9"
+        ],
+        "spell": "spell.dispel-magic"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-13"
+        ],
+        "spell": "spell.freedom-of-movement"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-13"
+        ],
+        "spell": "spell.guardian-of-faith"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-17"
+        ],
+        "spell": "spell.commune"
+      },
+      {
+        "prerequisites": [
+          "level.paladin-17"
+        ],
+        "spell": "spell.flame-strike"
+      }
+    ]
+  },
+  {
+    "id": "subclass.hunter",
+    "name": "Hunter",
+    "class": "class.ranger",
+    "subclassFlavor": "Ranger Archetype",
+    "description": [
+      "Emulating the Hunter archetype means accepting your place as a bulwark between civilization and the terrors of the wilderness. As you walk the Hunter's path, you learn specialized techniques for fighting the threats you face, from rampaging ogres and hordes of orcs to towering giants and terrifying dragons."
+    ]
+  },
+  {
+    "id": "subclass.thief",
+    "name": "Thief",
+    "class": "class.rogue",
+    "subclassFlavor": "Roguish Archetype",
+    "description": [
+      "You hone your skills in the larcenous arts. Burglars, bandits, cutpurses, and other criminals typically follow this archetype, but so do rogues who prefer to think of themselves as professional treasure seekers, explorers, delvers, and investigators. In addition to improving your agility and stealth, you learn skills useful for delving into ancient ruins, reading unfamiliar languages, and using magic items you normally couldn't employ."
+    ]
+  },
+  {
+    "id": "subclass.draconic",
+    "name": "Draconic",
+    "class": "class.sorcerer",
+    "subclassFlavor": "Sorcerous Origin",
+    "description": [
+      "Your innate magic comes from draconic magic that was mingled with your blood or that of your ancestors. Most often, sorcerers with this origin trace their descent back to a mighty sorcerer of ancient times who made a bargain with a dragon or who might even have claimed a dragon parent. Some of these bloodlines are well established in the world, but most are obscure. Any given sorcerer could be the first of a new bloodline, as a result of a pact or some other exceptional circumstance."
+    ]
+  },
+  {
+    "id": "subclass.fiend",
+    "name": "Fiend",
+    "class": "class.warlock",
+    "subclassFlavor": "Otherworldly Patron",
+    "description": [
+      "You have made a pact with a fiend from the lower planes of existence, a being whose aims are evil, even if you strive against those aims. Such beings desire the corruption or destruction of all things, ultimately including you. Fiends powerful enough to forge a pact include demon lords such as Demogorgon, Orcus, Fraz'Urb-luu, and Baphomet; archdevils such as Asmodeus, Dispater, Mephistopheles, and Belial; pit fiends and balors that are especially mighty; and ultroloths and other lords of the yugoloths."
+    ],
+    "spells": [
+      {
+        "prerequisites": [
+          "level.warlock-1"
+        ],
+        "spell": "spell.burning-hands"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-1"
+        ],
+        "spell": "spell.command"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-3"
+        ],
+        "spell": "spell.blindness-deafness"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-3"
+        ],
+        "spell": "spell.scorching-ray"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-5"
+        ],
+        "spell": "spell.fireball"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-5"
+        ],
+        "spell": "spell.stinking-cloud"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-7"
+        ],
+        "spell": "spell.fire-shield"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-7"
+        ],
+        "spell": "spell.wall-of-fire"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-9"
+        ],
+        "spell": "spell.flame-strike"
+      },
+      {
+        "prerequisites": [
+          "level.warlock-9"
+        ],
+        "spell": "spell.hallow"
+      }
+    ]
+  },
+  {
+    "id": "subclass.evocation",
+    "name": "Evocation",
+    "class": "class.wizard",
+    "subclassFlavor": "Arcane Tradition",
+    "description": [
+      "You focus your study on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some evokers find employment in military forces, serving as artillery to blast enemy armies from afar. Others use their spectacular power to protect the weak, while some seek their own gain as bandits, adventurers, or aspiring tyrants."
+    ]
+  }
+]

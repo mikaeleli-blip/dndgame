@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "gear.abacus",
+    "name": "Abacus",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.acid-vial",
+    "name": "Acid (vial)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "As an action, you can splash the contents of this vial onto a creature within 5 feet of you or throw the vial up to 20 feet, shattering it on impact. In either case, make a ranged attack against a creature or object, treating the acid as an improvised weapon.",
+      "On a hit, the target takes 2d6 acid damage."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.alchemists-fire-flask",
+    "name": "Alchemist's fire (flask)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "This sticky, adhesive fluid ignites when exposed to air.",
+      "As an action, you can throw this flask up to 20 feet, shattering it on impact. Make a ranged attack against a creature or object, treating the alchemist's fire as an improvised weapon.",
+      "On a hit, the target takes 1d4 fire damage at the start of each of its turns. A creature can end this damage by using its action to make a DC 10 Dexterity check to extinguish the flames."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.alms-box",
+    "name": "Alms box",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A small box for alms, typically found in a priest's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.block-of-incense",
+    "name": "Block of incense",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A block of incense, typically found in a priest's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.censer",
+    "name": "Censer",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A censer, typically found in a priest's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.antitoxin-vial",
+    "name": "Antitoxin (vial)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "A creature that drinks this vial of liquid gains advantage on saving throws against poison for 1 hour. It confers no benefit to undead or constructs."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.backpack",
+    "name": "Backpack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "gearCategory": "Standard Gear",
+    "capacity": "1 cu ft / 30 lb, plus external straps"
+  },
+  {
+    "id": "gear.ball-bearings-bag-of-1000",
+    "name": "Ball bearings (bag of 1,000)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "As an action, you can spill these tiny metal balls from their pouch to cover a level, square area that is 10 feet on a side.",
+      "A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone.",
+      "A creature moving through the area at half speed doesn't need to make the save."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.barrel",
+    "name": "Barrel",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 70,
+    "gearCategory": "Standard Gear",
+    "capacity": "40 gal or 4 cu ft"
+  },
+  {
+    "id": "gear.basket",
+    "name": "Basket",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 4,
+      "unit": "sp"
+    },
+    "weightLb": 2,
+    "gearCategory": "Standard Gear",
+    "capacity": "2 cu ft / 40 lb"
+  },
+  {
+    "id": "gear.bedroll",
+    "name": "Bedroll",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 7,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.bell",
+    "name": "Bell",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.blanket",
+    "name": "Blanket",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 3,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.block-and-tackle",
+    "name": "Block and tackle",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "description": [
+      "A set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.book",
+    "name": "Book",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "description": [
+      "A book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook (described later in this section)."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.bottle-glass",
+    "name": "Bottle, glass",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "gearCategory": "Standard Gear",
+    "capacity": "1.5 pints"
+  },
+  {
+    "id": "gear.bucket",
+    "name": "Bucket",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 2,
+    "gearCategory": "Standard Gear",
+    "capacity": "3 gal or 0.5 cu ft"
+  },
+  {
+    "id": "gear.caltrops",
+    "name": "Caltrops",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "As an action, you can spread a bag of caltrops to cover a square area that is 5 feet on a side.",
+      "Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage.",
+      "Taking this damage reduces the creature's walking speed by 10 feet until the creature regains at least 1 hit point.",
+      "A creature moving through the area at half speed doesn't need to make the save."
+    ],
+    "gearCategory": "Standard Gear",
+    "bundleSize": 20
+  },
+  {
+    "id": "gear.candle",
+    "name": "Candle",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weightLb": 0,
+    "description": [
+      "For 1 hour, a candle sheds bright light in a 5-foot radius and dim light for an additional 5 feet."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.case-crossbow-bolt",
+    "name": "Case, crossbow bolt",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "This wooden case can hold up to twenty crossbow bolts."
+    ],
+    "gearCategory": "Standard Gear",
+    "capacity": "20 crossbow bolts"
+  },
+  {
+    "id": "gear.case-map-or-scroll",
+    "name": "Case, map or scroll",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "This cylindrical leather case can hold up to ten rolled-up sheets of paper or five rolled-up sheets of parchment."
+    ],
+    "gearCategory": "Standard Gear",
+    "capacity": "10 paper or 5 parchment sheets"
+  },
+  {
+    "id": "gear.chain-10-feet",
+    "name": "Chain (10 feet)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "description": [
+      "A chain has 10 hit points. It can be burst with a successful DC 20 Strength check."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.chalk-1-piece",
+    "name": "Chalk (1 piece)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.chest",
+    "name": "Chest",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 25,
+    "gearCategory": "Standard Gear",
+    "capacity": "12 cu ft / 300 lb"
+  },
+  {
+    "id": "gear.clothes-common",
+    "name": "Clothes, common",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 3,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.clothes-costume",
+    "name": "Clothes, costume",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.clothes-fine",
+    "name": "Clothes, fine",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.clothes-travelers",
+    "name": "Clothes, traveler's",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.component-pouch",
+    "name": "Component pouch",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "A component pouch is a small, watertight leather belt pouch that has compartments to hold all the material components and other special items you need to cast your spells, except for those components that have a specific cost (as indicated in a spell's description)."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.crowbar",
+    "name": "Crowbar",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "description": [
+      "Using a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.fishing-tackle",
+    "name": "Fishing tackle",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "description": [
+      "This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.flask-or-tankard",
+    "name": "Flask or tankard",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weightLb": 1,
+    "gearCategory": "Standard Gear",
+    "capacity": "1 pint"
+  },
+  {
+    "id": "gear.grappling-hook",
+    "name": "Grappling hook",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.hammer",
+    "name": "Hammer",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.hammer-sledge",
+    "name": "Hammer, sledge",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.holy-water-flask",
+    "name": "Holy water (flask)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "As an action, you can splash the contents of this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. In either case, make a ranged attack against a target creature, treating the holy water as an improvised weapon.",
+      "If the target is a fiend or undead, it takes 2d6 radiant damage.",
+      "A cleric or paladin may create holy water by performing a special ritual.",
+      "The ritual takes 1 hour to perform, uses 25 gp worth of powdered silver, and requires the caster to expend a 1st-level spell slot."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.hourglass",
+    "name": "Hourglass",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.hunting-trap",
+    "name": "Hunting trap",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 25,
+    "description": [
+      "When you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground.",
+      "A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet long).",
+      "A creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.ink-1-ounce-bottle",
+    "name": "Ink (1 ounce bottle)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.ink-pen",
+    "name": "Ink pen",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.jug-or-pitcher",
+    "name": "Jug or pitcher",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weightLb": 4,
+    "gearCategory": "Standard Gear",
+    "capacity": "1 gal"
+  },
+  {
+    "id": "gear.ladder-10-foot",
+    "name": "Ladder (10-foot)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weightLb": 25,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.lamp",
+    "name": "Lamp",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.lantern-bullseye",
+    "name": "Lantern, bullseye",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "A bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.lantern-hooded",
+    "name": "Lantern, hooded",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "A hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.little-bag-of-sand",
+    "name": "Little bag of sand",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A small bag of sand, typically found in a scholar's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.lock",
+    "name": "Lock",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your GM may decide that better locks are available for higher prices."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.magnifying-glass",
+    "name": "Magnifying glass",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "This lens allows a closer look at small objects. It is also useful as a substitute for flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.",
+      "A magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.manacles",
+    "name": "Manacles",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "description": [
+      "These metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check.",
+      "Each set of manacles comes with one key. Without the key, a creature proficient with thieves' tools can pick the manacles' lock with a successful DC 15 Dexterity check. Manacles have 15 hit points."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.mirror-steel",
+    "name": "Mirror, steel",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 0.5,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.oil-flask",
+    "name": "Oil (flask)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weightLb": 1,
+    "description": [
+      "Oil usually comes in a clay flask that holds 1 pint.",
+      "As an action, you can splash the oil in this flask onto a creature within 5 feet of you or throw it up to 20 feet, shattering it on impact. Make a ranged attack against a target creature or object, treating the oil as an improvised weapon.",
+      "On a hit, the target is covered in oil. If the target takes any fire damage before the oil dries (after 1 minute), the target takes an additional 5 fire damage from the burning oil.",
+      "You can also pour a flask of oil on the ground to cover a 5-foot-square area, provided that the surface is level.",
+      "If lit, the oil burns for 2 rounds and deals 5 fire damage to any creature that enters the area or ends its turn in the area. A creature can take this damage only once per turn."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.paper-one-sheet",
+    "name": "Paper (one sheet)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.parchment-one-sheet",
+    "name": "Parchment (one sheet)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.perfume-vial",
+    "name": "Perfume (vial)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.pick-miners",
+    "name": "Pick, miner's",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.piton",
+    "name": "Piton",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 0.25,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.poison-basic-vial",
+    "name": "Poison, basic (vial)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "description": [
+      "You can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.pole-10-foot",
+    "name": "Pole (10-foot)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 7,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.pot-iron",
+    "name": "Pot, iron",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "gearCategory": "Standard Gear",
+    "capacity": "1 gal"
+  },
+  {
+    "id": "gear.pouch",
+    "name": "Pouch",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch (described earlier in this section)."
+    ],
+    "gearCategory": "Standard Gear",
+    "capacity": "0.2 cu ft / 6 lb"
+  },
+  {
+    "id": "gear.quiver",
+    "name": "Quiver",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A quiver can hold up to 20 arrows."
+    ],
+    "gearCategory": "Standard Gear",
+    "capacity": "20 arrows"
+  },
+  {
+    "id": "gear.ram-portable",
+    "name": "Ram, portable",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 4,
+      "unit": "gp"
+    },
+    "weightLb": 35,
+    "description": [
+      "You can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.rations-1-day",
+    "name": "Rations (1 day)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 2,
+    "description": [
+      "Rations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.robes",
+    "name": "Robes",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.rope-hempen-50-feet",
+    "name": "Rope, hempen (50 feet)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "description": [
+      "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.rope-silk-50-feet",
+    "name": "Rope, silk (50 feet)",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "description": [
+      "Rope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.sack",
+    "name": "Sack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weightLb": 0.5,
+    "gearCategory": "Standard Gear",
+    "capacity": "1 cu ft / 30 lb"
+  },
+  {
+    "id": "gear.scale-merchants",
+    "name": "Scale, merchant's",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "A scale includes a small balance, pans, and a suitable assortment of weights up to 2 pounds. With it, you can measure the exact weight of small objects, such as raw precious metals or trade goods, to help determine their worth."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.sealing-wax",
+    "name": "Sealing wax",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.shovel",
+    "name": "Shovel",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.signal-whistle",
+    "name": "Signal whistle",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.signet-ring",
+    "name": "Signet ring",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.small-knife",
+    "name": "Small knife",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A small knife, typically found in a scholar's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.soap",
+    "name": "Soap",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.spellbook",
+    "name": "Spellbook",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.spike-iron",
+    "name": "Spike, iron",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "gearCategory": "Standard Gear",
+    "bundleSize": 10
+  },
+  {
+    "id": "gear.spyglass",
+    "name": "Spyglass",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1000,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "description": [
+      "Objects viewed through a spyglass are magnified to twice their size."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.string-10-feet",
+    "name": "String (10 feet)",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "A 10-foot length of string, typically found in a burglar's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.tent-two-person",
+    "name": "Tent, two-person",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 20,
+    "description": [
+      "A simple and portable canvas shelter, a tent sleeps two."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.tinderbox",
+    "name": "Tinderbox",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 1,
+    "description": [
+      "This small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch--or anything else with abundant, exposed fuel--takes an action.",
+      "Lighting any other fire takes 1 minute."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.torch",
+    "name": "Torch",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weightLb": 1,
+    "description": [
+      "A torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.vestments",
+    "name": "Vestments",
+    "category": "adventuring-gear",
+    "cost": null,
+    "weightLb": 0,
+    "description": [
+      "Religious clothing, typically found in a priest's pack."
+    ],
+    "gearCategory": "Standard Gear"
+  },
+  {
+    "id": "gear.vial",
+    "name": "Vial",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 0,
+    "gearCategory": "Standard Gear",
+    "capacity": "4 fl oz"
+  },
+  {
+    "id": "gear.waterskin",
+    "name": "Waterskin",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weightLb": 5,
+    "gearCategory": "Standard Gear",
+    "capacity": "4 pints"
+  },
+  {
+    "id": "gear.whetstone",
+    "name": "Whetstone",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weightLb": 1,
+    "gearCategory": "Standard Gear"
+  }
+]

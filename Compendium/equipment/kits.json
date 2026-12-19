@@ -1,0 +1,101 @@
+[
+  {
+    "id": "gear.climbers-kit",
+    "name": "Climber's Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 12,
+    "description": [
+      "A climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor."
+    ],
+    "gearCategory": "Kits"
+  },
+  {
+    "id": "gear.disguise-kit",
+    "name": "Disguise Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "This pouch of cosmetics, hair dye, and small props lets you create disguises that change your physical appearance. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a visual disguise."
+    ],
+    "gearCategory": "Kits"
+  },
+  {
+    "id": "gear.forgery-kit",
+    "name": "Forgery Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "description": [
+      "This small box contains a variety of papers and parchments, pens and inks, seals and sealing wax, gold and silver leaf, and other supplies necessary to create convincing forgeries of physical documents. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a physical forgery of a document."
+    ],
+    "gearCategory": "Kits"
+  },
+  {
+    "id": "gear.herbalism-kit",
+    "name": "Herbalism Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "This kit contains a variety of instruments such as clippers, mortar and pestle, and pouches and vials used by herbalists to create remedies and potions. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to identify or apply herbs. Also, proficiency with this kit is required to create antitoxin and potions of healing."
+    ],
+    "gearCategory": "Kits"
+  },
+  {
+    "id": "gear.healers-kit",
+    "name": "Healer's Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "description": [
+      "This kit is a leather pouch containing bandages, salves, and splints. The kit has ten uses. As an action, you can expend one use of the kit to stabilize a creature that has 0 hit points, without needing to make a Wisdom (Medicine) check."
+    ],
+    "gearCategory": "Kits",
+    "uses": 10
+  },
+  {
+    "id": "gear.mess-kit",
+    "name": "Mess Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weightLb": 1,
+    "description": [
+      "This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl."
+    ],
+    "gearCategory": "Kits"
+  },
+  {
+    "id": "gear.poisoners-kit",
+    "name": "Poisoner's Kit",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "description": [
+      "A poisoner's kit includes the vials, chemicals, and other equipment necessary for the creation of poisons. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to craft or use poisons."
+    ],
+    "gearCategory": "Kits"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gear.barding-padded",
+    "name": "Barding: Padded",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 16,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.padded-armor"
+  },
+  {
+    "id": "gear.barding-leather",
+    "name": "Barding: Leather",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weightLb": 20,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.leather-armor"
+  },
+  {
+    "id": "gear.barding-studded-leather",
+    "name": "Barding: Studded Leather",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 180,
+      "unit": "gp"
+    },
+    "weightLb": 26,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.studded-leather-armor"
+  },
+  {
+    "id": "gear.barding-hide",
+    "name": "Barding: Hide",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weightLb": 24,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.hide-armor"
+  },
+  {
+    "id": "gear.barding-chain-shirt",
+    "name": "Barding: Chain shirt",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weightLb": 40,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.chain-shirt"
+  },
+  {
+    "id": "gear.barding-scale-mail",
+    "name": "Barding: Scale mail",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weightLb": 90,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.scale-mail"
+  },
+  {
+    "id": "gear.barding-breastplate",
+    "name": "Barding: Breastplate",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 1600,
+      "unit": "gp"
+    },
+    "weightLb": 40,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.breastplate"
+  },
+  {
+    "id": "gear.barding-half-plate",
+    "name": "Barding: Half plate",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 3000,
+      "unit": "gp"
+    },
+    "weightLb": 80,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.half-plate-armor"
+  },
+  {
+    "id": "gear.barding-ring-mail",
+    "name": "Barding: Ring mail",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 120,
+      "unit": "gp"
+    },
+    "weightLb": 80,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.ring-mail"
+  },
+  {
+    "id": "gear.barding-chain-mail",
+    "name": "Barding: Chain mail",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 300,
+      "unit": "gp"
+    },
+    "weightLb": 110,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.chain-mail"
+  },
+  {
+    "id": "gear.barding-splint",
+    "name": "Barding: Splint",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 800,
+      "unit": "gp"
+    },
+    "weightLb": 120,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.splint-armor"
+  },
+  {
+    "id": "gear.barding-plate",
+    "name": "Barding: Plate",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 6000,
+      "unit": "gp"
+    },
+    "weightLb": 130,
+    "description": [
+      "Barding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much."
+    ],
+    "vehicleCategory": "Tack, Harness, and Drawn Vehicles",
+    "armorId": "gear.plate-armor"
+  }
+]

@@ -1,0 +1,655 @@
+[
+  {
+    "id": "level.warlock-1",
+    "name": "Warlock 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.otherworldly-patron",
+      "feature.pact-magic"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 2,
+      "spellsKnown": 2,
+      "spellSlotsLevel1": 1,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 0,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.fiend-1",
+    "name": "Fiend 1",
+    "level": 1,
+    "features": [
+      "feature.dark-ones-blessing"
+    ],
+    "class": "class.warlock",
+    "subclass": "subclass.fiend"
+  },
+  {
+    "id": "level.warlock-2",
+    "name": "Warlock 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.eldritch-invocations"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 2,
+      "spellsKnown": 3,
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 2,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-3",
+    "name": "Warlock 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.pact-boon"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 2,
+      "spellsKnown": 4,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 2,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-4",
+    "name": "Warlock 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.warlock-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 5,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 3,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-5",
+    "name": "Warlock 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 6,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 3,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-6",
+    "name": "Warlock 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.otherworldly-patron-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 7,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 4,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.fiend-6",
+    "name": "Fiend 6",
+    "level": 6,
+    "features": [
+      "feature.dark-ones-own-luck"
+    ],
+    "class": "class.warlock",
+    "subclass": "subclass.fiend"
+  },
+  {
+    "id": "level.warlock-7",
+    "name": "Warlock 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 8,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 4,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-8",
+    "name": "Warlock 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.warlock-ability-score-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 9,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 4,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-9",
+    "name": "Warlock 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellsKnown": 10,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 5,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-10",
+    "name": "Warlock 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.otherworldly-patron-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 10,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 5,
+      "mysticArcanumLevel6": 0,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.fiend-10",
+    "name": "Fiend 10",
+    "level": 10,
+    "features": [
+      "feature.fiendish-resilience"
+    ],
+    "class": "class.warlock",
+    "subclass": "subclass.fiend"
+  },
+  {
+    "id": "level.warlock-11",
+    "name": "Warlock 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.mystic-arcanum-6th-level"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 11,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 5,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-12",
+    "name": "Warlock 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.warlock-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 11,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 6,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 0,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-13",
+    "name": "Warlock 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.mystic-arcanum-7th-level"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 12,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 6,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-14",
+    "name": "Warlock 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.otherworldly-patron-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 12,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 6,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 0,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.fiend-14",
+    "name": "Fiend 14",
+    "level": 14,
+    "features": [
+      "feature.hurl-through-hell"
+    ],
+    "class": "class.warlock",
+    "subclass": "subclass.fiend"
+  },
+  {
+    "id": "level.warlock-15",
+    "name": "Warlock 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.mystic-arcanum-8th-level"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 13,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 7,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-16",
+    "name": "Warlock 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.warlock-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 13,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 7,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 0
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-17",
+    "name": "Warlock 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.mystic-arcanum-9th-level"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 14,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 4,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 7,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 1
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-18",
+    "name": "Warlock 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 14,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 4,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 8,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 1
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-19",
+    "name": "Warlock 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.warlock-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 4,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 8,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 1
+    },
+    "class": "class.warlock"
+  },
+  {
+    "id": "level.warlock-20",
+    "name": "Warlock 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.eldritch-master"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 4,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "invocationsKnown": 8,
+      "mysticArcanumLevel6": 1,
+      "mysticArcanumLevel7": 1,
+      "mysticArcanumLevel8": 1,
+      "mysticArcanumLevel9": 1
+    },
+    "class": "class.warlock"
+  }
+]

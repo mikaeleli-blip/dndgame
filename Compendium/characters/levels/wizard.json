@@ -1,0 +1,548 @@
+[
+  {
+    "id": "level.wizard-1",
+    "name": "Wizard 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.spellcasting-wizard",
+      "feature.arcane-recovery"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 1
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-2",
+    "name": "Wizard 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.arcane-tradition"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 1
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.evocation-2",
+    "name": "Evocation 2",
+    "level": 2,
+    "features": [
+      "feature.evocation-savant",
+      "feature.sculpt-spells"
+    ],
+    "class": "class.wizard",
+    "subclass": "subclass.evocation"
+  },
+  {
+    "id": "level.wizard-3",
+    "name": "Wizard 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 3,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 2
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-4",
+    "name": "Wizard 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.wizard-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 2
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-5",
+    "name": "Wizard 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 3
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-6",
+    "name": "Wizard 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.arcane-tradition-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 3
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.evocation-6",
+    "name": "Evocation 6",
+    "level": 6,
+    "features": [
+      "feature.potent-cantrip"
+    ],
+    "class": "class.wizard",
+    "subclass": "subclass.evocation"
+  },
+  {
+    "id": "level.wizard-7",
+    "name": "Wizard 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 4
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-8",
+    "name": "Wizard 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.wizard-ability-score-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 4
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-9",
+    "name": "Wizard 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 5
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-10",
+    "name": "Wizard 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.arcane-tradition-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 5
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.evocation-10",
+    "name": "Evocation 10",
+    "level": 10,
+    "features": [
+      "feature.empowered-evocation"
+    ],
+    "class": "class.wizard",
+    "subclass": "subclass.evocation"
+  },
+  {
+    "id": "level.wizard-11",
+    "name": "Wizard 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 6
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-12",
+    "name": "Wizard 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.wizard-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 6
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-13",
+    "name": "Wizard 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 7
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-14",
+    "name": "Wizard 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.arcane-tradition-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 7
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.evocation-14",
+    "name": "Evocation 14",
+    "level": 14,
+    "features": [
+      "feature.overchannel"
+    ],
+    "class": "class.wizard",
+    "subclass": "subclass.evocation"
+  },
+  {
+    "id": "level.wizard-15",
+    "name": "Wizard 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 8
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-16",
+    "name": "Wizard 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.wizard-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 8
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-17",
+    "name": "Wizard 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 9
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-18",
+    "name": "Wizard 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.spell-mastery"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 9
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-19",
+    "name": "Wizard 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.wizard-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 10
+    },
+    "class": "class.wizard"
+  },
+  {
+    "id": "level.wizard-20",
+    "name": "Wizard 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.signature-spell"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 2,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "arcaneRecoveryLevels": 10
+    },
+    "class": "class.wizard"
+  }
+]

@@ -1,0 +1,869 @@
+[
+  {
+    "id": "gear.club",
+    "name": "Club",
+    "category": "weapon",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.light",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.dagger",
+    "name": "Dagger",
+    "category": "weapon",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.finesse",
+      "property.light",
+      "property.thrown",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.greatclub",
+    "name": "Greatclub",
+    "category": "weapon",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weightLb": 10,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.handaxe",
+    "name": "Handaxe",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.light",
+      "property.thrown",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.javelin",
+    "name": "Javelin",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.thrown",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 30,
+      "long": 120
+    }
+  },
+  {
+    "id": "gear.light-hammer",
+    "name": "Light hammer",
+    "category": "weapon",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.light",
+      "property.thrown",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.mace",
+    "name": "Mace",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.quarterstaff",
+    "name": "Quarterstaff",
+    "category": "weapon",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weightLb": 4,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.versatile",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.bludgeoning"
+    },
+    "twoHandedDamage": {
+      "dice": "1d8",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.sickle",
+    "name": "Sickle",
+    "category": "weapon",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.light",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.spear",
+    "name": "Spear",
+    "category": "weapon",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Simple",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.thrown",
+      "property.versatile",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "twoHandedDamage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.crossbow-light",
+    "name": "Crossbow, light",
+    "category": "weapon",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 5,
+    "weaponCategory": "Simple",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.loading",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 80,
+      "long": 320
+    },
+    "ammunitionId": "gear.crossbow-bolt"
+  },
+  {
+    "id": "gear.dart",
+    "name": "Dart",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weightLb": 0.25,
+    "weaponCategory": "Simple",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.finesse",
+      "property.thrown"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 20,
+      "long": 60
+    },
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.shortbow",
+    "name": "Shortbow",
+    "category": "weapon",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Simple",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 80,
+      "long": 320
+    },
+    "ammunitionId": "gear.arrow"
+  },
+  {
+    "id": "gear.sling",
+    "name": "Sling",
+    "category": "weapon",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weightLb": 0,
+    "weaponCategory": "Simple",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.bludgeoning"
+    },
+    "rangeFt": {
+      "normal": 30,
+      "long": 120
+    },
+    "ammunitionId": "gear.sling-bullet"
+  },
+  {
+    "id": "gear.battleaxe",
+    "name": "Battleaxe",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.versatile"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.slashing"
+    },
+    "twoHandedDamage": {
+      "dice": "1d10",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.flail",
+    "name": "Flail",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.glaive",
+    "name": "Glaive",
+    "category": "weapon",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.reach",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d10",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.greataxe",
+    "name": "Greataxe",
+    "category": "weapon",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weightLb": 7,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d12",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.greatsword",
+    "name": "Greatsword",
+    "category": "weapon",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "2d6",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.halberd",
+    "name": "Halberd",
+    "category": "weapon",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.reach",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d10",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.lance",
+    "name": "Lance",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 6,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.reach",
+      "property.special"
+    ],
+    "damage": {
+      "dice": "1d12",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5,
+    "special": [
+      "You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren't mounted."
+    ]
+  },
+  {
+    "id": "gear.longsword",
+    "name": "Longsword",
+    "category": "weapon",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.versatile"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.slashing"
+    },
+    "twoHandedDamage": {
+      "dice": "1d10",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.maul",
+    "name": "Maul",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 10,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "2d6",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.morningstar",
+    "name": "Morningstar",
+    "category": "weapon",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.pike",
+    "name": "Pike",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 18,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.heavy",
+      "property.reach",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d10",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.rapier",
+    "name": "Rapier",
+    "category": "weapon",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.finesse"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.scimitar",
+    "name": "Scimitar",
+    "category": "weapon",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.finesse",
+      "property.light"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.shortsword",
+    "name": "Shortsword",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.finesse",
+      "property.light",
+      "property.monk"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.trident",
+    "name": "Trident",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 4,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.thrown",
+      "property.versatile"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "twoHandedDamage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5,
+    "thrownRangeFt": {
+      "normal": 20,
+      "long": 60
+    }
+  },
+  {
+    "id": "gear.war-pick",
+    "name": "War pick",
+    "category": "weapon",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.warhammer",
+    "name": "Warhammer",
+    "category": "weapon",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.versatile"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.bludgeoning"
+    },
+    "twoHandedDamage": {
+      "dice": "1d10",
+      "typeId": "damage.bludgeoning"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.whip",
+    "name": "Whip",
+    "category": "weapon",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Martial",
+    "weaponRange": "Melee",
+    "propertyIds": [
+      "property.finesse",
+      "property.reach"
+    ],
+    "damage": {
+      "dice": "1d4",
+      "typeId": "damage.slashing"
+    },
+    "baseReachFt": 5
+  },
+  {
+    "id": "gear.blowgun",
+    "name": "Blowgun",
+    "category": "weapon",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": 1,
+    "weaponCategory": "Martial",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.loading"
+    ],
+    "damage": {
+      "dice": "1",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 25,
+      "long": 100
+    },
+    "ammunitionId": "gear.blowgun-needle"
+  },
+  {
+    "id": "gear.crossbow-hand",
+    "name": "Crossbow, hand",
+    "category": "weapon",
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Martial",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.light",
+      "property.loading"
+    ],
+    "damage": {
+      "dice": "1d6",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 30,
+      "long": 120
+    },
+    "ammunitionId": "gear.crossbow-bolt"
+  },
+  {
+    "id": "gear.crossbow-heavy",
+    "name": "Crossbow, heavy",
+    "category": "weapon",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 18,
+    "weaponCategory": "Martial",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.heavy",
+      "property.loading",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d10",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 100,
+      "long": 400
+    },
+    "ammunitionId": "gear.crossbow-bolt"
+  },
+  {
+    "id": "gear.longbow",
+    "name": "Longbow",
+    "category": "weapon",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": 2,
+    "weaponCategory": "Martial",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.ammunition",
+      "property.heavy",
+      "property.two-handed"
+    ],
+    "damage": {
+      "dice": "1d8",
+      "typeId": "damage.piercing"
+    },
+    "rangeFt": {
+      "normal": 150,
+      "long": 600
+    },
+    "ammunitionId": "gear.arrow"
+  },
+  {
+    "id": "gear.net",
+    "name": "Net",
+    "category": "weapon",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weightLb": 3,
+    "weaponCategory": "Martial",
+    "weaponRange": "Ranged",
+    "propertyIds": [
+      "property.thrown",
+      "property.special"
+    ],
+    "rangeFt": {
+      "normal": 5,
+      "long": 15
+    },
+    "thrownRangeFt": {
+      "normal": 5,
+      "long": 15
+    },
+    "special": [
+      "A Large or smaller creature hit by a net is restrained until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make."
+    ]
+  }
+]

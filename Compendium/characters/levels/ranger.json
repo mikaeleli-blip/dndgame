@@ -1,0 +1,503 @@
+[
+  {
+    "id": "level.ranger-1",
+    "name": "Ranger 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.favored-enemy-1-type",
+      "feature.natural-explorer-1-terrain-type"
+    ],
+    "spellcasting": {
+      "spellsKnown": 0,
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 1,
+      "favoredTerrain": 1
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-2",
+    "name": "Ranger 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.ranger-fighting-style",
+      "feature.spellcasting-ranger"
+    ],
+    "spellcasting": {
+      "spellsKnown": 2,
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 1,
+      "favoredTerrain": 1
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-3",
+    "name": "Ranger 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.ranger-archetype",
+      "feature.primeval-awareness"
+    ],
+    "spellcasting": {
+      "spellsKnown": 3,
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 1,
+      "favoredTerrain": 1
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.hunter-3",
+    "name": "Hunter 3",
+    "level": 3,
+    "features": [
+      "feature.hunters-prey"
+    ],
+    "class": "class.ranger",
+    "subclass": "subclass.hunter"
+  },
+  {
+    "id": "level.ranger-4",
+    "name": "Ranger 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.ranger-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "spellsKnown": 3,
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 1,
+      "favoredTerrain": 1
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-5",
+    "name": "Ranger 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.ranger-extra-attack"
+    ],
+    "spellcasting": {
+      "spellsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 1,
+      "favoredTerrain": 1
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-6",
+    "name": "Ranger 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.favored-enemy-2-types",
+      "feature.natural-explorer-2-terrain-types"
+    ],
+    "spellcasting": {
+      "spellsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 2
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-7",
+    "name": "Ranger 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.ranger-archetype-improvement-1"
+    ],
+    "spellcasting": {
+      "spellsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 2
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.hunter-7",
+    "name": "Hunter 7",
+    "level": 7,
+    "features": [
+      "feature.defensive-tactics"
+    ],
+    "class": "class.ranger",
+    "subclass": "subclass.hunter"
+  },
+  {
+    "id": "level.ranger-8",
+    "name": "Ranger 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.ranger-ability-score-improvement-2",
+      "feature.ranger-lands-stride"
+    ],
+    "spellcasting": {
+      "spellsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 2
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-9",
+    "name": "Ranger 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "spellsKnown": 6,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 2
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-10",
+    "name": "Ranger 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.natural-explorer-3-terrain-types",
+      "feature.hide-in-plain-sight"
+    ],
+    "spellcasting": {
+      "spellsKnown": 6,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-11",
+    "name": "Ranger 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.ranger-archetype-improvement-2"
+    ],
+    "spellcasting": {
+      "spellsKnown": 7,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.hunter-11",
+    "name": "Hunter 11",
+    "level": 11,
+    "features": [
+      "feature.multiattack"
+    ],
+    "class": "class.ranger",
+    "subclass": "subclass.hunter"
+  },
+  {
+    "id": "level.ranger-12",
+    "name": "Ranger 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.ranger-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "spellsKnown": 7,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-13",
+    "name": "Ranger 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "spellsKnown": 8,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 2,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-14",
+    "name": "Ranger 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.favored-enemy-3-enemies",
+      "feature.vanish"
+    ],
+    "spellcasting": {
+      "spellsKnown": 8,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-15",
+    "name": "Ranger 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.ranger-archetype-improvement-3"
+    ],
+    "spellcasting": {
+      "spellsKnown": 9,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.hunter-15",
+    "name": "Hunter 15",
+    "level": 15,
+    "features": [
+      "feature.superior-hunters-defense"
+    ],
+    "class": "class.ranger",
+    "subclass": "subclass.hunter"
+  },
+  {
+    "id": "level.ranger-16",
+    "name": "Ranger 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.ranger-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "spellsKnown": 9,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-17",
+    "name": "Ranger 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [],
+    "spellcasting": {
+      "spellsKnown": 10,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-18",
+    "name": "Ranger 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.feral-senses"
+    ],
+    "spellcasting": {
+      "spellsKnown": 10,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-19",
+    "name": "Ranger 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.ranger-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "spellsKnown": 11,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  },
+  {
+    "id": "level.ranger-20",
+    "name": "Ranger 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.foe-slayer"
+    ],
+    "spellcasting": {
+      "spellsKnown": 11,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2
+    },
+    "classSpecific": {
+      "favoredEnemies": 3,
+      "favoredTerrain": 3
+    },
+    "class": "class.ranger"
+  }
+]

@@ -1,0 +1,415 @@
+[
+  {
+    "id": "feature.fighter-fighting-style",
+    "name": "Fighting Style",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can't take a Fighting Style option more than once, even if you later get to choose again."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-archery"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-defense"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-dueling"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-great-weapon-fighting"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-protection"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-two-weapon-fighting"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.fighter-fighting-style-archery",
+    "name": "Fighting Style: Archery",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "You gain a +2 bonus to attack rolls you make with ranged weapons."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.fighter-fighting-style-defense",
+    "name": "Fighting Style: Defense",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "While you are wearing armor, you gain a +1 bonus to AC."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.fighter-fighting-style-dueling",
+    "name": "Fighting Style: Dueling",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.fighter-fighting-style-great-weapon-fighting",
+    "name": "Fighting Style: Great Weapon Fighting",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.fighter-fighting-style-protection",
+    "name": "Fighting Style: Protection",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.fighter-fighting-style-two-weapon-fighting",
+    "name": "Fighting Style: Two-Weapon Fighting",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack."
+    ],
+    "parent": "feature.fighter-fighting-style"
+  },
+  {
+    "id": "feature.second-wind",
+    "name": "Second Wind",
+    "class": "class.fighter",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. Once you use this feature, you must finish a short or long rest before you can use it again."
+    ]
+  },
+  {
+    "id": "feature.action-surge-1-use",
+    "name": "Action Surge (1 use)",
+    "class": "class.fighter",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.",
+      "Once you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn."
+    ]
+  },
+  {
+    "id": "feature.martial-archetype",
+    "name": "Martial Archetype",
+    "class": "class.fighter",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.improved-critical",
+    "name": "Improved Critical",
+    "class": "class.fighter",
+    "subclass": "subclass.champion",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "Beginning when you choose this archetype at 3rd level, your weapon attacks score a critical hit on a roll of 19 or 20."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-1",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 4,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.extra-attack-1",
+    "name": "Extra Attack",
+    "class": "class.fighter",
+    "level": 5,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-2",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.remarkable-athlete",
+    "name": "Remarkable Athlete",
+    "class": "class.fighter",
+    "subclass": "subclass.champion",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "Starting at 7th level, you can add half your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus. In addition, when you make a running long jump, the distance you can cover increases by a number of feet equal to your Strength modifier."
+    ]
+  },
+  {
+    "id": "feature.martial-archetype-improvement-1",
+    "name": "Martial Archetype feature",
+    "class": "class.fighter",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-3",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 8,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.indomitable-1-use",
+    "name": "Indomitable (1 use)",
+    "class": "class.fighter",
+    "level": 9,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
+    ]
+  },
+  {
+    "id": "feature.additional-fighting-style",
+    "name": "Additional Fighting Style",
+    "class": "class.fighter",
+    "subclass": "subclass.champion",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "At 10th level, you can choose a second option from the Fighting Style class feature."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-archery"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-defense"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-dueling"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-great-weapon-fighting"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-protection"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.fighter-fighting-style-two-weapon-fighting"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.martial-archetype-improvement-2",
+    "name": "Martial Archetype feature",
+    "class": "class.fighter",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.extra-attack-2",
+    "name": "Extra Attack (2)",
+    "class": "class.fighter",
+    "level": 11,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-4",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 12,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.indomitable-2-uses",
+    "name": "Indomitable (2 uses)",
+    "class": "class.fighter",
+    "level": 13,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-5",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.superior-critical",
+    "name": "Superior Critical",
+    "class": "class.fighter",
+    "subclass": "subclass.champion",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "Starting at 15th level, your weapon attacks score a critical hit on a roll of 18-20."
+    ]
+  },
+  {
+    "id": "feature.martial-archetype-improvement-3",
+    "name": "Martial Archetype feature",
+    "class": "class.fighter",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-6",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 16,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.action-surge-2-uses",
+    "name": "Action Surge (2 uses)",
+    "class": "class.fighter",
+    "level": 17,
+    "prerequisites": [],
+    "description": [
+      "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.",
+      "Once you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn."
+    ]
+  },
+  {
+    "id": "feature.indomitable-3-uses",
+    "name": "Indomitable (3 uses)",
+    "class": "class.fighter",
+    "level": 17,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
+    ]
+  },
+  {
+    "id": "feature.martial-archetype-improvement-4",
+    "name": "Martial Archetype feature",
+    "class": "class.fighter",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.survivor",
+    "name": "Survivor",
+    "class": "class.fighter",
+    "subclass": "subclass.champion",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "At 18th level, you attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than half of your hit points left. You don't gain this benefit if you have 0 hit points."
+    ]
+  },
+  {
+    "id": "feature.fighter-ability-score-improvement-7",
+    "name": "Ability Score Improvement",
+    "class": "class.fighter",
+    "level": 19,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 6th, 8th, 12th, 14th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.extra-attack-3",
+    "name": "Extra Attack (3)",
+    "class": "class.fighter",
+    "level": 20,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class."
+    ]
+  }
+]

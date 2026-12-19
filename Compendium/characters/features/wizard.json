@@ -1,0 +1,196 @@
+[
+  {
+    "id": "feature.spellcasting-wizard",
+    "name": "Spellcasting: Wizard",
+    "class": "class.wizard",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power."
+    ],
+    "reference": "class.wizard"
+  },
+  {
+    "id": "feature.arcane-recovery",
+    "name": "Arcane Recovery",
+    "class": "class.wizard",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher.",
+      "For example, if you're a 4th-level wizard, you can recover up to two levels worth of spell slots. You can recover either a 2nd-level spell slot or two 1st-level spell slots."
+    ]
+  },
+  {
+    "id": "feature.arcane-tradition",
+    "name": "Arcane Tradition",
+    "class": "class.wizard",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
+      "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
+    ]
+  },
+  {
+    "id": "feature.evocation-savant",
+    "name": "Evocation Savant",
+    "class": "class.wizard",
+    "subclass": "subclass.evocation",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved."
+    ]
+  },
+  {
+    "id": "feature.sculpt-spells",
+    "name": "Sculpt Spells",
+    "class": "class.wizard",
+    "subclass": "subclass.evocation",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
+    ]
+  },
+  {
+    "id": "feature.wizard-ability-score-improvement-1",
+    "name": "Ability Score Improvement",
+    "class": "class.wizard",
+    "level": 4,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.arcane-tradition-improvement-1",
+    "name": "Arcane Tradition feature",
+    "class": "class.wizard",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
+      "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
+    ]
+  },
+  {
+    "id": "feature.potent-cantrip",
+    "name": "Potent Cantrip",
+    "class": "class.wizard",
+    "subclass": "subclass.evocation",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "Starting at 6th level, your damaging cantrips affect even creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against your cantrip, the creature takes half the cantrip's damage (if any) but suffers no additional effect from the cantrip."
+    ]
+  },
+  {
+    "id": "feature.wizard-ability-score-improvement-2",
+    "name": "Ability Score Improvement",
+    "class": "class.wizard",
+    "level": 8,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.arcane-tradition-improvement-2",
+    "name": "Arcane Tradition feature",
+    "class": "class.wizard",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
+      "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
+    ]
+  },
+  {
+    "id": "feature.empowered-evocation",
+    "name": "Empowered Evocation",
+    "class": "class.wizard",
+    "subclass": "subclass.evocation",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 10th level, you can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast."
+    ]
+  },
+  {
+    "id": "feature.wizard-ability-score-improvement-3",
+    "name": "Ability Score Improvement",
+    "class": "class.wizard",
+    "level": 12,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.arcane-tradition-improvement-3",
+    "name": "Arcane Tradition feature",
+    "class": "class.wizard",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.",
+      "Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level."
+    ]
+  },
+  {
+    "id": "feature.overchannel",
+    "name": "Overchannel",
+    "class": "class.wizard",
+    "subclass": "subclass.evocation",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "Starting at 14th level, you can increase the power of your simpler spells. When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with that spell.",
+      "The first time you do so, you suffer no adverse effect. If you use this feature again before you finish a long rest, you take 2d12 necrotic damage for each level of the spell, immediately after you cast it. Each time you use this feature again before finishing a long rest, the necrotic damage per spell level increases by 1d12. This damage ignores resistance and immunity."
+    ]
+  },
+  {
+    "id": "feature.wizard-ability-score-improvement-4",
+    "name": "Ability Score Improvement",
+    "class": "class.wizard",
+    "level": 16,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.spell-mastery",
+    "name": "Spell Mastery",
+    "class": "class.wizard",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "At 18th level, you have achieved such mastery over certain spells that you can cast them at will. Choose a 1st-level wizard spell and a 2nd-level wizard spell that are in your spellbook. You can cast those spells at their lowest level without expending a spell slot when you have them prepared. If you want to cast either spell at a higher level, you must expend a spell slot as normal.",
+      "By spending 8 hours in study, you can exchange one or both of the spells you chose for different spells of the same levels."
+    ]
+  },
+  {
+    "id": "feature.wizard-ability-score-improvement-5",
+    "name": "Ability Score Improvement",
+    "class": "class.wizard",
+    "level": 19,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.signature-spell",
+    "name": "Signature Spell",
+    "class": "class.wizard",
+    "level": 20,
+    "prerequisites": [],
+    "description": [
+      "When you reach 20th level, you gain mastery over two powerful spells and can cast them with little effort. Choose two 3rd-level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don't count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can't do so again until you finish a short or long rest.",
+      "If you want to cast either spell at a higher level, you must expend a spell slot as normal."
+    ]
+  }
+]

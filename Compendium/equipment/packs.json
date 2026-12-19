@@ -1,0 +1,357 @@
+[
+  {
+    "id": "gear.burglars-pack",
+    "name": "Burglar's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 16,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.ball-bearings-bag-of-1000",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.string-10-feet",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.bell",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.candle",
+        "quantity": 5
+      },
+      {
+        "gearId": "gear.crowbar",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.hammer",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.piton",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.lantern-hooded",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.oil-flask",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.rations-1-day",
+        "quantity": 5
+      },
+      {
+        "gearId": "gear.tinderbox",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.rope-hempen-50-feet",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.diplomats-pack",
+    "name": "Diplomat's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 39,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.chest",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.case-map-or-scroll",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.clothes-fine",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.ink-1-ounce-bottle",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.ink-pen",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.lamp",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.oil-flask",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.paper-one-sheet",
+        "quantity": 5
+      },
+      {
+        "gearId": "gear.perfume-vial",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.sealing-wax",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.soap",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.dungeoneers-pack",
+    "name": "Dungeoneer's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 12,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.crowbar",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.hammer",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.piton",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.torch",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.tinderbox",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.rations-1-day",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.rope-hempen-50-feet",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.entertainers-pack",
+    "name": "Entertainer's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.bedroll",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.clothes-costume",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.candle",
+        "quantity": 5
+      },
+      {
+        "gearId": "gear.rations-1-day",
+        "quantity": 5
+      },
+      {
+        "gearId": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.disguise-kit",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.explorers-pack",
+    "name": "Explorer's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.bedroll",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.mess-kit",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.tinderbox",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.torch",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.rations-1-day",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.rope-hempen-50-feet",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.priests-pack",
+    "name": "Priest's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 19,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.blanket",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.candle",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.tinderbox",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.rations-1-day",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.alms-box",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.block-of-incense",
+        "quantity": 2
+      },
+      {
+        "gearId": "gear.censer",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.vestments",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "gear.scholars-pack",
+    "name": "Scholar's Pack",
+    "category": "adventuring-gear",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "gearCategory": "Equipment Packs",
+    "contents": [
+      {
+        "gearId": "gear.backpack",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.book",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.ink-1-ounce-bottle",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.ink-pen",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.parchment-one-sheet",
+        "quantity": 10
+      },
+      {
+        "gearId": "gear.little-bag-of-sand",
+        "quantity": 1
+      },
+      {
+        "gearId": "gear.small-knife",
+        "quantity": 1
+      }
+    ]
+  }
+]

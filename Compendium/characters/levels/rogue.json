@@ -1,0 +1,385 @@
+[
+  {
+    "id": "level.rogue-1",
+    "name": "Rogue 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.rogue-expertise-1",
+      "feature.sneak-attack",
+      "feature.thieves-cant"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 1,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-2",
+    "name": "Rogue 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.cunning-action"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 1,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-3",
+    "name": "Rogue 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.roguish-archetype"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 2,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.thief-3",
+    "name": "Thief 3",
+    "level": 3,
+    "features": [
+      "feature.fast-hands",
+      "feature.second-story-work"
+    ],
+    "class": "class.rogue",
+    "subclass": "subclass.thief"
+  },
+  {
+    "id": "level.rogue-4",
+    "name": "Rogue 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.rogue-ability-score-improvement-1"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 2,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-5",
+    "name": "Rogue 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.uncanny-dodge"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 3,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-6",
+    "name": "Rogue 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.rogue-expertise-2"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 3,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-7",
+    "name": "Rogue 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.rogue-evasion"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 4,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-8",
+    "name": "Rogue 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.rogue-ability-score-improvement-2"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 4,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-9",
+    "name": "Rogue 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.roguish-archetype-improvement-1"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 5,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.thief-9",
+    "name": "Thief 9",
+    "level": 9,
+    "features": [
+      "feature.supreme-sneak"
+    ],
+    "class": "class.rogue",
+    "subclass": "subclass.thief"
+  },
+  {
+    "id": "level.rogue-10",
+    "name": "Rogue 10",
+    "level": 10,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.rogue-ability-score-improvement-3"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 5,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-11",
+    "name": "Rogue 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.reliable-talent"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 6,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-12",
+    "name": "Rogue 12",
+    "level": 12,
+    "abilityScoreBonuses": 4,
+    "profBonus": 4,
+    "features": [
+      "feature.rogue-ability-score-improvement-4"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 6,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-13",
+    "name": "Rogue 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.roguish-archetype-improvement-2"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 7,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.thief-13",
+    "name": "Thief 13",
+    "level": 13,
+    "features": [
+      "feature.use-magic-device"
+    ],
+    "class": "class.rogue",
+    "subclass": "subclass.thief"
+  },
+  {
+    "id": "level.rogue-14",
+    "name": "Rogue 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.blindsense"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 7,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-15",
+    "name": "Rogue 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.slippery-mind"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 8,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-16",
+    "name": "Rogue 16",
+    "level": 16,
+    "abilityScoreBonuses": 5,
+    "profBonus": 5,
+    "features": [
+      "feature.rogue-ability-score-improvement-5"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 8,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-17",
+    "name": "Rogue 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.roguish-archetype-improvement-3"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 9,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.thief-17",
+    "name": "Thief 17",
+    "level": 17,
+    "features": [
+      "feature.thiefs-reflexes"
+    ],
+    "class": "class.rogue",
+    "subclass": "subclass.thief"
+  },
+  {
+    "id": "level.rogue-18",
+    "name": "Rogue 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.elusive"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 9,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-19",
+    "name": "Rogue 19",
+    "level": 19,
+    "abilityScoreBonuses": 6,
+    "profBonus": 6,
+    "features": [
+      "feature.rogue-ability-score-improvement-6"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 10,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  },
+  {
+    "id": "level.rogue-20",
+    "name": "Rogue 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.stroke-of-luck"
+    ],
+    "classSpecific": {
+      "sneakAttack": {
+        "diceCount": 10,
+        "diceValue": 6
+      }
+    },
+    "class": "class.rogue"
+  }
+]

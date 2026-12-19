@@ -1,0 +1,763 @@
+[
+  {
+    "id": "feature.favored-enemy-1-type",
+    "name": "Favored Enemy (1 type)",
+    "class": "class.ranger",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 1st level, you have significant experience studying, tracking, hunting, and even talking to a certain type of enemy.",
+      "Choose a type of favored enemy: aberrations, beasts, celestials, constructs, dragons, elementals, fey, fiends, giants, monstrosities, oozes, plants, or undead. Alternatively, you can select two races of humanoid (such as gnolls and orcs) as favored enemies.",
+      "You have advantage on Wisdom (Survival) checks to track your favored enemies, as well as on Intelligence checks to recall information about them.",
+      "When you gain this feature, you also learn one language of your choice that is spoken by your favored enemies, if they speak one at all.",
+      "You choose one additional favored enemy, as well as an associated language, at 6th and 14th level. As you gain levels, your choices should reflect the types of monsters you have encountered on your adventures."
+    ],
+    "featureSpecific": {
+      "enemyTypeOptions": {
+        "description": "one enemy type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "aberrations",
+            "beasts",
+            "celestials",
+            "constructs",
+            "dragons",
+            "elementals",
+            "fey",
+            "fiends",
+            "giants",
+            "monstrosities",
+            "oozes",
+            "plants",
+            "undead",
+            "humanoids"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.natural-explorer-1-terrain-type",
+    "name": "Natural Explorer (1 terrain type)",
+    "class": "class.ranger",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "You are particularly familiar with one type of natural environment and are adept at traveling and surviving in such regions. Choose one type of favored terrain: arctic, coast, desert, forest, grassland, mountain, or swamp. When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you're proficient in.",
+      "While traveling for an hour or more in your favored terrain, you gain the following benefits:",
+      "- Difficult terrain doesn't slow your group's travel.",
+      "- Your group can't become lost except by magical means.",
+      "- Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+      "- If you are traveling alone, you can move stealthily at a normal pace.",
+      "- When you forage, you find twice as much food as you normally would.",
+      "- While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.",
+      "You choose additional favored terrain types at 6th and 10th level."
+    ],
+    "featureSpecific": {
+      "terrainTypeOptions": {
+        "description": "one terrain type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "arctic",
+            "coast",
+            "desert",
+            "forest",
+            "grassland",
+            "mountain",
+            "swamp"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.ranger-fighting-style",
+    "name": "Fighting Style",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "At 2nd level, you adopt a particular style of fighting as your specialty. Choose one of the following options. You can't take a Fighting Style option more than once, even if you later get to choose again."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.ranger-fighting-style-archery"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.ranger-fighting-style-defense"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.ranger-fighting-style-dueling"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.ranger-fighting-style-two-weapon-fighting"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.ranger-fighting-style-archery",
+    "name": "Fighting Style: Archery",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "You gain a +2 bonus to attack rolls you make with ranged weapons."
+    ],
+    "parent": "feature.ranger-fighting-style"
+  },
+  {
+    "id": "feature.ranger-fighting-style-defense",
+    "name": "Fighting Style: Defense",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "While you are wearing armor, you gain a +1 bonus to AC."
+    ],
+    "parent": "feature.ranger-fighting-style"
+  },
+  {
+    "id": "feature.ranger-fighting-style-dueling",
+    "name": "Fighting Style: Dueling",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon."
+    ],
+    "parent": "feature.ranger-fighting-style"
+  },
+  {
+    "id": "feature.ranger-fighting-style-two-weapon-fighting",
+    "name": "Fighting Style: Two-Weapon Fighting",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack."
+    ],
+    "parent": "feature.ranger-fighting-style"
+  },
+  {
+    "id": "feature.spellcasting-ranger",
+    "name": "Spellcasting: Ranger",
+    "class": "class.ranger",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "By the time you reach 2nd level, you have learned to use the magical essence of nature to cast spells, much as a druid does."
+    ],
+    "reference": "class.ranger"
+  },
+  {
+    "id": "feature.ranger-archetype",
+    "name": "Ranger Archetype",
+    "class": "class.ranger",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate, such as the Hunter. Your choice grants you features at 3rd level and again at 7th, 11th, and 15th level."
+    ]
+  },
+  {
+    "id": "feature.hunters-prey",
+    "name": "Hunter's Prey",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you gain one of the following features of your choice.",
+      "Colossus Slayer",
+      "Giant Killer",
+      "Horde Breaker"
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.hunters-prey-colossus-slayer"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.hunters-prey-giant-killer"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.hunters-prey-horde-breaker"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.hunters-prey-colossus-slayer",
+    "name": "Hunter's Prey: Colossus Slayer",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn."
+    ],
+    "parent": "feature.hunters-prey"
+  },
+  {
+    "id": "feature.hunters-prey-giant-killer",
+    "name": "Hunter's Prey: Giant Killer",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."
+    ],
+    "parent": "feature.hunters-prey"
+  },
+  {
+    "id": "feature.hunters-prey-horde-breaker",
+    "name": "Hunter's Prey: Horde Breaker",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within range of your weapon."
+    ],
+    "parent": "feature.hunters-prey"
+  },
+  {
+    "id": "feature.primeval-awareness",
+    "name": "Primeval Awareness",
+    "class": "class.ranger",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 3rd level, you can use your action and expend one ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile of you (or within up to 6 miles if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead. This feature doesn't reveal the creatures' location or number."
+    ]
+  },
+  {
+    "id": "feature.ranger-ability-score-improvement-1",
+    "name": "Ability Score Improvement",
+    "class": "class.ranger",
+    "level": 4,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.ranger-extra-attack",
+    "name": "Extra Attack",
+    "class": "class.ranger",
+    "level": 5,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn."
+    ]
+  },
+  {
+    "id": "feature.favored-enemy-2-types",
+    "name": "Favored Enemy (2 types)",
+    "class": "class.ranger",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 1st level, you have significant experience studying, tracking, hunting, and even talking to a certain type of enemy.",
+      "Choose a type of favored enemy: aberrations, beasts, celestials, constructs, dragons, elementals, fey, fiends, giants, monstrosities, oozes, plants, or undead. Alternatively, you can select two races of humanoid (such as gnolls and orcs) as favored enemies.",
+      "You have advantage on Wisdom (Survival) checks to track your favored enemies, as well as on Intelligence checks to recall information about them.",
+      "When you gain this feature, you also learn one language of your choice that is spoken by your favored enemies, if they speak one at all.",
+      "You choose one additional favored enemy, as well as an associated language, at 6th and 14th level. As you gain levels, your choices should reflect the types of monsters you have encountered on your adventures."
+    ],
+    "featureSpecific": {
+      "enemyTypeOptions": {
+        "description": "one enemy type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "aberrations",
+            "beasts",
+            "celestials",
+            "constructs",
+            "dragons",
+            "elementals",
+            "fey",
+            "fiends",
+            "giants",
+            "monstrosities",
+            "oozes",
+            "plants",
+            "undead",
+            "humanoids"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.natural-explorer-2-terrain-types",
+    "name": "Natural Explorer (2 terrain types)",
+    "class": "class.ranger",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "You are particularly familiar with one type of natural environment and are adept at traveling and surviving in such regions. Choose one type of favored terrain: arctic, coast, desert, forest, grassland, mountain, or swamp. When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you're proficient in.",
+      "While traveling for an hour or more in your favored terrain, you gain the following benefits:",
+      "- Difficult terrain doesn't slow your group's travel.",
+      "- Your group can't become lost except by magical means.",
+      "- Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+      "- If you are traveling alone, you can move stealthily at a normal pace.",
+      "- When you forage, you find twice as much food as you normally would.",
+      "- While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.",
+      "You choose additional favored terrain types at 6th and 10th level."
+    ],
+    "featureSpecific": {
+      "terrainTypeOptions": {
+        "description": "one terrain type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "arctic",
+            "coast",
+            "desert",
+            "forest",
+            "grassland",
+            "mountain",
+            "swamp"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.ranger-archetype-improvement-1",
+    "name": "Ranger Archetype feature",
+    "class": "class.ranger",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate, such as the Hunter. Your choice grants you features at 3rd level and again at 7th, 11th, and 15th level."
+    ]
+  },
+  {
+    "id": "feature.defensive-tactics",
+    "name": "Defensive Tactics",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "At 7th level, you gain one of the following features of your choice.",
+      "Escape the Horde",
+      "Multiattack Defense",
+      "Steel Will"
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.defensive-tactics-escape-the-horde"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.defensive-tactics-multiattack-defense"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.defensive-tactics-steel-will"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.defensive-tactics-escape-the-horde",
+    "name": "Defensive Tactics: Escape the Horde",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "Opportunity attacks against you are made with disadvantage."
+    ],
+    "parent": "feature.defensive-tactics"
+  },
+  {
+    "id": "feature.defensive-tactics-multiattack-defense",
+    "name": "Defensive Tactics: Multiattack Defense",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn."
+    ],
+    "parent": "feature.defensive-tactics"
+  },
+  {
+    "id": "feature.defensive-tactics-steel-will",
+    "name": "Defensive Tactics: Steel Will",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 7,
+    "prerequisites": [],
+    "description": [
+      "You have advantage on saving throws against being frightened."
+    ],
+    "parent": "feature.defensive-tactics"
+  },
+  {
+    "id": "feature.ranger-ability-score-improvement-2",
+    "name": "Ability Score Improvement",
+    "class": "class.ranger",
+    "level": 8,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.ranger-lands-stride",
+    "name": "Land's Stride",
+    "class": "class.ranger",
+    "level": 8,
+    "prerequisites": [],
+    "description": [
+      "Starting at 8th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.",
+      "In addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the entangle spell."
+    ]
+  },
+  {
+    "id": "feature.natural-explorer-3-terrain-types",
+    "name": "Natural Explorer (3 terrain types)",
+    "class": "class.ranger",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "You are particularly familiar with one type of natural environment and are adept at traveling and surviving in such regions. Choose one type of favored terrain: arctic, coast, desert, forest, grassland, mountain, or swamp. When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you're proficient in.",
+      "While traveling for an hour or more in your favored terrain, you gain the following benefits:",
+      "- Difficult terrain doesn't slow your group's travel.",
+      "- Your group can't become lost except by magical means.",
+      "- Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+      "- If you are traveling alone, you can move stealthily at a normal pace.",
+      "- When you forage, you find twice as much food as you normally would.",
+      "- While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.",
+      "You choose additional favored terrain types at 6th and 10th level."
+    ],
+    "featureSpecific": {
+      "terrainTypeOptions": {
+        "description": "one terrain type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "arctic",
+            "coast",
+            "desert",
+            "forest",
+            "grassland",
+            "mountain",
+            "swamp"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.hide-in-plain-sight",
+    "name": "Hide in Plain Sight",
+    "class": "class.ranger",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "Starting at 10th level, you can spend 1 minute creating camouflage for yourself. You must have access to fresh mud, dirt, plants, soot, and other naturally occurring materials with which to create your camouflage.",
+      "Once you are camouflaged in this way, you can try to hide by pressing yourself up against a solid surface, such as a tree or wall, that is at least as tall and wide as you are. You gain a +10 bonus to Dexterity (Stealth) checks as long as you remain there without moving or taking actions. Once you move or take an action or a reaction, you must camouflage yourself again to gain this benefit."
+    ]
+  },
+  {
+    "id": "feature.ranger-archetype-improvement-2",
+    "name": "Ranger Archetype feature",
+    "class": "class.ranger",
+    "level": 11,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate, such as the Hunter. Your choice grants you features at 3rd level and again at 7th, 11th, and 15th level."
+    ]
+  },
+  {
+    "id": "feature.multiattack",
+    "name": "Multiattack",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 11,
+    "prerequisites": [],
+    "description": [
+      "At 11th level, you gain one of the following features of your choice.",
+      "Volley",
+      "Whirlwind Attack"
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.multiattack-volley"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.multiattack-whirlwind-attack"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.multiattack-volley",
+    "name": "Multiattack: Volley",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 11,
+    "prerequisites": [],
+    "description": [
+      "You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
+    ],
+    "parent": "feature.multiattack"
+  },
+  {
+    "id": "feature.multiattack-whirlwind-attack",
+    "name": "Multiattack: Whirlwind Attack",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 11,
+    "prerequisites": [],
+    "description": [
+      "You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target."
+    ],
+    "parent": "feature.multiattack"
+  },
+  {
+    "id": "feature.ranger-ability-score-improvement-3",
+    "name": "Ability Score Improvement",
+    "class": "class.ranger",
+    "level": 12,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.favored-enemy-3-enemies",
+    "name": "Favored Enemy (3 enemies)",
+    "class": "class.ranger",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 1st level, you have significant experience studying, tracking, hunting, and even talking to a certain type of enemy.",
+      "Choose a type of favored enemy: aberrations, beasts, celestials, constructs, dragons, elementals, fey, fiends, giants, monstrosities, oozes, plants, or undead. Alternatively, you can select two races of humanoid (such as gnolls and orcs) as favored enemies.",
+      "You have advantage on Wisdom (Survival) checks to track your favored enemies, as well as on Intelligence checks to recall information about them.",
+      "When you gain this feature, you also learn one language of your choice that is spoken by your favored enemies, if they speak one at all.",
+      "You choose one additional favored enemy, as well as an associated language, at 6th and 14th level. As you gain levels, your choices should reflect the types of monsters you have encountered on your adventures."
+    ],
+    "featureSpecific": {
+      "enemyTypeOptions": {
+        "description": "one enemy type",
+        "choose": 1,
+        "type": "string",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            "aberrations",
+            "beasts",
+            "celestials",
+            "constructs",
+            "dragons",
+            "elementals",
+            "fey",
+            "fiends",
+            "giants",
+            "monstrosities",
+            "oozes",
+            "plants",
+            "undead",
+            "humanoids"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.vanish",
+    "name": "Vanish",
+    "class": "class.ranger",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "Starting at 14th level, you can use the Hide action as a bonus action on your turn. Also, you can't be tracked by nonmagical means, unless you choose to leave a trail."
+    ]
+  },
+  {
+    "id": "feature.ranger-archetype-improvement-3",
+    "name": "Ranger Archetype feature",
+    "class": "class.ranger",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you choose an archetype that you strive to emulate, such as the Hunter. Your choice grants you features at 3rd level and again at 7th, 11th, and 15th level."
+    ]
+  },
+  {
+    "id": "feature.superior-hunters-defense",
+    "name": "Superior Hunter's Defense",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "At 15th level, you gain one of the following features of your choice.",
+      "Evasion",
+      "Stand Against the Tide",
+      "Uncanny Dodge"
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.superior-hunters-defense-evasion"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.superior-hunters-defense-stand-against-the-tide"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.superior-hunters-defense-uncanny-dodge"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.superior-hunters-defense-evasion",
+    "name": "Superior Hunter's Defense: Evasion",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "When you are subjected to an effect, such as a red dragon's fiery breath or a lightning bolt spell, that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail."
+    ],
+    "parent": "feature.superior-hunters-defense"
+  },
+  {
+    "id": "feature.superior-hunters-defense-stand-against-the-tide",
+    "name": "Superior Hunter's Defense: Stand Against the Tide",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice."
+    ],
+    "parent": "feature.superior-hunters-defense"
+  },
+  {
+    "id": "feature.superior-hunters-defense-uncanny-dodge",
+    "name": "Superior Hunter's Defense: Uncanny Dodge",
+    "class": "class.ranger",
+    "subclass": "subclass.hunter",
+    "level": 15,
+    "prerequisites": [],
+    "description": [
+      "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
+    ],
+    "parent": "feature.superior-hunters-defense"
+  },
+  {
+    "id": "feature.ranger-ability-score-improvement-4",
+    "name": "Ability Score Improvement",
+    "class": "class.ranger",
+    "level": 16,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.feral-senses",
+    "name": "Feral Senses",
+    "class": "class.ranger",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "At 18th level, you gain preternatural senses that help you fight creatures you can't see. When you attack a creature you can't see, your inability to see it doesn't impose disadvantage on your attack rolls against it.",
+      "You are also aware of the location of any invisible creature within 30 feet of you, provided that the creature isn't hidden from you and you aren't blinded or deafened."
+    ]
+  },
+  {
+    "id": "feature.ranger-ability-score-improvement-5",
+    "name": "Ability Score Improvement",
+    "class": "class.ranger",
+    "level": 19,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.foe-slayer",
+    "name": "Foe Slayer",
+    "class": "class.ranger",
+    "level": 20,
+    "prerequisites": [],
+    "description": [
+      "At 20th level, you become an unparalleled hunter of your enemies. Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against one of your favored enemies. You can choose to use this feature before or after the roll, but before any effects of the roll are applied."
+    ]
+  }
+]

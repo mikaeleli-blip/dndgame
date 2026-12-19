@@ -1,0 +1,483 @@
+[
+  {
+    "id": "level.paladin-1",
+    "name": "Paladin 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.divine-sense",
+      "feature.lay-on-hands"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 0,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 0
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-2",
+    "name": "Paladin 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.paladin-fighting-style",
+      "feature.spellcasting-paladin",
+      "feature.divine-smite"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 0
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-3",
+    "name": "Paladin 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.divine-health",
+      "feature.sacred-oath",
+      "feature.oath-spells",
+      "feature.channel-divinity"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 0
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.devotion-3",
+    "name": "Devotion 3",
+    "level": 3,
+    "features": [
+      "feature.channel-divinity-sacred-weapon",
+      "feature.channel-divinity-turn-the-unholy"
+    ],
+    "class": "class.paladin",
+    "subclass": "subclass.devotion"
+  },
+  {
+    "id": "level.paladin-4",
+    "name": "Paladin 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.paladin-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 0
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-5",
+    "name": "Paladin 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.paladin-extra-attack"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 0
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-6",
+    "name": "Paladin 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.aura-of-protection"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-7",
+    "name": "Paladin 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.sacred-oath-improvement-1"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.devotion-7",
+    "name": "Devotion 7",
+    "level": 7,
+    "features": [
+      "feature.aura-of-devotion"
+    ],
+    "subclassSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin",
+    "subclass": "subclass.devotion"
+  },
+  {
+    "id": "level.paladin-8",
+    "name": "Paladin 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.paladin-ability-score-improvement-2"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-9",
+    "name": "Paladin 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-10",
+    "name": "Paladin 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.aura-of-courage"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-11",
+    "name": "Paladin 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.improved-divine-smite"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-12",
+    "name": "Paladin 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.paladin-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-13",
+    "name": "Paladin 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-14",
+    "name": "Paladin 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.cleansing-touch"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-15",
+    "name": "Paladin 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.sacred-oath-improvement-2"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.devotion-15",
+    "name": "Devotion 15",
+    "level": 15,
+    "features": [
+      "feature.purity-of-spirit"
+    ],
+    "subclassSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin",
+    "subclass": "subclass.devotion"
+  },
+  {
+    "id": "level.paladin-16",
+    "name": "Paladin 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.paladin-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-17",
+    "name": "Paladin 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1
+    },
+    "classSpecific": {
+      "auraRange": 10
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-18",
+    "name": "Paladin 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.aura-improvements"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1
+    },
+    "classSpecific": {
+      "auraRange": 30
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.devotion-18",
+    "name": "Devotion 18",
+    "level": 18,
+    "features": [],
+    "subclassSpecific": {
+      "auraRange": 30
+    },
+    "class": "class.paladin",
+    "subclass": "subclass.devotion"
+  },
+  {
+    "id": "level.paladin-19",
+    "name": "Paladin 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.paladin-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2
+    },
+    "classSpecific": {
+      "auraRange": 30
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.paladin-20",
+    "name": "Paladin 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.sacred-oath-improvement-3"
+    ],
+    "spellcasting": {
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2
+    },
+    "classSpecific": {
+      "auraRange": 30
+    },
+    "class": "class.paladin"
+  },
+  {
+    "id": "level.devotion-20",
+    "name": "Devotion 20",
+    "level": 20,
+    "features": [
+      "feature.holy-nimbus"
+    ],
+    "subclassSpecific": {
+      "auraRange": 30
+    },
+    "class": "class.paladin",
+    "subclass": "subclass.devotion"
+  }
+]

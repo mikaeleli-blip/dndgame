@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "level.sorcerer-1",
+    "name": "Sorcerer 1",
+    "level": 1,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.spellcasting-sorcerer",
+      "feature.sorcerous-origin"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 2,
+      "spellSlotsLevel1": 2,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 0,
+      "metamagicKnown": 0,
+      "creatingSpellSlots": []
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.draconic-1",
+    "name": "Draconic 1",
+    "level": 1,
+    "features": [
+      "feature.dragon-ancestor",
+      "feature.draconic-resilience"
+    ],
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic"
+  },
+  {
+    "id": "level.sorcerer-2",
+    "name": "Sorcerer 2",
+    "level": 2,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.font-of-magic",
+      "feature.flexible-casting-creating-spell-slots",
+      "feature.flexible-casting-converting-spell-slot"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 3,
+      "spellSlotsLevel1": 3,
+      "spellSlotsLevel2": 0,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 2,
+      "metamagicKnown": 0,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-3",
+    "name": "Sorcerer 3",
+    "level": 3,
+    "abilityScoreBonuses": 0,
+    "profBonus": 2,
+    "features": [
+      "feature.metamagic-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 4,
+      "spellsKnown": 4,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 2,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 3,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-4",
+    "name": "Sorcerer 4",
+    "level": 4,
+    "abilityScoreBonuses": 1,
+    "profBonus": 2,
+    "features": [
+      "feature.sorcerer-ability-score-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 5,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 0,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 4,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-5",
+    "name": "Sorcerer 5",
+    "level": 5,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 6,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 2,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 5,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-6",
+    "name": "Sorcerer 6",
+    "level": 6,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [
+      "feature.sorcerous-origin-improvement-1"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 7,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 0,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 6,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.draconic-6",
+    "name": "Draconic 6",
+    "level": 6,
+    "features": [
+      "feature.elemental-affinity"
+    ],
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic"
+  },
+  {
+    "id": "level.sorcerer-7",
+    "name": "Sorcerer 7",
+    "level": 7,
+    "abilityScoreBonuses": 1,
+    "profBonus": 3,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 8,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 1,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 7,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-8",
+    "name": "Sorcerer 8",
+    "level": 8,
+    "abilityScoreBonuses": 2,
+    "profBonus": 3,
+    "features": [
+      "feature.sorcerer-ability-score-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 9,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 2,
+      "spellSlotsLevel5": 0,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 8,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-9",
+    "name": "Sorcerer 9",
+    "level": 9,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 5,
+      "spellsKnown": 10,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 1,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 9,
+      "metamagicKnown": 2,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-10",
+    "name": "Sorcerer 10",
+    "level": 10,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [
+      "feature.metamagic-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 11,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 0,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 10,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-11",
+    "name": "Sorcerer 11",
+    "level": 11,
+    "abilityScoreBonuses": 2,
+    "profBonus": 4,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 12,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 11,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-12",
+    "name": "Sorcerer 12",
+    "level": 12,
+    "abilityScoreBonuses": 3,
+    "profBonus": 4,
+    "features": [
+      "feature.sorcerer-ability-score-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 12,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 0,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 12,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-13",
+    "name": "Sorcerer 13",
+    "level": 13,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 13,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 13,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-14",
+    "name": "Sorcerer 14",
+    "level": 14,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [
+      "feature.sorcerous-origin-improvement-2"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 13,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 0,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 14,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.draconic-14",
+    "name": "Draconic 14",
+    "level": 14,
+    "features": [
+      "feature.dragon-wings"
+    ],
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic"
+  },
+  {
+    "id": "level.sorcerer-15",
+    "name": "Sorcerer 15",
+    "level": 15,
+    "abilityScoreBonuses": 3,
+    "profBonus": 5,
+    "features": [],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 14,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 15,
+      "metamagicKnown": 3,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-16",
+    "name": "Sorcerer 16",
+    "level": 16,
+    "abilityScoreBonuses": 4,
+    "profBonus": 5,
+    "features": [
+      "feature.sorcerer-ability-score-improvement-4"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 14,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 0
+    },
+    "classSpecific": {
+      "sorceryPoints": 16,
+      "metamagicKnown": 4,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-17",
+    "name": "Sorcerer 17",
+    "level": 17,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.metamagic-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 2,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "sorceryPoints": 17,
+      "metamagicKnown": 4,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-18",
+    "name": "Sorcerer 18",
+    "level": 18,
+    "abilityScoreBonuses": 4,
+    "profBonus": 6,
+    "features": [
+      "feature.sorcerous-origin-improvement-3"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 1,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "sorceryPoints": 18,
+      "metamagicKnown": 4,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.draconic-18",
+    "name": "Draconic 18",
+    "level": 18,
+    "features": [
+      "feature.draconic-presence"
+    ],
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic"
+  },
+  {
+    "id": "level.sorcerer-19",
+    "name": "Sorcerer 19",
+    "level": 19,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.sorcerer-ability-score-improvement-5"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 1,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "sorceryPoints": 19,
+      "metamagicKnown": 4,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  },
+  {
+    "id": "level.sorcerer-20",
+    "name": "Sorcerer 20",
+    "level": 20,
+    "abilityScoreBonuses": 5,
+    "profBonus": 6,
+    "features": [
+      "feature.sorcerous-restoration"
+    ],
+    "spellcasting": {
+      "cantripsKnown": 6,
+      "spellsKnown": 15,
+      "spellSlotsLevel1": 4,
+      "spellSlotsLevel2": 3,
+      "spellSlotsLevel3": 3,
+      "spellSlotsLevel4": 3,
+      "spellSlotsLevel5": 3,
+      "spellSlotsLevel6": 2,
+      "spellSlotsLevel7": 2,
+      "spellSlotsLevel8": 1,
+      "spellSlotsLevel9": 1
+    },
+    "classSpecific": {
+      "sorceryPoints": 20,
+      "metamagicKnown": 4,
+      "creatingSpellSlots": [
+        {
+          "spellSlotLevel": 1,
+          "sorceryPointCost": 2
+        },
+        {
+          "spellSlotLevel": 2,
+          "sorceryPointCost": 3
+        },
+        {
+          "spellSlotLevel": 3,
+          "sorceryPointCost": 5
+        },
+        {
+          "spellSlotLevel": 4,
+          "sorceryPointCost": 6
+        },
+        {
+          "spellSlotLevel": 5,
+          "sorceryPointCost": 7
+        }
+      ]
+    },
+    "class": "class.sorcerer"
+  }
+]

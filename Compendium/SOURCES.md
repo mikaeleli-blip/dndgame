@@ -1,0 +1,17 @@
+# Sources and reuse
+
+## Rules text and tables
+
+This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+[Official English SRD 5.1 PDF](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf) · [Version guide](https://www.dndbeyond.com/srd)
+
+## Structured transcription
+
+The import uses the English 2014 files in [5e-bits/5e-database at a6212be](https://github.com/5e-bits/5e-database/tree/a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f/src/2014/en). See the [included MIT notice](5e-bits-LICENSE.txt) for the database. The SRD material retains the attribution above. No third-party illustrations, audio or API services are included.
+
+## Changes
+
+The collection reorganizes and adapts that material into local identifiers, typed relationships, level and category groups, Markdown guides and design notes. It excludes the setting appendix and monster statistics. The quick reference includes original examples. Corrections to the transcription include the Life Domain's Guardian of Faith, equipment lots and weights, missing magic shields, spell metadata and several item statistics. See the [conversion scripts](tools/) for the specific changes.
+
+Keep these notices with reused content and note further adaptations. Check the official document for disputed details before implementing gameplay. This collection has structural checks and selected comparisons with the SRD. Individual descriptions have not all been proofread.

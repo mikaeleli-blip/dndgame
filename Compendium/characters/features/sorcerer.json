@@ -1,0 +1,642 @@
+[
+  {
+    "id": "feature.spellcasting-sorcerer",
+    "name": "Spellcasting: Sorcerer",
+    "class": "class.sorcerer",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells."
+    ],
+    "reference": "class.sorcerer"
+  },
+  {
+    "id": "feature.sorcerous-origin",
+    "name": "Sorcerous Origin",
+    "class": "class.sorcerer",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.",
+      "Your choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.dragon-ancestor",
+    "name": "Dragon Ancestor",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-black---acid-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-blue---lightning-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-brass---fire-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-bronze---lightning-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-copper---acid-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-gold---fire-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-green---poison-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-red---fire-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-silver---cold-damage"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.dragon-ancestor-white---cold-damage"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.dragon-ancestor-black---acid-damage",
+    "name": "Dragon Ancestor: Black - Acid Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-blue---lightning-damage",
+    "name": "Dragon Ancestor: Blue - Lightning Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-brass---fire-damage",
+    "name": "Dragon Ancestor: Brass - Fire Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-bronze---lightning-damage",
+    "name": "Dragon Ancestor: Bronze - Lightning Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-copper---acid-damage",
+    "name": "Dragon Ancestor: Copper - Acid Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-gold---fire-damage",
+    "name": "Dragon Ancestor: Gold - Fire Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-green---poison-damage",
+    "name": "Dragon Ancestor: Green - Poison Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-red---fire-damage",
+    "name": "Dragon Ancestor: Red - Fire Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-silver---cold-damage",
+    "name": "Dragon Ancestor: Silver - Cold Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.dragon-ancestor-white---cold-damage",
+    "name": "Dragon Ancestor: White - Cold Damage",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.",
+      "You can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check."
+    ],
+    "parent": "feature.dragon-ancestor"
+  },
+  {
+    "id": "feature.draconic-resilience",
+    "name": "Draconic Resilience",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 1,
+    "prerequisites": [],
+    "description": [
+      "As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. At 1st level, your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.",
+      "Additionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier."
+    ]
+  },
+  {
+    "id": "feature.font-of-magic",
+    "name": "Font of Magic",
+    "class": "class.sorcerer",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "At 2nd level, you tap into a deep wellspring of magic within yourself. This wellspring is represented by sorcery points, which allow you to create a variety of magical effects.",
+      "Sorcery Points",
+      "You have 2 sorcery points, and you gain more as you reach higher levels, as shown in the Sorcery Points column of the Sorcerer table. You can never have more sorcery points than shown on the table for your level. You regain all spent sorcery points when you finish a long rest."
+    ]
+  },
+  {
+    "id": "feature.flexible-casting-creating-spell-slots",
+    "name": "Flexible Casting: Creating Spell Slots",
+    "class": "class.sorcerer",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "You can transform unexpended sorcery points into one spell slot as a bonus action on your turn. The Creating Spell Slots table shows the cost of creating a spell slot of a given level. You can create spell slots no higher in level than 5th. ",
+      "Any spell slot you create with this feature vanishes when you finish a long rest."
+    ]
+  },
+  {
+    "id": "feature.flexible-casting-converting-spell-slot",
+    "name": "Flexible Casting: Converting Spell Slot",
+    "class": "class.sorcerer",
+    "level": 2,
+    "prerequisites": [],
+    "description": [
+      "As a bonus action on your turn, you can expend one spell slot and gain a number of sorcery points equal to the slot's level.."
+    ]
+  },
+  {
+    "id": "feature.metamagic-1",
+    "name": "Metamagic",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you gain the ability to twist your spells to suit your needs. You gain two of the following Metamagic options of your choice. You gain another one at 10th and 17th level.",
+      "You can use only one Metamagic option on a spell when you cast it, unless otherwise noted."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 2,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-careful-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-distant-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-empowered-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-extended-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-heightened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-quickened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-subtle-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-twinned-spell"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.metamagic-careful-spell",
+    "name": "Metamagic: Careful Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, you spend 1 sorcery point and choose a number of those creatures up to your Charisma modifier (minimum of one creature). A chosen creature automatically succeeds on its saving throw against the spell."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-distant-spell",
+    "name": "Metamagic: Distant Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that has a range of 5 feet or greater, you can spend 1 sorcery point to double the range of the spell.",
+      "When you cast a spell that has a range of touch, you can spend 1 sorcery point to make the range of the spell 30 feet."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-empowered-spell",
+    "name": "Metamagic: Empowered Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you roll damage for a spell, you can spend 1 sorcery point to reroll a number of the damage dice up to your Charisma modifier (minimum of one). You must use the new rolls.",
+      "You can use Empowered Spell even if you have already used a different Metamagic option during the casting of the spell."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-extended-spell",
+    "name": "Metamagic: Extended Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that has a duration of 1 minute or longer, you can spend 1 sorcery point to double its duration, to a maximum duration of 24 hours."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-heightened-spell",
+    "name": "Metamagic: Heightened Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that forces a creature to make a saving throw to resist its effects, you can spend 3 sorcery points to give one target of the spell disadvantage on its first saving throw made against the spell."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-quickened-spell",
+    "name": "Metamagic: Quickened Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that has a casting time of 1 action, you can spend 2 sorcery points to change the casting time to 1 bonus action for this casting."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-subtle-spell",
+    "name": "Metamagic: Subtle Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell, you can spend 1 sorcery point to cast it without any somatic or verbal components."
+    ],
+    "parent": "feature.metamagic-1"
+  },
+  {
+    "id": "feature.metamagic-twinned-spell",
+    "name": "Metamagic: Twinned Spell",
+    "class": "class.sorcerer",
+    "level": 3,
+    "prerequisites": [],
+    "description": [
+      "When you cast a spell that targets only one creature and doesn't have a range of self, you can spend a number of sorcery points equal to the spell's level to target a second creature in range with the same spell (1 sorcery point if the spell is a cantrip).",
+      "To be eligible, a spell must be incapable of targeting more than one creature at the spell's current level. For example, magic missile and scorching ray aren't eligible, but ray of frost is."
+    ]
+  },
+  {
+    "id": "feature.sorcerer-ability-score-improvement-1",
+    "name": "Ability Score Improvement",
+    "class": "class.sorcerer",
+    "level": 4,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.sorcerous-origin-improvement-1",
+    "name": "Sorcerous Origin feature",
+    "class": "class.sorcerer",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.",
+      "Your choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.elemental-affinity",
+    "name": "Elemental Affinity",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 6,
+    "prerequisites": [],
+    "description": [
+      "Starting at 6th level, when you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to one damage roll of that spell. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour."
+    ],
+    "reference": "subclass.draconic"
+  },
+  {
+    "id": "feature.sorcerer-ability-score-improvement-2",
+    "name": "Ability Score Improvement",
+    "class": "class.sorcerer",
+    "level": 8,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.metamagic-2",
+    "name": "Metamagic",
+    "class": "class.sorcerer",
+    "level": 10,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you gain the ability to twist your spells to suit your needs. You gain two of the following Metamagic options of your choice. You gain another one at 10th and 17th level.",
+      "You can use only one Metamagic option on a spell when you cast it, unless otherwise noted."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-careful-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-distant-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-empowered-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-extended-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-heightened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-quickened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-subtle-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-twinned-spell"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.sorcerer-ability-score-improvement-3",
+    "name": "Ability Score Improvement",
+    "class": "class.sorcerer",
+    "level": 12,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.sorcerous-origin-improvement-2",
+    "name": "Sorcerous Origin feature",
+    "class": "class.sorcerer",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.",
+      "Your choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.dragon-wings",
+    "name": "Dragon Wings",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 14,
+    "prerequisites": [],
+    "description": [
+      "At 14th level, you gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn.",
+      "You can't manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them."
+    ]
+  },
+  {
+    "id": "feature.sorcerer-ability-score-improvement-4",
+    "name": "Ability Score Improvement",
+    "class": "class.sorcerer",
+    "level": 16,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.metamagic-3",
+    "name": "Metamagic",
+    "class": "class.sorcerer",
+    "level": 17,
+    "prerequisites": [],
+    "description": [
+      "At 3rd level, you gain the ability to twist your spells to suit your needs. You gain two of the following Metamagic options of your choice. You gain another one at 10th and 17th level.",
+      "You can use only one Metamagic option on a spell when you cast it, unless otherwise noted."
+    ],
+    "featureSpecific": {
+      "subfeatureOptions": {
+        "choose": 1,
+        "type": "feature",
+        "from": {
+          "optionSetType": "options_array",
+          "options": [
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-careful-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-distant-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-empowered-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-extended-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-heightened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-quickened-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-subtle-spell"
+            },
+            {
+              "optionType": "reference",
+              "item": "feature.metamagic-twinned-spell"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "feature.sorcerous-origin-improvement-3",
+    "name": "Sorcerous Origin feature",
+    "class": "class.sorcerer",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.",
+      "Your choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level."
+    ]
+  },
+  {
+    "id": "feature.draconic-presence",
+    "name": "Draconic Presence",
+    "class": "class.sorcerer",
+    "subclass": "subclass.draconic",
+    "level": 18,
+    "prerequisites": [],
+    "description": [
+      "Beginning at 18th level, you can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened. As an action, you can spend 5 sorcery points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 60 feet. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours."
+    ]
+  },
+  {
+    "id": "feature.sorcerer-ability-score-improvement-5",
+    "name": "Ability Score Improvement",
+    "class": "class.sorcerer",
+    "level": 19,
+    "prerequisites": [],
+    "description": [
+      "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."
+    ]
+  },
+  {
+    "id": "feature.sorcerous-restoration",
+    "name": "Sorcerous Restoration",
+    "class": "class.sorcerer",
+    "level": 20,
+    "prerequisites": [],
+    "description": [
+      "At 20th level, you regain 4 expended sorcery points whenever you finish a short rest."
+    ]
+  }
+]

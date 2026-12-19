@@ -1,0 +1,146 @@
+[
+  {
+    "id": "gear.camel",
+    "name": "Camel",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 50,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 480
+  },
+  {
+    "id": "gear.donkey",
+    "name": "Donkey",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 420
+  },
+  {
+    "id": "gear.mule",
+    "name": "Mule",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 420
+  },
+  {
+    "id": "gear.elephant",
+    "name": "Elephant",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 1320
+  },
+  {
+    "id": "gear.horse-draft",
+    "name": "Horse, draft",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 540
+  },
+  {
+    "id": "gear.horse-riding",
+    "name": "Horse, riding",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 60,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 480
+  },
+  {
+    "id": "gear.mastiff",
+    "name": "Mastiff",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 195
+  },
+  {
+    "id": "gear.pony",
+    "name": "Pony",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 225
+  },
+  {
+    "id": "gear.warhorse",
+    "name": "Warhorse",
+    "category": "mounts-and-vehicles",
+    "cost": {
+      "quantity": 400,
+      "unit": "gp"
+    },
+    "weightLb": null,
+    "vehicleCategory": "Mounts and Other Animals",
+    "speed": {
+      "quantity": 60,
+      "unit": "ft/round"
+    },
+    "carryingCapacityLb": 540
+  }
+]
