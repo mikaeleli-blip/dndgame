@@ -1,6 +1,7 @@
-# World Map
+# dndgame
 
-The hand-drawn fantasy world as a Unity map, on its own: 8192 × 4096 km of 3D terrain (1 km heightmap) with coasts,
+Built on the standalone **world map** (from the simulation project's `map-only` branch): the hand-drawn fantasy
+world as a Unity map: 8192 × 4096 km of 3D terrain (1 km heightmap) with coasts,
 lakes, rivers, forests, deserts and snowy peaks, that fades into a parchment map as you zoom out, and a strategy-map
 camera to move around it.
 
@@ -12,7 +13,7 @@ Unity **6000.6.5f1** with URP 17.6. Open the folder in Unity Hub and press Play.
 URP and creates `Assets/Scenes/WorldMap.unity`; the map boots from code. The first import compresses the 8K map
 textures, which takes a few minutes once.
 
-## Use it in another project
+## Use the map in another project
 1. The project needs URP (`com.unity.render-pipelines.universal`, see `Packages/manifest.json`).
 2. Copy `Assets/WorldMap/` and `Assets/StreamingAssets/World/` into it.
 3. Put `WorldBootstrap` on an empty GameObject in a scene, or use **World Map → Create World Map Scene**.
