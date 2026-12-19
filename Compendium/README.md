@@ -9,7 +9,9 @@ Open a section to browse the rules on GitHub. Each catalog includes JSON for lat
 | [Spellbook](spells/README.md) | 319 spell cards, from cantrips through level 9, and eight schools | [Fireball](spells/level-3.md#fireball) · [Shield](spells/level-1.md#shield) |
 | [Equipment](equipment/README.md) | 237 entries including 37 weapons, 13 armor and shield options, packs, tools, mounts and vehicles | [Weapons](equipment/README.md#weapons) · [Armor](equipment/README.md#armor-and-shields) |
 | [Magic items](items/README.md) | 240 main entries and 126 variants, with rarity and attunement | [Potions](items/README.md#potions) · [Wands](items/README.md#wands) |
-| [Characters](characters/README.md) | 12 classes, levels 1–20, subclasses, features, races, backgrounds and proficiencies | [Wizard progression](characters/levels/wizard.json) · [Fighter features](characters/features/fighter.json) |
+| [Races](characters/races/README.md) | 9 races, 4 subraces, ability increases, languages, traits and character choices | [Dragonborn ancestry](characters/races/dragonborn.md#draconic-ancestry) · [High Elf](characters/races/elf.md#high-elf) |
+| [Classes](characters/classes/README.md) | 12 classes and 12 subclasses, starting loadouts, levels 1–20, resources and spell lists | [Wizard progression](characters/classes/wizard.md#progression) · [Fighter features](characters/classes/fighter-features.md) |
+| [Character data](characters/README.md) | Linked definitions, backgrounds, feats and proficiencies | [Class data](characters/classes.json) · [Race data](characters/races.json) |
 
 This is a design reference. It sits outside Unity's Assets folder. The map runs independently. Spell effects, combat, inventory state, campaign geography and religions are outside this data layer. Coverage follows the open SRD selection, with no bestiary or setting appendix. See [sources, changes and licenses](SOURCES.md).
 
@@ -37,4 +39,4 @@ node Compendium/tools/check.mjs
 git diff -- Compendium
 ```
 
-To rebuild one section, append `rules`, `equipment`, `items` or `spells` to the build command. The rules step includes characters.
+To rebuild one section, append `rules`, `equipment`, `items`, `spells`, `features` or `classes` to the build command. The rules step includes character data. Rebuild the two class guide steps (`features classes`) after their character, equipment or spell data changes. Race guides are hand-authored.

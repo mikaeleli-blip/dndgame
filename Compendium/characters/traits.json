@@ -166,7 +166,7 @@
       "subrace.high-elf"
     ],
     "description": [
-      "You know one cantrip of your choice form the wizard spell list. Intelligence is your spellcasting ability for it."
+      "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it."
     ],
     "proficiencies": [],
     "traitSpecific": {
@@ -234,7 +234,8 @@
           ]
         },
         "type": "spell"
-      }
+      },
+      "spellcastingAbility": "ability.int"
     }
   },
   {
@@ -334,7 +335,7 @@
     ],
     "subraces": [],
     "description": [
-      "You have advantage on saving throw against being frightened."
+      "You have advantage on saving throws against being frightened."
     ],
     "proficiencies": []
   },
@@ -444,15 +445,21 @@
         "description": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
         "areaOfEffect": {
           "size": 30,
-          "type": "line"
+          "type": "line",
+          "widthFt": 5
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -487,15 +494,21 @@
         "description": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
         "areaOfEffect": {
           "size": 30,
-          "type": "line"
+          "type": "line",
+          "widthFt": 5
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -530,15 +543,21 @@
         "description": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
         "areaOfEffect": {
           "size": 30,
-          "type": "line"
+          "type": "line",
+          "widthFt": 5
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -573,15 +592,21 @@
         "description": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
         "areaOfEffect": {
           "size": 30,
-          "type": "line"
+          "type": "line",
+          "widthFt": 5
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -616,15 +641,21 @@
         "description": "You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
         "areaOfEffect": {
           "size": 30,
-          "type": "line"
+          "type": "line",
+          "widthFt": 5
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -663,11 +694,16 @@
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -706,11 +742,16 @@
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.con",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -749,11 +790,16 @@
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.dex",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -792,11 +838,16 @@
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.con",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -835,11 +886,16 @@
         },
         "usage": {
           "type": "per rest",
-          "times": 1
+          "times": 1,
+          "recharge": [
+            "short rest",
+            "long rest"
+          ]
         },
         "dc": {
           "dcType": "ability.con",
-          "successType": "half"
+          "successType": "half",
+          "sourceAbility": "ability.con"
         },
         "damage": [
           {
@@ -1038,7 +1094,7 @@
     ],
     "subraces": [],
     "description": [
-      "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. you cannot use this feature again until you finish a long rest."
+      "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You cannot use this feature again until you finish a long rest."
     ],
     "proficiencies": []
   },
@@ -1076,6 +1132,29 @@
     "description": [
       "You know the thaumaturgy cantrip. When you reach 3rd level, you can cast the hellish rebuke spell as a 2nd-level spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the darkness spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "traitSpecific": {
+      "spellcastingAbility": "ability.cha",
+      "spells": [
+        {
+          "characterLevel": 1,
+          "spell": "spell.thaumaturgy",
+          "castLevel": 0,
+          "usage": "at will"
+        },
+        {
+          "characterLevel": 3,
+          "spell": "spell.hellish-rebuke",
+          "castLevel": 2,
+          "usage": "once per long rest"
+        },
+        {
+          "characterLevel": 5,
+          "spell": "spell.darkness",
+          "castLevel": 2,
+          "usage": "once per long rest"
+        }
+      ]
+    }
   }
 ]

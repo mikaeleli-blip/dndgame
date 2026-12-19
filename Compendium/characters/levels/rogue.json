@@ -196,7 +196,7 @@
     "id": "level.rogue-11",
     "name": "Rogue 11",
     "level": 11,
-    "abilityScoreBonuses": 2,
+    "abilityScoreBonuses": 3,
     "profBonus": 4,
     "features": [
       "feature.reliable-talent"
@@ -230,7 +230,7 @@
     "id": "level.rogue-13",
     "name": "Rogue 13",
     "level": 13,
-    "abilityScoreBonuses": 3,
+    "abilityScoreBonuses": 4,
     "profBonus": 5,
     "features": [
       "feature.roguish-archetype-improvement-2"
@@ -257,7 +257,7 @@
     "id": "level.rogue-14",
     "name": "Rogue 14",
     "level": 14,
-    "abilityScoreBonuses": 3,
+    "abilityScoreBonuses": 4,
     "profBonus": 5,
     "features": [
       "feature.blindsense"
@@ -274,7 +274,7 @@
     "id": "level.rogue-15",
     "name": "Rogue 15",
     "level": 15,
-    "abilityScoreBonuses": 3,
+    "abilityScoreBonuses": 4,
     "profBonus": 5,
     "features": [
       "feature.slippery-mind"
@@ -308,7 +308,7 @@
     "id": "level.rogue-17",
     "name": "Rogue 17",
     "level": 17,
-    "abilityScoreBonuses": 4,
+    "abilityScoreBonuses": 5,
     "profBonus": 6,
     "features": [
       "feature.roguish-archetype-improvement-3"
@@ -335,7 +335,7 @@
     "id": "level.rogue-18",
     "name": "Rogue 18",
     "level": 18,
-    "abilityScoreBonuses": 4,
+    "abilityScoreBonuses": 5,
     "profBonus": 6,
     "features": [
       "feature.elusive"
@@ -369,7 +369,7 @@
     "id": "level.rogue-20",
     "name": "Rogue 20",
     "level": 20,
-    "abilityScoreBonuses": 5,
+    "abilityScoreBonuses": 6,
     "profBonus": 6,
     "features": [
       "feature.stroke-of-luck"

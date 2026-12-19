@@ -4,8 +4,9 @@
 
 Browse the [fifth-edition compendium](Compendium/README.md) for
 [rules](Compendium/rules/README.md), [spells](Compendium/spells/README.md),
-[equipment](Compendium/equipment/README.md), [magic items](Compendium/items/README.md)
-and [characters](Compendium/characters/README.md). These are design references and JSON catalogs.
+[equipment](Compendium/equipment/README.md), [magic items](Compendium/items/README.md),
+[races](Compendium/characters/races/README.md) and [classes](Compendium/characters/classes/README.md).
+These are design references and JSON catalogs.
 See [sources and licenses](Compendium/SOURCES.md).
 
 ## World map

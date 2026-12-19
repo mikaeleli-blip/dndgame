@@ -56,7 +56,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Gain a bonus cantrip and Natural Recovery at level 2. Your terrain determines your circle spells starting at level 3."
     ],
     "featureSpecific": {
       "subfeatureOptions": {
@@ -106,7 +106,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Arctic spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -118,7 +118,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Coast spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -130,7 +130,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Desert spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -142,7 +142,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Forest spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -154,7 +154,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Grassland spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -166,7 +166,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Mountain spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },
@@ -178,7 +178,7 @@
     "level": 2,
     "prerequisites": [],
     "description": [
-      "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites."
+      "Use the Swamp spell list for Circle Spells at levels 3, 5, 7 and 9."
     ],
     "parent": "feature.circle-of-the-land"
   },

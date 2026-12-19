@@ -356,9 +356,10 @@
       "feature.primal-champion"
     ],
     "classSpecific": {
-      "rageCount": 9999,
+      "rageCount": null,
       "rageDamageBonus": 4,
-      "brutalCriticalDice": 3
+      "brutalCriticalDice": 3,
+      "unlimitedRages": true
     },
     "class": "class.barbarian"
   }

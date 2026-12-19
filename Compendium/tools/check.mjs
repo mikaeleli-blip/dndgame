@@ -78,13 +78,64 @@ for (const [id, row] of byId) {
 }
 
 for (const [kind, count] of Object.entries({
-  spell: 319, gear: 237, item: 366, class: 12, subclass: 12, level: 290, feature: 407,
+  spell: 319, gear: 237, item: 366, class: 12, subclass: 12, level: 294, feature: 407,
+  race: 9, subrace: 4, trait: 38,
   school: 8, condition: 15, property: 11, ability: 6, damage: 13, skill: 18
 })) assert.equal(totals[kind], count, kind)
 assert.equal(byId.get('gear.longsword').damage.dice, '1d8')
 assert.equal(byId.get('gear.shield').armorClass.bonus, 2)
 assert.equal(byId.get('item.potion-of-healing-common').cost.quantity, 50)
 assert(byId.get('spell.guardian-of-faith').subclassIds.includes('subclass.life'))
+
+// Keep both directions of the character links usable for readers and future importers.
+const entries = kind => [...byId.values()].filter(r => r.id.startsWith(kind + '.'))
+const granted = new Set(entries('level').flatMap(r => r.features))
+for (const f of entries('feature')) {
+  const guide = text('characters/classes/' + f.class.slice(6) + '-features.md')
+  const anchor = '<a name="feature-' + f.id.slice(8) + '"></a>'
+  assert.equal(guide.split(anchor).length, 2, f.id)
+  if (f.parent) assert.equal(byId.get(f.parent).class, f.class, f.id)
+  else assert(granted.has(f.id), 'Unreachable ' + f.id)
+  for (const req of f.prerequisites) {
+    if (req.feature) assert(f.level >= byId.get(req.feature).level, f.id)
+  }
+}
+for (const c of entries('class')) {
+  const guide = text('characters/classes/' + c.id.slice(6) + '.md')
+  const levels = [...guide.matchAll(/^\| (\d+) \| \+\d \|/gm)].map(m => Number(m[1]))
+  assert.deepEqual(levels, Array.from({length: 20}, (_, i) => i + 1), c.id)
+}
+for (const r of entries('race')) {
+  const guide = text('characters/races/' + r.id.slice(5) + '.md')
+  assert(guide.startsWith('# ' + r.name + '\n'), r.id)
+  assert(!('alignment' in r), r.id)
+  for (const id of r.traits) assert(byId.get(id).races.includes(r.id), id)
+  for (const id of r.subraces) {
+    const sub = byId.get(id)
+    assert.equal(sub.race, r.id)
+    assert(guide.includes('## ' + sub.name), id)
+    for (const trait of sub.racialTraits) assert(byId.get(trait).subraces.includes(id), trait)
+  }
+}
+const ancestry = entries('trait').filter(t => t.parent === 'trait.draconic-ancestry')
+assert.equal(ancestry.length, 10)
+for (const t of ancestry) {
+  const { areaOfEffect: area, dc } = t.traitSpecific.breathWeapon
+  assert.equal(dc.sourceAbility, 'ability.con')
+  assert.deepEqual(area.type === 'line' ? [area.widthFt, area.size] : [area.size],
+    area.type === 'line' ? [5, 30] : [15], t.id)
+}
+assert.equal(byId.get('race.dwarf').heavyArmorSpeedPenalty, false)
+assert(byId.get('class.ranger').startingEquipment.some(g => g.equipment === 'gear.quiver'))
+assert(byId.get('class.rogue').startingEquipmentOptions[1].from.options[0].items.some(g => g.of === 'gear.quiver'))
+assert.equal(byId.get('level.barbarian-20').classSpecific.unlimitedRages, true)
+assert.equal(byId.get('level.druid-7').classSpecific.wildShapeMaxCr, 0.5)
+assert.equal(byId.get('level.sorcerer-16').classSpecific.metamagicKnown, 3)
+assert.equal(byId.get('level.warlock-4').classSpecific.invocationsKnown, 2)
+assert.equal(byId.get('level.warlock-6').classSpecific.invocationsKnown, 3)
+for (let n = 1; n <= 20; n++) {
+  assert.equal(byId.get('level.rogue-' + n).abilityScoreBonuses, [4,8,10,12,16,19].filter(k => k <= n).length)
+}
 
 let links = 0
 for (const file of files) {
@@ -100,7 +151,8 @@ for (const file of files) {
     } else if (fragment) {
       const titles = [...text(dest).matchAll(/^#+ (.+)$/gm)].map(m =>
         m[1].toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-'))
-      assert(titles.includes(fragment), file + ' missing ' + href)
+      assert(titles.includes(fragment) || text(dest).includes('<a name="' + fragment + '"></a>'),
+        file + ' missing ' + href)
     }
     links++
   }

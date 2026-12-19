@@ -774,7 +774,7 @@
     },
     "classSpecific": {
       "sorceryPoints": 16,
-      "metamagicKnown": 4,
+      "metamagicKnown": 3,
       "creatingSpellSlots": [
         {
           "spellSlotLevel": 1,

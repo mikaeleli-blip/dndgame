@@ -1009,11 +1009,12 @@
         {
           "name": "Spellcasting Focus",
           "description": [
-            "You can use a druidic focus (see chapter 5, \"Equipment\") as a spellcasting focus for your druid spells."
+            "You can use a druidic focus for your druid spells."
           ]
         }
       ]
-    }
+    },
+    "armorRestriction": "Druids will not wear metal armor or use metal shields."
   },
   {
     "id": "class.fighter",
@@ -1797,6 +1798,10 @@
       {
         "equipment": "gear.arrow",
         "quantity": 20
+      },
+      {
+        "equipment": "gear.quiver",
+        "quantity": 1
       }
     ],
     "startingEquipmentOptions": [
@@ -2092,6 +2097,11 @@
                   "optionType": "counted_reference",
                   "count": 20,
                   "of": "gear.arrow"
+                },
+                {
+                  "optionType": "counted_reference",
+                  "count": 1,
+                  "of": "gear.quiver"
                 }
               ]
             },

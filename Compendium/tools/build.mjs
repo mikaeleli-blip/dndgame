@@ -6,7 +6,11 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const [source, ...requested] = process.argv.slice(2)
 if (!source) throw Error('Pass the path to a 5e-database checkout')
-const modules = ['rules', 'equipment', 'items', 'spells']
+const modules = ['rules', 'equipment', 'items', 'spells', 'features', 'classes']
+
+function load(path) {
+  return JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+}
 
 function read(name) {
   const data = JSON.parse(readFileSync(resolve(source, 'src/2014/en', '5e-SRD-' + name + '.json'), 'utf8'))
@@ -37,6 +41,6 @@ function write(path, rows) {
 for (const name of requested.length ? requested : modules) {
   if (!modules.includes(name)) throw Error('Unknown section ' + name)
   const { build } = await import('./' + name + '.mjs')
-  await build({read, write, doc})
+  await build({read, write, doc, load})
   console.log('Built', name)
 }
