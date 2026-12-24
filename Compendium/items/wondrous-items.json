@@ -9,6 +9,12 @@
     "variantIds": [],
     "description": [
       "Your Constitution score is 19 while you wear this amulet. It has no effect on you if your Constitution is already 19 or higher"
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.con",
+        "setTo": 19
+      }
     ]
   },
   {
@@ -33,6 +39,11 @@
     "variantIds": [],
     "description": [
       "While wearing this amulet, you can use an action to name a location that you are familiar with on another plane of existence. Then make a DC 15 Intelligence check. On a successful check, you cast the plane shift spell. On a failure, you and each creature and object within 15 feet of you travel to a random destination. Roll a d100. On a 1-60, you travel to a random location on the plane you named. On a 61-100, you travel to a randomly determined plane of existence."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.plane-shift"
+      }
     ]
   },
   {
@@ -94,7 +105,8 @@
       "| 81-90 | A nest of 1d4 + 3 eggs springs up. Any creature that eats an egg must make a DC 20 Constitution saving throw. On a successful save, a creature permanently increases its lowest ability score by 1, randomly choosing among equally low scores. On a failed save, the creature takes 10d6 force damage from an internal magical explosion. |",
       "| 91-99 | A pyramid with a 60-foot-square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the GM's choice. |",
       "| 100 | A giant beanstalk sprouts, growing to a height of the GM's choice. The top leads where the GM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence. |"
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.bag-of-devouring",
@@ -267,7 +279,8 @@
       "This small black Sphere measures 3/4 of an inch in diameter and weighs an ounce. Typically, 1d4 + 4 beads of force are found together.",
       "You can use an action to throw the bead up to 60 feet. The bead explodes on impact and is destroyed. Each creature within a 10-foot radius of where the bead landed must succeed on a DC 15 Dexterity saving throw or take 5d4 force damage. A Sphere of transparent force then encloses the area for 1 minute. Any creature that failed the save and is completely within the area is trapped inside this Sphere. Creatures that succeeded on the save, or are partially within the area, are pushed away from the center of the Sphere until they are no longer inside it. Only breathable air can pass through the sphere's wall. No Attack or other Effect can.",
       "An enclosed creature can use its action to push against the sphere's wall, moving the Sphere up to half the creature's walking speed. The Sphere can be picked up, and its magic causes it to weigh only 1 pound, regardless of the weight of creatures inside."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.belt-of-dwarvenkind",
@@ -285,6 +298,16 @@
       "If you aren't a dwarf, you gain the following additional benefits while wearing the belt:",
       "You have advantage on Saving Throws against poison, and you have Resistance against poison damage.",
       "You can speak, read, and write Dwarvish."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.con",
+        "increase": 2,
+        "maximum": 20
+      }
+    ],
+    "damageResistances": [
+      "damage.poison"
     ]
   },
   {
@@ -324,6 +347,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to a 21. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 21
+      }
     ]
   },
   {
@@ -336,6 +365,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to a 23. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 23
+      }
     ]
   },
   {
@@ -348,6 +383,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to 23. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 23
+      }
     ]
   },
   {
@@ -360,6 +401,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to 25. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 25
+      }
     ]
   },
   {
@@ -372,6 +419,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to 27. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 27
+      }
     ]
   },
   {
@@ -384,6 +437,12 @@
     "variantIds": [],
     "description": [
       "While wearing this belt, your Strength score changes to 29. If your Strength is already equal to or greater than the belt's score, the item has no Effect on you."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 29
+      }
     ]
   },
   {
@@ -408,6 +467,12 @@
     "variantIds": [],
     "description": [
       "While you wear these boots, you can use an action to cast the levitate spell on yourself at will."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.levitate",
+        "atWill": true
+      }
     ]
   },
   {
@@ -448,6 +513,9 @@
       "* You have resistance to cold damage.",
       "* You ignore difficult terrain created by ice or snow.",
       "* You can tolerate temperatures as low as -50 degrees Fahrenheit without any additional protection. If you wear heavy clothes, you can tolerate temperatures as low as -100 degrees Fahrenheit."
+    ],
+    "damageResistances": [
+      "damage.cold"
     ]
   },
   {
@@ -461,6 +529,9 @@
     "description": [
       "While this bowl is filled with water, you can use an action to speak the bowl's command word and summon a water elemental, as if you had cast the conjure elemental spell. The bowl can't be used this way again until the next dawn.",
       "The bowl is about 1 foot in diameter and half as deep. It weighs 3 pounds and holds about 3 gallons."
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
     ]
   },
   {
@@ -498,6 +569,9 @@
     "description": [
       "While a fire burns in this brass brazier, you can use an action to speak the brazier's command word and summon a fire elemental, as if you had cast the conjure elemental spell. The brazier can't be used this way again until the next dawn.",
       "The brazier weighs 5 pounds."
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
     ]
   },
   {
@@ -510,6 +584,9 @@
     "variantIds": [],
     "description": [
       "While wearing this brooch, you have resistance to force damage, and you have immunity to damage from the magic missile spell."
+    ],
+    "damageResistances": [
+      "damage.force"
     ]
   },
   {
@@ -549,7 +626,13 @@
       "The candle's magic is activated when the candle is lit, which requires an action. After burning for 4 hours, the candle is destroyed. You can snuff it out early for use at a later time. Deduct the time it burned in increments of 1 minute from the candle's total burn time.",
       "While lit, the candle sheds dim light in a 30-foot radius. Any creature within that light whose alignment matches that of the candle makes attack rolls, saving throws, and ability checks with advantage. In addition, a cleric or druid in the light whose alignment matches the candle's can cast 1stlevel spells he or she has prepared without expending spell slots, though the spell's effect is as if cast with a 1st-level slot.",
       "Alternatively, when you light the candle for the first time, you can cast the gate spell with it. Doing so destroys the candle."
-    ]
+    ],
+    "spells": [
+      {
+        "spellId": "spell.gate"
+      }
+    ],
+    "consumable": true
   },
   {
     "id": "item.cape-of-the-mountebank",
@@ -562,6 +645,12 @@
     "description": [
       "This cape smells faintly of brimstone. While wearing it, you can use it to cast the dimension door spell as an action. This property of the cape can't be used again until the next dawn.",
       "When you disappear, you leave behind a cloud of smoke, and you appear in a similar cloud of smoke at your destination. The smoke lightly obscures the space you left and the space you appear in, and it dissipates at the end of your next turn. A light or stronger wind disperses the smoke."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.dimension-door",
+        "usesPerDay": 1
+      }
     ]
   },
   {
@@ -652,6 +741,9 @@
     "description": [
       "While incense is burning in this censer, you can use an action to speak the censer's command word and summon an air elemental, as if you had cast the conjure elemental spell. The censer can't be used this way again until the next dawn.",
       "This 6-inch-wide, 1-foot-high vessel resembles a chalice with a decorated lid. It weighs 1 pound."
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
     ]
   },
   {
@@ -677,6 +769,13 @@
     "variantIds": [],
     "description": [
       "While wearing this circlet, you can use an action to cast the scorching ray spell with it. When you make the spell's attacks, you do so with an attack bonus of +5. The circlet can't be used this way again until the next dawn."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.scorching-ray",
+        "attackBonus": 5,
+        "usesPerDay": 1
+      }
     ]
   },
   {
@@ -694,6 +793,22 @@
       "* You can move up, down, and across vertical surfaces and upside down along ceilings, while leaving your hands free.",
       "* You can't be caught in webs of any sort and can move through webs as if they were difficult terrain.",
       "* You can use an action to cast the web spell (save DC 13). The web created by the spell fills twice its normal area. Once used, this property of the cloak can't be used again until the next dawn."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.web",
+        "saveDc": 13,
+        "usesPerDay": 1
+      }
+    ],
+    "damageResistances": [
+      "damage.poison"
+    ],
+    "speeds": [
+      {
+        "mode": "climb",
+        "equalsWalking": true
+      }
     ]
   },
   {
@@ -730,7 +845,11 @@
     "variantIds": [],
     "description": [
       "You gain a +1 bonus to AC and saving throws while you wear this cloak."
-    ]
+    ],
+    "bonuses": {
+      "armorClass": 1,
+      "savingThrows": 1
+    }
   },
   {
     "id": "item.cloak-of-the-bat",
@@ -743,6 +862,12 @@
     "description": [
       "While wearing this cloak, you have advantage on Dexterity (Stealth) checks. In an area of dim light or darkness, you can grip the edges of the cloak with both hands and use it to fly at a speed of 40 feet. If you ever fail to grip the cloak's edges while flying in this way, or if you are no longer in dim light or darkness, you lose this flying speed.",
       "While wearing the cloak in an area of dim light or darkness, you can use your action to cast polymorph on yourself, transforming into a bat. While you are in the form of the bat, you retain your Intelligence, Wisdom, and Charisma scores. The cloak can't be used this way again until the next dawn."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.polymorph",
+        "usesPerDay": 1
+      }
     ]
   },
   {
@@ -755,6 +880,12 @@
     "variantIds": [],
     "description": [
       "While wearing this cloak with its hood up, you can breathe underwater, and you have a swimming speed of 60 feet. Pulling the hood up or down requires an action."
+    ],
+    "speeds": [
+      {
+        "mode": "swim",
+        "speedFt": 60
+      }
     ]
   },
   {
@@ -775,6 +906,12 @@
       "***Crystal Ball of Mind Reading.*** You can use an action to cast the detect thoughts spell (save DC 17) while you are scrying with the crystal ball, targeting creatures you can see within 30 feet of the spell's sensor. You don't need to concentrate on this detect thoughts to maintain it during its duration, but it ends if scrying ends.",
       "***Crystal Ball of Telepathy.*** While scrying with the crystal ball, you can communicate telepathically with creatures you can see within 30 feet of the spell's sensor. You can also use an action to cast the suggestion spell (save DC 17) through the sensor on one of those creatures. You don't need to concentrate on this suggestion to maintain it during its duration, but it ends if scrying ends. Once used, the suggestion power of the crystal ball can't be used again until the next dawn.",
       "***Crystal Ball of True Seeing.*** While scrying with the crystal ball, you have truesight with a radius of 120 feet centered on the spell's sensor."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.scrying",
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -788,6 +925,16 @@
     "description": [
       "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
       "***Crystal Ball of Mind Reading.*** You can use an action to cast the detect thoughts spell (save DC 17) while you are scrying with the crystal ball, targeting creatures you can see within 30 feet of the spell's sensor. You don't need to concentrate on this detect thoughts to maintain it during its duration, but it ends if scrying ends."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.scrying",
+        "saveDc": 17
+      },
+      {
+        "spellId": "spell.detect-thoughts",
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -801,6 +948,17 @@
     "description": [
       "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
       "***Crystal Ball of Telepathy.*** While scrying with the crystal ball, you can communicate telepathically with creatures you can see within 30 feet of the spell's sensor. You can also use an action to cast the suggestion spell (save DC 17) through the sensor on one of those creatures. You don't need to concentrate on this suggestion to maintain it during its duration, but it ends if scrying ends. Once used, the suggestion power of the crystal ball can't be used again until the next dawn."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.scrying",
+        "saveDc": 17
+      },
+      {
+        "spellId": "spell.suggestion",
+        "saveDc": 17,
+        "usesPerDay": 1
+      }
     ]
   },
   {
@@ -814,6 +972,12 @@
     "description": [
       "The crystal ball is about 6 inches in diameter. While touching it, you can cast the scrying spell (save DC 17) with it.",
       "***Crystal Ball of True Seeing.*** While scrying with the crystal ball, you have truesight with a radius of 120 feet centered on the spell's sensor."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.scrying",
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -845,7 +1009,12 @@
       "| Passwall | 1d6 |",
       "| Prismatic spray | 1d20 |",
       "| Wall of fire | 1d4 |"
-    ]
+    ],
+    "charges": {
+      "max": 36,
+      "regainDice": "1d20",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.cubic-gate",
@@ -859,6 +1028,22 @@
       "This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the GM.",
       "You can use an action to press one side of the cube to cast the gate spell with it, opening a portal to the plane keyed to that side. Alternatively, if you use an action to press one side twice, you can cast the plane shift spell (save DC 17) with the cube and transport the targets to the plane keyed to that side.",
       "The cube has 3 charges. Each use of the cube expends 1 charge. The cube regains 1d3 expended charges daily at dawn."
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.gate",
+        "chargeCost": 1
+      },
+      {
+        "spellId": "spell.plane-shift",
+        "chargeCost": 1,
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -1005,7 +1190,8 @@
     "variantIds": [],
     "description": [
       "Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become invisible for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.dust-of-dryness",
@@ -1019,7 +1205,8 @@
       "This small packet contains 1d6 + 4 pinches of dust. You can use an action to sprinkle a pinch of it over water. The dust turns a cube of water 15 feet on a side into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible.",
       "Someone can use an action to smash the pellet against a hard surface, causing the pellet to shatter and release the water the dust absorbed. Doing so ends that pellet's magic.",
       "An elemental composed mostly of water that is exposed to a pinch of the dust must make a DC 13 Constitution saving throw, taking 10d6 necrotic damage on a failed save, or half as much damage on a successful one."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.dust-of-sneezing-and-choking",
@@ -1032,7 +1219,8 @@
     "description": [
       "Found in a small container, this powder resembles very fine sand. It appears to be dust of disappearance, and an identify spell reveals it to be such. There is enough of it for one use.",
       "When you use an action to throw a handful of the dust into the air, you and each creature that needs to breathe within 30 feet of you must succeed on a DC 15 Constitution saving throw or become unable to breathe, while sneezing uncontrollably. A creature affected in this way is incapacitated and suffocating. As long as it is conscious, a creature can repeat the saving throw at the end of each of its turns, ending the effect on it on a success. The lesser restoration spell can also end the effect on a creature."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.efficient-quiver",
@@ -1086,7 +1274,11 @@
       "| Yellow diamond | Earth elemental |",
       "| Red corundum | Fire elemental |",
       "| Emerald | Water elemental |"
-    ]
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
+    ],
+    "consumable": true
   },
   {
     "id": "item.elemental-gem-air",
@@ -1098,7 +1290,11 @@
     "variantIds": [],
     "description": [
       "This blue sapphire contains a mote of elemental energy. When you use an action to break the gem, an air elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
-    ]
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
+    ],
+    "consumable": true
   },
   {
     "id": "item.elemental-gem-earth",
@@ -1110,7 +1306,11 @@
     "variantIds": [],
     "description": [
       "This yellow diamond contains a mote of elemental energy. When you use an action to break the gem, an earth elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
-    ]
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
+    ],
+    "consumable": true
   },
   {
     "id": "item.elemental-gem-fire",
@@ -1122,7 +1322,11 @@
     "variantIds": [],
     "description": [
       "This red corundum contains a mote of elemental energy. When you use an action to break the gem, a fire elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
-    ]
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
+    ],
+    "consumable": true
   },
   {
     "id": "item.elemental-gem-water",
@@ -1134,7 +1338,11 @@
     "variantIds": [],
     "description": [
       "This emerald contains a mote of elemental energy. When you use an action to break the gem, a water elemental is summoned as if you had cast the conjure elemental spell, and the gem's magic is lost."
-    ]
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
+    ],
+    "consumable": true
   },
   {
     "id": "item.eversmoking-bottle",
@@ -1159,6 +1367,18 @@
     "variantIds": [],
     "description": [
       "These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the charm person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn."
+    ],
+    "charges": {
+      "max": 3,
+      "regainAll": true,
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.charm-person",
+        "chargeCost": 1,
+        "saveDc": 13
+      }
     ]
   },
   {
@@ -1217,7 +1437,8 @@
       "***Tree.*** You must be outdoors to use this token. You can use an action to touch it to an unoccupied space on the ground. The token disappears, and in its place a nonmagical oak tree springs into existence. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius.",
       "***Whip.*** You can use an action to throw the token to a point within 10 feet of you. The token disappears, and a floating whip takes its place. You can then use a bonus action to make a melee spell attack against a creature within 10 feet of the whip, with an attack bonus of +9. On a hit, the target takes 1d6 + 5 force damage.",
       "As a bonus action on your turn, you can direct the whip to fly up to 20 feet and repeat the attack against a creature within 10 feet of it. The whip disappears after 1 hour, when you use an action to dismiss it, or when you are incapacitated or die."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-anchor",
@@ -1230,7 +1451,8 @@
     "description": [
       "This tiny object looks like a feather.",
       "You can use an action to touch the token to a boat or ship. For the next 24 hours, the vessel can't be moved by any means. Touching the token to the vessel again ends the effect. When the effect ends, the token disappears."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-bird",
@@ -1243,7 +1465,8 @@
     "description": [
       "This tiny object looks like a feather.",
       "You can use an action to toss the token 5 feet into the air. The token disappears and an enormous, multicolored bird takes its place. The bird has the statistics of a roc, but it obeys your simple commands and can't attack. It can carry up to 500 pounds while flying at its maximum speed (16 miles an hour for a maximum of 144 miles per day, with a one-hour rest for every 3 hours of flying), or 1,000 pounds at half that speed. The bird disappears after flying its maximum distance for a day or if it drops to 0 hit points. You can dismiss the bird as an action."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-fan",
@@ -1256,7 +1479,8 @@
     "description": [
       "This tiny object looks like a feather.",
       "If you are on a boat or ship, you can use an action to toss the token up to 10 feet in the air. The token disappears, and a giant flapping fan takes its place. The fan floats and creates a wind strong enough to fill the sails of one ship, increasing its speed by 5 miles per hour for 8 hours. You can dismiss the fan as an action."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-swan-boat",
@@ -1269,7 +1493,8 @@
     "description": [
       "This tiny object looks like a feather.",
       "You can use an action to touch the token to a body of water at least 60 feet in diameter. The token disappears, and a 50-foot-long, 20-foot wide boat shaped like a swan takes its place. The boat is self-propelled and moves across water at a speed of 6 miles per hour. You can use an action while on the boat to command it to move or to turn up to 90 degrees. The boat can carry up to thirty-two Medium or smaller creatures. A Large creature counts as four Medium creatures, while a Huge creature counts as nine. The boat remains for 24 hours and then disappears. You can dismiss the boat as an action."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-tree",
@@ -1282,7 +1507,8 @@
     "description": [
       "This tiny object looks like a feather.",
       "You must be outdoors to use this token. You can use an action to touch it to an unoccupied space on the ground. The token disappears, and in its place a nonmagical oak tree springs into existence. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.feather-token-whip",
@@ -1296,7 +1522,8 @@
       "This tiny object looks like a feather.",
       "You can use an action to throw the token to a point within 10 feet of you. The token disappears, and a floating whip takes its place. You can then use a bonus action to make a melee spell attack against a creature within 10 feet of the whip, with an attack bonus of +9. On a hit, the target takes 1d6 + 5 force damage.",
       "As a bonus action on your turn, you can direct the whip to fly up to 20 feet and repeat the attack against a creature within 10 feet of it. The whip disappears after 1 hour, when you use an action to dismiss it, or when you are incapacitated or die."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.figurine-of-wondrous-power",
@@ -1492,6 +1719,12 @@
       "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
       "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
       "***Silver Raven.*** This silver statuette of a raven can become a raven for up to 12 hours. Once it has been used, it can't be used again until 2 days have passed. While in raven form, the figurine allows you to cast the animal messenger spell on it at will."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.animal-messenger",
+        "atWill": true
+      }
     ]
   },
   {
@@ -1520,6 +1753,12 @@
     "variantIds": [],
     "description": [
       "Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "setTo": 19
+      }
     ]
   },
   {
@@ -1536,7 +1775,10 @@
       "The second command word expends 1 charge and causes the gem to fire a brilliant beam of light at one creature you can see within 60 feet of you. The creature must succeed on a DC 15 Constitution saving throw or become blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
       "The third command word expends 5 charges and causes the gem to flare with blinding light in a 30 foot cone originating from it. Each creature in the cone must make a saving throw as if struck by the beam created with the second command word.",
       "When all of the gem's charges are expended, the gem becomes a nonmagical jewel worth 50 gp."
-    ]
+    ],
+    "charges": {
+      "max": 50
+    }
   },
   {
     "id": "item.gem-of-seeing",
@@ -1549,7 +1791,12 @@
     "description": [
       "This gem has 3 charges. As an action, you can speak the gem's command word and expend 1 charge. For the next 10 minutes, you have truesight out to 120 feet when you peer through the gem.",
       "The gem regains 1d3 expended charges daily at dawn."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.gloves-of-missile-snaring",
@@ -1585,6 +1832,12 @@
     "variantIds": [],
     "description": [
       "While wearing these dark lenses, you have darkvision out to a range of 60 feet. If you already have darkvision, wearing the goggles increases its range by 60 feet."
+    ],
+    "senses": [
+      {
+        "sense": "darkvision",
+        "rangeFt": 60
+      }
     ]
   },
   {
@@ -1612,6 +1865,12 @@
     "variantIds": [],
     "description": [
       "While wearing this hat, you can use an action to cast the disguise self spell from it at will. The spell ends if the hat is removed."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.disguise-self",
+        "atWill": true
+      }
     ]
   },
   {
@@ -1624,6 +1883,12 @@
     "variantIds": [],
     "description": [
       "Your Intelligence score is 19 while you wear this headband. It has no effect on you if your Intelligence is already 19 or higher."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.int",
+        "setTo": 19
+      }
     ]
   },
   {
@@ -1642,6 +1907,24 @@
       "As long as the helm has at least one ruby, you have resistance to fire damage.",
       "As long as the helm has at least one fire opal, you can use an action and speak a command word to cause one weapon you are holding to burst into flames. The flames emit bright light in a 10-foot radius and dim light for an additional 10 feet. The flames are harmless to you and the weapon. When you hit with an attack using the blazing weapon, the target takes an extra 1d6 fire damage. The flames last until you use a bonus action to speak the command word again or until you drop or stow the weapon.",
       "Roll a d20 if you are wearing the helm and take fire damage as a result of failing a saving throw against a spell. On a roll of 1, the helm emits beams of light from its remaining gems. Each creature within 60 feet of the helm other than you must succeed on a DC 17 Dexterity saving throw or be struck by a beam, taking radiant damage equal to the number of gems in the helm. The helm and its gems are then destroyed."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.daylight",
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.fireball",
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.prismatic-spray",
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.wall-of-fire",
+        "saveDc": 18
+      }
     ]
   },
   {
@@ -1654,6 +1937,12 @@
     "variantIds": [],
     "description": [
       "While wearing this helm, you can use an action to cast the comprehend languages spell from it at will."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.comprehend-languages",
+        "atWill": true
+      }
     ]
   },
   {
@@ -1667,6 +1956,17 @@
     "description": [
       "While wearing this helm, you can use an action to cast the detect thoughts spell (save DC 13) from it. As long as you maintain concentration on the spell, you can use a bonus action to send a telepathic message to a creature you are focused on. It can reply-using a bonus action to do so-while your focus on it continues.",
       "While focusing on a creature with detect thoughts, you can use an action to cast the suggestion spell (save DC 13) from the helm on that creature. Once used, the suggestion property can't be used again until the next dawn."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.detect-thoughts",
+        "saveDc": 13
+      },
+      {
+        "spellId": "spell.suggestion",
+        "saveDc": 13,
+        "usesPerDay": 1
+      }
     ]
   },
   {
@@ -1680,6 +1980,17 @@
     "description": [
       "This helm has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the teleport spell from it. The helm regains 1d3",
       "expended charges daily at dawn."
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.teleport",
+        "chargeCost": 1
+      }
     ]
   },
   {
@@ -1888,6 +2199,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Agility.*** Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.dex",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -1918,6 +2236,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Fortitude.*** Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.con",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -1949,6 +2274,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Insight.*** Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.wis",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -1964,6 +2296,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Intellect.*** Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.int",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -1979,6 +2318,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Leadership.*** Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.cha",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -1994,7 +2340,10 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Mastery.*** Your proficiency bonus increases by 1 while this pale green prism orbits your head."
-    ]
+    ],
+    "bonuses": {
+      "proficiencyBonus": 1
+    }
   },
   {
     "id": "item.ioun-stone-of-protection",
@@ -2009,7 +2358,10 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Protection.*** You gain a +1 bonus to AC while this dusty rose prism orbits your head."
-    ]
+    ],
+    "bonuses": {
+      "armorClass": 1
+    }
   },
   {
     "id": "item.ioun-stone-of-regeneration",
@@ -2056,6 +2408,13 @@
       "When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.",
       "A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.",
       "***Strength.*** Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "increase": 2,
+        "maximum": 20
+      }
     ]
   },
   {
@@ -2158,6 +2517,13 @@
     "variantIds": [],
     "description": [
       "This book contains health and diet tips, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Constitution score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.con",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2170,6 +2536,13 @@
     "variantIds": [],
     "description": [
       "This book describes fitness exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Strength score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.str",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2195,7 +2568,8 @@
       "| 19-20 | Stone | 90 days | 80,000 gp |",
       "To create a golem, you must spend the time shown on the table, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay the specified cost to purchase supplies.",
       "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.manual-of-golems-clay",
@@ -2209,7 +2583,8 @@
       "This tome contains information and incantations necessary to make a clay golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
       "To create a golem, you must spend 30 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 65,000 gp to purchase supplies.",
       "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.manual-of-golems-flesh",
@@ -2223,7 +2598,8 @@
       "This tome contains information and incantations necessary to make a flesh golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
       "To create a golem, you must spend 60 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 50,000 gp to purchase supplies.",
       "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.manual-of-golems-iron",
@@ -2237,7 +2613,8 @@
       "This tome contains information and incantations necessary to make an iron golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
       "To create a golem, you must spend 120 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 100,000 gp to purchase supplies.",
       "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.manual-of-golems-stone",
@@ -2251,7 +2628,8 @@
       "This tome contains information and incantations necessary to make a stone golem. To decipher and use the manual, you must be a spellcaster with at least two 5th-level spell slots. A creature that can't use a manual of golems and attempts to read it takes 6d6 psychic damage.",
       "To create a golem, you must spend 90 days, working without interruption with the manual at hand and resting no more than 8 hours per day. You must also pay 80,000 gp to purchase supplies.",
       "Once you finish creating the golem, the book is consumed in eldritch flames. The golem becomes animate when the ashes of the manual are sprinkled on it. It is under your control, and it understands and obeys your spoken commands."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.manual-of-quickness-of-action",
@@ -2263,6 +2641,13 @@
     "variantIds": [],
     "description": [
       "This book contains coordination and balance exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Dexterity score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.dex",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2279,7 +2664,8 @@
       "When you complete the painting, the object or terrain feature depicted becomes a real, nonmagical object. Thus, painting a door on a wall creates an actual door that can be opened to whatever is beyond. Painting a pit on a floor creates a real pit, and its depth counts against the total area of objects you create.",
       "Nothing created by the pigments can have a value greater than 25 gp. If you paint an object of greater value (such as a diamond or a pile of gold), the object looks authentic, but close inspection reveals it is made from paste, bone, or some other worthless material.",
       "If you paint a form of energy such as fire or lightning, the energy appears but dissipates as soon as you complete the painting, doing no harm to anything."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.medallion-of-thoughts",
@@ -2291,6 +2677,18 @@
     "variantIds": [],
     "description": [
       "The medallion has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the detect thoughts spell (save DC 13) from it. The medallion regains 1d3 expended charges daily at dawn."
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.detect-thoughts",
+        "chargeCost": 1,
+        "saveDc": 13
+      }
     ]
   },
   {
@@ -2334,7 +2732,20 @@
     "description": [
       "This necklace has 1d6 + 3 beads hanging from it. You can use an action to detach a bead and throw it up to 60 feet away. When it reaches the end of its trajectory, the bead detonates as a 3rd-level fireball spell (save DC 15).",
       "You can hurl multiple beads, or even the whole necklace, as one action. When you do so, increase the level of the fireball by 1 for each bead beyond the first."
-    ]
+    ],
+    "charges": {
+      "maxDice": "1d6 + 3"
+    },
+    "spells": [
+      {
+        "spellId": "spell.fireball",
+        "chargeCost": 1,
+        "castLevel": 3,
+        "extraChargesRaiseLevel": true,
+        "saveDc": 15
+      }
+    ],
+    "consumable": true
   },
   {
     "id": "item.necklace-of-prayer-beads",
@@ -2356,7 +2767,38 @@
       "| 19 | Summons | Planar ally |",
       "| 20 | Wind walking | Wind walk |"
     ],
-    "attunementCondition": "by a cleric, druid, or paladin"
+    "attunementCondition": "by a cleric, druid, or paladin",
+    "spells": [
+      {
+        "spellId": "spell.bless",
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.cure-wounds",
+        "castLevel": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.lesser-restoration",
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.greater-restoration",
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.branding-smite",
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.planar-ally",
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wind-walk",
+        "wielderSpellcasting": true
+      }
+    ]
   },
   {
     "id": "item.orb-of-dragonkind",
@@ -2381,6 +2823,38 @@
       "You can also use an action to cast the detect magic spell from the orb without using any charges.",
       "***Call Dragons.*** While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as Tiamat are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour.",
       "***Destroying an Orb.*** An Orb of Dragonkind appears fragile but is impervious to most damage, including the attacks and breath weapons of dragons. A disintegrate spell or one good hit from a +3 magic weapon is sufficient to destroy an orb, however."
+    ],
+    "charges": {
+      "max": 7,
+      "regainDice": "1d4 + 3",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.cure-wounds",
+        "chargeCost": 3,
+        "castLevel": 5,
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.daylight",
+        "chargeCost": 1,
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.death-ward",
+        "chargeCost": 2,
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.scrying",
+        "chargeCost": 3,
+        "saveDc": 18
+      },
+      {
+        "spellId": "spell.detect-magic",
+        "chargeCost": 0
+      }
     ]
   },
   {
@@ -2418,6 +2892,12 @@
     "variantIds": [],
     "description": [
       "This delicate silver chain has a brilliant-cut black gem pendant. While you wear it, poisons have no effect on you. You are immune to the poisoned condition and have immunity to poison damage."
+    ],
+    "damageImmunities": [
+      "damage.poison"
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
     ]
   },
   {
@@ -2442,7 +2922,12 @@
     "variantIds": [],
     "description": [
       "You must be proficient with wind instruments to use these pipes. They have 3 charges. You can use an action to play them and expend 1 charge to create an eerie, spellbinding tune. Each creature within 30 feet of you that hears you play must succeed on a DC 15 Wisdom saving throw or become frightened of you for 1 minute. If you wish, all creatures in the area that aren't hostile toward you automatically succeed on the saving throw. A creature that fails the saving throw can repeat it at the end of each of its turns, ending the effect on itself on a success. A creature that succeeds on its saving throw is immune to the effect of these pipes for 24 hours. The pipes regain 1d3 expended charges daily at dawn."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.pipes-of-the-sewers",
@@ -2456,7 +2941,12 @@
       "You must be proficient with wind instruments to use these pipes. While you are attuned to the pipes, ordinary rats and giant rats are indifferent toward you and will not attack you unless you threaten or harm them.",
       "The pipes have 3 charges. If you play the pipes as an action, you can use a bonus action to expend 1 to 3 charges, calling forth one swarm of rats with each expended charge, provided that enough rats are within half a mile of you to be called in this fashion (as determined by the GM). If there aren't enough rats to form a swarm, the charge is wasted. Called swarms move toward the music by the shortest available route but aren't under your control otherwise. The pipes regain 1d3 expended charges daily at dawn.",
       "Whenever a swarm of rats that isn't under another creature's control comes within 30 feet of you while you are playing the pipes, you can make a Charisma check contested by the swarm's Wisdom check. If you lose the contest, the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours. If you win the contest, the swarm is swayed by the pipes' music and becomes friendly to you and your companions for as long as you continue to play the pipes each round as an action. A friendly swarm obeys your commands. If you issue no commands to a friendly swarm, it defends itself but otherwise takes no actions. If a friendly swarm starts its turn and can't hear the pipes' music, your control over that swarm ends, and the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.portable-hole",
@@ -2485,7 +2975,9 @@
     "description": [
       "This glass jar, 3 inches in diameter, contains 1d4 + 1 doses of a thick mixture that smells faintly of aloe. The jar and its contents weigh 1/2 pound.",
       "As an action, one dose of the ointment can be swallowed or applied to the skin. The creature that receives it regains 2d8 + 2 hit points, ceases to be poisoned, and is cured of any disease."
-    ]
+    ],
+    "healingDice": "2d8 + 2",
+    "consumable": true
   },
   {
     "id": "item.robe-of-eyes",
@@ -2502,6 +2994,12 @@
       "You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.",
       "The eyes on the robe can't be closed or averted. Although you can close or avert your own eyes, you are never considered to be doing so while wearing this robe.",
       "A light spell cast on the robe or a daylight spell cast within 5 feet of the robe causes you to be blinded for 1 minute. At the end of each of your turns, you can make a Constitution saving throw (DC 11 for light or DC 15 for daylight), ending the blindness on a success."
+    ],
+    "senses": [
+      {
+        "sense": "darkvision",
+        "rangeFt": 120
+      }
     ]
   },
   {
@@ -2514,7 +3012,12 @@
     "variantIds": [],
     "description": [
       "This robe has 3 charges, and it regains 1d3 expended charges daily at dawn. While you wear it, you can use an action and expend 1 charge to cause the garment to display a shifting pattern of dazzling hues until the end of your next turn. During this time, the robe sheds bright light in a 30-foot radius and dim light for an additional 30 feet. Creatures that can see you have disadvantage on attack rolls against you. In addition, any creature in the bright light that can see you when the robe's power is activated must succeed on a DC 15 Wisdom saving throw or become stunned until the effect ends."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.robe-of-stars",
@@ -2528,7 +3031,22 @@
       "This black or dark blue robe is embroidered with small white or silver stars. You gain a +1 bonus to saving throws while you wear it.",
       "Six stars, located on the robe's upper front portion, are particularly large. While wearing this robe, you can use an action to pull off one of the stars and use it to cast magic missile as a 5th-level spell. Daily at dusk, 1d6 removed stars reappear on the robe.",
       "While you wear the robe, you can use an action to enter the Astral Plane along with everything you are wearing and carrying. You remain there until you use an action to return to the plane you were on. You reappear in the last space you occupied, or if that space is occupied, the nearest unoccupied space."
-    ]
+    ],
+    "charges": {
+      "max": 6,
+      "regainDice": "1d6",
+      "regainAt": "dusk"
+    },
+    "spells": [
+      {
+        "spellId": "spell.magic-missile",
+        "chargeCost": 1,
+        "castLevel": 5
+      }
+    ],
+    "bonuses": {
+      "savingThrows": 1
+    }
   },
   {
     "id": "item.robe-of-the-archmagi",
@@ -2545,7 +3063,11 @@
       "You have advantage on saving throws against spells and other magical effects.",
       "Your spell save DC and spell attack bonus each increase by 2."
     ],
-    "attunementCondition": "by a sorcerer, warlock, or wizard"
+    "attunementCondition": "by a sorcerer, warlock, or wizard",
+    "bonuses": {
+      "spellAttack": 2,
+      "spellSaveDc": 2
+    }
   },
   {
     "id": "item.robe-of-useful-items",
@@ -2621,7 +3143,10 @@
       "If you hold this beetle-shaped medallion in your hand for 1 round, an inscription appears on its surface revealing its magical nature. It provides two benefits while it is on your person:",
       "You have advantage on saving throws against spells.",
       "The scarab has 12 charges. If you fail a saving throw against a necromancy spell or a harmful effect originating from an undead creature, you can use your reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into powder and is destroyed when its last charge is expended."
-    ]
+    ],
+    "charges": {
+      "max": 12
+    }
   },
   {
     "id": "item.slippers-of-spider-climbing",
@@ -2633,6 +3158,12 @@
     "variantIds": [],
     "description": [
       "While you wear these light shoes, you can move up, down, and across vertical surfaces and upside down along ceilings, while leaving your hands free. You have a climbing speed equal to your walking speed. However, the slippers don't allow you to move this way on a slippery surface, such as one covered by ice or oil."
+    ],
+    "speeds": [
+      {
+        "mode": "climb",
+        "equalsWalking": true
+      }
     ]
   },
   {
@@ -2646,7 +3177,8 @@
     "description": [
       "This viscous, milky-white substance can form a permanent adhesive bond between any two objects. It must be stored in a jar or flask that has been coated inside with oil of slipperiness. When found, a container contains 1d6 + 1 ounces.",
       "One ounce of the glue can cover a 1-foot square surface. The glue takes 1 minute to set. Once it has done so, the bond it creates can be broken only by the application of universal solvent or oil of etherealness, or with a wish spell."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.sphere-of-annihilation",
@@ -2679,6 +3211,9 @@
     "variantIds": [],
     "description": [
       "If the stone is touching the ground, you can use an action to speak its command word and summon an earth elemental, as if you had cast the conjure elemental spell. The stone can't be used this way again until the next dawn. The stone weighs 5 pounds."
+    ],
+    "spellEffectIds": [
+      "spell.conjure-elemental"
     ]
   },
   {
@@ -2691,7 +3226,11 @@
     "variantIds": [],
     "description": [
       "While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws."
-    ]
+    ],
+    "bonuses": {
+      "savingThrows": 1,
+      "abilityChecks": 1
+    }
   },
   {
     "id": "item.talisman-of-pure-good",
@@ -2706,7 +3245,10 @@
       "If you are a good cleric or paladin, you can use the talisman as a holy symbol, and you gain a +2 bonus to spell attack rolls while you wear or hold it.",
       "The talisman has 7 charges. If you are wearing or holding it, you can use an action to expend 1 charge from it and choose one creature you can see on the ground within 120 feet of you. If the target is of evil alignment, a flaming fissure opens under it. The target must succeed on a DC 20 Dexterity saving throw or fall into the fissure and be destroyed, leaving no remains. The fissure then closes, leaving no trace of its existence. When you expend the last charge, the talisman disperses into motes of golden light and is destroyed."
     ],
-    "attunementCondition": "by a creature of good alignment"
+    "attunementCondition": "by a creature of good alignment",
+    "charges": {
+      "max": 7
+    }
   },
   {
     "id": "item.talisman-of-the-sphere",
@@ -2733,7 +3275,10 @@
       "If you are an evil cleric or paladin, you can use the talisman as a holy symbol, and you gain a +2 bonus to spell attack rolls while you wear or hold it.",
       "The talisman has 6 charges. If you are wearing or holding it, you can use an action to expend 1 charge from the talisman and choose one creature you can see on the ground within 120 feet of you. If the target is of good alignment, a flaming fissure opens under it. The target must succeed on a DC 20 Dexterity saving throw or fall into the fissure and be destroyed, leaving no remains. The fissure then closes, leaving no trace of its existence. When you expend the last charge, the talisman dissolves into foul-smelling slime and is destroyed."
     ],
-    "attunementCondition": "by a creature of evil alignment"
+    "attunementCondition": "by a creature of evil alignment",
+    "charges": {
+      "max": 6
+    }
   },
   {
     "id": "item.tome-of-clear-thought",
@@ -2745,6 +3290,13 @@
     "variantIds": [],
     "description": [
       "This book contains memory and logic exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Intelligence score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.int",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2757,6 +3309,13 @@
     "variantIds": [],
     "description": [
       "This book contains guidelines for influencing and charming others, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Charisma score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.cha",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2769,6 +3328,13 @@
     "variantIds": [],
     "description": [
       "This book contains intuition and insight exercises, and its words are charged with magic. If you spend 48 hours over a period of 6 days or fewer studying the book's contents and practicing its guidelines, your Wisdom score increases by 2, as does your maximum for that score. The manual then loses its magic, but regains it in a century."
+    ],
+    "abilityScores": [
+      {
+        "abilityId": "ability.wis",
+        "increase": 2,
+        "maximumIncrease": 2
+      }
     ]
   },
   {
@@ -2781,7 +3347,8 @@
     "variantIds": [],
     "description": [
       "This tube holds milky liquid with a strong alcohol smell. You can use an action to pour the contents of the tube onto a surface within reach. The liquid instantly dissolves up to 1 square foot of adhesive it touches, including sovereign glue."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.well-of-many-worlds",
@@ -2806,6 +3373,12 @@
     "variantIds": [],
     "description": [
       "While holding this fan, you can use an action to cast the gust of wind spell (save DC 13) from it. Once used, the fan shouldn't be used again until the next dawn. Each time it is used again before then, it has a cumulative 20 percent chance of not working and tearing into useless, nonmagical tatters."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.gust-of-wind",
+        "saveDc": 13
+      }
     ]
   },
   {
@@ -2819,6 +3392,12 @@
     "description": [
       "While you wear these boots, you have a flying speed equal to your walking speed. You can use the boots to fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you are flying when the duration expires, you descend at a rate of 30 feet per round until you land.",
       "The boots regain 2 hours of flying capability for every 12 hours they aren't in use."
+    ],
+    "speeds": [
+      {
+        "mode": "fly",
+        "equalsWalking": true
+      }
     ]
   },
   {
@@ -2831,6 +3410,12 @@
     "variantIds": [],
     "description": [
       "While wearing this cloak, you can use an action to speak its command word. This turns the cloak into a pair of bat wings or bird wings on your back for 1 hour or until you repeat the command word as an action. The wings give you a flying speed of 60 feet. When they disappear, you can't use them again for 1d12 hours."
+    ],
+    "speeds": [
+      {
+        "mode": "fly",
+        "speedFt": 60
+      }
     ]
   }
 ]
