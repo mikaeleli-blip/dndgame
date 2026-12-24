@@ -169,6 +169,22 @@ assert.equal(byId.get('feature.rage').uses.countFrom, 'rageCount')
 assert.equal(byId.get('feature.lay-on-hands').resource.multiplier, 5)
 assert.equal(byId.get('trait.darkvision').darkvisionFt, 60)
 
+// Monsters: one file per challenge rating, a card per monster, XP by rating, multiattacks name real actions.
+const crFile = cr => 'monsters/cr-' + ({0.125: '1-8', 0.25: '1-4', 0.5: '1-2'}[cr] ?? String(cr)) + '.json'
+const crXp = {0: [0, 10], 0.125: [25], 0.25: [50], 0.5: [100], 1: [200], 2: [450], 3: [700], 4: [1100], 5: [1800]}
+for (const m of entries('monster')) {
+  assert(text(crFile(m.challengeRating)).includes('"id": "' + m.id + '"'), m.id + ' in wrong file')
+  assert(text(crFile(m.challengeRating).replace('.json', '.md')).includes('## ' + m.name + '\n'), m.id + ' card')
+  if (crXp[m.challengeRating]) assert(crXp[m.challengeRating].includes(m.xp), m.id + ' xp ' + m.xp)
+  const names = new Set([...m.actions ?? [], ...m.traits ?? []].map(a => a.name))
+  for (const a of m.actions ?? []) for (const part of [...a.multiattack?.attacks ?? [], ...(a.multiattack?.options ?? []).flat()])
+    assert(names.has(part.action), m.id + ' multiattack ' + part.action)
+}
+assert.equal(entries('monster').length, 138)
+assert.equal(byId.get('monster.goblin').armorClass[0].value, 15)
+assert.equal(byId.get('monster.goblin').actions[0].damage[0].dice, '1d6+2')
+assert.equal(byId.get('monster.brass-dragon-wyrmling').actions.find(a => a.name.startsWith('Breath')).options.length, 2)
+
 let links = 0
 for (const file of files) {
   if (!file.endsWith('.md')) continue

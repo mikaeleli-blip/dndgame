@@ -11,9 +11,10 @@ Open a section to browse the rules on GitHub. Each catalog includes JSON for lat
 | [Magic items](items/README.md) | 240 main entries and 126 variants, with rarity and attunement | [Potions](items/README.md#potions) · [Wands](items/README.md#wands) |
 | [Races](characters/races/README.md) | 9 races, 4 subraces, ability increases, languages, traits and character choices | [Dragonborn ancestry](characters/races/dragonborn.md#draconic-ancestry) · [High Elf](characters/races/elf.md#high-elf) |
 | [Classes](characters/classes/README.md) | 12 classes and 12 subclasses, starting loadouts, levels 1–20, resources and spell lists | [Wizard progression](characters/classes/wizard.md#progression) · [Fighter features](characters/classes/fighter-features.md) |
+| [Monsters](monsters/README.md) | 138 SRD monsters and NPCs up to challenge rating 1, as stat block cards and data | [Goblin](monsters/cr-1-4.md#goblin) · [Brown Bear](monsters/cr-1.md#brown-bear) |
 | [Character data](characters/README.md) | Linked definitions, backgrounds, feats and proficiencies | [Class data](characters/classes.json) · [Race data](characters/races.json) |
 
-This is a design reference. It sits outside Unity's Assets folder. The map runs independently. Spell effects, combat, inventory state, campaign geography and religions are outside this data layer. Coverage follows the open SRD selection, with no bestiary or setting appendix. See [sources, changes and licenses](SOURCES.md).
+This is a design reference. It sits outside Unity's Assets folder. The map runs independently. Spell effects, combat, inventory state, campaign geography and religions are outside this data layer. Coverage follows the open SRD selection, without the setting appendix. Monsters so far go up to challenge rating 1 (`MAX_CR` in [monsters.mjs](tools/monsters.mjs)). See [sources, changes and licenses](SOURCES.md).
 
 ## Use the data
 
@@ -40,4 +41,4 @@ node Compendium/tools/check.mjs
 git diff -- Compendium
 ```
 
-To rebuild one section, append `rules`, `equipment`, `items`, `spells`, `features` or `classes` to the build command. The rules step includes character data. Rebuild the two class guide steps (`features classes`) after their character, equipment or spell data changes. Race guides are hand-authored.
+To rebuild one section, append `rules`, `equipment`, `items`, `spells`, `features`, `classes` or `monsters` to the build command. The rules step includes character data. Rebuild the two class guide steps (`features classes`) after their character, equipment or spell data changes. Race guides are hand-authored.

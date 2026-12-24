@@ -67,6 +67,22 @@ static class Program
             Expect("ki pool", c.Get<ClassFeature>("feature.ki").Resource?.CountFrom, "kiPoints");
             Expect("flurry of blows cost", c.Get<ClassFeature>("feature.flurry-of-blows").Spends?.Amount, 1);
             Expect("red dragonborn resistance", c.Get<RacialTrait>("trait.draconic-ancestry-red").DamageResistances?.FirstOrDefault(), "damage.fire");
+
+            // Monsters
+            var goblin = c.Get<Monster>("monster.goblin");
+            Expect("goblin AC", goblin.ArmorClassValue, 15);
+            Expect("goblin scimitar", goblin.Actions.FirstOrDefault()?.Damage?.FirstOrDefault()?.Dice, "1d6+2");
+            Expect("goblin scimitar average", goblin.Actions.FirstOrDefault()?.Damage?.FirstOrDefault()?.Average, 5);
+            Expect("goblin CR", goblin.ChallengeRating, 0.25);
+            var bite = c.Get<Monster>("monster.giant-spider").Actions.FirstOrDefault(a => a.Name == "Bite");
+            Expect("giant spider poison", bite?.Save?.Damage?.FirstOrDefault()?.Dice + " " + bite?.Save?.OnSuccess, "2d8 half");
+            var wyrmBreath = c.Get<Monster>("monster.brass-dragon-wyrmling").Actions.FirstOrDefault(a => a.Name.StartsWith("Breath"));
+            Expect("brass wyrmling breath recharge", wyrmBreath?.Usage?.RechargeOn, 5);
+            Expect("brass wyrmling breath options", wyrmBreath?.Options?.Count, 2);
+            Expect("acolyte first-level slots", At(c.Get<Monster>("monster.acolyte").Spellcasting?.FirstOrDefault()?.Slots, 1), 3);
+            Expect("CR 1/4 monsters", c.MonstersOfCr(0.25).Count(), 32);
+            var specter = c.Get<Monster>("monster.specter");
+            Expect("specter flies and hovers", specter.Speed?.WalkFt == 0 && specter.Speed?.FlyFt == 50 && specter.Speed.Hover, true);
         }
 
         bool clean = c.Ok && c.Warnings.Count == 0 && failed == 0;
