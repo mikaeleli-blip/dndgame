@@ -22,6 +22,7 @@ Each JSON file is an array of definitions. Resolve references by exact `id` acro
 - **Spell detail** displays the casting requirements and text together. Use tags for search. Read the higher-level text before designing a scaled effect.
 - **Inventory** would store a definition ID plus quantity, owner and any changing state. A pack's contents use gear IDs. A specific magic item may point to a parent for common rules.
 - **Character options** reference classes, levels, features, proficiencies and equipment choices. Follow the prerequisites on subclass spells before treating a spell as available.
+- **Structured fields** sit next to the text for game code: spells have `casting`, `rangeKind`/`rangeFt`, `areaOfEffect`, `durationKind`/`durationTime`, `saveSuccess`, `damage` and `healing` by slot or character level, and `materialCost`. Magic items have `charges`, `spells`, `bonuses`, `abilityScores`, resistances and `consumable`. Class features have `activation`, `uses`, `resource` and `spends`, and racial traits have `darkvisionFt`, `damageResistances` and `saveAdvantages`. A field is present only where the text is unambiguous. The description remains the authority. See the [spellbook](spells/README.md) and [magic items](items/README.md) notes.
 
 All measurements retain the tabletop units. The map uses kilometers. No conversion or map placement happens here.
 

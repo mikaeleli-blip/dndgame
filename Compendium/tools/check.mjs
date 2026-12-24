@@ -137,6 +137,38 @@ for (let n = 1; n <= 20; n++) {
   assert.equal(byId.get('level.rogue-' + n).abilityScoreBonuses, [4,8,10,12,16,19].filter(k => k <= n).length)
 }
 
+// Structured fields: they must agree with each other and with the level tables.
+for (const r of entries('spell')) {
+  assert(r.casting && r.rangeKind && r.durationKind, r.id)
+  assert.equal(r.rangeKind === 'ranged', r.rangeFt > 0, r.id)
+  assert.equal(r.durationKind === 'timed', Boolean(r.durationTime), r.id)
+}
+assert.equal(byId.get('spell.fireball').damage[0].atSlotLevel['9'], '14d6')
+assert.equal(byId.get('spell.magic-missile').damage[0].instances['1'], 3)
+assert.equal(byId.get('spell.revivify').materialCost.quantity, 300)
+assert.deepEqual(byId.get('item.wand-of-fireballs').spells,
+  [{spellId: 'spell.fireball', chargeCost: 1, castLevel: 3, extraChargesRaiseLevel: true, saveDc: 15}])
+assert.equal(byId.get('item.wand-of-fireballs').charges.max, 7)
+assert.equal(byId.get('item.belt-of-giant-strength-fire').abilityScores[0].setTo, 25)
+for (const f of entries('feature')) {
+  if (f.spends) {
+    const pool = byId.get(f.spends.feature)
+    assert(pool.uses || pool.resource, f.id)
+    assert.equal(pool.class, f.class, f.id)
+    assert(pool.level <= f.level, f.id)
+  }
+  for (const target of f.usesChange?.features ?? []) assert(byId.get(target).uses, f.id)
+  for (const u of [f.uses, f.resource]) {
+    if (!u?.countFrom || u.countFrom.includes('.') || u.countFrom === 'classLevel') continue
+    const row = byId.get('level.' + f.class.slice(6) + '-' + f.level)
+    assert(row.classSpecific?.[u.countFrom] > 0, f.id + ' ' + u.countFrom)
+  }
+}
+assert.equal(byId.get('feature.rage').activation.unit, 'bonus-action')
+assert.equal(byId.get('feature.rage').uses.countFrom, 'rageCount')
+assert.equal(byId.get('feature.lay-on-hands').resource.multiplier, 5)
+assert.equal(byId.get('trait.darkvision').darkvisionFt, 60)
+
 let links = 0
 for (const file of files) {
   if (!file.endsWith('.md')) continue

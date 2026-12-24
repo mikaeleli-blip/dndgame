@@ -46,12 +46,36 @@ static class Program
             var breath = c.Get<RacialTrait>("trait.draconic-ancestry-red").TraitSpecific?.BreathWeapon;
             Expect("red dragonborn breath at level 11", breath?.Damage.FirstOrDefault()?.DiceAt(11), "4d6");
             Expect("wizard spell list has fireball", c.SpellsFor("class.wizard").Contains(fireball), true);
+
+            // Structured fields
+            Expect("fireball range", fireball.RangeFt, 150);
+            Expect("fireball area", fireball.AreaOfEffect?.Type + " " + fireball.AreaOfEffect?.Size, "sphere 20");
+            Expect("fireball damage with a 9th-level slot", At(fireball.Damage.FirstOrDefault()?.AtSlotLevel, 9), "14d6");
+            Expect("fireball save", fireball.SaveSuccess, "half");
+            Expect("lightning bolt width", c.Get<Spell>("spell.lightning-bolt").AreaOfEffect?.WidthFt, 5);
+            Expect("flame strike height", c.Get<Spell>("spell.flame-strike").AreaOfEffect?.HeightFt, 40);
+            Expect("eldritch blast beams at 11", At(c.Get<Spell>("spell.eldritch-blast").Damage.FirstOrDefault()?.Instances, 11), 3);
+            Expect("cure wounds healing", At(c.Get<Spell>("spell.cure-wounds").Healing?.AtSlotLevel, 1), "1d8 + MOD");
+            var revivify = c.Get<Spell>("spell.revivify");
+            Expect("revivify consumes 300 gp", revivify.MaterialConsumed && revivify.MaterialCost?.Quantity == 300, true);
+            var wand = c.Get<MagicItem>("item.wand-of-fireballs");
+            Expect("wand of fireballs charges", wand.Charges?.Max, 7);
+            Expect("wand of fireballs casts fireball", wand.Spells?.FirstOrDefault()?.SpellId, "spell.fireball");
+            Expect("staff of power AC bonus", c.Get<MagicItem>("item.staff-of-power").Bonuses?.ArmorClass, 2);
+            Expect("rage activation", c.Get<ClassFeature>("feature.rage").Activation?.Unit, "bonus-action");
+            Expect("rage uses", c.Get<ClassFeature>("feature.rage").Uses?.CountFrom, "rageCount");
+            Expect("ki pool", c.Get<ClassFeature>("feature.ki").Resource?.CountFrom, "kiPoints");
+            Expect("flurry of blows cost", c.Get<ClassFeature>("feature.flurry-of-blows").Spends?.Amount, 1);
+            Expect("red dragonborn resistance", c.Get<RacialTrait>("trait.draconic-ancestry-red").DamageResistances?.FirstOrDefault(), "damage.fire");
         }
 
         bool clean = c.Ok && c.Warnings.Count == 0 && failed == 0;
         Console.WriteLine(clean ? "OK" : c.Errors.Count + " errors, " + c.Warnings.Count + " warnings, " + failed + " failed checks");
         return clean ? 0 : 1;
     }
+
+    static T At<T>(System.Collections.Generic.Dictionary<int, T> table, int key) =>
+        table != null && table.TryGetValue(key, out var v) ? v : default;
 
     static string FindCompendium()
     {
