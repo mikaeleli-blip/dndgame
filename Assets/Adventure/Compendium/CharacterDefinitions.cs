@@ -271,18 +271,10 @@ namespace Adventure.Data
     {
         public string Name;
         public string Description;
-        public TraitArea AreaOfEffect;
+        public AreaOfEffect AreaOfEffect;
         public Usage Usage;
         public TraitDc Dc;
         public List<LeveledDamage> Damage = new List<LeveledDamage>();
-    }
-
-    /// <summary>Area: Size is the length (line, cone) or radius in feet; WidthFt for lines.</summary>
-    public sealed class TraitArea
-    {
-        public string Type;
-        public int Size;
-        public int? WidthFt;
     }
 
     public sealed class Usage
