@@ -1,0 +1,64 @@
+using System;
+using System.IO;
+using System.Linq;
+using Adventure.Data;
+
+// Usage: dotnet run --project Tools/CompendiumCheck [-- path/to/Compendium]
+// Exit code 0 only with no errors and no warnings.
+static class Program
+{
+    static int Main(string[] args)
+    {
+        string root = args.Length > 0 ? args[0] : FindCompendium();
+        var c = Compendium.Load(root);
+        foreach (var e in c.Errors.Take(200)) Console.WriteLine("ERROR: " + e);
+        foreach (var w in c.Warnings.Take(200)) Console.WriteLine("warning: " + w);
+        if (c.Errors.Count + c.Warnings.Count > 400) Console.WriteLine("(lists cut at 200 each)");
+        Console.WriteLine(c.Summary());
+
+        // Typed spot checks: the C# fields carry the right values.
+        int failed = 0;
+        void Expect(string what, object actual, object expected)
+        {
+            if (Equals(actual, expected)) return;
+            Console.WriteLine("FAIL: " + what + " = " + actual + ", expected " + expected);
+            failed++;
+        }
+        if (c.Ok)
+        {
+            var fireball = c.Get<Spell>("spell.fireball");
+            Expect("fireball level", fireball.Level, 3);
+            Expect("fireball school", fireball.SchoolId, "school.evocation");
+            Expect("fireball save", fireball.SaveAbilityIds.FirstOrDefault(), "ability.dex");
+            Expect("longsword damage", c.Get<Gear>("gear.longsword").Damage?.Dice, "1d8");
+            Expect("longsword versatile", c.Get<Gear>("gear.longsword").TwoHandedDamage?.Dice, "1d10");
+            Expect("shield AC bonus", c.Get<Gear>("gear.shield").ArmorClass?.Bonus, 2);
+            Expect("plate AC", c.Get<Gear>("gear.plate-armor").ArmorClass?.Base, 18);
+            Expect("explorer's pack items", c.Get<Gear>("gear.explorers-pack").Contents?.Count > 0, true);
+            Expect("wizard 5 third-level slots", c.Level("class.wizard", 5)?.Spellcasting?.Slots(3), 2);
+            Expect("wizard 20 ninth-level slots", c.Level("class.wizard", 20)?.Spellcasting?.Slots(9), 1);
+            Expect("rogue 11 sneak attack", c.Level("class.rogue", 11)?.ClassSpecific?.SneakAttack?.ToString(), "6d6");
+            Expect("barbarian 20 unlimited rages", c.Level("class.barbarian", 20)?.ClassSpecific?.UnlimitedRages, true);
+            Expect("druid 4 wild shape CR", c.Level("class.druid", 4)?.ClassSpecific?.WildShapeMaxCr, 0.5);
+            Expect("wizard hit die", c.Get<CharacterClass>("class.wizard").HitDie, 6);
+            Expect("dwarf speed", c.Get<Race>("race.dwarf").Speed, 25);
+            Expect("wand of fireballs attunement", c.Get<MagicItem>("item.wand-of-fireballs").RequiresAttunement, true);
+            var breath = c.Get<RacialTrait>("trait.draconic-ancestry-red").TraitSpecific?.BreathWeapon;
+            Expect("red dragonborn breath at level 11", breath?.Damage.FirstOrDefault()?.DiceAt(11), "4d6");
+            Expect("wizard spell list has fireball", c.SpellsFor("class.wizard").Contains(fireball), true);
+        }
+
+        bool clean = c.Ok && c.Warnings.Count == 0 && failed == 0;
+        Console.WriteLine(clean ? "OK" : c.Errors.Count + " errors, " + c.Warnings.Count + " warnings, " + failed + " failed checks");
+        return clean ? 0 : 1;
+    }
+
+    static string FindCompendium()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName, "Compendium", "spells"))) return Path.Combine(dir.FullName, "Compendium");
+        for (var dir = new DirectoryInfo(Directory.GetCurrentDirectory()); dir != null; dir = dir.Parent)
+            if (Directory.Exists(Path.Combine(dir.FullName, "Compendium", "spells"))) return Path.Combine(dir.FullName, "Compendium");
+        throw new DirectoryNotFoundException("Run from inside the repository or pass the Compendium folder.");
+    }
+}

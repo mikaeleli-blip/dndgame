@@ -42,6 +42,37 @@ Browse the [fifth-edition compendium](Compendium/README.md) for
 These are design references and JSON catalogs.
 See [sources and licenses](Compendium/SOURCES.md).
 
+### The compendium in the game
+
+The game loads the compendium JSON at startup, before the first scene, into typed C# (`Assets/Adventure/Compendium`,
+namespace `Adventure.Data`) and checks it. The console shows one line such as
+`[Compendium] OK: 1945 entries (319 spell, 237 gear, ...)`, or the problems it found:
+unknown kinds, keys with no C# field, wrong value types, duplicate ids and references to missing entries.
+**Adventure → Check Compendium** runs the same check from the menu.
+
+```csharp
+using Adventure.Data;
+
+var c = Compendium.Current;
+var fireball = c.Get<Spell>("spell.fireball");            // Level 3, SchoolId "school.evocation"
+var slots = c.Level("class.wizard", 5).Spellcasting.Slots(3);   // 2
+foreach (var spell in c.SpellsFor("class.cleric")) { }
+var sword = c.Get<Gear>("gear.longsword").Damage.Dice;    // "1d8"
+```
+
+The editor reads `Compendium/` in place. A player build copies its JSON into `StreamingAssets/Compendium` and
+removes the copy afterwards. The build stops if the compendium has errors. A new kind of entry needs a C# class and a
+line in `Compendium.Kinds`. A new key needs a field on its class, otherwise the check warns.
+
+Check it without Unity (needs the .NET 8 or newer SDK):
+
+```sh
+dotnet run --project Tools/CompendiumCheck
+```
+
+It loads everything with the game's own C#, runs typed spot checks (Fireball, longsword, wizard slots, sneak attack
+and more) and exits non-zero on any error or warning.
+
 ## World map
 
 Built on the standalone **world map** (from the simulation project's `map-only` branch): the hand-drawn fantasy
@@ -88,6 +119,8 @@ For your own code (namespace `WorldMap`, units are km, x east, z north):
 ## Layout
 - `Assets/Adventure` – d20 rules and manual dice panel
 - `Tools/D20Tests` – standalone resolver checks
+- `Assets/Adventure/Compendium` – typed C# for the compendium, the loader and its checks, the build copy step
+- `Tools/CompendiumCheck` – loads and checks the compendium outside Unity
 - `Assets/WorldMap/Scripts` – world loading and queries (`WorldData`), terrain and river rendering, the map camera,
   the bootstrap
 - `Assets/WorldMap/Editor` – first-open setup (URP, scene) and texture import settings

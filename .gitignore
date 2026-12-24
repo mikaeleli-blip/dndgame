@@ -33,3 +33,9 @@ crashlytics-build.properties
 /Tools/D20Tests/bin/
 /Tools/D20Tests/obj/
 !/Tools/D20Tests/D20Tests.csproj
+/Tools/CompendiumCheck/bin/
+/Tools/CompendiumCheck/obj/
+!/Tools/CompendiumCheck/CompendiumCheck.csproj
+# Copied in only during player builds (CompendiumBuildStep)
+/Assets/StreamingAssets/Compendium/
+/Assets/StreamingAssets/Compendium.meta
