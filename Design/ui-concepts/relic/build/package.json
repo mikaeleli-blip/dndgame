@@ -1,0 +1,31 @@
+{
+  "name": "build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/alegreya-sans-sc": "^5.3.1",
+    "@fontsource/almendra": "^5.3.1",
+    "@fontsource/almendra-display": "^5.3.1",
+    "@fontsource/almendra-sc": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cinzel-decorative": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/cormorant-unicase": "^5.3.1",
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "@fontsource/metamorphous": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
+    "@fontsource/uncial-antiqua": "^5.3.1",
+    "@iconify-json/game-icons": "^1.2.4"
+  }
+}

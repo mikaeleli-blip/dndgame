@@ -1,0 +1,34 @@
+{
+  "name": "heroic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/alegreya-sans-sc": "^5.3.1",
+    "@fontsource/almendra": "^5.3.1",
+    "@fontsource/almendra-display": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/caudex": "^5.3.1",
+    "@fontsource/cormorant-unicase": "^5.3.1",
+    "@fontsource/federo": "^5.3.1",
+    "@fontsource/fondamento": "^5.3.1",
+    "@fontsource/forum": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@fontsource/limelight": "^5.3.1",
+    "@fontsource/metamorphous": "^5.3.1",
+    "@fontsource/new-rocker": "^5.3.1",
+    "@fontsource/poiret-one": "^5.3.1",
+    "@fontsource/texturina": "^5.3.1",
+    "@fontsource/uncial-antiqua": "^5.3.1",
+    "@iconify-json/game-icons": "^1.2.4"
+  }
+}

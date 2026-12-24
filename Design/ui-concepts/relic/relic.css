@@ -1,0 +1,10 @@
+@font-face{font-family:RD;font-weight:400;src:url(fonts/RelicDisplay-400.ttf)}@font-face{font-family:RD;font-weight:500;src:url(fonts/RelicDisplay-500.ttf)}
+@font-face{font-family:RT;font-weight:400;src:url(fonts/RelicText-400.ttf)}@font-face{font-family:RT;font-weight:500;src:url(fonts/RelicText-500.ttf)}@font-face{font-family:RT;font-weight:600;src:url(fonts/RelicText-600.ttf)}@font-face{font-family:RT;font-style:italic;src:url(fonts/RelicText-400i.ttf)}
+:root{--ivory:#efe4cb;--dim:#bfae90;--gold:#e9c888;--lit:#9cc8ff}
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;position:relative;background:#0b0a0e;color:var(--ivory);font:400 18px/1.2 RT;-webkit-font-smoothing:antialiased}
+.a{position:absolute}img{position:absolute;display:block}.c{text-align:center}
+.ic{display:block;background:var(--gold);-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center}
+.sh{text-shadow:0 2px 3px rgba(0,0,0,.85)}
+h2{margin:0;font:500 32px/1 RD;color:var(--gold);text-shadow:0 2px 3px rgba(0,0,0,.9)}
+h3{margin:0;font:600 17px/1 RT;color:var(--gold)}
+.t{left:0;right:0;text-align:center}

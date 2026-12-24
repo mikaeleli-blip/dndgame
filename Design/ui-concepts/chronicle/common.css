@@ -1,0 +1,8 @@
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;position:relative;background:#0d2230}
+img,.t,.ic,.dots,#tabs>div{position:absolute}.t{white-space:nowrap}
+.goth{font-family:Goth;font-weight:700}.gar{font-family:Garamond;font-weight:500;font-feature-settings:"lnum"}.num{font-family:Garamond;font-weight:700;font-feature-settings:"lnum";letter-spacing:-.5px}
+.num small{font-size:.5em;letter-spacing:0}
+.ink{color:#2a1a10}.red{color:#a3241a}.blue{color:#1f3f86}.b,b{font-weight:700}.it{font-style:italic}.r{text-align:right}i{font-weight:500}
+.mk{display:inline-block;width:15px;height:15px;background:url(tex/mark.png) center/15px;vertical-align:-1px}.gap{display:inline-block;width:14px}
+.t .mk{margin-right:4px}.dots{height:2px;background:radial-gradient(circle,#8a6d4c 1px,transparent 1.2px) 0 0/6px 2px}
+.ic{-webkit-mask-size:100% 100%}
