@@ -10,8 +10,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -20,12 +26,25 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [
       "damage.acid"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.acid",
+        "atCharacterLevel": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        }
+      }
     ],
     "description": [
       "You hurl a bubble of acid. Choose one creature within range, or choose two creatures within range that are within 5 feet of each other. A target must succeed on a dexterity saving throw or take 1d6 acid damage.",
@@ -45,8 +64,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S"
@@ -55,12 +80,28 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 round",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "round"
+    },
     "attackTypes": [
       "ranged"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.necrotic"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.necrotic",
+        "atCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      }
     ],
     "description": [
       "You create a ghostly, skeletal hand in the space of a creature within range. Make a ranged spell attack against the creature to assail it with the chill of the grave. On a hit, the target takes 1d8 necrotic damage, and it can't regain hit points until the start of your next turn. Until then, the hand clings to the target.",
@@ -81,8 +122,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S",
@@ -92,6 +139,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -111,8 +163,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -121,6 +179,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -143,8 +202,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S"
@@ -153,12 +218,30 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [
       "ranged"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.force"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.force",
+        "atCharacterLevel": {
+          "1": "1d10",
+          "5": "1d10",
+          "11": "1d10",
+          "17": "1d10"
+        },
+        "instances": {
+          "1": 1,
+          "5": 2,
+          "11": 3,
+          "17": 4
+        }
+      }
     ],
     "description": [
       "A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage. The spell creates more than one beam when you reach higher levels: two beams at 5th level, three beams at 11th level, and four beams at 17th level. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam."
@@ -176,8 +259,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S"
@@ -186,12 +275,24 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [
       "ranged"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atCharacterLevel": {
+          "1": "1d10",
+          "5": "2d10",
+          "11": "3d10",
+          "17": "4d10"
+        }
+      }
     ],
     "description": [
       "You hurl a mote of fire at a creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 fire damage. A flammable object hit by this spell ignites if it isn't being worn or carried.",
@@ -210,8 +311,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -220,6 +326,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -241,8 +352,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "M"
@@ -251,10 +367,16 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You touch one object that is no larger than 10 feet in any dimension. Until the spell ends, the object sheds bright light in a 20-foot radius and dim light for an additional 20 feet. The light can be colored as you like. Completely covering the object with something opaque blocks the light. The spell ends if you cast it again or dismiss it as an action.",
@@ -275,8 +397,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -285,6 +413,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -309,8 +442,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -320,6 +458,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -340,8 +479,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S",
@@ -351,6 +496,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 round",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "round"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -373,8 +523,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "S",
       "M"
@@ -383,6 +539,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -407,8 +568,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
     "components": [
       "V",
       "S"
@@ -417,12 +584,25 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [
       "damage.poison"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.poison",
+        "atCharacterLevel": {
+          "1": "1d12",
+          "5": "2d12",
+          "11": "3d12",
+          "17": "4d12"
+        }
+      }
     ],
     "description": [
       "You extend your hand toward a creature you can see within range and project a puff of noxious gas from your palm. The creature must succeed on a constitution saving throw or take 1d12 poison damage.",
@@ -443,8 +623,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
     "components": [
       "V",
       "S"
@@ -453,6 +639,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -478,8 +669,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
     "components": [
       "V",
       "S"
@@ -488,12 +684,28 @@
     "ritual": false,
     "concentration": false,
     "duration": "10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [
       "ranged"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      }
     ],
     "description": [
       "A flickering flame appears in your hand. The flame remains there for the duration and harms neither you nor your equipment. The flame sheds bright light in a 10-foot radius and dim light for an additional 10 feet. The spell ends if you dismiss it as an action or if you cast it again.",
@@ -513,8 +725,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -523,12 +741,24 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [
       "ranged"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.cold"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.cold",
+        "atCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      }
     ],
     "description": [
       "A frigid beam of blue-white light streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 1d8 cold damage, and its speed is reduced by 10 feet until the start of your next turn.",
@@ -547,8 +777,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -558,6 +793,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -576,8 +816,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -586,12 +832,25 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [
       "damage.radiant"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.radiant",
+        "atCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      }
     ],
     "description": [
       "Flame-like radiance descends on a creature that you can see within range. The target must succeed on a dexterity saving throw or take 1d8 radiant damage. The target gains no benefit from cover for this saving throw.",
@@ -609,8 +868,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 bonus action",
+    "casting": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -620,6 +884,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -639,8 +908,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -649,12 +923,24 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [
       "melee"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.lightning"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.lightning",
+        "atCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        }
+      }
     ],
     "description": [
       "Lightning springs from your hand to deliver a shock to a creature you try to touch. Make a melee spell attack against the target. You have advantage on the attack roll if the target is wearing armor made of metal. On a hit, the target takes 1d8 lightning damage, and it can't take reactions until the start of its next turn.",
@@ -672,8 +958,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -682,6 +973,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -700,8 +992,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V"
     ],
@@ -709,6 +1007,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -737,8 +1040,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "S"
     ],
@@ -746,6 +1055,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 round",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "round"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -764,8 +1078,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V"
     ],
@@ -773,12 +1093,25 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [
       "damage.psychic"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.psychic",
+        "atCharacterLevel": {
+          "1": "1d4",
+          "5": "2d4",
+          "11": "3d4",
+          "17": "4d4"
+        }
+      }
     ],
     "description": [
       "You unleash a string of insults laced with subtle enchantments at a creature you can see within range. If the target can hear you (though it need not understand you), it must succeed on a wisdom saving throw or take 1d4 psychic damage and have disadvantage on the next attack roll it makes before the end of its next turn.",
