@@ -338,7 +338,11 @@ namespace Adventure.Characters
             }
             var ability = Data.Find(c.Spellcasting.SpellcastingAbility) as Ability;
             int? score = ability == null ? null : TotalScore(d, a, ability.Id);
-            var prepared = Add("prepared", "Prepared spells", "prepared spell", Math.Max(1, Modifier(score) + CreationLevel), leveled, Role.Prepared);
+            int count = Math.Max(1, Modifier(score) + CreationLevel);
+            // Clearing or re-rolling the score must not throw away what was prepared: keep it until there is a score again.
+            if (score == null && d.Choices != null && d.Choices.TryGetValue(SpellsPrefix + "prepared", out var earlier) && earlier != null)
+                count = Math.Max(count, Math.Min(earlier.Count, Modifier(BuilderNumbers.ScoreCap) + CreationLevel));
+            var prepared = Add("prepared", "Prepared spells", "prepared spell", count, leveled, Role.Prepared);
             if (prepared == null) return;
             prepared.Slot.Help = (score == null && ability != null
                     ? "Set " + ability.FullName + " first: you prepare " + ability.FullName + " modifier + level spells, at least one."

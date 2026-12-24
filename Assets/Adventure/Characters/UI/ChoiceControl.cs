@@ -89,10 +89,11 @@ namespace Adventure.Characters.UI
         {
             if (!views.TryGetValue(slot.Key, out var view)) views.Add(slot.Key, view = new View());
 
-            if (slot.Selected.Count > 0)
+            // Always there, so the list does not jump under the mouse at the first pick.
             {
                 var chosen = SlideUi.Box(box, "slide-chosen");
                 SlideUi.Text(chosen, "Chosen", "muted", "slide-links-title");
+                if (slot.Selected.Count == 0) SlideUi.Text(chosen, "None yet", "muted");
                 foreach (var pick in slot.Selected.GroupBy(k => k))
                 {
                     string key = pick.Key;

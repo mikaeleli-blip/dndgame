@@ -180,6 +180,9 @@
 /* Cards are often buttons: keep Unity's grey button states away. */
 .card:enabled:hover, .card:enabled:active, .card:enabled:focus { background-color: var(--tile); }
 .card--selected:enabled:hover, .card--selected:enabled:active, .card--selected:enabled:focus { background-color: var(--highlight); }
+/* The default theme gives a button that is hovered and focused (just clicked) a blue frame. */
+.card.unity-button:enabled:hover:focus, .card.unity-button:enabled:active:focus { border-color: var(--paper); }
+.card--selected.unity-button:enabled:hover:focus, .card--selected.unity-button:enabled:active:focus { border-color: var(--gold); }
 .card--blocked { opacity: 0.5; }
 .card--blocked:hover { border-color: var(--tile); }
 .card--error { border-color: var(--bad); margin-right: 0; }

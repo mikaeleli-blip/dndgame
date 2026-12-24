@@ -156,7 +156,7 @@ namespace Adventure.Characters.UI
             if (s != null)
             {
                 var row = Ui.Box("stats");
-                row.Add(Stat("Ability", s.AbilityName ?? "\u2014"));
+                row.Add(Stat("Ability", string.IsNullOrEmpty(s.AbilityName) ? "\u2014" : s.AbilityName.Substring(0, Math.Min(3, s.AbilityName.Length)).ToUpperInvariant()));
                 row.Add(Stat("Save DC", s.SaveDc.ToString()));
                 row.Add(Stat("Spell attack", Ui.Signed(s.AttackBonus)));
                 for (int level = 1; level < s.Slots.Length; level++)

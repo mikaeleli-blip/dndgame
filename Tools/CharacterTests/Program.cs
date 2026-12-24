@@ -338,7 +338,7 @@ static class Program
         rules.SetScore(d, "ability.int", 12); // swaps with Wis: 12+1 = 13 → +1 → 2 spells
         Equal(string.Join(" ", d.Choices["spells/prepared"]), "spell.mage-armor spell.magic-missile", "trimmed");
         rules.SetScore(d, "ability.int", null);
-        Equal(Slot(d, "spells/prepared").Choose, 1, "at least one without Int");
+        Equal(string.Join(" ", d.Choices["spells/prepared"]), "spell.mage-armor spell.magic-missile", "kept while Int is not set");
         Check(Slot(d, "spells/prepared").Help.StartsWith("Set Intelligence first"), "help");
     }
 
