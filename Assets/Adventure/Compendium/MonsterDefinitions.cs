@@ -141,8 +141,9 @@ namespace Adventure.Data
         public string Name;
         public string Description;
         public MonsterAttack Attack;
-        /// <summary>Damage on a hit (attacks) or on a failed save. Several entries are added together
-        /// (1d6+2 piercing plus 2d6 poison).</summary>
+        /// <summary>Damage on a hit (attacks), or dealt without a saving throw (a Charge trait's extra damage).
+        /// Several entries are added together (1d6+2 piercing plus 2d6 poison). Damage that a saving throw decides
+        /// (a poisoned sting, a breath weapon) is in <see cref="MonsterSave.Damage"/>.</summary>
         public List<MonsterDamage> Damage;
         /// <summary>Alternative damage, e.g. the two-handed versatile roll or "or 1d8+2 if used with two hands".</summary>
         public List<MonsterDamage> AlternativeDamage;
@@ -152,6 +153,9 @@ namespace Adventure.Data
         public Multiattack Multiattack;
         /// <summary>Legendary actions: how many of the round's legendary actions it costs (default 1).</summary>
         public int? Cost;
+        /// <summary>"Uses one of the following": each option is resolved on its own (a metallic dragon's Breath
+        /// Weapons). Usage stays on this ability and is shared.</summary>
+        public List<MonsterAbility> Options;
     }
 
     public sealed class MonsterAttack
@@ -171,6 +175,7 @@ namespace Adventure.Data
         public string Dice;
         /// <summary>The average written in the stat block (5 for "5 (1d6 + 2)").</summary>
         public int? Average;
+        /// <summary>damage.* id; null when the text names no type (Sneak Attack's extra damage has the attack's type).</summary>
         public string TypeId;
     }
 
@@ -180,6 +185,9 @@ namespace Adventure.Data
         public int Dc;
         /// <summary>none, half, other.</summary>
         public string OnSuccess;
+        /// <summary>Damage on a failed save (half on a success when OnSuccess is half). For an attack this comes
+        /// after the hit damage: the Sting's 1 piercing is Damage, its 1d8 poison on a failed save is here.</summary>
+        public List<MonsterDamage> Damage;
     }
 
     /// <summary>

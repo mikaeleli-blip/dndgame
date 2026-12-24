@@ -1,0 +1,3357 @@
+[
+  {
+    "id": "monster.ape",
+    "name": "Ape",
+    "size": "Medium",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 19,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8+6",
+    "speed": {
+      "walkFt": 30,
+      "climbFt": 30
+    },
+    "abilityScores": {
+      "str": 16,
+      "dex": 14,
+      "con": 14,
+      "int": 6,
+      "wis": 12,
+      "cha": 7
+    },
+    "skills": [
+      {
+        "skillId": "skill.athletics",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 3
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The ape makes two fist attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Fist",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Fist",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +5 to hit, range 25/50 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 5,
+          "rangeFt": {
+            "normal": 25,
+            "long": 50
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.black-bear",
+    "name": "Black Bear",
+    "size": "Medium",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 19,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8+6",
+    "speed": {
+      "walkFt": 40,
+      "climbFt": 30
+    },
+    "abilityScores": {
+      "str": 15,
+      "dex": 10,
+      "con": 14,
+      "int": 2,
+      "wis": 12,
+      "cha": 7
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 3
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Keen Smell",
+        "description": "The bear has advantage on Wisdom (Perception) checks that rely on smell."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The bear makes two attacks: one with its bite and one with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claws",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d4+2",
+            "average": 7,
+            "typeId": "damage.slashing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.cockatrice",
+    "name": "Cockatrice",
+    "size": "Small",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 27,
+    "hitDice": "6d6",
+    "hitPointsRoll": "6d6+6",
+    "speed": {
+      "walkFt": 20,
+      "flyFt": 40
+    },
+    "abilityScores": {
+      "str": 6,
+      "dex": 12,
+      "con": 12,
+      "int": 2,
+      "wis": 13,
+      "cha": 5
+    },
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 11
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 3 (1d4 + 1) piercing damage, and the target must succeed on a DC 11 Constitution saving throw against being magically petrified. On a failed save, the creature begins to turn to stone and is restrained. It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified for 24 hours.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "average": 3,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 11,
+          "onSuccess": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.crocodile",
+    "name": "Crocodile",
+    "size": "Large",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 19,
+    "hitDice": "3d10",
+    "hitPointsRoll": "3d10+3",
+    "speed": {
+      "walkFt": 20,
+      "swimFt": 20
+    },
+    "abilityScores": {
+      "str": 15,
+      "dex": 10,
+      "con": 13,
+      "int": 2,
+      "wis": 10,
+      "cha": 5
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 2
+      }
+    ],
+    "senses": {
+      "passivePerception": 10
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The crocodile can hold its breath for 15 minutes."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 7 (1d10 + 2) piercing damage, and the target is grappled (escape DC 12). Until this grapple ends, the target is restrained, and the crocodile can't bite another target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d10+2",
+            "average": 7,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.darkmantle",
+    "name": "Darkmantle",
+    "size": "Small",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d6",
+    "hitPointsRoll": "5d6+5",
+    "speed": {
+      "walkFt": 10,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 16,
+      "dex": 12,
+      "con": 13,
+      "int": 2,
+      "wis": 10,
+      "cha": 5
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 3
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Echolocation",
+        "description": "The darkmantle can't use its blindsight while deafened."
+      },
+      {
+        "name": "False Appearance",
+        "description": "While the darkmantle remains motionless, it is indistinguishable from a cave formation such as a stalactite or stalagmite."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Crush",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage, and the darkmantle attaches to the target. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, it attaches by engulfing the target's head, and the target is also blinded and unable to breathe while the darkmantle is attached in this way.\nWhile attached to the target, the darkmantle can attack no other creature except the target but has advantage on its attack rolls. The darkmantle's speed also becomes 0, it can't benefit from any bonus to its speed, and it moves with the target.\nA creature can detach the darkmantle by making a successful DC 13 Strength check as an action. On its turn, the darkmantle can detach itself from the target by using 5 feet of movement.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Darkness Aura",
+        "description": "A 15-foot radius of magical darkness extends out from the darkmantle, moves with it, and spreads around corners. The darkness lasts as long as the darkmantle maintains concentration, up to 10 minutes (as if concentrating on a spell). Darkvision can't penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled.",
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "usage": {
+          "type": "per-day",
+          "times": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.deep-gnome-svirfneblin",
+    "name": "Deep Gnome (Svirfneblin)",
+    "size": "Small",
+    "type": "humanoid",
+    "subtype": "gnome",
+    "alignment": "neutral good",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "armor",
+        "armorIds": [
+          "gear.chain-shirt"
+        ]
+      }
+    ],
+    "hitPoints": 16,
+    "hitDice": "3d6",
+    "hitPointsRoll": "3d6+6",
+    "speed": {
+      "walkFt": 20
+    },
+    "abilityScores": {
+      "str": 15,
+      "dex": 14,
+      "con": 14,
+      "int": 12,
+      "wis": 10,
+      "cha": 9
+    },
+    "skills": [
+      {
+        "skillId": "skill.investigation",
+        "bonus": 3
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 2
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 12
+    },
+    "languages": "Gnomish, Terran, Undercommon",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Stone Camouflage",
+        "description": "The gnome has advantage on Dexterity (Stealth) checks made to hide in rocky terrain."
+      },
+      {
+        "name": "Gnome Cunning",
+        "description": "The gnome has advantage on Intelligence, Wisdom, and Charisma saving throws against magic."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The gnome's innate spellcasting ability is Intelligence (spell save DC 11). It can innately cast the following spells, requiring no material components:\nAt will: nondetection (self only)\n1/day each: blindness/deafness, blur, disguise self"
+      }
+    ],
+    "actions": [
+      {
+        "name": "War Pick",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+2",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Poisoned Dart",
+        "description": "Ranged Weapon Attack: +4 to hit, range 30/120 ft., one creature. Hit: 4 (1d4 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 4,
+          "rangeFt": {
+            "normal": 30,
+            "long": 120
+          },
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+2",
+            "average": 4,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 12,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.int",
+        "saveDc": 11,
+        "spells": [
+          {
+            "spellId": "spell.nondetection",
+            "level": 3,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.blindness-deafness",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.blur",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.disguise-self",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.dust-mephit",
+    "name": "Dust Mephit",
+    "size": "Small",
+    "type": "elemental",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 17,
+    "hitDice": "5d6",
+    "hitPointsRoll": "5d6",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 5,
+      "dex": 14,
+      "con": 10,
+      "int": 9,
+      "wis": 11,
+      "cha": 10
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 2
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 12
+    },
+    "languages": "Auran, Terran",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Death Burst",
+        "description": "When the mephit dies, it explodes in a burst of dust. Each creature within 5 ft. of it must then succeed on a DC 10 Constitution saving throw or be blinded for 1 minute. A blinded creature can repeat the saving throw on each of its turns, ending the effect on itself on a success.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 10,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 5
+        }
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The mephit can innately cast sleep, requiring no material components. Its innate spellcasting ability is Charisma.",
+        "usage": {
+          "type": "per-day",
+          "times": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+2",
+            "average": 4,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Blinding Breath",
+        "description": "The mephit exhales a 15-foot cone of blinding dust. Each creature in that area must succeed on a DC 10 Dexterity saving throw or be blinded for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 10,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 15
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 6
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "spells": [
+          {
+            "spellId": "spell.sleep",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.giant-goat",
+    "name": "Giant Goat",
+    "size": "Large",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 19,
+    "hitDice": "3d10",
+    "hitPointsRoll": "3d10+3",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 17,
+      "dex": 11,
+      "con": 12,
+      "int": 3,
+      "wis": 12,
+      "cha": 6
+    },
+    "senses": {
+      "passivePerception": 11
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Charge",
+        "description": "If the goat moves at least 20 ft. straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 5 (2d4) bludgeoning damage. If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.",
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 13,
+          "onSuccess": "none"
+        },
+        "damage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Sure-Footed",
+        "description": "The goat has advantage on Strength and Dexterity saving throws made against effects that would knock it prone."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ram",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4 + 3) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d4+3",
+            "average": 8,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.giant-sea-horse",
+    "name": "Giant Sea Horse",
+    "size": "Large",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 16,
+    "hitDice": "3d10",
+    "hitPointsRoll": "3d10",
+    "speed": {
+      "walkFt": 0,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 12,
+      "dex": 15,
+      "con": 11,
+      "int": 2,
+      "wis": 12,
+      "cha": 5
+    },
+    "senses": {
+      "passivePerception": 11
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "description": [
+      "Like their smaller kin, giant sea horses are shy, colorful fish with elongated bodies and curled tails. Aquatic elves train them as mounts."
+    ],
+    "traits": [
+      {
+        "name": "Charge",
+        "description": "If the sea horse moves at least 20 ft. straight toward a target and then hits it with a ram attack on the same turn, the target takes an extra 7 (2d6) bludgeoning damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.",
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 11,
+          "onSuccess": "none"
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Water Breathing",
+        "description": "The sea horse can breathe only underwater."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ram",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "average": 4,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.giant-wasp",
+    "name": "Giant Wasp",
+    "size": "Medium",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 13,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8",
+    "speed": {
+      "walkFt": 10,
+      "flyFt": 50,
+      "swimFt": 50
+    },
+    "abilityScores": {
+      "str": 10,
+      "dex": 14,
+      "con": 10,
+      "int": 1,
+      "wis": 10,
+      "cha": 3
+    },
+    "senses": {
+      "passivePerception": 10
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "actions": [
+      {
+        "name": "Sting",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 10 (3d6) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 11,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "3d6",
+              "average": 10,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.gnoll",
+    "name": "Gnoll",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "gnoll",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "armor",
+        "armorIds": [
+          "gear.hide-armor",
+          "gear.shield"
+        ]
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 14,
+      "dex": 12,
+      "con": 11,
+      "int": 6,
+      "wis": 10,
+      "cha": 7
+    },
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "Gnoll",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Rampage",
+        "description": "When the gnoll reduces a creature to 0 hit points with a melee attack on its turn, the gnoll can take a bonus action to move up to half its speed and make a bite attack."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 4 (1d4 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+2",
+            "average": 4,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Spear",
+        "description": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) piercing damage if used with two hands to make a melee attack.",
+        "attack": {
+          "kind": "melee-or-ranged-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "rangeFt": {
+            "normal": 20,
+            "long": 60
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "1d8+2",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Longbow",
+        "description": "Ranged Weapon Attack: +3 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 3,
+          "rangeFt": {
+            "normal": 150,
+            "long": 600
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.gray-ooze",
+    "name": "Gray Ooze",
+    "size": "Medium",
+    "type": "ooze",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 8,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8+9",
+    "speed": {
+      "walkFt": 10,
+      "climbFt": 10
+    },
+    "abilityScores": {
+      "str": 12,
+      "dex": 6,
+      "con": 16,
+      "int": 1,
+      "wis": 6,
+      "cha": 2
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 2
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.acid",
+          "damage.cold",
+          "damage.fire"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.blinded",
+      "condition.charmed",
+      "condition.deafened",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.prone"
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "blindBeyond": true,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Amorphous",
+        "description": "The ooze can move through a space as narrow as 1 inch wide without squeezing."
+      },
+      {
+        "name": "Corrode Metal",
+        "description": "Any nonmagical weapon made of metal that hits the ooze corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the ooze is destroyed after dealing damage.\nThe ooze can eat through 2-inch-thick, nonmagical metal in 1 round."
+      },
+      {
+        "name": "False Appearance",
+        "description": "While the ooze remains motionless, it is indistinguishable from an oily pool or wet rock."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Pseudopod",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative -1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "average": 4,
+            "typeId": "damage.bludgeoning"
+          },
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.acid"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.hobgoblin",
+    "name": "Hobgoblin",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "goblinoid",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "armor",
+        "armorIds": [
+          "gear.chain-mail",
+          "gear.shield"
+        ]
+      }
+    ],
+    "hitPoints": 11,
+    "hitDice": "2d8",
+    "hitPointsRoll": "2d8+2",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 13,
+      "dex": 12,
+      "con": 12,
+      "int": 10,
+      "wis": 10,
+      "cha": 9
+    },
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "Common, Goblin",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Martial Advantage",
+        "description": "Once per turn, the hobgoblin can deal an extra 7 (2d6) damage to a creature it hits with a weapon attack if that creature is within 5 ft. of an ally of the hobgoblin that isn't incapacitated.",
+        "damage": [
+          {
+            "dice": "2d6",
+            "average": 7
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Longsword",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) slashing damage, or 6 (1d10 + 1) slashing damage if used with two hands.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "average": 5,
+            "typeId": "damage.slashing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "1d10+1",
+            "average": 6,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Longbow",
+        "description": "Ranged Weapon Attack: +3 to hit, range 150/600 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 3,
+          "rangeFt": {
+            "normal": 150,
+            "long": 600
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.ice-mephit",
+    "name": "Ice Mephit",
+    "size": "Small",
+    "type": "elemental",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 21,
+    "hitDice": "6d6",
+    "hitPointsRoll": "6d6",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 7,
+      "dex": 13,
+      "con": 10,
+      "int": 9,
+      "wis": 11,
+      "cha": 12
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 2
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 3
+      }
+    ],
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.fire"
+        ]
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 12
+    },
+    "languages": "Aquan, Auran",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Death Burst",
+        "description": "When the mephit dies, it explodes in a burst of jagged ice. Each creature within 5 ft. of it must make a DC 10 Dexterity saving throw, taking 4 (1d8) slashing damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 10,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "1d8",
+              "average": 4,
+              "typeId": "damage.slashing"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 5
+        }
+      },
+      {
+        "name": "False Appearance",
+        "description": "While the mephit remains motionless, it is indistinguishable from an ordinary shard of ice."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The mephit can innately cast fog cloud, requiring no material components. Its innate spellcasting ability is Charisma.",
+        "usage": {
+          "type": "per-day",
+          "times": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 3 (1d4 + 1) slashing damage plus 2 (1d4) cold damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "average": 3,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "1d4",
+            "average": 2,
+            "typeId": "damage.cold"
+          }
+        ]
+      },
+      {
+        "name": "Frost Breath",
+        "description": "The mephit exhales a 15-foot cone of cold air. Each creature in that area must succeed on a DC 10 Dexterity saving throw, taking 5 (2d4) cold damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 10,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "2d4",
+              "average": 5,
+              "typeId": "damage.cold"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 15
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 6
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "spells": [
+          {
+            "spellId": "spell.fog-cloud",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.lizardfolk",
+    "name": "Lizardfolk",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "lizardfolk",
+    "alignment": "neutral",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "natural",
+        "armorIds": [
+          "gear.shield"
+        ]
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "4d8",
+    "hitPointsRoll": "4d8+4",
+    "speed": {
+      "walkFt": 30,
+      "swimFt": 30
+    },
+    "abilityScores": {
+      "str": 15,
+      "dex": 10,
+      "con": 13,
+      "int": 7,
+      "wis": 12,
+      "cha": 7
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 3
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      },
+      {
+        "skillId": "skill.survival",
+        "bonus": 5
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "Draconic",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The lizardfolk can hold its breath for 15 minutes."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The lizardfolk makes two melee attacks, each one with a different weapon.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Heavy Club",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Javelin",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Spiked Shield",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Javelin",
+                "count": 1
+              },
+              {
+                "action": "Heavy Club",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Spiked Shield",
+                "count": 1
+              },
+              {
+                "action": "Javelin",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Spiked Shield",
+                "count": 1
+              },
+              {
+                "action": "Heavy Club",
+                "count": 1
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Heavy Club",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Javelin",
+        "description": "Melee or Ranged Weapon Attack: +4 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-or-ranged-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "rangeFt": {
+            "normal": 30,
+            "long": 120
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Spiked Shield",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.magma-mephit",
+    "name": "Magma Mephit",
+    "size": "Small",
+    "type": "elemental",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d6",
+    "hitPointsRoll": "5d6+5",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 8,
+      "dex": 12,
+      "con": 12,
+      "int": 7,
+      "wis": 10,
+      "cha": 10
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 3
+      }
+    ],
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "Ignan, Terran",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Death Burst",
+        "description": "When the mephit dies, it explodes in a burst of lava. Each creature within 5 ft. of it must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 11,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "2d6",
+              "average": 7,
+              "typeId": "damage.fire"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 5
+        }
+      },
+      {
+        "name": "False Appearance",
+        "description": "While the mephit remains motionless, it is indistinguishable from an ordinary mound of magma."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The mephit can innately cast heat metal (spell save DC 10), requiring no material components. Its innate spellcasting ability is Charisma.",
+        "usage": {
+          "type": "per-day",
+          "times": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 3 (1d4 + 1) slashing damage plus 2 (1d4) fire damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "average": 3,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "1d4",
+            "average": 2,
+            "typeId": "damage.fire"
+          }
+        ]
+      },
+      {
+        "name": "Fire Breath",
+        "description": "The mephit exhales a 15-foot cone of fire. Each creature in that area must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 11,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "2d6",
+              "average": 7,
+              "typeId": "damage.fire"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 15
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 6
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 10,
+        "spells": [
+          {
+            "spellId": "spell.heat-metal",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.magmin",
+    "name": "Magmin",
+    "size": "Small",
+    "type": "elemental",
+    "alignment": "chaotic neutral",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 9,
+    "hitDice": "2d6",
+    "hitPointsRoll": "2d6+2",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 7,
+      "dex": 15,
+      "con": 12,
+      "int": 8,
+      "wis": 11,
+      "cha": 10
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "Ignan",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Death Burst",
+        "description": "When the magmin dies, it explodes in a burst of fire and magma. Each creature within 10 ft. of it must make a DC 11 Dexterity saving throw, taking 7 (2d6) fire damage on a failed save, or half as much damage on a successful one. Flammable objects that aren't being worn or carried in that area are ignited.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 11,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "2d6",
+              "average": 7,
+              "typeId": "damage.fire"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        }
+      },
+      {
+        "name": "Ignited Illumination",
+        "description": "As a bonus action, the magmin can set itself ablaze or extinguish its flames. While ablaze, the magmin sheds bright light in a 10-foot radius and dim light for an additional 10 ft."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Touch",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d6) fire damage. If the target is a creature or a flammable object, it ignites. Until a target takes an action to douse the fire, the target takes 3 (1d6) fire damage at the end of each of its turns.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.fire"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.orc",
+    "name": "Orc",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "orc",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "armor",
+        "armorIds": [
+          "gear.hide-armor"
+        ]
+      }
+    ],
+    "hitPoints": 15,
+    "hitDice": "2d8",
+    "hitPointsRoll": "2d8+6",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 16,
+      "dex": 12,
+      "con": 16,
+      "int": 7,
+      "wis": 11,
+      "cha": 10
+    },
+    "skills": [
+      {
+        "skillId": "skill.intimidation",
+        "bonus": 2
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "Common, Orc",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Aggressive",
+        "description": "As a bonus action, the orc can move up to its speed toward a hostile creature that it can see."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Greataxe",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d12 + 3) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d12+3",
+            "average": 9,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Javelin",
+        "description": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+        "attack": {
+          "kind": "melee-or-ranged-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "rangeFt": {
+            "normal": 30,
+            "long": 120
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.reef-shark",
+    "name": "Reef Shark",
+    "size": "Medium",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "4d8",
+    "hitPointsRoll": "4d8+4",
+    "speed": {
+      "walkFt": 0,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 14,
+      "dex": 13,
+      "con": 13,
+      "int": 1,
+      "wis": 10,
+      "cha": 4
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 2
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "passivePerception": 12
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "description": [
+      "Smaller than giant sharks and hunter sharks, reef sharks inhabit shallow waters and coral reefs, gathering in small packs to hunt. A full-grown specimen measures 6 to 10 feet long."
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The shark has advantage on an attack roll against a creature if at least one of the shark's allies is within 5 ft. of the creature and the ally isn't incapacitated."
+      },
+      {
+        "name": "Water Breathing",
+        "description": "The shark can breathe only underwater."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+2",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.rust-monster",
+    "name": "Rust Monster",
+    "size": "Medium",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 27,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8+5",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 13,
+      "dex": 12,
+      "con": 13,
+      "int": 2,
+      "wis": 13,
+      "cha": 6
+    },
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 11
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Iron Scent",
+        "description": "The rust monster can pinpoint, by scent, the location of ferrous metal within 30 feet of it."
+      },
+      {
+        "name": "Rust Metal",
+        "description": "Any nonmagical weapon made of metal that hits the rust monster corrodes. After dealing damage, the weapon takes a permanent and cumulative -1 penalty to damage rolls. If its penalty drops to -5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the rust monster is destroyed after dealing damage."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+1",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Antennae",
+        "description": "The rust monster corrodes a nonmagical ferrous metal object it can see within 5 feet of it. If the object isn't being worn or carried, the touch destroys a 1-foot cube of it. If the object is being worn or carried by a creature, the creature can make a DC 11 Dexterity saving throw to avoid the rust monster's touch.\nIf the object touched is either metal armor or a metal shield being worn or carried, it takes a permanent and cumulative -1 penalty to the AC it offers. Armor reduced to an AC of 10 or a shield that drops to a +0 bonus is destroyed. If the object touched is a held metal weapon, it rusts as described in the Rust Metal trait.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 11,
+          "onSuccess": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.sahuagin",
+    "name": "Sahuagin",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "sahuagin",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "4d8",
+    "hitPointsRoll": "4d8+4",
+    "speed": {
+      "walkFt": 30,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 13,
+      "dex": 11,
+      "con": 12,
+      "int": 12,
+      "wis": 13,
+      "cha": 9
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 5
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 15
+    },
+    "languages": "Sahuagin",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Blood Frenzy",
+        "description": "The sahuagin has advantage on melee attack rolls against any creature that doesn't have all its hit points."
+      },
+      {
+        "name": "Limited Amphibiousness",
+        "description": "The sahuagin can breathe air and water, but it needs to be submerged at least once every 4 hours to avoid suffocating."
+      },
+      {
+        "name": "Shark Telepathy",
+        "description": "The sahuagin can magically command any shark within 120 feet of it, using a limited telepathy."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The sahuagin makes two melee attacks: one with its bite and one with its claws or spear.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claws",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Spear",
+                "count": 1
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "average": 3,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d4+1",
+            "average": 3,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Spear",
+        "description": "Melee or Ranged Weapon Attack: +3 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d6 + 1) piercing damage, or 5 (1d8 + 1) piercing damage if used with two hands to make a melee attack.",
+        "attack": {
+          "kind": "melee-or-ranged-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "rangeFt": {
+            "normal": 20,
+            "long": 60
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+1",
+            "average": 4,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "1d8+1",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.satyr",
+    "name": "Satyr",
+    "size": "Medium",
+    "type": "fey",
+    "alignment": "chaotic neutral",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "armor",
+        "armorIds": [
+          "gear.leather-armor"
+        ]
+      }
+    ],
+    "hitPoints": 31,
+    "hitDice": "7d8",
+    "hitPointsRoll": "7d8",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 12,
+      "dex": 16,
+      "con": 11,
+      "int": 12,
+      "wis": 10,
+      "cha": 14
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 2
+      },
+      {
+        "skillId": "skill.performance",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "senses": {
+      "passivePerception": 12
+    },
+    "languages": "Common, Elvish, Sylvan",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The satyr has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ram",
+        "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4 + 1) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d4+1",
+            "average": 6,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Shortsword",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Shortbow",
+        "description": "Ranged Weapon Attack: +5 to hit, range 80/320 ft., one target. Hit: 6 (1d6 + 3) piercing damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 5,
+          "rangeFt": {
+            "normal": 80,
+            "long": 320
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.scout",
+    "name": "Scout",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "any race",
+    "alignment": "any alignment",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "armor",
+        "armorIds": [
+          "gear.leather-armor"
+        ]
+      }
+    ],
+    "hitPoints": 16,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8+3",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 11,
+      "dex": 14,
+      "con": 12,
+      "int": 11,
+      "wis": 13,
+      "cha": 11
+    },
+    "skills": [
+      {
+        "skillId": "skill.nature",
+        "bonus": 4
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.survival",
+        "bonus": 5
+      }
+    ],
+    "senses": {
+      "passivePerception": 15
+    },
+    "languages": "any one language (usually Common)",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "description": [
+      "Scouts are skilled hunters and trackers who offer their services for a fee. Most hunt wild game, but a few work as bounty hunters, serve as guides, or provide military reconnaissance."
+    ],
+    "traits": [
+      {
+        "name": "Keen Hearing and Sight",
+        "description": "The scout has advantage on Wisdom (Perception) checks that rely on hearing or sight."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The scout makes two melee attacks or two ranged attacks.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Shortsword",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Longbow",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Shortsword",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Longbow",
+        "description": "Ranged Weapon Attack: +4 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 4,
+          "rangeFt": {
+            "normal": 150,
+            "long": 600
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+2",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.shadow",
+    "name": "Shadow",
+    "size": "Medium",
+    "type": "undead",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 16,
+    "hitDice": "3d8",
+    "hitPointsRoll": "3d8+3",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 6,
+      "dex": 14,
+      "con": 13,
+      "int": 6,
+      "wis": 10,
+      "cha": 8
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.radiant"
+        ]
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.acid",
+          "damage.cold",
+          "damage.fire",
+          "damage.lightning",
+          "damage.thunder"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.necrotic",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.poisoned",
+      "condition.prone",
+      "condition.restrained"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Amorphous",
+        "description": "The shadow can move through a space as narrow as 1 inch wide without squeezing."
+      },
+      {
+        "name": "Shadow Stealth",
+        "description": "While in dim light or darkness, the shadow can take the Hide action as a bonus action. Its stealth bonus is also improved to +6."
+      },
+      {
+        "name": "Sunlight Weakness",
+        "description": "While in sunlight, the shadow has disadvantage on attack rolls, ability checks, and saving throws."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Strength Drain",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 9 (2d6 + 2) necrotic damage, and the target's Strength score is reduced by 1d4. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.\nIf a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "2d6+2",
+            "average": 9,
+            "typeId": "damage.necrotic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.swarm-of-beetles",
+    "name": "Swarm of Beetles",
+    "size": "Medium",
+    "type": "beast",
+    "swarmOf": "Tiny",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 20,
+      "climbFt": 20,
+      "burrowFt": 5
+    },
+    "abilityScores": {
+      "str": 3,
+      "dex": 13,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 1
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.prone",
+      "condition.restrained",
+      "condition.stunned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Swarm",
+        "description": "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can't regain hit points or gain temporary hit points."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bites",
+        "description": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 0,
+          "targets": "one target in the swarm's space"
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.swarm-of-centipedes",
+    "name": "Swarm of Centipedes",
+    "size": "Medium",
+    "type": "beast",
+    "swarmOf": "Tiny",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 20,
+      "climbFt": 20
+    },
+    "abilityScores": {
+      "str": 3,
+      "dex": 13,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 1
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.prone",
+      "condition.restrained",
+      "condition.stunned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Swarm",
+        "description": "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can't regain hit points or gain temporary hit points."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bites",
+        "description": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer.\nA creature reduced to 0 hit points by a swarm of centipedes is stable but poisoned for 1 hour, even after regaining hit points, and paralyzed while poisoned in this way.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 0,
+          "targets": "one target in the swarm's space"
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.swarm-of-insects",
+    "name": "Swarm of Insects",
+    "size": "Medium",
+    "type": "beast",
+    "swarmOf": "Tiny",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 20,
+      "climbFt": 20
+    },
+    "abilityScores": {
+      "str": 3,
+      "dex": 13,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 1
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.prone",
+      "condition.restrained",
+      "condition.stunned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Swarm",
+        "description": "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can't regain hit points or gain temporary hit points."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bites",
+        "description": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 0,
+          "targets": "one target in the swarm's space"
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.swarm-of-spiders",
+    "name": "Swarm of Spiders",
+    "size": "Medium",
+    "type": "beast",
+    "swarmOf": "Tiny",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 20,
+      "climbFt": 20
+    },
+    "abilityScores": {
+      "str": 3,
+      "dex": 13,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 1
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.prone",
+      "condition.restrained",
+      "condition.stunned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Swarm",
+        "description": "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can't regain hit points or gain temporary hit points."
+      },
+      {
+        "name": "Spider Climb",
+        "description": "The swarm can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+      },
+      {
+        "name": "Web Sense",
+        "description": "While in contact with a web, the swarm knows the exact location of any other creature in contact with the same web."
+      },
+      {
+        "name": "Web Walker",
+        "description": "The swarm ignores movement restrictions caused by webbing."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bites",
+        "description": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 0,
+          "targets": "one target in the swarm's space"
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.swarm-of-wasps",
+    "name": "Swarm of Wasps",
+    "size": "Medium",
+    "type": "beast",
+    "swarmOf": "Tiny",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8",
+    "speed": {
+      "walkFt": 5,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 3,
+      "dex": 13,
+      "con": 10,
+      "int": 1,
+      "wis": 7,
+      "cha": 1
+    },
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened",
+      "condition.grappled",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.prone",
+      "condition.restrained",
+      "condition.stunned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "passivePerception": 8
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Swarm",
+        "description": "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can't regain hit points or gain temporary hit points."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bites",
+        "description": "Melee Weapon Attack: +3 to hit, reach 0 ft., one target in the swarm's space. Hit: 10 (4d4) piercing damage, or 5 (2d4) piercing damage if the swarm has half of its hit points or fewer.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 3,
+          "reachFt": 0,
+          "targets": "one target in the swarm's space"
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "2d4",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.thug",
+    "name": "Thug",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "any race",
+    "alignment": "any non-good alignment",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "armor",
+        "armorIds": [
+          "gear.leather-armor"
+        ]
+      }
+    ],
+    "hitPoints": 32,
+    "hitDice": "5d8",
+    "hitPointsRoll": "5d8+10",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 15,
+      "dex": 11,
+      "con": 14,
+      "int": 10,
+      "wis": 10,
+      "cha": 11
+    },
+    "skills": [
+      {
+        "skillId": "skill.intimidation",
+        "bonus": 2
+      }
+    ],
+    "senses": {
+      "passivePerception": 10
+    },
+    "languages": "any one language (usually Common)",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "description": [
+      "Thugs are ruthless enforcers skilled at intimidation and violence. They work for money and have few scruples."
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The thug has advantage on an attack roll against a creature if at least one of the thug's allies is within 5 ft. of the creature and the ally isn't incapacitated."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The thug makes two melee attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Mace",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mace",
+        "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 4,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d6+2",
+            "average": 5,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Heavy Crossbow",
+        "description": "Ranged Weapon Attack: +2 to hit, range 100/400 ft., one target. Hit: 5 (1d10) piercing damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 2,
+          "rangeFt": {
+            "normal": 100,
+            "long": 400
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d10",
+            "average": 5,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.warhorse",
+    "name": "Warhorse",
+    "size": "Large",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 11,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 19,
+    "hitDice": "3d10",
+    "hitPointsRoll": "3d10+3",
+    "speed": {
+      "walkFt": 60
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 12,
+      "con": 13,
+      "int": 2,
+      "wis": 12,
+      "cha": 7
+    },
+    "senses": {
+      "passivePerception": 11
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "traits": [
+      {
+        "name": "Trampling Charge",
+        "description": "If the horse moves at least 20 ft. straight toward a creature and then hits it with a hooves attack on the same turn, that target must succeed on a DC 14 Strength saving throw or be knocked prone. If the target is prone, the horse can make another attack with its hooves against it as a bonus action.",
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Hooves",
+        "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 6,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.warhorse-skeleton",
+    "name": "Warhorse Skeleton",
+    "size": "Large",
+    "type": "undead",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "armor",
+        "note": "barding scraps"
+      }
+    ],
+    "hitPoints": 22,
+    "hitDice": "3d10",
+    "hitPointsRoll": "3d10+6",
+    "speed": {
+      "walkFt": 60
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 12,
+      "con": 15,
+      "int": 2,
+      "wis": 8,
+      "cha": 5
+    },
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.bludgeoning"
+        ]
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.exhaustion",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 9
+    },
+    "languages": "—",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "actions": [
+      {
+        "name": "Hooves",
+        "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 6,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.worg",
+    "name": "Worg",
+    "size": "Large",
+    "type": "monstrosity",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 26,
+    "hitDice": "4d10",
+    "hitPointsRoll": "4d10+4",
+    "speed": {
+      "walkFt": 50
+    },
+    "abilityScores": {
+      "str": 16,
+      "dex": 13,
+      "con": 13,
+      "int": 7,
+      "wis": 11,
+      "cha": 8
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 14
+    },
+    "languages": "Goblin, Worg",
+    "challengeRating": 0.5,
+    "proficiencyBonus": 2,
+    "xp": 100,
+    "description": [
+      "A worg is an evil predator that delights in hunting and devouring creatures weaker than itself. Cunning and malevolent, worgs roam across the remote wilderness or are raised by goblins and hobgoblins. Those creatures use worgs as mounts, but a worg will turn on its rider if it feels mistreated or malnourished. Worgs speak in their own language and Goblin, and a few learn to speak Common as well."
+    ],
+    "traits": [
+      {
+        "name": "Keen Hearing and Smell",
+        "description": "The worg has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage. If the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 5,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+3",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 13,
+          "onSuccess": "none"
+        }
+      }
+    ]
+  }
+]
