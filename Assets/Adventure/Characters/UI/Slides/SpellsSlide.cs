@@ -13,7 +13,7 @@ namespace Adventure.Characters.UI
             if (Draft.ClassId == null)
             {
                 SlideUi.Text(root, "Choose a class first.", "muted", "slide-hint");
-                SlideUi.Button(root, "s:goto-class", "Go to class", () => Context.GoTo(BuilderStep.Class), "btn", "slide-start");
+                SlideUi.Button(root, "s:goto-class", "Go to class", () => GoTo(BuilderStep.Class), "btn", "slide-start");
                 return;
             }
 

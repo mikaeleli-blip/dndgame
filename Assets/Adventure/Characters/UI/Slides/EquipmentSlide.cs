@@ -41,7 +41,7 @@ namespace Adventure.Characters.UI
             if (Draft.ClassId == null)
             {
                 SlideUi.Text(root, "Choose a class first: it decides your gear and your gold.", "muted", "slide-hint");
-                SlideUi.Button(root, "s:goto-class", "Go to class", () => Context.GoTo(BuilderStep.Class), "btn", "slide-start");
+                SlideUi.Button(root, "s:goto-class", "Go to class", () => GoTo(BuilderStep.Class), "btn", "slide-start");
                 if (!gold) FillPackage(root);
                 return;
             }

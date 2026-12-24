@@ -30,6 +30,12 @@ namespace Adventure.Characters.UI
                 string name = (e.target as VisualElement)?.name;
                 focusName = name != null && name.StartsWith("s:", StringComparison.Ordinal) ? name : null;
             });
+            content.RegisterCallback<FocusOutEvent>(e =>
+            {
+                // Focus moved to the screen around the slide (Next, the slide list): nothing to restore on the next visit.
+                // During a rebuild there is no related target, and the name is kept.
+                if (e.relatedTarget is VisualElement next && !(e.currentTarget as VisualElement).Contains(next)) focusName = null;
+            });
             root.Add(content);
             Fill(content);
             RestoreFocus();
@@ -47,6 +53,14 @@ namespace Adventure.Characters.UI
         }
 
         protected void Show(string id) => Context.ShowDetail?.Invoke(id);
+
+        /// <summary>Open another slide from a button in this one.</summary>
+        protected void GoTo(BuilderStep step)
+        {
+            focusName = null;
+            Context.GoTo?.Invoke(step);
+        }
+
         protected void AddSlots(VisualElement parent, BuilderStep step) => choices.Build(parent, Rules.Slots(Draft, step), Context);
 
         /// <summary>The clicked button is gone after a rebuild: give its replacement the focus, so the keyboard keeps its place.</summary>

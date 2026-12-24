@@ -25,7 +25,7 @@ namespace Adventure.Characters.UI
                     var row = SlideUi.Box(root, "slide-issue");
                     SlideUi.Text(row, issue.Message, "body", "slide-grow");
                     SlideUi.Button(row, "s:issue:" + i, "Go to " + SlideUi.StepName(issue.Step).ToLowerInvariant(),
-                        () => Context.GoTo(issue.Step), "btn", "btn--small");
+                        () => GoTo(issue.Step), "btn", "btn--small");
                 }
             }
             else SlideUi.Text(root, "Everything is filled in.", "good", "slide-hint");
@@ -97,7 +97,7 @@ namespace Adventure.Characters.UI
             var box = SlideUi.Box(root, "slide-section");
             var head = SlideUi.Heading(box, SlideUi.StepName(step));
             SlideUi.Box(head, "slide-grow");
-            SlideUi.Button(head, "s:edit:" + step, "Edit", () => Context.GoTo(step), "btn", "btn--quiet", "btn--small");
+            SlideUi.Button(head, "s:edit:" + step, "Edit", () => GoTo(step), "btn", "btn--quiet", "btn--small");
 
             int before = box.childCount;
             var d = Draft;
