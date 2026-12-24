@@ -10,8 +10,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
     "components": [
       "V",
       "S",
@@ -21,6 +27,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -46,8 +53,14 @@
       "subclass.life"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -56,6 +69,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
@@ -78,8 +96,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -88,10 +111,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [
       "damage.necrotic"
     ],
@@ -118,8 +147,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
     "components": [
       "V",
       "S"
@@ -128,6 +162,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -149,8 +188,18 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 5
+    },
     "components": [
       "V",
       "S"
@@ -159,12 +208,32 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.lightning"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.lightning",
+        "atSlotLevel": {
+          "3": "3d10",
+          "4": "4d10",
+          "5": "5d10",
+          "6": "6d10",
+          "7": "7d10",
+          "8": "8d10",
+          "9": "9d10"
+        }
+      }
     ],
     "description": [
       "A storm cloud appears in the shape of a cylinder that is 10 feet tall with a 60-foot radius, centered on a point you can see 100 feet directly above you. The spell fails if you can't see a point in the air where the storm cloud could appear (for example, if you are in a room that can't accommodate the cloud).",
@@ -188,17 +257,32 @@
     ],
     "subclassIds": [],
     "castingTime": "10 minutes",
+    "casting": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "1 mile",
+    "rangeKind": "ranged",
+    "rangeFt": 5280,
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.",
+    "materialCost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -220,8 +304,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -230,6 +320,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -259,8 +354,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 reaction",
+    "casting": {
+      "amount": 1,
+      "unit": "reaction"
+    },
     "reactionTrigger": "when you see a creature within 60 feet of you casting a spell",
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "S"
     ],
@@ -268,6 +369,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -291,8 +393,14 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -301,6 +409,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -325,8 +434,18 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 60
+    },
     "components": [
       "V",
       "S"
@@ -335,6 +454,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -363,8 +487,14 @@
       "subclass.devotion"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S"
@@ -373,6 +503,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -396,8 +527,17 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (30-foot cone)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "cone",
+      "size": 30
+    },
     "components": [
       "V",
       "S",
@@ -407,10 +547,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You project a phantasmal image of a creature's worst fears. Each creature in a 30-foot cone must succeed on a wisdom saving throw or drop whatever it is holding and become frightened for the duration.",
@@ -431,8 +577,18 @@
       "subclass.fiend"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 20
+    },
     "components": [
       "V",
       "S",
@@ -442,12 +598,28 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atSlotLevel": {
+          "3": "8d6",
+          "4": "9d6",
+          "5": "10d6",
+          "6": "11d6",
+          "7": "12d6",
+          "8": "13d6",
+          "9": "14d6"
+        }
+      }
     ],
     "description": [
       "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one.",
@@ -469,8 +641,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -480,6 +657,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -502,8 +684,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -513,6 +700,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
@@ -537,17 +729,28 @@
     ],
     "subclassIds": [],
     "castingTime": "1 hour",
+    "casting": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Incense and powdered diamond worth at least 200 gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Until dispelled",
+    "durationKind": "until-dispelled-or-triggered",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
@@ -581,8 +784,14 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S",
@@ -592,6 +801,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
@@ -616,8 +830,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 30
+    },
     "components": [
       "S",
       "M"
@@ -626,10 +850,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You create a twisting pattern of colors that weaves through the air inside a 30-foot cube within range. The pattern appears for a moment and vanishes. Each creature in the area who sees the pattern must make a wisdom saving throw. On a failed save, the creature becomes charmed for the duration. While charmed by this spell, the creature is incapacitated and has a speed of 0.",
@@ -650,8 +880,18 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (100-foot line)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "line",
+      "size": 100,
+      "widthFt": 5
+    },
     "components": [
       "V",
       "S",
@@ -661,12 +901,28 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.lightning"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.lightning",
+        "atSlotLevel": {
+          "3": "8d6",
+          "4": "9d6",
+          "5": "10d6",
+          "6": "11d6",
+          "7": "12d6",
+          "8": "13d6",
+          "9": "14d6"
+        }
+      }
     ],
     "description": [
       "A stroke of lightning forming a line 100 feet long and 5 feet wide blasts out from you in a direction you choose. Each creature in the line must make a dexterity saving throw. A creature takes 8d6 lightning damage on a failed save, or half as much damage on a successful one.",
@@ -689,21 +945,43 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
+    "areaOfEffect": {
+      "type": "cylinder",
+      "size": 10,
+      "heightFt": 20
+    },
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.cha"
     ],
+    "saveSuccess": "other",
     "damageTypeIds": [],
     "description": [
       "You create a 10-foot radius, 20-foot-tall cylinder of magical energy centered on a point on the ground that you can see within range. Glowing runes appear wherever the cylinder intersects with the floor or other surface.",
@@ -730,8 +1008,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 20
+    },
     "components": [
       "V",
       "S",
@@ -741,6 +1029,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [
@@ -765,8 +1058,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 bonus action",
+    "casting": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V"
     ],
@@ -774,9 +1073,21 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
+    "healing": {
+      "atSlotLevel": {
+        "3": "1d4 + MOD",
+        "4": "2d4 + MOD",
+        "5": "3d4 + MOD",
+        "6": "4d4 + MOD",
+        "7": "5d4 + MOD",
+        "8": "6d4 + MOD",
+        "9": "7d4 + MOD"
+      }
+    },
     "description": [
       "As you call out words of restoration, up to six creatures of your choice that you can see within range regain hit points equal to 1d4 + your spellcasting ability modifier. This spell has no effect on undead or constructs."
     ],
@@ -797,8 +1108,13 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -807,6 +1123,11 @@
     "ritual": true,
     "concentration": false,
     "duration": "8 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 8,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [
@@ -831,17 +1152,32 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes.",
+    "materialCost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "8 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 8,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -860,8 +1196,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -870,6 +1212,11 @@
     "ritual": true,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -893,8 +1240,14 @@
       "subclass.land"
     ],
     "castingTime": "1 action or 8 hours",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
     "components": [
       "V",
       "S"
@@ -903,6 +1256,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -930,8 +1284,13 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -940,6 +1299,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -961,8 +1325,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -971,6 +1340,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -992,17 +1362,28 @@
       "subclass.life"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Diamonds worth 300gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 300,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1023,8 +1404,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Unlimited",
+    "rangeKind": "unlimited",
     "components": [
       "V",
       "S",
@@ -1034,6 +1420,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 round",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "round"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1057,8 +1448,19 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "cylinder",
+      "size": 40,
+      "heightFt": 20
+    },
     "components": [
       "V",
       "S",
@@ -1068,6 +1470,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con",
@@ -1094,8 +1501,18 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 40
+    },
     "components": [
       "V",
       "S",
@@ -1105,11 +1522,17 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex",
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You alter time around up to six creatures of your choice in a 40-foot cube within range. Each target must succeed on a wisdom saving throw or be affected by this spell for the duration.",
@@ -1130,8 +1553,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
     "components": [
       "V",
       "S",
@@ -1141,6 +1570,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1162,8 +1596,17 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (30-foot radius)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 30
+    },
     "components": [
       "V",
       "S"
@@ -1172,6 +1615,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1194,8 +1642,17 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (15-foot radius)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 15
+    },
     "components": [
       "V",
       "S",
@@ -1205,10 +1662,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.necrotic",
       "damage.radiant"
@@ -1236,8 +1699,18 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "90 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 90,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 20
+    },
     "components": [
       "V",
       "S",
@@ -1247,10 +1720,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You create a 20-foot-radius sphere of yellow, nauseating gas centered on a point within range. The cloud spreads around corners, and its area is heavily obscured. The cloud lingers in the air for the duration.",
@@ -1270,8 +1749,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Self (10-foot-radius hemisphere)",
+    "rangeKind": "self",
     "components": [
       "V",
       "S",
@@ -1281,6 +1765,11 @@
     "ritual": true,
     "concentration": false,
     "duration": "8 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 8,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1305,8 +1794,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "M"
@@ -1315,6 +1809,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1334,8 +1833,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
     "components": [
       "V",
       "S"
@@ -1344,12 +1848,31 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [
       "melee"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.necrotic"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.necrotic",
+        "atSlotLevel": {
+          "3": "3d6",
+          "4": "4d6",
+          "5": "5d6",
+          "6": "6d6",
+          "7": "7d6",
+          "8": "8d6",
+          "9": "9d6"
+        }
+      }
     ],
     "description": [
       "The touch of your shadow-wreathed hand can siphon life force from others to heal your wounds. Make a melee spell attack against a creature within your reach. On a hit, the target takes 3d6 necrotic damage, and you regain hit points equal to half the amount of necrotic damage dealt. Until the spell ends, you can make the attack again on each of your turns as an action."
@@ -1373,8 +1896,14 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S",
@@ -1384,6 +1913,11 @@
     "ritual": true,
     "concentration": false,
     "duration": "24 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 24,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1407,8 +1941,14 @@
       "subclass.land"
     ],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S",
@@ -1418,6 +1958,11 @@
     "ritual": true,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -1438,8 +1983,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "120 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 120,
     "components": [
       "V",
       "S",
@@ -1449,12 +2000,26 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.str"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.bludgeoning"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.bludgeoning",
+        "atSlotLevel": {
+          "3": "3d8"
+        }
+      }
     ],
     "description": [
       "A wall of strong wind rises from the ground at a point you choose within range. You can make the wall up to 50 feet long, 15 feet high, and 1 foot thick. You can shape the wall in any way you choose so long as it makes one continuous path along the ground. The wall lasts for the duration.",
