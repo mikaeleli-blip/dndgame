@@ -43,6 +43,7 @@ namespace Adventure.Data
             ["item"] = typeof(MagicItem),
             ["language"] = typeof(Language),
             ["level"] = typeof(ClassLevel),
+            ["monster"] = typeof(Monster),
             ["proficiency"] = typeof(Proficiency),
             ["property"] = typeof(WeaponProperty),
             ["race"] = typeof(Race),
@@ -117,6 +118,10 @@ namespace Adventure.Data
         public IReadOnlyList<Skill> Skills => All<Skill>();
         public IReadOnlyList<Ability> Abilities => All<Ability>();
         public IReadOnlyList<Language> Languages => All<Language>();
+        public IReadOnlyList<Monster> Monsters => All<Monster>();
+
+        /// <summary>Monsters of one challenge rating (0.25 for CR 1/4).</summary>
+        public IEnumerable<Monster> MonstersOfCr(double cr) => Monsters.Where(m => m.ChallengeRating == cr);
 
         /// <summary>A class's level table row: Level("class.wizard", 5) → level.wizard-5.</summary>
         public ClassLevel Level(string classId, int level) =>
