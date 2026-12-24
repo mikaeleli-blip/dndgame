@@ -229,7 +229,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 2nd level, your quick thinking and agility allow you to move and act quickly. You can take a bonus action on each of your turns in combat. This action can be used only to take the Dash, Disengage, or Hide action."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    }
   },
   {
     "id": "feature.roguish-archetype",
@@ -250,7 +254,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 3rd level, you can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    }
   },
   {
     "id": "feature.second-story-work",
@@ -282,7 +290,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 5th level, when an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.rogue-expertise-2",
@@ -554,6 +566,10 @@
     "description": [
       "At 20th level, you have an uncanny knack for succeeding when you need to. If your attack misses a target within range, you can turn the miss into a hit. Alternatively, if you fail an ability check, you can treat the d20 roll as a 20.",
       "Once you use this feature, you can't use it again until you finish a short or long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "short-rest"
+    }
   }
 ]

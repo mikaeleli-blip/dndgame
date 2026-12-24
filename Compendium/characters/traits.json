@@ -14,7 +14,8 @@
     "description": [
       "You have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You cannot discern color in darkness, only shades of gray."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "darkvisionFt": 60
   },
   {
     "id": "trait.dwarven-resilience",
@@ -26,7 +27,15 @@
     "description": [
       "You have advantage on saving throws against poison, and you have resistance against poison damage."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "damageResistances": [
+      "damage.poison"
+    ],
+    "saveAdvantages": [
+      {
+        "against": "poison"
+      }
+    ]
   },
   {
     "id": "trait.dwarven-combat-training",
@@ -127,7 +136,12 @@
     "description": [
       "You have advantage on saving throws against being charmed, and magic cannot put you to sleep."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "saveAdvantages": [
+      {
+        "against": "condition.charmed"
+      }
+    ]
   },
   {
     "id": "trait.trance",
@@ -337,7 +351,12 @@
     "description": [
       "You have advantage on saving throws against being frightened."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "saveAdvantages": [
+      {
+        "against": "condition.frightened"
+      }
+    ]
   },
   {
     "id": "trait.halfling-nimbleness",
@@ -473,7 +492,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.acid"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-blue",
@@ -522,7 +544,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.lightning"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-brass",
@@ -571,7 +596,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.fire"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-bronze",
@@ -620,7 +648,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.lightning"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-copper",
@@ -669,7 +700,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.acid"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-gold",
@@ -717,7 +751,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.fire"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-green",
@@ -765,7 +802,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.poison"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-red",
@@ -813,7 +853,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.fire"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-silver",
@@ -861,7 +904,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.cold"
+    ]
   },
   {
     "id": "trait.draconic-ancestry-white",
@@ -909,7 +955,10 @@
           }
         ]
       }
-    }
+    },
+    "damageResistances": [
+      "damage.cold"
+    ]
   },
   {
     "id": "trait.breath-weapon",
@@ -923,7 +972,11 @@
       "When you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level.",
       "After you use your breath weapon, you cannot use it again until you complete a short or long rest."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "trait.damage-resistance",
@@ -947,7 +1000,17 @@
     "description": [
       "You have advantage on all Intelligence, Wisdom, and Charisma saving throws against magic."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "saveAdvantages": [
+      {
+        "abilities": [
+          "ability.int",
+          "ability.wis",
+          "ability.cha"
+        ],
+        "against": "magic"
+      }
+    ]
   },
   {
     "id": "trait.artificers-lore",
@@ -1096,7 +1159,11 @@
     "description": [
       "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You cannot use this feature again until you finish a long rest."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "trait.savage-attacks",
@@ -1120,7 +1187,10 @@
     "description": [
       "You have resistance to fire damage."
     ],
-    "proficiencies": []
+    "proficiencies": [],
+    "damageResistances": [
+      "damage.fire"
+    ]
   },
   {
     "id": "trait.infernal-legacy",

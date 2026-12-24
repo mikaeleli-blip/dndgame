@@ -13,7 +13,15 @@
       "If you are able to cast Spells, you can't cast them or concentrate on them while raging.",
       "Your rage lasts for 1 minute. It ends early if you are knocked Unconscious or if Your Turn ends and you haven't attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on Your Turn as a Bonus Action.",
       "Once you have raged the maximum number of times for your barbarian level, you must finish a Long Rest before you can rage again. You may rage 2 times at 1st level, 3 at 3rd, 4 at 6th, 5 at 12th, and 6 at 17th."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
+    "uses": {
+      "countFrom": "rageCount",
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.barbarian-unarmored-defense",
@@ -158,7 +166,11 @@
     "description": [
       "Beginning at 10th level, you can use your action to frighten someone with your menacing presence. When you do so, choose one creature that you can see within 30 feet of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 60 feet away from you.",
       " If the creature succeeds on its saving throw, you can't use this feature on that creature again for 24 hours."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.primal-path-improvement-2",
@@ -210,7 +222,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 14th level, when you take damage from a creature that is within 5 feet of you, you can use your reaction to make a melee weapon Attack against that creature."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.primal-path-improvement-3",

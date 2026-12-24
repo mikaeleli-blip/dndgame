@@ -36,7 +36,12 @@
       "When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points.",
       "Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:",
       "Ki save DC = 8 + your proficiency bonus + your Wisdom modifier"
-    ]
+    ],
+    "resource": {
+      "unit": "ki-point",
+      "countFrom": "kiPoints",
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.flurry-of-blows",
@@ -46,7 +51,15 @@
     "prerequisites": [],
     "description": [
       "Immediately after you take the Attack action on your turn, you can spend 1 ki point to make two unarmed strikes as a bonus action."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 1
+    }
   },
   {
     "id": "feature.patient-defense",
@@ -56,7 +69,15 @@
     "prerequisites": [],
     "description": [
       "You can spend 1 ki point to take the Dodge action as a bonus action on your turn."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 1
+    }
   },
   {
     "id": "feature.step-of-the-wind",
@@ -66,7 +87,15 @@
     "prerequisites": [],
     "description": [
       "You can spend 1 ki point to take the Disengage or Dash action as a bonus action on your turn, and your jump distance is doubled for the turn."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 1
+    }
   },
   {
     "id": "feature.unarmored-movement-1",
@@ -98,7 +127,11 @@
     "description": [
       "Starting at 3rd level, you can use your reaction to deflect or catch the missile when you are hit by a ranged weapon attack. When you do so, the damage you take from the attack is reduced by 1d10 + your Dexterity modifier + your monk level.",
       "If you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in one hand and you have at least one hand free. If you catch a missile in this way, you can spend 1 ki point to make a ranged attack with the weapon or piece of ammunition you just caught, as part of the same reaction. You make this attack with proficiency, regardless of your weapon proficiencies, and the missile counts as a monk weapon for the attack, which has a normal range of 20 feet and a long range of 60 feet."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.open-hand-technique",
@@ -132,7 +165,11 @@
     "prerequisites": [],
     "description": [
       "Beginning at 4th level, you can use your reaction when you fall to reduce any falling damage you take by an amount equal to five times your monk level."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.monk-extra-attack",
@@ -152,7 +189,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 5th level, you can interfere with the flow of ki in an opponent's body. When you hit another creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn."
-    ]
+    ],
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 1
+    }
   },
   {
     "id": "feature.ki-empowered-strikes",
@@ -183,7 +224,15 @@
     "prerequisites": [],
     "description": [
       "At 6th level, you gain the ability to heal yourself. As an action, you can regain hit points equal to three times your monk level. You must finish a long rest before you can use this feature again."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    },
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.monk-evasion",
@@ -203,7 +252,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 7th level, you can use your action to end one effect on yourself that is causing you to be charmed or frightened."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.monk-ability-score-improvement-2",
@@ -286,7 +339,11 @@
     "description": [
       "Beginning at 14th level, your mastery of ki grants you proficiency in all saving throws.",
       "Additionally, whenever you make a saving throw and fail, you can spend 1 ki point to reroll it and take the second result."
-    ]
+    ],
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 1
+    }
   },
   {
     "id": "feature.monk-timeless-body",
@@ -328,7 +385,11 @@
     "description": [
       "At 17th level, you gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence. When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage.",
       "You can have only one creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action."
-    ]
+    ],
+    "spends": {
+      "feature": "feature.ki",
+      "amount": 3
+    }
   },
   {
     "id": "feature.empty-body",
@@ -339,7 +400,14 @@
     "description": [
       "Beginning at 18th level, you can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage.",
       "Additionally, you can spend 8 ki points to cast the astral projection spell, without needing material components. When you do so, you can't take any other creatures with you."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    },
+    "spends": {
+      "feature": "feature.ki"
+    }
   },
   {
     "id": "feature.monk-ability-score-improvement-5",

@@ -97,7 +97,11 @@
     "description": [
       "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield."
     ],
-    "parent": "feature.fighter-fighting-style"
+    "parent": "feature.fighter-fighting-style",
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.fighter-fighting-style-two-weapon-fighting",
@@ -118,7 +122,15 @@
     "prerequisites": [],
     "description": [
       "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. Once you use this feature, you must finish a short or long rest before you can use it again."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
+    "uses": {
+      "count": 1,
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.action-surge-1-use",
@@ -129,7 +141,11 @@
     "description": [
       "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.",
       "Once you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn."
-    ]
+    ],
+    "uses": {
+      "countFrom": "actionSurges",
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.martial-archetype",
@@ -221,7 +237,11 @@
     "prerequisites": [],
     "description": [
       "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
-    ]
+    ],
+    "uses": {
+      "countFrom": "indomitableUses",
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.additional-fighting-style",
@@ -307,7 +327,11 @@
     "prerequisites": [],
     "description": [
       "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
-    ]
+    ],
+    "uses": {
+      "countFrom": "indomitableUses",
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.fighter-ability-score-improvement-5",
@@ -359,7 +383,11 @@
     "description": [
       "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.",
       "Once you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn."
-    ]
+    ],
+    "uses": {
+      "countFrom": "actionSurges",
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.indomitable-3-uses",
@@ -369,7 +397,11 @@
     "prerequisites": [],
     "description": [
       "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level."
-    ]
+    ],
+    "uses": {
+      "countFrom": "indomitableUses",
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.martial-archetype-improvement-4",

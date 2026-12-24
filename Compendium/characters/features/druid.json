@@ -36,7 +36,15 @@
       "- You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you've already cast.",
       "- You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
       "- You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    },
+    "uses": {
+      "count": 2,
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.druid-circle",
@@ -203,7 +211,11 @@
     "description": [
       "Starting at 2nd level, you can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest.",
       "For example, when you are a 4th-level druid, you can recover up to two levels worth of spell slots. You can recover either a 2nd-level slot or two 1st-level slots."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.circle-spells-1",
@@ -234,7 +246,15 @@
       "- You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you've already cast.",
       "- You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
       "- You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    },
+    "uses": {
+      "count": 2,
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.druid-ability-score-improvement-1",
@@ -310,7 +330,15 @@
       "- You can't cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn't break your concentration on a spell you've already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you've already cast.",
       "- You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can't use any of your special senses, such as darkvision, unless your new form also has that sense.",
       "- You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it is practical for the new form to wear a piece of equipment, based on the creature's shape and size. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    },
+    "uses": {
+      "count": 2,
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.druid-ability-score-improvement-2",
@@ -436,6 +464,14 @@
     "description": [
       "At 20th level, you can use your Wild Shape an unlimited number of times.",
       "Additionally, you can ignore the verbal and somatic components of your druid spells, as well as any material components that lack a cost and aren't consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape."
-    ]
+    ],
+    "usesChange": {
+      "features": [
+        "feature.wild-shape-cr-1-4-or-below-no-flying-or-swim-speed",
+        "feature.wild-shape-cr-1-2-or-below-no-flying-speed",
+        "feature.wild-shape-cr-1-or-below"
+      ],
+      "unlimited": true
+    }
   }
 ]
