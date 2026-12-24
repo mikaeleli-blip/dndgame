@@ -84,7 +84,7 @@ namespace Adventure.Characters
 
         static string Range(DistanceRange r) => r.Normal + "/" + r.Long + " ft";
         string ContentText(PackItem i) => (NameOf(i.GearId) ?? i.GearId) + (i.Quantity > 1 ? " ×" + i.Quantity : "");
-        static string Area(TraitArea a) => a == null ? null : a.WidthFt is int w ? w + " by " + a.Size + " ft " + a.Type : a.Size + " ft " + a.Type;
+        static string Area(AreaOfEffect a) => a == null ? null : a.WidthFt is int w ? w + " by " + a.Size + " ft " + a.Type : a.Size + " ft " + a.Type;
 
         /// <summary>Full text paragraphs of any entry (plain text, markdown marks removed). Never null.</summary>
         public IReadOnlyList<string> Describe(string id)
