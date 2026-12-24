@@ -12,6 +12,27 @@
       "Animal friendship (save DC 13)",
       "Fear (save DC 13), targeting only beasts that have an Intelligence of 3 or lower",
       "Speak with animals"
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.animal-friendship",
+        "chargeCost": 1,
+        "saveDc": 13
+      },
+      {
+        "spellId": "spell.fear",
+        "chargeCost": 1,
+        "saveDc": 13
+      },
+      {
+        "spellId": "spell.speak-with-animals",
+        "chargeCost": 1
+      }
     ]
   },
   {
@@ -63,7 +84,12 @@
       "If you help slay a water elemental while attuned to the ring, you gain access to the following additional properties:",
       "You can breathe underwater and have a swimming speed equal to your walking speed.",
       "You can cast the following spells from the ring, expending the necessary number of charges: create or destroy water (1 charge), control water (3 charges), ice storm (2 charges), or wall of ice (3 charges)."
-    ]
+    ],
+    "charges": {
+      "max": 5,
+      "regainDice": "1d4 + 1",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.ring-of-elemental-command-air",
@@ -82,6 +108,18 @@
       "You have resistance to lightning damage.",
       "You have a flying speed equal to your walking speed and can hover.",
       "You can cast the following spells from the ring, expending the necessary number of charges: chain lightning (3 charges), gust of wind (2 charges), or wind wall (1 charge)."
+    ],
+    "charges": {
+      "max": 5,
+      "regainDice": "1d4 + 1",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.dominate-monster",
+        "chargeCost": 2,
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -101,6 +139,18 @@
       "You have resistance to acid damage.",
       "You can move through solid earth or rock as if those areas were difficult terrain. If you end your turn there, you are shunted out to the nearest unoccupied space you last occupied.",
       "You can cast the following spells from the ring, expending the necessary number of charges: stone shape (2 charges), stoneskin (3 charges), or wall of stone (3 charges)."
+    ],
+    "charges": {
+      "max": 5,
+      "regainDice": "1d4 + 1",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.dominate-monster",
+        "chargeCost": 2,
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -119,6 +169,21 @@
       "If you help slay a fire elemental while attuned to the ring, you gain access to the following additional properties:",
       "You are immune to fire damage.",
       "You can cast the following spells from the ring, expending the necessary number of charges: burning hands (1 charge), fireball (2 charges), and wall of fire (3 charges)."
+    ],
+    "charges": {
+      "max": 5,
+      "regainDice": "1d4 + 1",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.dominate-monster",
+        "chargeCost": 2,
+        "saveDc": 17
+      }
+    ],
+    "damageResistances": [
+      "damage.fire"
     ]
   },
   {
@@ -137,6 +202,18 @@
       "If you help slay a water elemental while attuned to the ring, you gain access to the following additional properties:",
       "You can breathe underwater and have a swimming speed equal to your walking speed.",
       "You can cast the following spells from the ring, expending the necessary number of charges: create or destroy water (1 charge), control water (3 charges), ice storm (2 charges), or wall of ice (3 charges)."
+    ],
+    "charges": {
+      "max": 5,
+      "regainDice": "1d4 + 1",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.dominate-monster",
+        "chargeCost": 2,
+        "saveDc": 17
+      }
     ]
   },
   {
@@ -149,7 +226,12 @@
     "variantIds": [],
     "description": [
       "This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. When you fail a Dexterity saving throw while wearing it, you can use your reaction to expend 1 of its charges to succeed on that saving throw instead."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.ring-of-feather-falling",
@@ -197,6 +279,12 @@
     "variantIds": [],
     "description": [
       "While wearing this ring, you can cast the jump spell from it as a bonus action at will, but can target only yourself when you do so."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.jump",
+        "atWill": true
+      }
     ]
   },
   {
@@ -223,7 +311,11 @@
     "variantIds": [],
     "description": [
       "You gain a +1 bonus to AC and saving throws while wearing this ring."
-    ]
+    ],
+    "bonuses": {
+      "armorClass": 1,
+      "savingThrows": 1
+    }
   },
   {
     "id": "item.ring-of-regeneration",
@@ -282,6 +374,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to acid damage while wearing this pearl ring."
+    ],
+    "damageResistances": [
+      "damage.acid"
     ]
   },
   {
@@ -294,6 +389,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to cold damage while wearing this tourmaline ring."
+    ],
+    "damageResistances": [
+      "damage.cold"
     ]
   },
   {
@@ -306,6 +404,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to fire damage while wearing this garnet ring."
+    ],
+    "damageResistances": [
+      "damage.fire"
     ]
   },
   {
@@ -318,6 +419,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to force damage while wearing this sapphire ring."
+    ],
+    "damageResistances": [
+      "damage.force"
     ]
   },
   {
@@ -330,6 +434,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to lightning damage while wearing this citrine ring."
+    ],
+    "damageResistances": [
+      "damage.lightning"
     ]
   },
   {
@@ -342,6 +449,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to necrotic damage while wearing this jet ring."
+    ],
+    "damageResistances": [
+      "damage.necrotic"
     ]
   },
   {
@@ -354,6 +464,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to poison damage while wearing this amethyst ring."
+    ],
+    "damageResistances": [
+      "damage.poison"
     ]
   },
   {
@@ -366,6 +479,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to psychic damage while wearing this jade ring."
+    ],
+    "damageResistances": [
+      "damage.psychic"
     ]
   },
   {
@@ -378,6 +494,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to radiant damage while wearing this topaz ring."
+    ],
+    "damageResistances": [
+      "damage.radiant"
     ]
   },
   {
@@ -390,6 +509,9 @@
     "variantIds": [],
     "description": [
       "You have resistance to thunder damage while wearing this spinel ring."
+    ],
+    "damageResistances": [
+      "damage.thunder"
     ]
   },
   {
@@ -415,7 +537,26 @@
       "| 1 | 4d12 |",
       "***Shooting Stars.*** You can expend 1 to 3 charges as an action. For every charge you expend, you launch a glowing mote of light from the ring at a point you can see within 60 feet of you. Each creature within a 15-foot cube originating from that point is showered in sparks and must make a DC 15 Dexterity saving throw, taking 5d4 fire damage on a failed save, or half as much damage on a successful one."
     ],
-    "attunementCondition": "outdoors at night"
+    "attunementCondition": "outdoors at night",
+    "charges": {
+      "max": 6,
+      "regainDice": "1d6",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.dancing-lights",
+        "atWill": true
+      },
+      {
+        "spellId": "spell.light",
+        "atWill": true
+      },
+      {
+        "spellId": "spell.faerie-fire",
+        "chargeCost": 1
+      }
+    ]
   },
   {
     "id": "item.ring-of-spell-storing",
@@ -453,6 +594,12 @@
     "variantIds": [],
     "description": [
       "You have a swimming speed of 40 feet while wearing this ring."
+    ],
+    "speeds": [
+      {
+        "mode": "swim",
+        "speedFt": 40
+      }
     ]
   },
   {
@@ -465,6 +612,12 @@
     "variantIds": [],
     "description": [
       "While wearing this ring, you can cast the telekinesis spell at will, but you can target only objects that aren't being worn or carried."
+    ],
+    "spells": [
+      {
+        "spellId": "spell.telekinesis",
+        "atWill": true
+      }
     ]
   },
   {
@@ -478,7 +631,12 @@
     "description": [
       "This ring has 3 charges, and it regains 1d3 expended charges daily at dawn. While wearing the ring, you can use an action to expend 1 to 3 of its charges to attack one creature you can see within 60 feet of you. The ring produces a spectral ram's head and makes its attack roll with a +7 bonus. On a hit, for each charge you spend, the target takes 2d10 force damage and is pushed 5 feet away from you.",
       "Alternatively, you can expend 1 to 3 of the ring's charges as an action to try to break an object you can see within 60 feet of you that isn't being worn or carried. The ring makes a Strength check with a +5 bonus for each charge you spend."
-    ]
+    ],
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   },
   {
     "id": "item.ring-of-three-wishes",
@@ -490,6 +648,15 @@
     "variantIds": [],
     "description": [
       "While wearing this ring, you can use an action to expend 1 of its 3 charges to cast the wish spell from it. The ring becomes nonmagical when you use the last charge."
+    ],
+    "charges": {
+      "max": 3
+    },
+    "spells": [
+      {
+        "spellId": "spell.wish",
+        "chargeCost": 1
+      }
     ]
   },
   {
@@ -502,6 +669,9 @@
     "variantIds": [],
     "description": [
       "While wearing this ring, you have resistance to cold damage. In addition, you and everything you wear and carry are unharmed by temperatures as low as -50 degrees Fahrenheit."
+    ],
+    "damageResistances": [
+      "damage.cold"
     ]
   },
   {

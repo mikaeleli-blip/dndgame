@@ -12,7 +12,33 @@
       "If you are holding the staff and fail a saving throw against an enchantment spell that targets only you, you can turn your failed save into a successful one. You can't use this property of the staff again until the next dawn. If you succeed on a save against an enchantment spell that targets only you, with or without the staff's intervention, you can use your reaction to expend 1 charge from the staff and turn the spell back on its caster as if you had cast the spell.",
       "The staff regains 1d8 + 2 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff becomes a nonmagical quarterstaff."
     ],
-    "attunementCondition": "by a bard, cleric, druid, sorcerer, warlock, or wizard"
+    "attunementCondition": "by a bard, cleric, druid, sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d8 + 2",
+      "regainAt": "dawn",
+      "nonmagicalRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.charm-person",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.command",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.comprehend-languages",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      }
+    ]
   },
   {
     "id": "item.staff-of-fire",
@@ -27,7 +53,36 @@
       "The staff has 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: burning hands (1 charge), fireball (3 charges), or wall of fire (4 charges).",
       "The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff blackens, crumbles into cinders, and is destroyed."
     ],
-    "attunementCondition": "by a druid, sorcerer, warlock, or wizard"
+    "attunementCondition": "by a druid, sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "destroyRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.burning-hands",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.fireball",
+        "chargeCost": 3,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wall-of-fire",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      }
+    ],
+    "damageResistances": [
+      "damage.fire"
+    ]
   },
   {
     "id": "item.staff-of-frost",
@@ -42,7 +97,41 @@
       "The staff has 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: cone of cold (5 charges), fog cloud (1 charge), ice storm (4 charges), or wall of ice (4 charges).",
       "The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff turns to water and is destroyed."
     ],
-    "attunementCondition": "by a druid, sorcerer, warlock, or wizard"
+    "attunementCondition": "by a druid, sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "destroyRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.cone-of-cold",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.fog-cloud",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.ice-storm",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wall-of-ice",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      }
+    ],
+    "damageResistances": [
+      "damage.cold"
+    ]
   },
   {
     "id": "item.staff-of-healing",
@@ -56,7 +145,36 @@
       "This staff has 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability modifier: cure wounds (1 charge per spell level, up to 4th), lesser restoration (2 charges), or mass cure wounds (5 charges).",
       "The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff vanishes in a flash of light, lost forever."
     ],
-    "attunementCondition": "by a bard, cleric, or druid"
+    "attunementCondition": "by a bard, cleric, or druid",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "destroyRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.cure-wounds",
+        "chargeCost": 1,
+        "castLevel": 1,
+        "maxCastLevel": 4,
+        "extraChargesRaiseLevel": true,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.lesser-restoration",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.mass-cure-wounds",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      }
+    ]
   },
   {
     "id": "item.staff-of-power",
@@ -79,7 +197,68 @@
       "| 11 to 20 ft. away | 6 × the number of charges in the staff |",
       "| 21 to 30 ft. away | 4 × the number of charges in the staff |"
     ],
-    "attunementCondition": "by a sorcerer, warlock, or wizard"
+    "attunementCondition": "by a sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 20,
+      "regainDice": "2d8 + 4",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.cone-of-cold",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.fireball",
+        "chargeCost": 5,
+        "castLevel": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.globe-of-invulnerability",
+        "chargeCost": 6,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.hold-monster",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.levitate",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.lightning-bolt",
+        "chargeCost": 5,
+        "castLevel": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.magic-missile",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.ray-of-enfeeblement",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wall-of-force",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      }
+    ],
+    "bonuses": {
+      "attack": 2,
+      "damage": 2,
+      "armorClass": 2,
+      "savingThrows": 2,
+      "spellAttack": 2
+    }
   },
   {
     "id": "item.staff-of-striking",
@@ -92,7 +271,20 @@
     "description": [
       "This staff can be wielded as a magic quarterstaff that grants a +3 bonus to attack and damage rolls made with it.",
       "The staff has 10 charges. When you hit with a melee attack using it, you can expend up to 3 of its charges. For each charge you expend, the target takes an extra 1d6 force damage. The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff becomes a nonmagical quarterstaff."
-    ]
+    ],
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "nonmagicalRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "bonuses": {
+      "attack": 3,
+      "damage": 3
+    }
   },
   {
     "id": "item.staff-of-swarming-insects",
@@ -107,7 +299,28 @@
       "***Spells.*** While holding the staff, you can use an action to expend some of its charges to cast one of the following spells from it, using your spell save DC: giant insect (4 charges) or insect plague (5 charges).",
       "***Insect Cloud.*** While holding the staff, you can use an action and expend 1 charge to cause a swarm of harmless flying insects to spread out in a 30-foot radius from you. The insects remain for 10 minutes, making the area heavily obscured for creatures other than you. The swarm moves with you, remaining centered on you. A wind of at least 10 miles per hour disperses the swarm and ends the effect."
     ],
-    "attunementCondition": "by a bard, cleric, druid, sorcerer, warlock, or wizard"
+    "attunementCondition": "by a bard, cleric, druid, sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "destroyRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.giant-insect",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.insect-plague",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      }
+    ]
   },
   {
     "id": "item.staff-of-the-magi",
@@ -131,7 +344,110 @@
       "| 11 to 20 ft. away | 6 × the number of charges in the staff |",
       "| 21 to 30 ft. away | 4 × the number of charges in the staff |"
     ],
-    "attunementCondition": "by a sorcerer, warlock, or wizard"
+    "attunementCondition": "by a sorcerer, warlock, or wizard",
+    "charges": {
+      "max": 50,
+      "regainDice": "4d6 + 2",
+      "regainAt": "dawn"
+    },
+    "spells": [
+      {
+        "spellId": "spell.conjure-elemental",
+        "chargeCost": 7,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.dispel-magic",
+        "chargeCost": 3,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.fireball",
+        "chargeCost": 7,
+        "castLevel": 7,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.flaming-sphere",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.ice-storm",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.invisibility",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.knock",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.lightning-bolt",
+        "chargeCost": 7,
+        "castLevel": 7,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.passwall",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.plane-shift",
+        "chargeCost": 7,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.telekinesis",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wall-of-fire",
+        "chargeCost": 4,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.web",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.arcane-lock",
+        "chargeCost": 0
+      },
+      {
+        "spellId": "spell.detect-magic",
+        "chargeCost": 0
+      },
+      {
+        "spellId": "spell.enlarge-reduce",
+        "chargeCost": 0
+      },
+      {
+        "spellId": "spell.light",
+        "chargeCost": 0
+      },
+      {
+        "spellId": "spell.mage-hand",
+        "chargeCost": 0
+      },
+      {
+        "spellId": "spell.protection-from-evil-and-good",
+        "chargeCost": 0
+      }
+    ],
+    "bonuses": {
+      "attack": 2,
+      "damage": 2,
+      "spellAttack": 2
+    }
   },
   {
     "id": "item.staff-of-the-python",
@@ -163,7 +479,62 @@
       "You can also use an action to cast the pass without trace spell from the staff without using any charges. Tree Form. You can use an action to plant one end of the staff in fertile earth and expend 1 charge to transform the staff into a healthy tree. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius.",
       "The tree appears ordinary but radiates a faint aura of transmutation magic if targeted by detect magic. While touching the tree and using another action to speak its command word, you return the staff to its normal form. Any creature in the tree falls when it reverts to a staff."
     ],
-    "attunementCondition": "by a druid"
+    "attunementCondition": "by a druid",
+    "charges": {
+      "max": 10,
+      "regainDice": "1d6 + 4",
+      "regainAt": "dawn",
+      "nonmagicalRoll": {
+        "die": 20,
+        "on": 1
+      }
+    },
+    "spells": [
+      {
+        "spellId": "spell.animal-friendship",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.awaken",
+        "chargeCost": 5,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.barkskin",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.locate-animals-or-plants",
+        "chargeCost": 2,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.speak-with-animals",
+        "chargeCost": 1,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.speak-with-plants",
+        "chargeCost": 3,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.wall-of-thorns",
+        "chargeCost": 6,
+        "wielderSpellcasting": true
+      },
+      {
+        "spellId": "spell.pass-without-trace",
+        "chargeCost": 0
+      }
+    ],
+    "bonuses": {
+      "attack": 2,
+      "damage": 2,
+      "spellAttack": 2
+    }
   },
   {
     "id": "item.staff-of-thunder-and-lightning",
@@ -180,7 +551,11 @@
       "***Lightning Strike.*** You can use an action to cause a bolt of lightning to leap from the staff's tip in a line that is 5 feet wide and 120 feet long. Each creature in that line must make a DC 17 Dexterity saving throw, taking 9d6 lightning damage on a failed save, or half as much damage on a successful one.",
       "***Thunderclap.*** You can use an action to cause the staff to issue a deafening thunderclap, audible out to 600 feet. Each creature within 60 feet of you (not including you) must make a DC 17 Constitution saving throw. On a failed save, a creature takes 2d6 thunder damage and becomes deafened for 1 minute. On a successful save, a creature takes half damage and isn't deafened.",
       "***Thunder and Lightning.*** You can use an action to use the Lightning Strike and Thunderclap properties at the same time. Doing so doesn't expend the daily use of those properties, only the use of this one."
-    ]
+    ],
+    "bonuses": {
+      "attack": 2,
+      "damage": 2
+    }
   },
   {
     "id": "item.staff-of-withering",
@@ -194,6 +569,11 @@
       "This staff has 3 charges and regains 1d3 expended charges daily at dawn.",
       "The staff can be wielded as a magic quarterstaff. On a hit, it deals damage as a normal quarterstaff, and you can expend 1 charge to deal an extra 2d10 necrotic damage to the target. In addition, the target must succeed on a DC 15 Constitution saving throw or have disadvantage for 1 hour on any ability check or saving throw that uses Strength or Constitution."
     ],
-    "attunementCondition": "by a cleric, druid, or warlock"
+    "attunementCondition": "by a cleric, druid, or warlock",
+    "charges": {
+      "max": 3,
+      "regainDice": "1d3",
+      "regainAt": "dawn"
+    }
   }
 ]

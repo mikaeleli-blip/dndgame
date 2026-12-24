@@ -237,7 +237,11 @@
     "description": [
       "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature."
     ],
-    "parent": "feature.hunters-prey"
+    "parent": "feature.hunters-prey",
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.hunters-prey-horde-breaker",
@@ -259,7 +263,11 @@
     "prerequisites": [],
     "description": [
       "Beginning at 3rd level, you can use your action and expend one ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile of you (or within up to 6 miles if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead. This feature doesn't reveal the creatures' location or number."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.ranger-ability-score-improvement-1",
@@ -562,7 +570,11 @@
     "description": [
       "You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target."
     ],
-    "parent": "feature.multiattack"
+    "parent": "feature.multiattack",
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.multiattack-whirlwind-attack",
@@ -574,7 +586,11 @@
     "description": [
       "You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target."
     ],
-    "parent": "feature.multiattack"
+    "parent": "feature.multiattack",
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.ranger-ability-score-improvement-3",
@@ -634,7 +650,11 @@
     "prerequisites": [],
     "description": [
       "Starting at 14th level, you can use the Hide action as a bonus action on your turn. Also, you can't be tracked by nonmagical means, unless you choose to leave a trail."
-    ]
+    ],
+    "activation": {
+      "amount": 1,
+      "unit": "bonus-action"
+    }
   },
   {
     "id": "feature.ranger-archetype-improvement-3",
@@ -705,7 +725,11 @@
     "description": [
       "When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice."
     ],
-    "parent": "feature.superior-hunters-defense"
+    "parent": "feature.superior-hunters-defense",
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.superior-hunters-defense-uncanny-dodge",
@@ -717,7 +741,11 @@
     "description": [
       "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you."
     ],
-    "parent": "feature.superior-hunters-defense"
+    "parent": "feature.superior-hunters-defense",
+    "activation": {
+      "amount": 1,
+      "unit": "reaction"
+    }
   },
   {
     "id": "feature.ranger-ability-score-improvement-4",

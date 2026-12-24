@@ -9,8 +9,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V",
       "S"
@@ -19,6 +25,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 24 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 24,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -40,8 +51,17 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (10-foot-radius sphere)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 10
+    },
     "components": [
       "V",
       "S",
@@ -51,6 +71,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -79,8 +104,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 hour",
+    "casting": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 200
+    },
     "components": [
       "V",
       "S",
@@ -90,6 +125,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "10 days",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "day"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
@@ -115,17 +155,24 @@
     ],
     "subclassIds": [],
     "castingTime": "1 hour",
+    "casting": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.",
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -147,8 +194,17 @@
     ],
     "subclassIds": [],
     "castingTime": "10 minutes",
+    "casting": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Self (5-mile radius)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 26400
+    },
     "components": [
       "V",
       "S",
@@ -158,6 +214,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 8 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 8,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -204,8 +265,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "S"
     ],
@@ -213,6 +280,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -235,8 +307,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -245,10 +323,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.wis"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You attempt to beguile a creature that you can see within range. It must succeed on a wisdom saving throw or be charmed by you for the duration. If you or creatures that are friendly to you are fighting it, it has advantage on the saving throw.",
@@ -272,8 +356,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "500 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 500,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 100
+    },
     "components": [
       "V",
       "S",
@@ -283,6 +377,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con",
@@ -315,8 +414,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
     "components": [
       "V",
       "S",
@@ -326,12 +431,22 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.int"
     ],
+    "saveSuccess": "other",
     "damageTypeIds": [
       "damage.psychic"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.psychic",
+        "atSlotLevel": {
+          "8": "4d6"
+        }
+      }
     ],
     "description": [
       "You blast the mind of a creature that you can see within range, attempting to shatter its intellect and personality. The target takes 4d6 psychic damage and must make an intelligence saving throw.",
@@ -352,8 +467,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
     "components": [
       "V"
     ],
@@ -361,6 +481,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -379,21 +504,40 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 30
+    },
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.",
+    "materialCost": {
+      "quantity": 1000,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "Divine light washes out from you and coalesces in a soft radiance in a 30-foot radius around you. Creatures of your choice in that radius when you cast this spell shed dim light in a 5-foot radius and have advantage on all saving throws, and other creatures have disadvantage on attack rolls against them until the spell ends. In addition, when a fiend or an undead hits an affected creature with a melee attack, the aura flashes with brilliant light. The attacker must succeed on a constitution saving throw or be blinded until the spell ends."
@@ -411,8 +555,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 20
+    },
     "components": [
       "V",
       "S"
@@ -421,12 +575,26 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atSlotLevel": {
+          "8": "10d8"
+        }
+      }
     ],
     "description": [
       "A swirling cloud of smoke shot through with white-hot embers appears in a 20-foot-radius sphere centered on a point within range. The cloud spreads around corners and is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.",
@@ -445,8 +613,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -455,6 +629,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 10 minutes",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -476,8 +655,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S"
@@ -486,6 +670,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "24 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 24,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [
@@ -509,8 +698,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V"
     ],
@@ -518,6 +713,7 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
@@ -541,8 +737,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "cylinder",
+      "size": 60
+    },
     "components": [
       "V",
       "S",
@@ -552,12 +758,22 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.radiant"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.radiant",
+        "atSlotLevel": {
+          "8": "12d6"
+        }
+      }
     ],
     "description": [
       "Brilliant sunlight flashes in a 60-foot radius centered on a point you choose within range. Each creature in that light must make a constitution saving throw. On a failed save, a creature takes 12d6 radiant damage and is blinded for 1 minute. On a successful save, it takes half as much damage and isn't blinded by this spell. Undead and oozes have disadvantage on this saving throw.",

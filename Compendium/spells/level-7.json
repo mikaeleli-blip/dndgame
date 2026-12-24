@@ -10,23 +10,46 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.",
+    "materialCost": {
+      "quantity": 250,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [
       "melee"
     ],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.force"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.force",
+        "atSlotLevel": {
+          "7": "3d10"
+        }
+      }
     ],
     "description": [
       "You create a sword-shaped plane of force that hovers within range. It lasts for the duration.",
@@ -44,8 +67,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "90 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 90,
     "components": [
       "V",
       "S"
@@ -54,6 +83,11 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -77,8 +111,18 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "sphere",
+      "size": 20
+    },
     "components": [
       "V",
       "S",
@@ -88,12 +132,28 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atSlotLevel": {
+          "7": "12d6",
+          "8": "13d6",
+          "9": "14d6"
+        }
+      }
     ],
     "description": [
       "A beam of yellow light flashes from your pointing finger, then condenses to linger at a chosen point within range as a glowing bead for the duration. When the spell ends, either because your concentration is broken or because you decide to end it, the bead blossoms with a low roar into an explosion of flame that spreads around corners. Each creature in a 20-foot-radius sphere centered on that point must make a dexterity saving throw. A creature takes fire damage equal to the total accumulated damage on a failed save, or half as much damage on a successful one.",
@@ -115,8 +175,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 bonus action",
+    "casting": {
+      "amount": 1,
+      "unit": "bonus-action"
+    },
     "reactionTrigger": null,
     "range": "30 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 30,
     "components": [
       "V"
     ],
@@ -124,10 +190,12 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.cha"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You utter a divine word, imbued with the power that shaped the world at the dawn of creation. Choose any number of creatures you can see within range. Each creature that can hear you must make a Charisma saving throw. On a failed save, a creature suffers an effect based on its current hit points:",
@@ -153,8 +221,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self",
+    "rangeKind": "self",
     "components": [
       "V",
       "S"
@@ -163,6 +236,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "Up to 8 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 8,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [
@@ -191,8 +269,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "60 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 60,
     "components": [
       "V",
       "S"
@@ -201,12 +285,22 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.necrotic"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.necrotic",
+        "atSlotLevel": {
+          "7": "7d8 + 30"
+        }
+      }
     ],
     "description": [
       "You send negative energy coursing through a creature that you can see within range, causing it searing pain. The target must make a constitution saving throw. It takes 7d8 + 30 necrotic damage on a failed save, or half as much damage on a successful one.",
@@ -226,8 +320,19 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "150 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 150,
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 10
+    },
+    "areaCount": 10,
     "components": [
       "V",
       "S"
@@ -236,12 +341,22 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "half",
     "damageTypeIds": [
       "damage.fire"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.fire",
+        "atSlotLevel": {
+          "7": "7d10"
+        }
+      }
     ],
     "description": [
       "A storm made up of sheets of roaring flame appears in a location you choose within range. The area of the storm consists of up to ten 10-foot cubes, which you can arrange as you wish. Each cube must have at least one face adjacent to the face of another cube. Each creature in the area must make a dexterity saving throw. It takes 7d10 fire damage on a failed save, or half as much damage on a successful one.",
@@ -261,17 +376,32 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "100 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 100,
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Ruby dust worth 1,500 gp.",
+    "materialCost": {
+      "quantity": 1500,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.cha"
@@ -298,8 +428,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "300 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 300,
     "components": [
       "V",
       "S",
@@ -309,6 +445,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "24 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 24,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -331,8 +472,17 @@
     ],
     "subclassIds": [],
     "castingTime": "10 minutes",
+    "casting": {
+      "amount": 10,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Sight",
+    "rangeKind": "sight",
+    "areaOfEffect": {
+      "type": "cube",
+      "size": 5280
+    },
     "components": [
       "V",
       "S"
@@ -341,6 +491,11 @@
     "ritual": false,
     "concentration": false,
     "duration": "10 days",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 10,
+      "unit": "day"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -366,23 +521,34 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence.",
+    "materialCost": {
+      "quantity": 250,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [
       "melee"
     ],
     "saveAbilityIds": [
       "ability.cha"
     ],
+    "saveSuccess": "none",
     "damageTypeIds": [],
     "description": [
       "You and up to eight willing creatures who link hands in a circle are transported to a different plane of existence. You can specify a target destination in general terms, such as the City of Brass on the Elemental Plane of Fire or the palace of Dispater on the second level of the Nine Hells, and you appear in or near that destination. If you are trying to reach the City of Brass, for example, you might arrive in its Street of Steel, before its Gate of Ashes, or looking at the city from across the Sea of Fire, at the GM's discretion.",
@@ -402,8 +568,17 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Self (60-foot cone)",
+    "rangeKind": "self",
+    "areaOfEffect": {
+      "type": "cone",
+      "size": 60
+    },
     "components": [
       "V",
       "S"
@@ -412,12 +587,14 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.con",
       "ability.dex",
       "ability.wis"
     ],
+    "saveSuccess": "other",
     "damageTypeIds": [
       "damage.acid",
       "damage.cold",
@@ -449,17 +626,32 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "500 miles",
+    "rangeKind": "ranged",
+    "rangeFt": 2640000,
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A small replica of you made from materials worth at least 5 gp.",
+    "materialCost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
     "ritual": false,
     "concentration": true,
     "duration": "Up to 24 hours",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 24,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -483,8 +675,13 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
@@ -494,9 +691,19 @@
     "ritual": false,
     "concentration": false,
     "duration": "1 hour",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
+    "healing": {
+      "atSlotLevel": {
+        "7": "4d8 + 15"
+      }
+    },
     "description": [
       "You touch a creature and stimulate its natural healing ability. The target regains 4d8 + 15 hit points. For the duration of the spell, the target regains 1 hit point at the start of each of its turns (10 hit points each minute).",
       "The target's severed body members (fingers, legs, tails, and so on), if any, are restored after 2 minutes. If you have the severed part and hold it to the stump, the spell instantaneously causes the limb to knit to the stump."
@@ -514,17 +721,28 @@
     ],
     "subclassIds": [],
     "castingTime": "1 hour",
+    "casting": {
+      "amount": 1,
+      "unit": "hour"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A diamond worth at least 1,000gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 1000,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -549,8 +767,19 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "100 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 100,
+    "areaOfEffect": {
+      "type": "cylinder",
+      "size": 50,
+      "heightFt": 100
+    },
     "components": [
       "V",
       "S",
@@ -560,10 +789,16 @@
     "ritual": false,
     "concentration": true,
     "duration": "Up to 1 minute",
+    "durationKind": "timed",
+    "durationTime": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.dex"
     ],
+    "saveSuccess": "other",
     "damageTypeIds": [],
     "description": [
       "This spell reverses gravity in a 50-foot-radius, 100-foot high cylinder centered on a point within range. All creatures and objects that aren't somehow anchored to the ground in the area fall upward and reach the top of the area when you cast this spell. A creature can make a dexterity saving throw to grab onto a fixed object it can reach, thus avoiding the fall.",
@@ -582,17 +817,28 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 5000,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Until dispelled",
+    "durationKind": "until-dispelled",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -613,17 +859,28 @@
     ],
     "subclassIds": [],
     "castingTime": "12 hours",
+    "casting": {
+      "amount": 12,
+      "unit": "hour"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell.",
+    "materialCost": {
+      "quantity": 1500,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Until dispelled",
+    "durationKind": "until-dispelled",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [],
@@ -647,17 +904,28 @@
     ],
     "subclassIds": [],
     "castingTime": "1 minute",
+    "casting": {
+      "amount": 1,
+      "unit": "minute"
+    },
     "reactionTrigger": null,
     "range": "Touch",
+    "rangeKind": "touch",
     "components": [
       "V",
       "S",
       "M"
     ],
     "material": "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes.",
+    "materialCost": {
+      "quantity": 1000,
+      "unit": "gp"
+    },
+    "materialConsumed": true,
     "ritual": false,
     "concentration": false,
     "duration": "Until dispelled",
+    "durationKind": "until-dispelled-or-triggered",
     "attackTypes": [],
     "saveAbilityIds": [
       "ability.cha",
@@ -697,8 +965,14 @@
     ],
     "subclassIds": [],
     "castingTime": "1 action",
+    "casting": {
+      "amount": 1,
+      "unit": "action"
+    },
     "reactionTrigger": null,
     "range": "10 feet",
+    "rangeKind": "ranged",
+    "rangeFt": 10,
     "components": [
       "V"
     ],
@@ -706,10 +980,19 @@
     "ritual": false,
     "concentration": false,
     "duration": "Instantaneous",
+    "durationKind": "instantaneous",
     "attackTypes": [],
     "saveAbilityIds": [],
     "damageTypeIds": [
       "damage.force"
+    ],
+    "damage": [
+      {
+        "typeId": "damage.force",
+        "atSlotLevel": {
+          "7": "3d10"
+        }
+      }
     ],
     "description": [
       "This spell instantly transports you and up to eight willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 10-foot cube, and it can't be held or carried by an unwilling creature.",

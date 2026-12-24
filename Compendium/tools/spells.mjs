@@ -256,6 +256,176 @@ const edits = {
   weird: [['At the start of each', 'At the end of each']]
 };
 
+// Structured fields for game code, next to the text they come from. The 5e-bits structured data (area_of_effect,
+// dc.dc_success, damage, heal_at_slot_level) is used where it matches the spell text; the tables below replace it
+// where it doesn't. When a value would be a guess the field is left out and the text stays the only source.
+const slotLevels = (from, value) => Object.fromEntries(
+  Array.from({length: 10 - from}, (_, i) => [from + i, value(from + i)]));
+
+// area_of_effect replacements checked against the text. null = no single area: walls with more than one shape,
+// object size limits, areas in square feet, distances that only trigger an effect, a hemisphere.
+const areaFixes = {
+  'arcane-eye': null, 'blade-barrier': null, 'conjure-elemental': null, creation: null, disintegrate: null,
+  'fire-shield': null, forbiddance: null, forcecage: null, 'guardian-of-faith': null, 'guards-and-wards': null,
+  'magnificent-mansion': null, 'prismatic-wall': null, symbol: null, telekinesis: null, teleport: null,
+  'teleportation-circle': null, 'tiny-hut': null, 'wall-of-fire': null, 'wall-of-ice': null, 'wall-of-thorns': null,
+  'wind-wall': null, 'word-of-recall': null,
+  'fire-storm': { type: 'cube', size: 10 },
+  'flame-strike': { type: 'cylinder', size: 10, heightFt: 40 },
+  'gust-of-wind': { type: 'line', size: 60, widthFt: 10 },
+  'ice-storm': { type: 'cylinder', size: 20, heightFt: 40 },
+  'lightning-bolt': { type: 'line', size: 100, widthFt: 5 },
+  'magic-circle': { type: 'cylinder', size: 10, heightFt: 20 },
+  moonbeam: { type: 'cylinder', size: 5, heightFt: 40 },
+  'move-earth': { type: 'cube', size: 40 },
+  'reverse-gravity': { type: 'cylinder', size: 50, heightFt: 100 },
+  'sleet-storm': { type: 'cylinder', size: 40, heightFt: 20 },
+  'storm-of-vengeance': { type: 'cylinder', size: 360, heightFt: 5000 },
+  sunbeam: { type: 'line', size: 60, widthFt: 5 },
+  // Not in 5e-bits.
+  'hypnotic-pattern': { type: 'cube', size: 30 },
+  'major-image': { type: 'cube', size: 20 },
+  'purify-food-and-drink': { type: 'sphere', size: 5 }
+};
+const areaCounts = { 'fire-storm': 10, 'meteor-swarm': 4 };
+
+// SRD 5.1 gives "Until dispelled or triggered"; the transcript shortens both to "Until dispelled".
+const triggered = ['glyph-of-warding', 'symbol'];
+
+// dc.dc_success replacements, and saves the transcript has no dc for where the text is clear.
+const saveFixes = {
+  'dominate-person': 'none',
+  'call-lightning': 'half', 'flaming-sphere': 'half', 'spirit-guardians': 'half',
+  'holy-aura': 'none', levitate: 'none', sanctuary: 'none', seeming: 'none', 'true-polymorph': 'none', web: 'none',
+  'zone-of-truth': 'none'
+};
+
+// Damage replacing the transcript's. null = text only: a choice of damage types, or no damage.
+const damageFixes = {
+  'fire-shield': null, 'flame-strike': null, 'prismatic-spray': null, sleep: null,
+  'magic-missile': [{ typeId: 'damage.force', atSlotLevel: slotLevels(1, () => '1d4 + 1'), instances: slotLevels(1, n => n + 2) }],
+  'scorching-ray': [{ typeId: 'damage.fire', atSlotLevel: slotLevels(2, () => '2d6'), instances: slotLevels(2, n => n + 1) }],
+  // Not in 5e-bits: one damage type and fixed dice in the text.
+  'contact-other-plane': [{ typeId: 'damage.psychic', atSlotLevel: { 5: '6d6' } }],
+  geas: [{ typeId: 'damage.psychic', atSlotLevel: { 5: '5d10' } }],
+  'spike-growth': [{ typeId: 'damage.piercing', atSlotLevel: { 2: '2d4' } }],
+  teleport: [{ typeId: 'damage.force', atSlotLevel: { 7: '3d10' } }],
+  web: [{ typeId: 'damage.fire', atSlotLevel: { 2: '2d4' } }],
+  weird: [{ typeId: 'damage.psychic', atSlotLevel: { 9: '4d10' } }]
+};
+const beams = { 'eldritch-blast': { 1: 1, 5: 2, 11: 3, 17: 4 } };
+
+// heal_at_slot_level is hit points regained except for these two.
+const hitPointFields = { aid: 'hitPointMaximumIncrease', 'false-life': 'temporaryHitPoints' };
+
+const timeUnits = { action: 'action', 'bonus action': 'bonus-action', reaction: 'reaction', round: 'round',
+  minute: 'minute', hour: 'hour', day: 'day' };
+
+function time(text) {
+  const m = text.match(/^(?:Up to )?(\d+) (action|bonus action|reaction|round|minute|hour|day)s?$/);
+  if (!m) throw Error('Unknown time ' + text);
+  return { amount: Number(m[1]), unit: timeUnits[m[2]] };
+}
+
+function areaText(text) {
+  const m = text.match(/^(\d+)-(foot|mile)(?:-radius)? (cone|cube|line|radius|sphere|hemisphere)$/);
+  if (!m) throw Error('Unknown area ' + text);
+  if (m[3] === 'hemisphere') return null;
+  return { type: m[3] === 'radius' ? 'sphere' : m[3], size: Number(m[1]) * (m[2] === 'mile' ? 5280 : 1) };
+}
+
+function range(text) {
+  const kinds = { Touch: 'touch', Sight: 'sight', Unlimited: 'unlimited', Special: 'special' };
+  if (kinds[text]) return { rangeKind: kinds[text] };
+  const self = text.match(/^Self(?: \((.+)\))?$/);
+  if (self) return { rangeKind: 'self', area: self[1] ? areaText(self[1]) : undefined };
+  const m = text.match(/^(\d+) (feet|miles?)$/);
+  if (!m) throw Error('Unknown range ' + text);
+  return { rangeKind: 'ranged', rangeFt: Number(m[1]) * (m[2] === 'feet' ? 1 : 5280) };
+}
+
+function area(key, source, fromRange) {
+  const found = key in areaFixes ? areaFixes[key]
+    : source.area_of_effect ? { type: source.area_of_effect.type, size: source.area_of_effect.size } : fromRange;
+  if (fromRange !== undefined && (found?.type !== fromRange?.type || found?.size !== fromRange?.size))
+    throw Error('Area of ' + key + ' differs from its range');
+  return found ?? undefined;
+}
+
+function duration(key, text) {
+  if (text === 'Instantaneous') return { durationKind: 'instantaneous' };
+  if (text === 'Special') return { durationKind: 'special' };
+  if (text === 'Until dispelled')
+    return { durationKind: triggered.includes(key) ? 'until-dispelled-or-triggered' : 'until-dispelled' };
+  return { durationKind: 'timed', durationTime: time(text) };
+}
+
+// "8d6" + 1d6 for each slot level above the spell's: fill the table up to 9th level, checking the transcript's rows.
+function scaled(key, table, die, every) {
+  const levels = Object.keys(table).map(Number);
+  const base = Math.min(...levels);
+  const [, count, size, rest] = table[base].match(/^(\d+)d(\d+)(.*)$/);
+  const [, step, stepSize] = die;
+  if (size !== stepSize) throw Error('Scaling die of ' + key);
+  const full = slotLevels(base, level =>
+    (Number(count) + Number(step) * Math.floor((level - base) / every)) + 'd' + size + rest);
+  for (const level of levels) if (full[level] !== table[level]) throw Error('Damage of ' + key + ' at ' + level);
+  return full;
+}
+
+function damage(key, source, higherLevels) {
+  if (key in damageFixes) return damageFixes[key] ?? undefined;
+  if (!source.damage) return undefined;
+  const rows = source.damage.map(d => ({
+    typeId: 'damage.' + d.damage_type.index,
+    atSlotLevel: d.damage_at_slot_level && { ...d.damage_at_slot_level },
+    atCharacterLevel: d.damage_at_character_level && { ...d.damage_at_character_level },
+    instances: beams[key]
+  }));
+  const scaling = higherLevels.join(' ').match(
+    /\bthe (?:([a-z]+) )?damage increases by (\d+)d(\d+) for (each|every two) slot levels? above (\d)/);
+  if (scaling) {
+    const named = rows.filter(r => r.typeId === 'damage.' + scaling[1]);
+    const target = named.length ? named : rows;
+    if (target.length !== 1 || !target[0].atSlotLevel) throw Error('Unclear damage scaling of ' + key);
+    if (Math.min(...Object.keys(target[0].atSlotLevel).map(Number)) !== Number(scaling[5]))
+      throw Error('Scaling base level of ' + key);
+    target[0].atSlotLevel = scaled(key, target[0].atSlotLevel, scaling.slice(1, 4), scaling[4] === 'each' ? 1 : 2);
+  }
+  return rows;
+}
+
+function hitPoints(key, source) {
+  const fields = {};
+  if (source.heal_at_slot_level) {
+    fields[hitPointFields[key] ?? 'healing'] = { atSlotLevel: { ...source.heal_at_slot_level } };
+  }
+  if (key === 'mass-heal') fields.healing.pool = true; // 700 hit points divided among the targets
+  if (key === 'heroes-feast') fields.hitPointMaximumIncrease = { atSlotLevel: { 6: '2d10' } };
+  return fields;
+}
+
+function materialCost(material) {
+  if (!material || /\b(each|per)\b/i.test(material)) return undefined;
+  const prices = [...material.matchAll(/(\d[\d,]*) ?(cp|sp|ep|gp|pp)\b/g)];
+  if (prices.length !== 1) return undefined;
+  return { quantity: Number(prices[0][1].replaceAll(',', '')), unit: prices[0][2] };
+}
+
+function structured(key, source, s) {
+  const reach = range(s.range);
+  return {
+    casting: time(s.castingTime.split(' or ')[0]),
+    rangeKind: reach.rangeKind, rangeFt: reach.rangeFt,
+    areaOfEffect: area(key, source, reach.area), areaCount: areaCounts[key],
+    materialCost: materialCost(s.material), materialConsumed: /consume/i.test(s.material ?? '') || undefined,
+    ...duration(key, s.duration),
+    saveSuccess: saveFixes[key] ?? source.dc?.dc_success,
+    damage: damage(key, source, s.higherLevels),
+    ...hitPoints(key, source)
+  };
+}
+
 const title = id => id.split('.')[1].replace(/^./, c => c.toUpperCase());
 const tagNames = ids => ids.map(title).join(', ');
 const levelName = level => level ? 'Level ' + level : 'Cantrips';
@@ -274,23 +444,32 @@ function spell(source, subclasses) {
   const matches = pattern => [...text.matchAll(pattern)].map(match => match[1]);
   const classNames = patch.classes ?? source.classes.map(c => c.index);
   const lists = subclasses.filter(sub => sub.spells?.some(row => row.spell.index === key));
+  const castingTime = patch.castingTime ?? source.casting_time;
+  const range = patch.range ?? source.range;
+  const material = patch.material ?? source.material ?? null;
+  const duration = patch.duration ?? source.duration;
+  const higherLevels = patch.higherLevels ?? source.higher_level ?? [];
+  const x = structured(key, source, { castingTime, range, material, duration, higherLevels });
   return {
     id: 'spell.' + key, name: source.name, level: source.level,
     schoolId: 'school.' + (patch.school ?? source.school.index),
     classIds: distinct(classNames.map(name => 'class.' + name)),
     subclassIds: distinct(lists.map(sub => 'subclass.' + sub.index)),
-    castingTime: patch.castingTime ?? source.casting_time,
+    castingTime, casting: x.casting,
     reactionTrigger: patch.reactionTrigger ?? null,
-    range: patch.range ?? source.range,
-    components: source.components, material: patch.material ?? source.material ?? null,
+    range, rangeKind: x.rangeKind, rangeFt: x.rangeFt, areaOfEffect: x.areaOfEffect, areaCount: x.areaCount,
+    components: source.components, material, materialCost: x.materialCost, materialConsumed: x.materialConsumed,
     ritual: source.ritual, concentration: source.concentration,
-    duration: patch.duration ?? source.duration,
+    duration, durationKind: x.durationKind, durationTime: x.durationTime,
     attackTypes: distinct(matches(/\b(melee|ranged) spell attack/g)),
     saveAbilityIds: distinct(matches(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma) saving throw/g)
       .map(name => 'ability.' + name.slice(0, 3))),
+    saveSuccess: x.saveSuccess,
     damageTypeIds: distinct(matches(/\b(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder) damage/g)
       .map(name => 'damage.' + name)),
-    description, higherLevels: patch.higherLevels ?? source.higher_level ?? []
+    damage: x.damage, healing: x.healing, temporaryHitPoints: x.temporaryHitPoints,
+    hitPointMaximumIncrease: x.hitPointMaximumIncrease,
+    description, higherLevels
   };
 }
 
@@ -349,6 +528,7 @@ export function build({ read, write, doc }) {
     '- Components use V for verbal, S for somatic and M for material. Keep the material text with the components to preserve costs and consumption. Reaction spells include their trigger.',
     '- `description` and `higherLevels` preserve rules, choices, dice and tables as ordered Markdown lines. Cantrip scaling can appear in the description.',
     '- `attackTypes`, `saveAbilityIds` and `damageTypeIds` are search tags for terms mentioned in the text. A resistance may also mention damage. Empty lists do not rule out indirect effects.',
-    '- Keep targeting, saving throws and damage resolution outside the catalog. For example, Eldritch Blast gains beams and Fire Bolt gains damage dice. Their scaling requires different handling.', '');
+    '- Keep targeting, saving throws and damage resolution outside the catalog. For example, Eldritch Blast gains beams and Fire Bolt gains damage dice. Their scaling requires different handling.',
+    '- Structured fields repeat the text as data: `casting`, `rangeKind` and `rangeFt`, `areaOfEffect` (feet), `durationKind` and `durationTime`, `saveSuccess`, `materialCost` and `materialConsumed`. `damage` lists dice by slot level or by character level, with `instances` for darts, rays and beams. `healing`, `temporaryHitPoints` and `hitPointMaximumIncrease` use the same tables. `MOD` means the spellcasting ability modifier. A missing field means the text is the only source.', '');
   doc('spells/README.md', index.join('\n'));
 }

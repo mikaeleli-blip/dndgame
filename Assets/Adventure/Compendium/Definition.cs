@@ -52,6 +52,27 @@ namespace Adventure.Data
         public override string ToString() => Quantity + " " + Unit;
     }
 
+    /// <summary>An amount of time: { "amount": 1, "unit": "action" }, { "amount": 10, "unit": "minute" }.
+    /// Units: action, bonus-action, reaction, round, minute, hour, day.</summary>
+    public sealed class TimeAmount
+    {
+        public int Amount;
+        public string Unit;
+        public override string ToString() => Amount + " " + Unit;
+    }
+
+    /// <summary>
+    /// An area of effect in feet. Type: sphere, cube, cylinder, line, cone. Size = radius (sphere, cylinder),
+    /// side (cube) or length (line, cone). WidthFt for lines, HeightFt for cylinders.
+    /// </summary>
+    public sealed class AreaOfEffect
+    {
+        public string Type;
+        public int Size;
+        public int? WidthFt;
+        public int? HeightFt;
+    }
+
     /// <summary>"Choose N from ..." as stored in the compendium (5e-bits option sets).</summary>
     public sealed class Choice
     {

@@ -36,7 +36,8 @@
       "| 8th | Very rare | 18 | +10 |",
       "| 9th | Legendary | 19 | +11 |",
       "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed."
-    ]
+    ],
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-cantrip",
@@ -53,7 +54,8 @@
     ],
     "spellLevel": 0,
     "saveDc": 13,
-    "attackBonus": 5
+    "attackBonus": 5,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-1st",
@@ -71,7 +73,8 @@
     ],
     "spellLevel": 1,
     "saveDc": 13,
-    "attackBonus": 5
+    "attackBonus": 5,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-2nd",
@@ -89,7 +92,8 @@
     ],
     "spellLevel": 2,
     "saveDc": 13,
-    "attackBonus": 5
+    "attackBonus": 5,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-3rd",
@@ -107,7 +111,8 @@
     ],
     "spellLevel": 3,
     "saveDc": 15,
-    "attackBonus": 7
+    "attackBonus": 7,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-4th",
@@ -125,7 +130,8 @@
     ],
     "spellLevel": 4,
     "saveDc": 15,
-    "attackBonus": 7
+    "attackBonus": 7,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-5th",
@@ -143,7 +149,8 @@
     ],
     "spellLevel": 5,
     "saveDc": 17,
-    "attackBonus": 9
+    "attackBonus": 9,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-6th",
@@ -161,7 +168,8 @@
     ],
     "spellLevel": 6,
     "saveDc": 17,
-    "attackBonus": 9
+    "attackBonus": 9,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-7th",
@@ -179,7 +187,8 @@
     ],
     "spellLevel": 7,
     "saveDc": 18,
-    "attackBonus": 10
+    "attackBonus": 10,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-8th",
@@ -197,7 +206,8 @@
     ],
     "spellLevel": 8,
     "saveDc": 18,
-    "attackBonus": 10
+    "attackBonus": 10,
+    "consumable": true
   },
   {
     "id": "item.spell-scroll-9th",
@@ -215,6 +225,7 @@
     ],
     "spellLevel": 9,
     "saveDc": 19,
-    "attackBonus": 11
+    "attackBonus": 11,
+    "consumable": true
   }
 ]

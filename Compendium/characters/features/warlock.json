@@ -197,7 +197,11 @@
     "description": [
       "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use your action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. While perceiving through the other creature's senses, you benefit from any special senses possessed by that creature, and you are blinded and deafened to your own surroundings."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.eldritch-invocation-mask-of-many-faces",
@@ -246,7 +250,11 @@
     "description": [
       "You can cast bane once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-book-of-ancient-secrets",
@@ -341,7 +349,11 @@
       "You can transform one magic weapon into your pact weapon by performing a special ritual while you hold the weapon. You perform the ritual over the course of 1 hour, which can be done during a short rest. You can then dismiss the weapon, shunting it into an extradimensional space, and it appears whenever you create your pact weapon thereafter. You can't affect an artifact or a sentient weapon in this way. The weapon ceases being your pact weapon if you die, if you perform the 1-hour ritual on a different weapon, or if you use a 1-hour ritual to break your bond to it. The weapon appears at your feet if it is in the extradimensional space when the bond breaks.",
       "If you serve the Fiend, your weapon could be an axe made of black metal and adorned with decorative flames."
     ],
-    "parent": "feature.pact-boon"
+    "parent": "feature.pact-boon",
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.pact-of-the-tome",
@@ -380,7 +392,11 @@
     "description": [
       "You can cast slow once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-one-with-shadows",
@@ -396,7 +412,11 @@
     "description": [
       "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "activation": {
+      "amount": 1,
+      "unit": "action"
+    }
   },
   {
     "id": "feature.eldritch-invocation-sign-of-ill-omen",
@@ -412,7 +432,11 @@
     "description": [
       "You can cast bestow curse once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-thirsting-blade",
@@ -454,7 +478,11 @@
     "description": [
       "Starting at 6th level, you can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add a d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.",
       "Once you use this feature, you can't use it again until you finish a short or long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "short-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-bewitching-whispers",
@@ -470,7 +498,11 @@
     "description": [
       "You can cast compulsion once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-dreadful-word",
@@ -486,7 +518,11 @@
     "description": [
       "You can cast confusion once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-sculptor-of-flesh",
@@ -502,7 +538,11 @@
     "description": [
       "You can cast polymorph once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.warlock-ability-score-improvement-2",
@@ -544,7 +584,11 @@
     "description": [
       "You can cast conjure elemental once using a warlock spell slot. You can't do so again until you finish a long rest."
     ],
-    "parent": "feature.eldritch-invocations"
+    "parent": "feature.eldritch-invocations",
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-otherworldly-leap",
@@ -609,7 +653,11 @@
       "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.",
       "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
       "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-lifedrinker",
@@ -651,7 +699,11 @@
       "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.",
       "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
       "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.otherworldly-patron-improvement-3",
@@ -674,7 +726,11 @@
       "Starting at 14th level, when you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape.",
       "At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.",
       "Once you use this feature, you can't use it again until you finish a long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.eldritch-invocation-chains-of-carceri",
@@ -754,7 +810,11 @@
       "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.",
       "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
       "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.warlock-ability-score-improvement-4",
@@ -776,7 +836,11 @@
       "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.",
       "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
       "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   },
   {
     "id": "feature.warlock-ability-score-improvement-5",
@@ -797,6 +861,10 @@
     "description": [
       "At 20th level, you can draw on your inner reserve of mystical power while entreating your patron to regain expended spell slots. You can spend 1 minute entreating your patron for aid to regain all your expended spell slots from your Pact Magic feature.",
       "Once you regain spell slots with this feature, you must finish a long rest before you can do so again."
-    ]
+    ],
+    "uses": {
+      "count": 1,
+      "recharge": "long-rest"
+    }
   }
 ]

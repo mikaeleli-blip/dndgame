@@ -185,6 +185,55 @@ namespace Adventure.Data
         /// <summary>The class or subclass whose rules this feature points to (class.bard for Spellcasting).</summary>
         public string Reference;
         public FeatureSpecific FeatureSpecific;
+        /// <summary>What using it takes, when the text says: action, bonus-action or reaction. Null otherwise.</summary>
+        public TimeAmount Activation;
+        /// <summary>Limited uses and what restores them (Rage, Second Wind, Wild Shape).</summary>
+        public FeatureUses Uses;
+        /// <summary>A pool of points it defines, with Unit set (Ki, Font of Magic, Lay on Hands).</summary>
+        public FeatureUses Resource;
+        /// <summary>The uses or pool of another feature it draws on (Flurry of Blows spends 1 point of feature.ki).</summary>
+        public FeatureSpend Spends;
+        /// <summary>How it changes other features' uses (Font of Inspiration, Archdruid).</summary>
+        public UsesChange UsesChange;
+    }
+
+    /// <summary>
+    /// Limited uses or the size of a pool. Either Count, or CountFrom (× Multiplier, + Plus, at least Minimum).
+    /// Repeated versions of a feature (bardic-inspiration-d6 … -d12) carry the same values.
+    /// </summary>
+    public sealed class FeatureUses
+    {
+        /// <summary>Pools only: ki-point, sorcery-point or hit-point.</summary>
+        public string Unit;
+        public int? Count;
+        /// <summary>A ClassSpecific column of the level table in camelCase ("rageCount", "kiPoints"; null rageCount with
+        /// UnlimitedRages = no limit), an ability whose modifier counts ("ability.cha") or "classLevel".</summary>
+        public string CountFrom;
+        public int? Multiplier;
+        public int? Plus;
+        public int? Minimum;
+        /// <summary>short-rest (a short or long rest restores all uses), long-rest or day (once per day).</summary>
+        public string Recharge;
+    }
+
+    /// <summary>What a feature draws on: one use of a uses-limited feature, or Amount points of a pool.</summary>
+    public sealed class FeatureSpend
+    {
+        /// <summary>feature.* id with Uses or Resource (the first version of a repeated feature).</summary>
+        public string Feature;
+        /// <summary>Null when the amount varies (see the description).</summary>
+        public int? Amount;
+    }
+
+    /// <summary>A later feature changing the uses of earlier ones.</summary>
+    public sealed class UsesChange
+    {
+        /// <summary>feature.* ids whose Uses change (every version).</summary>
+        public List<string> Features = new List<string>();
+        /// <summary>New Recharge value, if it changes.</summary>
+        public string Recharge;
+        /// <summary>True: no limit from then on.</summary>
+        public bool? Unlimited;
     }
 
     public sealed class FeaturePrerequisite
@@ -245,6 +294,23 @@ namespace Adventure.Data
         public Choice ProficiencyChoices;
         public Choice LanguageOptions;
         public TraitSpecific TraitSpecific;
+        /// <summary>action, bonus-action or reaction, when the text says (Breath Weapon).</summary>
+        public TimeAmount Activation;
+        /// <summary>Limited uses (Relentless Endurance). Breath Weapon and Infernal Legacy keep theirs in TraitSpecific.</summary>
+        public FeatureUses Uses;
+        public int? DarkvisionFt;
+        /// <summary>damage.* ids. On each Draconic Ancestry option: the type its Damage Resistance trait resists.</summary>
+        public List<string> DamageResistances;
+        public List<SaveAdvantage> SaveAdvantages;
+    }
+
+    /// <summary>Advantage on some saving throws.</summary>
+    public sealed class SaveAdvantage
+    {
+        /// <summary>ability.* ids of the saves; null = any saving throw.</summary>
+        public List<string> Abilities;
+        /// <summary>A condition.* id (saves against being charmed), "poison" or "magic".</summary>
+        public string Against;
     }
 
     public sealed class TraitSpecific
@@ -271,18 +337,10 @@ namespace Adventure.Data
     {
         public string Name;
         public string Description;
-        public TraitArea AreaOfEffect;
+        public AreaOfEffect AreaOfEffect;
         public Usage Usage;
         public TraitDc Dc;
         public List<LeveledDamage> Damage = new List<LeveledDamage>();
-    }
-
-    /// <summary>Area: Size is the length (line, cone) or radius in feet; WidthFt for lines.</summary>
-    public sealed class TraitArea
-    {
-        public string Type;
-        public int Size;
-        public int? WidthFt;
     }
 
     public sealed class Usage

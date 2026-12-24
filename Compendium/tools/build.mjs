@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const [source, ...requested] = process.argv.slice(2)
 if (!source) throw Error('Pass the path to a 5e-database checkout')
-const modules = ['rules', 'equipment', 'items', 'spells', 'features', 'classes']
+const modules = ['rules', 'equipment', 'items', 'spells', 'features', 'classes', 'monsters']
 
 function load(path) {
   return JSON.parse(readFileSync(resolve(root, path), 'utf8'))
