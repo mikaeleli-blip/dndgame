@@ -110,7 +110,10 @@ namespace Adventure.Characters
             var picks = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             if (d.Choices != null)
                 foreach (var kv in d.Choices)
-                    if (kv.Value != null && kv.Value.Count > 0) picks[kv.Key] = kv.Value;
+                {
+                    var chosen = kv.Value?.Where(k => k != null).ToList(); // a damaged file can hold nulls
+                    if (chosen?.Count > 0) picks[kv.Key] = chosen;
+                }
             while (true)
             {
                 var a = Analyze(d, picks);
@@ -386,6 +389,7 @@ namespace Adventure.Characters
         {
             if (c?.From == null || c.Choose <= 0) return null;
             var entries = Entries(c);
+            if (a.Class != null && Exceptions.MeleeOnly.Contains(a.Class.Id + " " + key)) entries.RemoveAll(e => (Data.Find(e.RefId) as Gear)?.WeaponRange != "Melee");
             var node = AddNode(a, from, key, title ?? TitleOf(c, entries), c.Choose, depth, entries, role);
             if (node == null) return null;
             node.Noun = node.Entries.Any(e => e.Nested.Count > 0) ? null : NounOf(c);

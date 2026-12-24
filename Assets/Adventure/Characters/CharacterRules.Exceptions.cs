@@ -74,6 +74,9 @@ namespace Adventure.Characters
                 "bugbears", "gnolls", "goblins", "grimlocks", "hobgoblins", "kobolds", "lizardfolk", "merfolk", "orcs", "sahuagin",
             };
 
+            /// <summary>Class and slot whose text says "simple melee weapon" while the data lists all simple weapons.</summary>
+            public static readonly HashSet<string> MeleeOnly = new HashSet<string> { "class.paladin equipment/class-2/any-simple-weapon/0" };
+
             /// <summary>Kits the data lists among artisan's tools although they are not.</summary>
             static readonly HashSet<string> NotArtisansTools = new HashSet<string> { "proficiency.disguise-kit", "proficiency.forgery-kit" };
             public static bool IsExcluded(Choice c, string id) =>

@@ -10,7 +10,6 @@ namespace Adventure.Characters.UI
     internal sealed class EquipmentSlide : SlideBase
     {
         ShopView shop;
-        bool confirmPackage;
 
         public override string Title => "Equipment";
         public override string Intro => "Take the gear your class and background give you, or buy your own.";
@@ -18,15 +17,12 @@ namespace Adventure.Characters.UI
         protected override void Fill(VisualElement root)
         {
             bool gold = Draft.EquipmentMode == EquipmentMode.Gold;
-            int bought = Draft.Purchases.Values.Sum();
-            if (!gold || bought == 0) confirmPackage = false;
 
             var tabs = SlideUi.Box(root, "slide-chips");
             SlideUi.Chip(tabs, "s:mode:package", "Class and background gear", !gold, () =>
             {
                 if (Draft.EquipmentMode == EquipmentMode.Package) return;
-                if (Draft.Purchases.Values.Sum() > 0) { confirmPackage = true; Refresh(); }
-                else SetMode(EquipmentMode.Package);
+                SetMode(EquipmentMode.Package); // the basket is kept for the way back
             });
             SlideUi.Chip(tabs, "s:mode:gold",
                 Draft.ClassId == null ? "Starting gold" : "Starting gold (" + Rules.StartingGold(Draft) + " gp)", gold, () =>
@@ -34,9 +30,6 @@ namespace Adventure.Characters.UI
                 if (Draft.EquipmentMode == EquipmentMode.Gold) return;
                 SetMode(EquipmentMode.Gold);
             });
-            if (confirmPackage)
-                SlideUi.Confirm(root, "Switching removes everything you bought.", "Switch", () => SetMode(EquipmentMode.Package),
-                    "Keep shopping", () => { confirmPackage = false; Refresh(); });
 
             if (Draft.ClassId == null)
             {
@@ -51,7 +44,6 @@ namespace Adventure.Characters.UI
 
         void SetMode(EquipmentMode mode)
         {
-            confirmPackage = false;
             Rules.SetEquipmentMode(Draft, mode);
             Context.Changed();
         }

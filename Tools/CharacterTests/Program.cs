@@ -32,6 +32,7 @@ static class Program
         Run("warlock and fiend", FiendWarlock);
         Run("ranger and half-elf", HalfElfRanger);
         Run("druid", Druid);
+        Run("dragonborn paladin", DragonbornPaladin);
         Run("point buy", PointBuy);
         Run("score pools", ScorePools);
         Run("duplicate proficiencies", Duplicates);
@@ -622,6 +623,34 @@ static class Program
         Equal(Slot(d, "spells/prepared").Choose, 4, "Wis 3 + 1");
     }
 
+    static void DragonbornPaladin()
+    {
+        var d = New("dragonborn", null, "paladin", null);
+        // Str 15+2, Dex 10, Con 13, Int 8, Wis 12, Cha 14+1
+        Scores(d, 15, 10, 13, 8, 12, 14);
+        Pick(d, "equipment/class-1", "bundle-1");
+        Pick(d, "equipment/class-1/bundle-1/0", "gear.longsword");
+        Pick(d, "equipment/class-2", "any-simple-weapon");
+        var melee = Slot(d, "equipment/class-2/any-simple-weapon/0");
+        Equal(melee.Options.Count, 10, "\"any simple melee weapon\": the 10 simple melee weapons");
+        Check(!rules.Pick(d, melee.Key, "gear.crossbow-light"), "no crossbow");
+        Pick(d, melee.Key, "gear.mace");
+        var s = rules.Compute(d);
+        AbilityLine(s, "17 10 13 8 12 15", "3 0 1 -1 3 4");
+        Equal(s.HitPoints, 11, "HP 10 + 1");
+        Equal(s.ArmorClass, 18, "chain mail 16 + shield 2");
+        Attack(s, "Longsword", 5, "1d8+3 slashing");
+        Attack(s, "Mace", 5, "1d6+3 bludgeoning");
+        Equal(s.Spellcasting, null, "no spells at level 1");
+
+        // The screens write "not proficient" from the flag: the note must not say it again.
+        var sorcerer = New("human", null, "sorcerer", "draconic");
+        Pick(sorcerer, "equipment/class-1", "any-simple-weapon");
+        Pick(sorcerer, "equipment/class-1/any-simple-weapon/0", "gear.mace");
+        var mace = rules.Compute(sorcerer).Attacks.Find(a => a.Name == "Mace");
+        Check(!mace.Proficient && mace.Note == null, "not proficient, said once");
+    }
+
     // ---------- Abilities ----------
     static void PointBuy()
     {
@@ -969,6 +998,19 @@ static class Program
         ReadAll(d);
         Same(rules.Validate(d).Select(i => i.Message), "Choose 1 language (Human), Choose 1 more skill (Fighter)", "both slots open");
         Check(!rules.Validate(d).Any(i => i.Message.Contains("basket")), "plain message");
+
+        // Nulls inside every list of picks (a damaged file).
+        foreach (var cls in data.All<CharacterClass>())
+        {
+            d = New("half-elf", null, cls.Id.Substring("class.".Length), rules.SubclassesAtLevel1(cls.Id).FirstOrDefault()?.Id.Substring("subclass.".Length));
+            Complete(d, new Random(6));
+            var before = JsonConvert.SerializeObject(d.Choices);
+            foreach (var picks in d.Choices.Values) picks.Insert(0, null);
+            ReadAll(d);
+            Finished(d);
+            rules.Prune(d);
+            Equal(JsonConvert.SerializeObject(d.Choices), before, "only the nulls removed");
+        }
     }
 
     static void Fuzz()

@@ -223,7 +223,6 @@ namespace Adventure.Characters
                 int ability = monk || g.HasProperty("property.finesse") ? bestOfBoth : ranged ? dex : str;
                 bool proficient = a.GearProficiency.Contains(g.Id);
                 var note = new List<string>();
-                if (!proficient) note.Add("Not proficient");
                 if (small && g.HasProperty("property.heavy"))
                 {
                     note.Add("Disadvantage: heavy weapon, Small character");
