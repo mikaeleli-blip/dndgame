@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,6 +12,7 @@ namespace Adventure.Characters.UI
     public sealed partial class CharacterSheetView
     {
         const float RightX = 1450, RightTop = 78, RightWidth = 422, RightRoom = 708, HeadingHeight = 52;
+        const float GearCloser = 5; // the attack rows end with some air of their own
         const float TwoLines = 58; // attack rows from this height have the damage under the name
 
         sealed class Plan
@@ -23,7 +25,7 @@ namespace Adventure.Characters.UI
             public float Gear;
             /// <summary>Lines of running text to show; the rest scrolls.</summary>
             public int GearLines = int.MaxValue;
-            public float Gap = 14;
+            public float Gap = 11;
         }
 
         sealed class SpellGroup
@@ -39,7 +41,7 @@ namespace Adventure.Characters.UI
         void RightWing(VisualElement root)
         {
             groups = SpellGroups();
-            gearNames = sheet.Items.Select(i => i.Quantity > 1 ? i.Name + " \u00d7" + i.Quantity : i.Name).ToList();
+            gearNames = sheet.Items.Select(i => GearName(i)).ToList();
             var plan = Choose();
             var area = Ui.Scroll("wing-scroll");
             Place(area, RightX - 10, RightTop, RightWidth + 26, RightRoom + 4);
@@ -52,7 +54,7 @@ namespace Adventure.Characters.UI
             if (sheet.Spellcasting != null) y = Spells(content, plan, y) + plan.Gap;
             y = Attacks(content, plan, y);
             if (sheet.Spellcasting == null && groups.Count > 0) y = Groups(content, plan, y + 10);
-            y = Gear(content, plan, y + plan.Gap);
+            y = Gear(content, plan, y + plan.Gap - GearCloser);
             content.style.height = y;
         }
 
@@ -69,6 +71,7 @@ namespace Adventure.Characters.UI
                 plans.Add(new Plan { Attack = 40, Gear = 30 });
                 plans.Add(new Plan { Attack = 40 });
                 plans.Add(new Plan { Spell = 44, Small = 28, Attack = 36, Gap = 10 });
+                plans.Add(new Plan { Spell = 40, Small = 27, Attack = 33, Gap = 8 });
                 plans.Add(new Plan { Spell = 30, Small = 27, Attack = 33, Gap = 8 });
             }
             else
@@ -115,12 +118,19 @@ namespace Adventure.Characters.UI
                 plan.Gear += more;
                 left -= more * rows;
             }
+            int chips = groups.Sum(g => g.Small ? 0 : (g.Spells.Count + 1) / 2);
+            if (plan.Spell >= 40 && chips > 0)
+            {
+                float more = Mathf.Min(left / chips, 51 - plan.Spell);
+                plan.Spell += more;
+                left -= more * chips;
+            }
             if (left > 30) plan.Gap += Mathf.Min(30, (left - 20) / (sheet.Spellcasting == null ? 1 : 2));
         }
 
         float Height(Plan p)
         {
-            float y = HeadingHeight + AttacksHeight(p) + p.Gap + HeadingHeight + GearHeight(p);
+            float y = HeadingHeight + AttacksHeight(p) + p.Gap - GearCloser + HeadingHeight + GearHeight(p);
             if (sheet.Spellcasting != null) y += SpellTop + groups.Sum(g => GroupHeight(p, g)) + p.Gap;
             else if (groups.Count > 0) y += 10 + groups.Sum(g => GroupHeight(p, g));
             return y;
@@ -156,7 +166,7 @@ namespace Adventure.Characters.UI
 
         static float GroupHeight(Plan p, SpellGroup g)
         {
-            if (g.Running) return 24 + 23 * WordLines(null, g.Spells.Select(x => x.Name).ToList(), RightWidth, 18) + 2;
+            if (g.Running) return 24 + 23 * WordLines(Words(g.Spells.Select(x => x.Name)), RightWidth, 18) + 2;
             return 24 + (g.Spells.Count + 1) / 2 * (g.Small ? p.Small : p.Spell) + (p.Spell < 40 ? 4 : 8);
         }
 
@@ -205,7 +215,7 @@ namespace Adventure.Characters.UI
                 else for (int i = 0; i < g.Spells.Count; i++)
                 {
                     float h = g.Small ? p.Small : p.Spell;
-                    root.Add(SpellTip(SpellBox(g.Spells[i], g.Small || h < 40, 6 + i % 2 * 206, y + 24 + i / 2 * h, h), g.Spells[i]));
+                    root.Add(SpellTip(SpellBox(g.Spells[i], g.Small || h < 40, 6 + i % 2 * 206, y + (g.Small ? 22 : 24) + i / 2 * h, h), g.Spells[i]));
                 }
                 y += GroupHeight(p, g);
             }
@@ -226,7 +236,7 @@ namespace Adventure.Characters.UI
             float chip = Mathf.Min(46, h - 2);
             var box = Box("spell", x, y, 206, h);
             box.Add(Chip(s.Id, "spell", 0, (h - chip) / 2 - (h > 48 ? 2.5f : 0), chip));
-            box.Add(Fitted(s.Name, "ink", LegendText.Heading, h > 48 ? 23 : 21, 15, chip + 8, h > 48 ? -2 : 0, 150, h));
+            box.Add(Fitted(s.Name, "ink", LegendText.Heading, h > 48 ? 23 : 21, 15, chip + 8, h > 48 ? -3 : 0, 150, h));
             return box;
         }
 
@@ -276,11 +286,11 @@ namespace Adventure.Characters.UI
             box.Add(Fitted(Ui.Signed(a.AttackBonus), "red", LegendText.Black, number, 20, x, 0, column, h));
             x += column;
             float width = RightWidth + 4 - x;
-            string details = Details(a);
+            string details = Details(a), title = Natural(a.Name);
             if (h < 50) // one line: name and damage
             {
-                float name = Mathf.Min(23, h * 0.6f), nameWidth = Mathf.Ceil(LegendText.Width(LegendText.Heading, a.Name, name)) + 4;
-                box.Add(Text(a.Name, "ink", x, 0, nameWidth, h));
+                float name = Mathf.Min(23, h * 0.6f), nameWidth = Mathf.Ceil(LegendText.Width(LegendText.Heading, title, name)) + 4;
+                box.Add(Text(title, "ink", x, 0, nameWidth, h));
                 box[box.childCount - 1].style.fontSize = name;
                 box.Add(Fitted(a.Damage, "attack__damage", LegendText.Body, 17.5f, 15, x + nameWidth + 5, 1, width - nameWidth - 5, h));
             }
@@ -289,12 +299,12 @@ namespace Adventure.Characters.UI
                 // Lines around the middle: name, damage and, when there is room, the notes under it.
                 bool third = !design && h >= 72 && details != a.Damage;
                 float name = design ? 23 : Mathf.Clamp(h * 0.31f, 21, 28), middle = h / 2 - (third ? 11 : 0);
-                box.Add(Fitted(a.Name, "ink", LegendText.Heading, name, 17, x, middle - name / 2 - 30, width, 40));
-                box.Add(Fitted(third ? a.Damage : details, "attack__damage", LegendText.Body, third ? 19 : 17.5f, 15, x, middle, width, 24));
-                if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "attack__note", LegendText.Body, 17, 15, x, middle + 22, width, 24));
+                box.Add(Fitted(title, "ink", LegendText.Heading, name, 17, x, middle - name * 0.42f - 21, width, 40));
+                box.Add(Fitted(third ? a.Damage : details, "attack__damage", LegendText.Body, third ? 19 : 17.5f, 15, x, middle - 1, width, 24));
+                if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "attack__note", LegendText.Body, 17, 15, x, middle + 20, width, 24));
             }
             string note = Join("\n", a.Damage, a.Note, a.Proficient ? null : "Not proficient: no proficiency bonus");
-            return Tip(box, a.Name + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)));
+            return Tip(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)));
         }
 
         /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and the short notes. Long ones are in the tip.</summary>
@@ -302,8 +312,9 @@ namespace Adventure.Characters.UI
         {
             string text = a.Damage;
             if (!a.Proficient) text += ", not proficient";
-            foreach (var note in (a.Note ?? "").Split(new[] { "; " }, StringSplitOptions.RemoveEmptyEntries))
+            foreach (var full in (a.Note ?? "").Split(new[] { "; " }, StringSplitOptions.RemoveEmptyEntries))
             {
+                string note = full.StartsWith("No ammunition", StringComparison.Ordinal) ? "No ammunition" : full;
                 if (note.Length > 30) continue;
                 text += note.EndsWith(" two-handed", StringComparison.Ordinal) ? ", or " + note : ", " + char.ToLowerInvariant(note[0]) + note.Substring(1);
             }
@@ -311,7 +322,7 @@ namespace Adventure.Characters.UI
         }
 
         // ---------- Gear ----------
-        int GearTextLines => sheet.Items.Count == 0 ? 1 : WordLines(null, gearNames, 412, 17.5f);
+        int GearTextLines => sheet.Items.Count == 0 ? 1 : WordLines(Words(gearNames), 412, 17.5f);
 
         float GearHeight(Plan p) => p.Gear > 0 ? Mathf.Max(1, (sheet.Items.Count + 1) / 2) * p.Gear : Mathf.Min(p.GearLines, GearTextLines) * 23;
 
@@ -361,6 +372,17 @@ namespace Adventure.Characters.UI
             return y + height;
         }
 
+        static string GearName(ItemLine i) => i.Quantity > 1 ? Natural(i.Name) + " \u00d7" + i.Quantity : Natural(i.Name);
+
+        /// <summary>"Crossbow, light" → "Light crossbow", so that lists with commas read well.</summary>
+        static string Natural(string name)
+        {
+            var match = Inverted.Match(name ?? "");
+            return !match.Success ? name : char.ToUpperInvariant(match.Groups[2].Value[0]) + match.Groups[2].Value.Substring(1)
+                + " " + match.Groups[1].Value.ToLowerInvariant() + match.Groups[3].Value;
+        }
+        static readonly Regex Inverted = new Regex(@"^([^,(]+), ([^,(]+?)( \(.*\))?$", RegexOptions.Compiled);
+
         static void Total(VisualElement row, string number, string unit)
         {
             row.Add(Ignored(Ui.Text(number, "red", "totals__number")));
@@ -370,7 +392,7 @@ namespace Adventure.Characters.UI
         VisualElement GearTip(VisualElement e, ItemLine item)
         {
             string weight = item.WeightLb is double w && w > 0 ? w.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
-            return Tip(e, item.Quantity > 1 ? item.Name + " \u00d7" + item.Quantity : item.Name, Join(", ", item.Worn ? "Worn" : null, weight), () => rules.Describe(item.Id));
+            return Tip(e, GearName(item), Join(", ", item.Worn ? "Worn" : null, weight), () => rules.Describe(item.Id));
         }
     }
 }

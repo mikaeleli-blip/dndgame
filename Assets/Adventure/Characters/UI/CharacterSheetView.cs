@@ -235,7 +235,9 @@ namespace Adventure.Characters.UI
             ArmorClass(root);
 
             string name = string.IsNullOrWhiteSpace(sheet.Name) ? "Unnamed" : sheet.Name.Trim();
-            root.Add(Fitted(name, "name", LegendText.Black, 158, 40, 460, 774, 1000, 218));
+            // Letters that hang below the line would touch the text under the name: smaller, and a little higher.
+            bool hangs = name.IndexOfAny("gjpqyQJ,;()\u00fe".ToCharArray()) >= 0;
+            root.Add(Fitted(name, "name", LegendText.Black, hangs ? 128 : 158, 40, 460, hangs ? 767 : 774, 1000, 218));
             Lineage(root);
 
             var row = Box("facts", 460, 990, 1000, 60);
@@ -291,9 +293,9 @@ namespace Adventure.Characters.UI
             gem.Add(Fitted(max > 0 ? now.ToString() : None, "gem__number", LegendText.Black, 120, 40, 72, 26, 108, 176));
             string die = "Hit die " + (sheet.HitDie > 0 ? sheet.Level + "d" + sheet.HitDie : None);
             root.Add(Tip(gem, "Hit points", now + " of " + max + " left. " + die));
-            root.Add(Text("Hit points", "lower__title", 290, 896, 170, 42));
-            root.Add(Text(now + " of " + max + " left", "lower__line", 290, 934, 170, 24));
-            root.Add(Text(die, "lower__line", 290, 958, 170, 24));
+            root.Add(Text("Hit points", "lower__title", 290, 895, 170, 42));
+            root.Add(Text(now + " of " + max + " left", "lower__line", 290, 933, 170, 24));
+            root.Add(Text(die, "lower__line", 290, 957, 170, 24));
 
             if (sheet.Warnings.Count == 0) return;
             string title = sheet.Warnings.Count == 1 ? "1 notice" : sheet.Warnings.Count + " notices";
@@ -313,8 +315,8 @@ namespace Adventure.Characters.UI
             gem.Add(Fitted(sheet.ArmorClass.ToString(), "gem__number", LegendText.Black, 128, 40, 45, 18, 140, 176));
             var lines = ArmorLines();
             root.Add(Tip(gem, "Armor Class " + sheet.ArmorClass, string.Join(" ", lines), () => sheet.Warnings));
-            root.Add(Text("Armor Class", "lower__title lower--right", 1464, 896, 170, 42));
-            for (int i = 0; i < lines.Count && i < 5; i++) root.Add(Fitted(lines[i], "lower__line lower--right", LegendText.Body, 19, 15, 1454, 934 + i * 24, 180, 24));
+            root.Add(Text("Armor Class", "lower__title lower--right", 1464, 895, 170, 42));
+            for (int i = 0; i < lines.Count && i < 5; i++) root.Add(Fitted(lines[i], "lower__line lower--right", LegendText.Body, 19, 15, 1454, 933 + i * 24, 180, 24));
         }
 
         /// <summary>"Unarmored 10 + Dex 3" → "Unarmored 10", "+ Dexterity 3".</summary>

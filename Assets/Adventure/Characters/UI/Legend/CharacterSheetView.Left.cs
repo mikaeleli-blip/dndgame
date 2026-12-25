@@ -77,18 +77,19 @@ namespace Adventure.Characters.UI
         {
             const float Top = 582, Room = 218, Width = 518;
             root.Add(Heading("Features", LeftX, 526, 420));
-            var lists = new List<(string name, List<string> words)>();
+            var lists = new List<List<(string text, bool bold)>>();
             foreach (var (name, words) in new[] { ("Languages", sheet.Languages), ("Armor", sheet.ArmorProficiencies),
                 ("Weapons", sheet.WeaponProficiencies), ("Tools", sheet.ToolProficiencies) })
-                if (words.Count > 0) lists.Add((name, name == "Weapons" || name == "Armor" ? words.Select(w => w.ToLowerInvariant()).ToList() : words));
+                if (words.Count > 0) lists.Add(Words(words.Select(w => name == "Weapons" || name == "Armor" ? Natural(w).ToLowerInvariant() : Natural(w)), name));
 
-            // From the design's sizes to the tightest; what is still too long scrolls.
+            // From the design's sizes to the tightest, then all lists in one paragraph; what is still too long scrolls.
             int rows = (sheet.Features.Count + 1) / 2;
             float row = 0, line = 0, size = 0, height = 0;
-            foreach (var (r, l, s) in new[] { (29f, 23f, 17.5f), (27f, 21f, 16.5f), (25f, 20f, 16f), (24f, 19f, 15f) })
+            foreach (var (r, l, s, together) in new[] { (29f, 23f, 17.5f, false), (27f, 21f, 16.5f, false), (25f, 20f, 16f, false), (24f, 19f, 15f, false), (24f, 19f, 15f, true) })
             {
                 (row, line, size) = (r, l, s);
-                height = rows * r + 16 + lists.Sum(x => WordLines(x.name, x.words, Width, s)) * l;
+                if (together) lists = new List<List<(string, bool)>> { lists.SelectMany(x => x).ToList() };
+                height = rows * r + 16 + lists.Sum(x => WordLines(x, Width, s)) * l;
                 if (height <= Room) break;
             }
             bool scrolls = height > Room;
@@ -112,7 +113,7 @@ namespace Adventure.Characters.UI
             }
             if (sheet.Features.Count == 0) root.Add(Text("None yet", "small__name", LeftX, 574, 200, 24));
             area.Add(grid);
-            foreach (var (name, words) in lists) area.Add(Words(name, words, scrolls ? 420 : Width, size, line));
+            foreach (var words in lists) area.Add(Paragraph(words, scrolls ? 420 : Width, size, line));
         }
 
         static string Kind(string id, string otherwise)
@@ -121,14 +122,21 @@ namespace Adventure.Characters.UI
             return dot > 0 ? id.Substring(0, dot) : otherwise;
         }
 
-        /// <summary>"Languages Common, Elvish": words that wrap like a sentence, with a bold first one.</summary>
-        static VisualElement Words(string name, List<string> words, float width, float size, float line)
+        /// <summary>"Languages", "Common,", "Elvish": pieces that wrap like a sentence but stay whole; the name is bold.</summary>
+        static List<(string text, bool bold)> Words(IEnumerable<string> words, string name = null)
+        {
+            var list = words.Select(w => (w + ",", false)).ToList();
+            if (list.Count > 0) list[list.Count - 1] = (list[list.Count - 1].Item1.TrimEnd(','), false);
+            if (name != null) list.Insert(0, (name, true));
+            return list;
+        }
+
+        static VisualElement Paragraph(List<(string text, bool bold)> words, float width, float size, float line)
         {
             var row = Ignored(Ui.Box("words"));
             row.style.width = width + 4;
             row.style.marginLeft = 10;
-            row.Add(Word(name, "words__name", size, line));
-            for (int i = 0; i < words.Count; i++) row.Add(Word(words[i] + (i < words.Count - 1 ? "," : ""), "words__word", size, line));
+            foreach (var (text, bold) in words) row.Add(Word(text, bold ? "words__name" : "words__word", size, line));
             return row;
         }
 
@@ -140,14 +148,14 @@ namespace Adventure.Characters.UI
             return label;
         }
 
-        /// <summary>Lines that Words takes: each entry stays whole.</summary>
-        static int WordLines(string name, List<string> words, float width, float size)
+        /// <summary>Lines that the pieces take. A little wide, so that Unity never needs one more.</summary>
+        static int WordLines(List<(string text, bool bold)> words, float width, float size)
         {
             int lines = 1;
-            float x = name == null ? 0 : LegendText.Width(LegendText.Bold, name, size) + 5;
-            for (int i = 0; i < words.Count; i++)
+            float x = 0;
+            foreach (var (text, bold) in words)
             {
-                float w = LegendText.Width(LegendText.Body, words[i] + (i < words.Count - 1 ? "," : ""), size) + 5;
+                float w = LegendText.Width(bold ? LegendText.Bold : LegendText.Body, text, size) + 5;
                 if (x > 0 && x + w > width) { lines++; x = 0; }
                 x += w;
             }
