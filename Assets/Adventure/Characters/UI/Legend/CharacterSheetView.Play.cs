@@ -200,7 +200,7 @@ namespace Adventure.Characters.UI
             if (roll.Modifier != 0) sum.Add(Ignored(Ui.Text(Ui.Signed(roll.Modifier), "roll-card__modifier")));
             sum.Add(Ignored(Ui.Text("=", "roll-card__equals")));
             sum.Add(Ignored(Ui.Text(Whole(roll.Total), "roll-card__total")));
-            sum.Add(Ignored(Ui.Text(roll.Name, "roll-card__name")));
+            if (!string.Equals(roll.Name, c.Title, StringComparison.OrdinalIgnoreCase)) sum.Add(Ignored(Ui.Text(roll.Name, "roll-card__name")));
             row.Add(sum);
             settled.Add(sum);
             return row;
