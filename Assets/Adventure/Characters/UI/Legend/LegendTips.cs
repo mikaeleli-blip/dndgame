@@ -51,7 +51,7 @@ namespace Adventure.Characters.UI
             target.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
         }
 
-        void OnEnter(PointerEnterEvent e) => tips.Request(target, text);
+        void OnEnter(PointerEnterEvent e) { if (!tips.Still) tips.Request(target, text); }
         void OnLeave(PointerLeaveEvent e) => tips.Release(target);
         void OnFocusIn(FocusInEvent e) { if (KeyboardFocus.Active) tips.Request(target, text); }
         void OnFocusOut(FocusOutEvent e) => tips.Release(target);
@@ -85,6 +85,15 @@ namespace Adventure.Characters.UI
         static string Join(string first, string second) => first == null ? second : first + "\n" + second;
 
         public bool Pinned { get; private set; }
+
+        /// <summary>
+        /// Elements that are built again under a resting pointer say that it has entered them, which must not open a tip over
+        /// the card of the click. Call WaitForMove after building; true until the pointer has moved.
+        /// </summary>
+        public bool Still => still && Input.mousePosition == resting;
+        bool still;
+        Vector3 resting;
+        public void WaitForMove() { still = true; resting = Input.mousePosition; }
 
         public LegendTips(LegendStage stage)
         {

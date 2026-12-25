@@ -153,6 +153,7 @@ static partial class Program
         Equal(CharacterSession.Money(s.Sheet.Copper), "2 gp, 5 sp, 3 cp", "in words");
         Equal(CharacterSession.Money(0), "0 gp", "nothing");
         Check(!Has(s.ShopCard("item.potion-of-healing-greater"), "Buy") && Has(s.ShopCard("item.potion-of-healing-common"), "Buy"), "only the common potion has a price");
+        Equal(rules.Stock().Count(x => rules.KindOfItem(x.Id) == "potion"), 4, "four potions, no ointment");
         Check(s.ItemCard("gear.arrow") == null, "no card for what is not there");
 
         // Weight.

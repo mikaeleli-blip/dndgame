@@ -48,7 +48,7 @@ namespace Adventure.Characters
                 case Proficiency p: return Summary(p.Reference);
                 case GearCategory c: return Safe(c.GearIds).Count + " items";
                 case Alignment a: return FirstSentence(new List<string> { a.Description });
-                case MagicItem m: return Join(" · ", m.Rarity, m.RequiresAttunement ? "requires attunement" : null);
+                case MagicItem m: return Join(" · ", IsPotion(m) ? "Heals " + m.HealingDice : null, m.Rarity, m.RequiresAttunement ? "requires attunement" : null);
                 case null: return null;
                 default: return FirstSentence(TextOf(def));
             }

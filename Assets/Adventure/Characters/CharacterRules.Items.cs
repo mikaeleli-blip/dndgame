@@ -11,7 +11,7 @@ namespace Adventure.Characters
         static bool IsItem(Definition def) => def is Gear || IsPotion(def);
 
         /// <summary>A potion that heals; the other magic items are not in the game yet.</summary>
-        public static bool IsPotion(Definition def) => def is MagicItem m && m.HealingDice != null;
+        public static bool IsPotion(Definition def) => def is MagicItem m && m.Category == "potion" && m.HealingDice != null;
 
         List<Definition> stock;
         /// <summary>Everything that can be bought or taken: weapons, armor, potions, adventuring gear, tools, then animals and vehicles.</summary>

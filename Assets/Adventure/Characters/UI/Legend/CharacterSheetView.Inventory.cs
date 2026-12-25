@@ -123,7 +123,8 @@ namespace Adventure.Characters.UI
             var shopArt = new LegendArt(page);
             var kit = new LegendKit(rules, shopArt, tips, look, 412);
             page.Add(Heading("Shop", 10, 0, 412));
-            kit.Field(StageUi.Box(page, "st-box", 10, 50, 412, 46), "s:search:shop", null, "", text => { shopSearch = text; FilterShop(); }, "Search the shop");
+            var search = kit.Field(StageUi.Box(page, "st-box", 10, 50, 412, 46), "s:search:shop", null, "", text => { shopSearch = text; FilterShop(); }, "Search the shop");
+            search.textSelection.selectAllOnFocus = search.textSelection.selectAllOnMouseUp = true; // the next search replaces the last one
             float x = 10, y = 102;
             foreach (var (kind, name) in ShopKinds)
             {

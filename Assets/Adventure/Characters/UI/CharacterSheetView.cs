@@ -128,6 +128,7 @@ namespace Adventure.Characters.UI
         void Rebuild()
         {
             string from = cardFrom?.name;
+            tips.WaitForMove();
             sheet = session.Sheet;
             BuildParts();
             ShowInventory();
