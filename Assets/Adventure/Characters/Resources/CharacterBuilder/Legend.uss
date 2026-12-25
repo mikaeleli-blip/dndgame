@@ -394,3 +394,52 @@
 .legend .old-slide .slide-shop-name, .legend .old-slide .slide-shop-summary { white-space: nowrap; }
 .legend .old-slide .card--selected { background-color: rgb(255, 234, 178); }
 .legend .old-slide .slide-die-number { color: rgb(255, 243, 210); }
+
+/* ---------- Playing: the roll card and what changes on the sheet ---------- */
+
+.legend .small__uses { font-size: 16.5px; margin-left: 8px; color: var(--red); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .small__uses--none { opacity: 0.55; }
+.legend .save.hot:hover, .legend.keyboard-focus .save.hot:focus { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 226, 160); }
+.legend .casting__slot.hot { border-radius: 14px; }
+
+.legend .status { flex-direction: row; justify-content: center; }
+.legend .status__chip { flex-direction: row; justify-content: center; align-items: center; margin: 0 6px; flex-shrink: 0; }
+.legend .play-error { padding: 6px 12px; border-radius: 8px; color: rgb(255, 243, 210); background-color: rgb(140, 40, 34); }
+
+.legend .card-layer { justify-content: center; }
+.legend .roll-card { flex-shrink: 0; padding: 16px 24px 20px 24px; border-width: 3px; border-color: rgb(214, 154, 60); border-radius: 14px; background-color: rgb(9, 27, 40); }
+.legend .roll-card .unity-label { flex-shrink: 0; color: rgb(249, 242, 218); }
+.legend .roll-card__top { flex-direction: row; align-items: center; }
+.legend .roll-card .roll-card__title { flex-grow: 1; flex-shrink: 1; font-size: 34px; margin: -4px 0; color: rgb(255, 224, 143); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .roll-card__close { width: 36px; height: 36px; margin: 0; padding: 0; border-width: 0; border-radius: 18px; font-size: 30px; color: rgb(214, 230, 226); background-color: rgba(0, 0, 0, 0); -unity-text-align: middle-center; }
+.legend .roll-card__close:hover, .legend.keyboard-focus .roll-card__close:focus { color: rgb(255, 243, 210); background-color: rgba(255, 217, 138, 0.2); }
+.legend .roll-card .roll-card__subtitle { font-size: 18px; white-space: normal; color: rgb(143, 216, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .roll-card__d20 { flex-direction: row; align-items: center; height: 124px; margin-top: 8px; }
+.legend .die20 { flex-shrink: 0; margin-right: 10px; }
+.legend .die20--dropped { opacity: 0.45; }
+.legend .die20 .die20__number { position: absolute; left: 0; top: 0; color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .roll-card__sum { flex-direction: row; align-items: center; }
+.legend .roll-card .roll-card__modifier { font-size: 40px; margin: 0 10px 0 4px; color: rgb(214, 230, 226); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .roll-card .roll-card__equals { font-size: 34px; margin-right: 12px; color: rgb(143, 170, 178); }
+.legend .roll-card .roll-card__total { font-size: 96px; height: 124px; margin-right: 12px; color: rgb(255, 224, 143); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .roll-card .roll-card__name { font-size: 20px; margin-top: 16px; color: rgb(214, 230, 226); }
+
+.legend .roll-card .roll-card__headline { font-size: 28px; margin: 4px 0; white-space: normal; color: rgb(160, 226, 160); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .roll-card .roll-card__headline--bad { color: rgb(255, 150, 136); }
+.legend .roll-card__dice { margin-top: 6px; padding-top: 6px; border-top-width: 2px; border-color: rgba(214, 154, 60, 0.4); }
+.legend .roll-card__damage { flex-direction: row; align-items: center; min-height: 58px; }
+.legend .roll-card .roll-card__damage-total { font-size: 54px; height: 70px; min-width: 62px; margin: -6px 12px -6px 0; color: rgb(255, 243, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .roll-card__damage-words { flex-shrink: 1; }
+.legend .roll-card .roll-card__damage-name { font-size: 20px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .roll-card .roll-card__damage-dice { font-size: 17px; color: rgb(159, 196, 200); }
+.legend .roll-card__notes { margin-top: 8px; }
+.legend .roll-card .roll-card__note { font-size: 18px; margin-bottom: 3px; white-space: normal; }
+
+.legend .roll-card__amount { flex-direction: row; align-items: center; justify-content: center; margin-top: 12px; }
+.legend .roll-card__field { width: 110px; margin: 0 12px; }
+.legend .roll-card__field .unity-base-text-field__input { min-height: 52px; font-size: 30px; -unity-text-align: middle-center; background-color: rgb(250, 242, 218); }
+.legend .roll-card__field .unity-text-element { font-size: 30px; -unity-text-align: middle-center; }
+.legend .roll-card__step { width: 44px; height: 44px; margin: 0 5px; border-radius: 22px; font-size: 20px; }
+.legend .roll-card__actions { flex-direction: row; flex-wrap: wrap; margin: 14px -4px -6px -4px; }
+.legend .roll-card__action { margin: 0 4px 6px 4px; flex-shrink: 0; }

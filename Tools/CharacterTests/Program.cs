@@ -9,7 +9,7 @@ using Newtonsoft.Json;
 
 // Tests the character builder's rules. Usage: dotnet run --project Tools/CharacterTests [-- dump]
 // "dump" also prints finished example characters. Exit code 0 only when every check passes.
-static class Program
+static partial class Program
 {
     static CharacterRules rules;
     static Compendium data;
@@ -43,6 +43,12 @@ static class Program
         Run("homebrew", Homebrew);
         Run("odd drafts", OddDrafts);
         Run("texts", Texts);
+        Run("dice text", DiceTexts);
+        Run("play: hit points", PlayHitPoints);
+        Run("play: rolls", PlayRolls);
+        Run("play: spells", PlaySpells);
+        Run("play: features", PlayFeatures);
+        Run("play: everything on the sheet", PlayEverything);
         Run("store", Store);
         Run("fuzz", Fuzz);
         Run("speed", Speed);

@@ -52,6 +52,19 @@ Esc goes back.
 - The choices come from the compendium JSON, so new races, classes and backgrounds appear without code changes.
 - No feats at level 1 and no level-up yet.
 
+### Play from the sheet
+
+Click an ability, its save, a skill, initiative, an attack or a spell on the sheet to roll it with the character's own
+bonus. Shift rolls with advantage, Ctrl with disadvantage, and both can still be added on the card afterwards. The right
+mouse button keeps a hover text open. The hit point gem takes damage, healing, temporary hit points and death saves;
+**Rest** does short and long rests. Spells use slots, features count their uses, and concentration and rage are shown at
+the top of the ring. Most changes have **Undo**. Everything is saved in the character's file.
+
+- `CharacterSession` (no Unity code) does the rules and returns a `RollCard` to show; `CharacterPlay` is the saved state and
+  holds what is spent, not what is left. The sheet's side is `UI/Legend/CharacterSheetView.Play.cs`.
+- The sheet applies by itself: disadvantage from armor and heavy weapons, critical hits, halfling Lucky, Savage Attacks, Great
+  Weapon Fighting, rage, Disciple of Life. It does not track conditions, ammunition or enemies.
+
 Test the rules without Unity: `dotnet run --project Tools/CharacterTests`.
 
 ## Adventure reference

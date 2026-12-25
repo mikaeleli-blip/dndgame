@@ -12,6 +12,8 @@ namespace Adventure.Characters.UI
         public Func<IEnumerable<string>> Text;
         /// <summary>On something to choose the left click chooses, so there the right button keeps the tip open.</summary>
         public bool Choice;
+        /// <summary>What the left click does ("Click to roll"), always shown. May be null.</summary>
+        public string Hint;
     }
 
     /// <summary>
@@ -53,7 +55,7 @@ namespace Adventure.Characters.UI
         void OnLeave(PointerLeaveEvent e) => tips.Release(target);
         void OnFocusIn(FocusInEvent e) { if (KeyboardFocus.Active) tips.Request(target, text); }
         void OnFocusOut(FocusOutEvent e) => tips.Release(target);
-        void OnDown(PointerDownEvent e) { if (text.Choice && e.button == 1) tips.Pin(target, text); }
+        void OnDown(PointerDownEvent e) { if (text.Choice && e.button == 1) { tips.Pin(target, text); e.StopPropagation(); } }
         void OnClick(ClickEvent e) { if (!text.Choice) tips.Pin(target, text); }
         void OnSubmit(NavigationSubmitEvent e)
         {
@@ -77,6 +79,9 @@ namespace Adventure.Characters.UI
         VisualElement anchor, wantedAnchor, watched;
         TipText wanted;
         Tween fade;
+        string longHint;
+
+        static string Join(string first, string second) => first == null ? second : first + "\n" + second;
 
         public bool Pinned { get; private set; }
 
@@ -173,7 +178,8 @@ namespace Adventure.Characters.UI
             if (wantedAnchor?.panel == null || wanted == null) { Hide(); return; }
             bool same = anchor == wantedAnchor;
             anchor = wantedAnchor;
-            hint.text = wanted.Choice ? "Right-click to keep open and scroll" : "Click to keep open and scroll";
+            longHint = Join(wanted.Hint, wanted.Choice ? "Right-click to keep open and scroll" : "Click to keep open and scroll");
+            hint.text = wanted.Hint ?? longHint;
             title.text = wanted.Title ?? "";
             body.Clear();
             var text = wanted.Text;
@@ -196,7 +202,7 @@ namespace Adventure.Characters.UI
             fitting.ExecuteLater(20);
             bubble.EnableInClassList("glass--pinned", Pinned);
             SetPicking(bubble, Pinned ? PickingMode.Position : PickingMode.Ignore);
-            hint.style.display = DisplayStyle.None;
+            hint.style.display = wanted.Hint == null ? DisplayStyle.None : DisplayStyle.Flex;
             bubble.style.display = DisplayStyle.Flex;
             Place();
             fade?.Stop();
@@ -218,9 +224,11 @@ namespace Adventure.Characters.UI
             float w = bubble.layout.width, h = bubble.layout.height;
             if (!(w > 0) || !(h > 0)) return;
             bool cut = !Pinned && body.layout.height > LongestText + 1;
-            if (cut == (hint.style.display == DisplayStyle.None))
+            string wantedHint = cut ? longHint : wanted.Hint ?? "";
+            if (hint.text != wantedHint || (wantedHint.Length > 0) == (hint.style.display == DisplayStyle.None))
             {
-                hint.style.display = cut ? DisplayStyle.Flex : DisplayStyle.None;
+                hint.text = wantedHint;
+                hint.style.display = wantedHint.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
                 return; // comes back with the new size
             }
             var at = Beside(this.WorldToLocal(anchor.worldBound), new Vector2(w, h), stage.Visible);

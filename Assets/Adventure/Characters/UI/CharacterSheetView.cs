@@ -38,7 +38,8 @@ namespace Adventure.Characters.UI
         {
             this.rules = rules;
             this.draft = draft;
-            sheet = rules.Compute(draft);
+            session = new CharacterSession(rules, draft, sides => Dice.Next(1, sides + 1)) { Changed = OnPlayed };
+            sheet = session.Sheet;
             look = new LegendLook(draft.ClassId, draft.RaceId);
             this.StretchToParentSize();
             AddToClassList("legend");
@@ -74,6 +75,7 @@ namespace Adventure.Characters.UI
             Part(numbers, LeftWing, 58, 130);
             Part(numbers, RightWing, 1450, 130);
             Part(circle, Abilities, 700, 380);
+            Part(circle, BuildStatus, 700, 74);
             Part(stage.Bottom, Lower, 760, 880);
 
             canvas.Add(Plaque("\u2039 Characters", 40, 164, "plaque", () => Back?.Invoke()));
@@ -83,7 +85,9 @@ namespace Adventure.Characters.UI
                 storyButton = Plaque("Story", 1598, 144, "plaque", TurnPage);
                 canvas.Add(storyButton);
             }
+            if (session.MaxHitPoints > 0) canvas.Add(Plaque("Rest", StoryParts().Count > 0 ? 1482 : 1638, 106, "plaque", () => Do(null, _ => session.RestCard(), null)));
             if (!draft.Complete) canvas.Add(Text("Draft, not finished", "cap", 216, 33, 200, 20));
+            BuildCardLayer();
             canvas.Add(tips);
             Add(stage);
 
@@ -229,10 +233,11 @@ namespace Adventure.Characters.UI
             art.Set(save, a.SaveProficient ? "plaque_on" : "plaque");
             save.Add(Ignored(Ui.Text("Save", "save__word")));
             save.Add(Ignored(Ui.Text(Ui.Signed(a.Save), "save__value")));
+            Act(save, name + " save " + Ui.Signed(a.Save), a.SaveProficient ? "Proficient" : "Not proficient", null, RollHint, adv => session.Save(a, adv));
             medal.Add(save);
             string score = !a.Score.HasValue ? "No score yet"
                 : "Score " + a.Score + (a.RacialBonus != 0 ? " (" + a.Base + " and " + Ui.Signed(a.RacialBonus) + " from race)" : "") + ", modifier " + Ui.Signed(a.Modifier);
-            return Tip(medal, name, score + "\nSaving throw " + Ui.Signed(a.Save) + (a.SaveProficient ? ", proficient" : ""), () => rules.Describe(a.Id));
+            return Act(medal, name, score + "\nSaving throw " + Ui.Signed(a.Save) + (a.SaveProficient ? ", proficient" : ""), () => rules.Describe(a.Id), RollHint, adv => session.Check(a, adv));
         }
 
         // ---------- Name, hit points, Armor Class ----------
@@ -248,7 +253,8 @@ namespace Adventure.Characters.UI
             Lineage(root);
 
             var row = Box("facts", 460, 990, 1000, 60);
-            Fact(row, Ui.Signed(sheet.Initiative), "Initiative");
+            var initiative = Fact(row, Ui.Signed(sheet.Initiative), "Initiative");
+            Act(initiative, "Initiative " + Ui.Signed(sheet.Initiative), "Dexterity check for the order in a fight", null, RollHint, adv => session.Initiative(adv));
             Fact(row, sheet.Speed + " ft", "Speed");
             Fact(row, Ui.Signed(sheet.ProficiencyBonus), "Proficiency");
             Fact(row, sheet.PassivePerception.ToString(), "Passive Perception");
@@ -274,35 +280,55 @@ namespace Adventure.Characters.UI
             root.Add(row);
         }
 
-        static void Fact(VisualElement row, string value, string name)
+        static VisualElement Fact(VisualElement row, string value, string name)
         {
             var box = Ignored(Ui.Box("fact"));
             box.Add(Ignored(Ui.Text(value, "fact__value")));
             box.Add(Ignored(Ui.Text(name, "fact__name")));
             row.Add(box);
+            return box;
         }
 
         void HitPoints(VisualElement root)
         {
-            int max = sheet.HitPoints, now = max; // the game has no damage yet: current is the maximum
+            int max = session.MaxHitPoints;
             var gem = Box("gem", 26, 822, 252, 252);
-            if (max == 7 && now == max) gem.Add(art.Picture(0, 0, 252, 252, "rose")); // one petal for each
-            else
+            // One petal for each of seven points; the ring for all other numbers.
+            var rose = max == 7 ? art.Picture(0, 0, 252, 252, "rose") : null;
+            var ringed = Box("gem__ring", 0, 0, 252, 252);
+            ringed.Add(art.Picture(0, 0, 252, 252, "rose_ring"));
+            var arc = Place(new RadialArc { pickingMode = PickingMode.Ignore }, 30, 30, 192, 192); // channel of the picture: radius 69 to 96
+            arc.AddToClassList("hp-arc");
+            ringed.Add(arc);
+            ringed.Add(art.Picture(0, 0, 252, 252, "rose_ring_glass"));
+            gem.Add(ringed);
+            if (rose != null) gem.Add(rose);
+            var number = Fitted(max > 0 ? max.ToString() : None, "gem__number", LegendText.Black, 120, 40, 72, 26, 108, 176);
+            gem.Add(number);
+            root.Add(max > 0 ? Act(gem, "Hit points", null, null, "Click for damage, healing and death saves", _ => session.HitPointCard()) : Tip(gem, "Hit points", "Choose a class first"));
+            var state = Text("", "lower__title", 290, 891, 200, 50);
+            var left = Text("", "lower__line", 290, 933, 200, 24);
+            var third = Text("", "lower__line", 290, 957, 200, 24);
+            root.Add(state);
+            root.Add(left);
+            root.Add(third);
+
+            void Update()
             {
-                gem.Add(art.Picture(0, 0, 252, 252, "rose_ring"));
-                var arc = Place(new RadialArc { pickingMode = PickingMode.Ignore }, 30, 30, 192, 192); // channel of the picture: radius 69 to 96
-                arc.AddToClassList("hp-arc");
-                if (now * 3 <= max) arc.AddToClassList("hp-arc--low");
+                int now = session.HitPoints;
+                var play = session.Play;
+                number.text = max > 0 ? now.ToString() : None;
+                if (rose != null) rose.style.opacity = now == max ? 1 : 0;
+                ringed.style.opacity = rose != null && now == max ? 0 : 1;
+                arc.EnableInClassList("hp-arc--low", now * 3 <= max);
                 arc.SetValue(max > 0 ? now / (float)max : 0);
-                gem.Add(arc);
-                gem.Add(art.Picture(0, 0, 252, 252, "rose_ring_glass"));
+                state.text = play.Dead ? "Dead" : !session.Down ? "Hit points" : play.Stable ? "Stable" : "Dying";
+                bool dying = session.Down && !play.Dead && !play.Stable;
+                left.text = dying ? "Saves " + play.DeathSuccesses + " of 3" : now + " of " + max + " left" + (play.TemporaryHitPoints > 0 ? ", +" + play.TemporaryHitPoints + " temp" : "");
+                third.text = dying ? "Failures " + play.DeathFailures + " of 3" : sheet.HitDie > 0 ? "Hit dice " + session.HitDiceLeft + " of " + sheet.Level + ", d" + sheet.HitDie : "Hit die " + None;
             }
-            gem.Add(Fitted(max > 0 ? now.ToString() : None, "gem__number", LegendText.Black, 120, 40, 72, 26, 108, 176));
-            string die = "Hit die " + (sheet.HitDie > 0 ? sheet.Level + "d" + sheet.HitDie : None);
-            root.Add(Tip(gem, "Hit points", now + " of " + max + " left. " + die));
-            root.Add(Text("Hit points", "lower__title", 290, 891, 170, 50));
-            root.Add(Text(now + " of " + max + " left", "lower__line", 290, 933, 170, 24));
-            root.Add(Text(die, "lower__line", 290, 957, 170, 24));
+            refresh.Add(Update);
+            Update();
 
             if (sheet.Warnings.Count == 0) return;
             string title = sheet.Warnings.Count == 1 ? "1 notice" : sheet.Warnings.Count + " notices";
@@ -370,6 +396,7 @@ namespace Adventure.Characters.UI
         public bool CloseOverlay()
         {
             if (tips.Pinned) { tips.Hide(); return true; }
+            if (card != null) { CloseCard(); return true; }
             if (!storyShown) return false;
             TurnPage();
             return true;
@@ -379,6 +406,7 @@ namespace Adventure.Characters.UI
         {
             if (turning != null && turning.Running) return;
             tips.Hide();
+            CloseCard();
             storyShown = !storyShown;
             storyButton.text = storyShown ? "\u2039 Numbers" : "Story";
             if (storyShown && story.childCount == 0) Part(story, Story, 58, 130);

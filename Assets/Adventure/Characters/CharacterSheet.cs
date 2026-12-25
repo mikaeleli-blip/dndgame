@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Adventure.Data;
 
 namespace Adventure.Characters
 {
@@ -35,6 +36,14 @@ namespace Adventure.Characters
         public List<SpellLine> RacialSpells = new List<SpellLine>();
         /// <summary>Filled from the free text, or else from the background choices.</summary>
         public string Personality, Ideals, Bonds, Flaws;
+
+        // For rolling (CharacterSession).
+        /// <summary>feature.* and trait.* ids the character has.</summary>
+        public HashSet<string> FeatureIds = new HashSet<string>();
+        /// <summary>The class's columns of the level table (rages, ki points...). May be null.</summary>
+        public ClassSpecific LevelTable;
+        /// <summary>The dragonborn's, or null.</summary>
+        public BreathWeapon BreathWeapon;
     }
 
     public sealed class AbilityLine
@@ -54,6 +63,8 @@ namespace Adventure.Characters
         public string Id, Name, AbilityName;
         public bool Proficient, Expertise;
         public int Modifier;
+        /// <summary>Why checks with it have disadvantage ("Chain Mail"), or null.</summary>
+        public string Disadvantage;
     }
 
     public sealed class AttackLine
@@ -64,6 +75,16 @@ namespace Adventure.Characters
         public string Damage;
         public string Note;
         public bool Proficient;
+        /// <summary>Damage dice without the ability modifier ("1d8", "1"), in one hand and in two; null when there are none.</summary>
+        public string Dice, TwoHandedDice;
+        public int DamageModifier;
+        /// <summary>"slashing", or null.</summary>
+        public string DamageType;
+        /// <summary>The ability used: ability.str or ability.dex.</summary>
+        public string AbilityId;
+        public bool Melee, Weapon, Finesse, TwoHanded;
+        /// <summary>Why attacks with it have disadvantage, or null.</summary>
+        public string Disadvantage;
     }
 
     public sealed class FeatureLine
@@ -100,6 +121,8 @@ namespace Adventure.Characters
     {
         public string Id, Name;
         public int Level;
+        /// <summary>The ability it is cast with.</summary>
+        public string AbilityId;
         /// <summary>"Life domain, always prepared", "High Elf, Intelligence" or null.</summary>
         public string Note;
     }

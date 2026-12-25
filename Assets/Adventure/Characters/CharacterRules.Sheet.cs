@@ -50,6 +50,9 @@ namespace Adventure.Characters
                 s.HitPoints = Math.Max(1, a.Class.HitDie + Mod("ability.con")
                     + CreationLevel * a.FeatureIds.Sum(f => Exceptions.HitPointsPerLevel.TryGetValue(f, out int hp) ? hp : 0));
 
+            s.FeatureIds.UnionWith(a.FeatureIds);
+            s.LevelTable = a.Class == null ? null : LevelRow(a.Class.Id, null, CreationLevel)?.ClassSpecific;
+            s.BreathWeapon = a.Features.Select(f => f.Key).OfType<RacialTrait>().Select(t => t.TraitSpecific?.BreathWeapon).FirstOrDefault(b => b != null);
             FillProficiencies(a, s);
             FillItems(d, a, s);
             FillArmor(a, s, Mod);
@@ -183,7 +186,12 @@ namespace Adventure.Characters
             foreach (var item in s.Items) item.Worn = (worn != null && item.Id == worn.Id) || (withShield && item.Id == shield.Id);
             if (worn != null)
             {
-                if (worn.StealthDisadvantage == true) s.Warnings.Add("Disadvantage on Stealth (" + worn.Name + ")");
+                if (worn.StealthDisadvantage == true)
+                {
+                    s.Warnings.Add("Disadvantage on Stealth (" + worn.Name + ")");
+                    var stealth = s.Skills.Find(x => x.Id == "skill.stealth");
+                    if (stealth != null) stealth.Disadvantage = worn.Name;
+                }
                 int need = worn.StrengthMinimum ?? 0;
                 if (s.Abilities.Find(x => x.Id == "ability.str")?.Score < need && a.Race?.HeavyArmorSpeedPenalty != false)
                 {
@@ -243,6 +251,11 @@ namespace Adventure.Characters
                     Name = g.Name, Proficient = proficient, Note = note.Count > 0 ? string.Join("; ", note) : null,
                     AttackBonus = ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
                     Damage = g.Damage == null ? "—" : DamageText(g.Damage.Dice, ability, g.Damage.TypeId),
+                    Dice = g.Damage?.Dice, TwoHandedDice = g.TwoHandedDamage?.Dice, DamageModifier = ability,
+                    DamageType = NameOf(g.Damage?.TypeId)?.ToLowerInvariant(),
+                    AbilityId = (monk || g.HasProperty("property.finesse") ? dex > str : ranged) ? "ability.dex" : "ability.str",
+                    Melee = !ranged, Weapon = true, Finesse = g.HasProperty("property.finesse"), TwoHanded = twoHanded,
+                    Disadvantage = small && g.HasProperty("property.heavy") ? "heavy weapon, Small character" : null,
                 });
             }
             if (heavy.Count > 0) s.Warnings.Add("Small: disadvantage on attacks with " + string.Join(", ", heavy));
@@ -252,6 +265,8 @@ namespace Adventure.Characters
             {
                 Name = "Unarmed strike", Proficient = true, AttackBonus = fist + s.ProficiencyBonus,
                 Damage = DamageText(martialArts?.ToString() ?? "1", fist, "damage.bludgeoning"),
+                Dice = martialArts?.ToString() ?? "1", DamageModifier = fist, DamageType = "bludgeoning", Melee = true,
+                AbilityId = martialArts != null && dex > str ? "ability.dex" : "ability.str",
                 Note = martialArts != null ? "Martial Arts: also as a bonus action after an Attack action with it or a monk weapon" : null,
             });
         }
@@ -265,17 +280,18 @@ namespace Adventure.Characters
         }
 
         // ---------- Spells ----------
-        SpellLine Line(string spellId, string note = null) =>
-            Data.Find(spellId) is Spell s ? new SpellLine { Id = s.Id, Name = s.Name, Level = s.Level, Note = note } : null;
+        SpellLine Line(string spellId, string note, string ability) =>
+            Data.Find(spellId) is Spell s ? new SpellLine { Id = s.Id, Name = s.Name, Level = s.Level, Note = note, AbilityId = ability } : null;
 
         void FillSpells(Analysis a, CharacterSheet s, Func<string, int> mod)
         {
             foreach (var kv in a.RacialSpells)
-                s.RacialSpells.Add(Line(kv.Key, Join(", ", a.Fixed[kv.Key], FullAbilityName(kv.Value.TraitSpecific.SpellcastingAbility))));
+                s.RacialSpells.Add(Line(kv.Key, Join(", ", a.Fixed[kv.Key], FullAbilityName(kv.Value.TraitSpecific.SpellcastingAbility)), kv.Value.TraitSpecific.SpellcastingAbility));
             foreach (var n in a.Nodes)
                 if (n.Slot.Kind == "spell" && n.Slot.Step == BuilderStep.Race)
                     foreach (var leaf in n.Picked.SelectMany(e => e.Leaves))
-                        s.RacialSpells.Add(Line(leaf.Id, Join(", ", n.GrantSource, FullAbilityName((Data.Find(n.Owner) as RacialTrait)?.TraitSpecific?.SpellcastingAbility))));
+                        s.RacialSpells.Add(Line(leaf.Id, Join(", ", n.GrantSource, FullAbilityName((Data.Find(n.Owner) as RacialTrait)?.TraitSpecific?.SpellcastingAbility)),
+                            (Data.Find(n.Owner) as RacialTrait)?.TraitSpecific?.SpellcastingAbility));
 
             if (!CastsAt(a.Class, CreationLevel)) return;
             string ability = a.Class.Spellcasting.SpellcastingAbility;
@@ -286,9 +302,9 @@ namespace Adventure.Characters
             };
             var row = LevelRow(a.Class.Id, null, CreationLevel).Spellcasting;
             for (int l = 1; l <= 9; l++) block.Slots[l] = row.Slots(l);
-            IEnumerable<SpellLine> Picked(string key) => a.Picks.TryGetValue(SpellsPrefix + key, out var p) ? p.Select(id => Line(id)).Where(x => x != null) : Enumerable.Empty<SpellLine>();
+            IEnumerable<SpellLine> Picked(string key) => a.Picks.TryGetValue(SpellsPrefix + key, out var p) ? p.Select(id => Line(id, null, ability)).Where(x => x != null) : Enumerable.Empty<SpellLine>();
             block.Cantrips.AddRange(Picked("cantrips"));
-            foreach (var id in a.AlwaysPrepared) block.Spells.Add(Line(id, SubclassLabel(a.Subclass) + ", always prepared"));
+            foreach (var id in a.AlwaysPrepared) block.Spells.Add(Line(id, SubclassLabel(a.Subclass) + ", always prepared", ability));
             block.Spells.AddRange(Picked("known"));
             block.Spells.AddRange(Picked("prepared"));
             block.Spellbook.AddRange(Picked("book"));
