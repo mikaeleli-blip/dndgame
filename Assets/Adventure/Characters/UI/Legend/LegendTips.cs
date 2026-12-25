@@ -63,7 +63,7 @@ namespace Adventure.Characters.UI
         readonly VisualElement bubble = Ui.Box("glass"), body = new VisualElement();
         readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("Click to keep open and scroll", "glass__hint");
         readonly ScrollView scroll;
-        readonly IVisualElementScheduledItem opening;
+        readonly IVisualElementScheduledItem opening, fitting;
         VisualElement anchor, wantedAnchor, watched;
         TipText wanted;
         Tween fade;
@@ -77,7 +77,10 @@ namespace Adventure.Characters.UI
             this.StretchToParentSize();
             scroll = Ui.Scroll("glass__scroll");
             // As high as the text, up to a limit; a scroll view does not take the height of its content by itself.
-            body.RegisterCallback<GeometryChangedEvent>(_ => scroll.style.height = Mathf.Min(body.layout.height, LongestText));
+            body.style.flexShrink = 0;
+            body.RegisterCallback<GeometryChangedEvent>(_ => Fit());
+            fitting = schedule.Execute(Fit);
+            fitting.Pause();
             scroll.Add(body);
             bubble.Add(title);
             bubble.Add(summary);
@@ -147,6 +150,13 @@ namespace Adventure.Characters.UI
             body.Clear();
         }
 
+        /// <summary>The height left from hiding is 0, and equal texts send no event: so it is also asked for after each opening.</summary>
+        void Fit()
+        {
+            float h = body.layout.height;
+            if (anchor != null && h > 0) scroll.style.height = Mathf.Min(h, LongestText);
+        }
+
         void Open()
         {
             opening.Pause();
@@ -161,7 +171,9 @@ namespace Adventure.Characters.UI
             if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) body.Add(Ui.Text(p, "glass__text")); }, out var error))
                 body.Add(Ui.Text(error, "glass__text"));
             scroll.style.display = body.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            scroll.style.height = StyleKeyword.Null;
             scroll.scrollOffset = Vector2.zero;
+            fitting.ExecuteLater(20);
             bubble.EnableInClassList("glass--pinned", Pinned);
             SetPicking(bubble, Pinned ? PickingMode.Position : PickingMode.Ignore);
             hint.style.display = DisplayStyle.None;
