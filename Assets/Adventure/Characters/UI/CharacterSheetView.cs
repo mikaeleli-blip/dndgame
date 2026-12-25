@@ -1,247 +1,385 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Adventure.Characters.UI
 {
-    /// <summary>A finished character, to read: four columns that each scroll on their own.</summary>
-    public sealed class CharacterSheetView : VisualElement
+    /// <summary>
+    /// A finished character as a stained-glass legend: the class's scene in the brass ring with the abilities around it,
+    /// skills and features on the left parchment, spells, attacks and gear on the right, and the name in the sea below.
+    /// Everything is placed in units of a 1920x1080 sheet (LegendStage scales it). Styles: Legend.uss.
+    /// The wings are in CharacterSheetView.Left, .Right and .Story.
+    /// </summary>
+    public sealed partial class CharacterSheetView : VisualElement
     {
+        const float RingX = 960, RingY = 404, RingRadius = 392;
+        const string None = "\u2014";
+
         public Action Edit, Back;
 
         readonly CharacterRules rules;
         readonly CharacterDraft draft;
         readonly CharacterSheet sheet;
+        readonly LegendLook look;
+        readonly LegendArt art;
+        readonly LegendStage stage;
+        readonly LegendTips tips;
+        /// <summary>The two sides of the page: the numbers, and the character's story.</summary>
+        readonly VisualElement numbers = LegendStage.Layer(), story = LegendStage.Layer();
+        readonly List<VisualElement> medals = new List<VisualElement>();
+        readonly VisualElement scene, ring, light;
+        readonly Button storyButton;
+        bool storyShown, entered;
 
         public CharacterSheetView(CharacterRules rules, CharacterDraft draft)
         {
             this.rules = rules;
             this.draft = draft;
             sheet = rules.Compute(draft);
-            AddToClassList("page");
+            look = new LegendLook(draft.ClassId, draft.RaceId);
+            this.StretchToParentSize();
+            AddToClassList("legend");
+            AddToClassList(look.UssClass);
+            Motion.Track(this);
+            KeyboardFocus.Track(this);
 
-            var header = Ui.Box("header");
-            header.Add(Ui.Button("Characters", () => Back?.Invoke(), "btn--quiet"));
-            header.Add(Ui.Text(string.IsNullOrWhiteSpace(sheet.Name) ? "Unnamed" : sheet.Name, "h1", "header__title"));
-            header.Add(Ui.Text(Line(), "body", "header__line"));
-            if (!draft.Complete) header.Add(Ui.Tag("Draft"));
-            header.Add(Ui.Box("spacer"));
-            header.Add(Ui.Button("Edit", () => Edit?.Invoke(), "btn--primary"));
-            Add(header);
+            art = new LegendArt(this);
+            scene = Moving(art.Picture(580, 24, 760, 760, look.ClassArt("scene")));
+            scene.AddToClassList("scene"); // the picture is square: the style makes it round, the ring covers the edge
+            stage = new LegendStage(art, scene);
+            tips = new LegendTips(stage);
+            var canvas = stage.Canvas;
 
-            var body = Ui.Box("sheet");
-            body.Add(Column("sheet__column--abilities", AbilityBoxes, Skills));
-            body.Add(Column("sheet__column--combat", Combat, Warnings, Attacks, Spellcasting));
-            body.Add(Column("sheet__column--features", Features, Proficiencies));
-            body.Add(Column("sheet__column--gear", Equipment, Personality, Bio));
-            Add(body);
+            ring = Moving(LegendStage.Layer());
+            ring.style.transformOrigin = new TransformOrigin(RingX, RingY);
+            ring.Add(art.Picture(410, -36, 1100, 960, look.RaceArt("wreath")));
+            ring.Add(art.Picture(410, -36, 1100, 960, "ring"));
+            light = Moving(art.Picture(RingX - 404, RingY - 404, 808, 808, "ring_light"));
+            light.AddToClassList("ring-light");
+            ring.Add(light);
+            ring.Add(art.Picture(660, 660, 600, 200, look.ClassArt("object")));
+            canvas.Add(ring);
+
+            canvas.Add(numbers);
+            canvas.Add(story);
+            story.style.display = DisplayStyle.None;
+            var circle = LegendStage.Layer();
+            canvas.Add(circle);
+            canvas.Add(stage.Bottom);
+
+            // One part that fails must not take the rest of the sheet with it.
+            Part(numbers, LeftWing, 58, 130);
+            Part(numbers, RightWing, 1450, 130);
+            Part(circle, Abilities, 700, 380);
+            Part(stage.Bottom, Lower, 760, 880);
+
+            canvas.Add(Plaque("\u2039 Characters", 40, 164, "plaque", () => Back?.Invoke()));
+            canvas.Add(Plaque("Edit", 1754, 116, "plaque plaque--gold", () => Edit?.Invoke()));
+            if (StoryParts().Count > 0)
+            {
+                storyButton = Plaque("Story", 1598, 144, "plaque", TurnPage);
+                canvas.Add(storyButton);
+            }
+            if (!draft.Complete) canvas.Add(Text("Draft, not finished", "cap", 216, 33, 200, 20));
+            canvas.Add(tips);
+            Add(stage);
+
+            RegisterCallback<AttachToPanelEvent>(e => { if (e.target == this) Enter(); });
+            light.schedule.Execute(TurnLight).Every(33);
         }
 
-        string Line()
+        static void Part(VisualElement root, Action<VisualElement> build, float x, float y)
         {
-            string type = string.IsNullOrEmpty(sheet.Subclass) ? sheet.Class : sheet.Class + " (" + sheet.Subclass + ")";
-            return Join(", ", Join(" ", sheet.Race, type), "level " + sheet.Level, sheet.Background, sheet.Alignment);
+            if (Ui.Try(() => build(root), out var error)) return;
+            var note = Text(error, "error", x, y, 400, 120);
+            root.Add(note);
+        }
+
+        // ---------- Building blocks ----------
+        /// <summary>A label at a fixed place on its parent. The text stands in the middle of the height given.</summary>
+        static Label Text(string text, string classes, float x, float y, float width, float height)
+        {
+            var label = Ui.Text(text, classes.Split(' '));
+            label.pickingMode = PickingMode.Ignore;
+            Place(label, x, y, width, height);
+            return label;
+        }
+
+        /// <summary>The same, made smaller when the text is too long for the width.</summary>
+        static Label Fitted(string text, string classes, byte[] font, float max, float min, float x, float y, float width, float height)
+        {
+            var label = Text(text, classes, x, y, width, height);
+            Fit(label, font, width, max, min);
+            return label;
+        }
+
+        /// <summary>Our own estimate sets the size; best-fit corrects it downwards if Unity measures the text wider.</summary>
+        static void Fit(Label label, byte[] font, float width, float max, float min)
+        {
+            float size = LegendText.Fit(font, label.text, width, max, min);
+            label.style.fontSize = size;
+            label.style.unityTextAutoSize = new TextAutoSize(TextAutoSizeMode.BestFit, Mathf.Min(min, size), size);
+            label.style.textOverflow = TextOverflow.Ellipsis;
+        }
+
+        static T Place<T>(T e, float x, float y, float width, float height) where T : VisualElement
+        {
+            e.style.position = Position.Absolute;
+            e.style.left = x;
+            e.style.top = y;
+            e.style.width = width;
+            e.style.height = height;
+            return e;
+        }
+
+        static VisualElement Box(string classes, float x, float y, float width, float height)
+        {
+            var e = Place(new VisualElement { pickingMode = PickingMode.Ignore }, x, y, width, height);
+            foreach (var c in classes.Split(' ')) e.AddToClassList(c);
+            return e;
+        }
+
+        static VisualElement Moving(VisualElement e)
+        {
+            Motion.Hint(e, UsageHints.DynamicTransform);
+            return e;
+        }
+
+        Button Plaque(string text, float x, float width, string classes, Action clicked)
+        {
+            var b = new Button(clicked) { text = text, enableRichText = false };
+            b.RemoveFromClassList(Button.ussClassName); // none of the theme's button look
+            foreach (var c in classes.Split(' ')) b.AddToClassList(c);
+            Place(b, x, 22, width, 42);
+            art.Set(b, classes.Contains("gold") ? "plaque_on" : "plaque_btn");
+            return b;
+        }
+
+        /// <summary>A section title with its rule. The parts after the rule are for the gear's coins and weight.</summary>
+        static VisualElement Heading(string text, float x, float y, float width, params VisualElement[] after)
+        {
+            var row = Box("heading", x, y, width, 46);
+            row.Add(Ignored(Ui.Text(text, "heading__text")));
+            row.Add(Ignored(Ui.Box("heading__rule")));
+            foreach (var e in after) row.Add(e);
+            return row;
+        }
+
+        static T Ignored<T>(T e) where T : VisualElement
+        {
+            e.pickingMode = PickingMode.Ignore;
+            return e;
+        }
+
+        T Tip<T>(T e, string title, string summary, Func<IEnumerable<string>> text = null) where T : VisualElement
+        {
+            e.pickingMode = PickingMode.Position;
+            e.AddManipulator(new LegendTip(tips, new TipText { Title = title, Summary = summary, Text = text }));
+            return e;
         }
 
         static string Join(string separator, params string[] parts) =>
             string.Join(separator, parts.Where(p => !string.IsNullOrWhiteSpace(p)));
 
-        // One part that fails must not take the rest of the sheet with it.
-        static VisualElement Column(string name, params Action<VisualElement>[] parts)
+        // ---------- Abilities on the ring ----------
+        static readonly float[] Angles = { 214, 180, 146, -34, 0, 34 };
+
+        void Abilities(VisualElement root)
         {
-            var scroll = Ui.Scroll("sheet__column", name);
-            foreach (var part in parts)
+            string main = look.MainAbility(sheet);
+            int mainAt = sheet.Abilities.FindIndex(a => a.Id == main);
+            for (int i = 0; i < sheet.Abilities.Count && i < Angles.Length; i++)
             {
-                var section = Ui.Box("section");
-                if (!Ui.Try(() => part(section), out var error)) section.Add(Ui.Text(error, "body", "bad"));
-                if (section.childCount > 0) scroll.Add(section);
+                bool big = i == mainAt;
+                float angle = Angles[i], radius = RingRadius;
+                // The large medallion needs room: the one below or above it moves a little, and in the middle of a side it
+                // moves inwards, away from the text.
+                if (mainAt % 3 == 0 && i == mainAt) angle += i < 3 ? -1 : 1;
+                if (mainAt % 3 == 0 && i == mainAt + 1) angle += i < 3 ? -2 : 2;
+                if (big && i % 3 == 1) radius = 374;
+                float x = RingX + radius * Mathf.Cos(angle * Mathf.Deg2Rad), y = RingY + radius * Mathf.Sin(angle * Mathf.Deg2Rad);
+                var medal = Medal(sheet.Abilities[i], big, Mathf.Round(x), Mathf.Round(y));
+                medals.Add(medal);
+                root.Add(medal);
             }
-            return scroll;
         }
 
-        // ---------- Abilities and skills ----------
-        void AbilityBoxes(VisualElement root)
+        VisualElement Medal(AbilityLine a, bool big, float x, float y)
         {
-            var row = Ui.Box("abilities");
-            foreach (var a in sheet.Abilities)
+            float size = big ? 256 : 184, c = size / 2;
+            var medal = Moving(Box(big ? "medal medal--main" : "medal", x - c, y - c, size, size));
+            var glow = art.Picture(-size * 0.1f, -size * 0.1f, size * 1.2f, size * 1.2f, "glow");
+            glow.AddToClassList("medal__glow");
+            medal.Add(glow);
+            medal.Add(art.Picture(0, 0, size, size, look.ClassArt(big ? "prime" : "round")));
+            string name = a.FullName ?? a.Name;
+            medal.Add(Text(name, "medal__name", c - 90, c - (big ? 68 : 50), 180, big ? 24 : 20));
+            medal.Add(Text(a.Score.HasValue ? Ui.Signed(a.Modifier) : None, "medal__modifier", c - 90, c - (big ? 56 : 44), 180, big ? 100 : 80));
+            medal.Add(Text(a.Score?.ToString() ?? None, "medal__score", c - 90, c + (big ? 31 : 20), 180, 24));
+            var save = Box(a.SaveProficient ? "save save--on" : "save", c - 58, c + (big ? 64 : 46), 116, 42);
+            art.Set(save, a.SaveProficient ? "plaque_on" : "plaque");
+            save.Add(Ignored(Ui.Text("Save", "save__word")));
+            save.Add(Ignored(Ui.Text(Ui.Signed(a.Save), "save__value")));
+            medal.Add(save);
+            string score = !a.Score.HasValue ? "No score yet"
+                : "Score " + a.Score + (a.RacialBonus != 0 ? " (" + a.Base + " and " + Ui.Signed(a.RacialBonus) + " from race)" : "") + ", modifier " + Ui.Signed(a.Modifier);
+            return Tip(medal, name, score + "\nSaving throw " + Ui.Signed(a.Save) + (a.SaveProficient ? ", proficient" : ""), () => rules.Describe(a.Id));
+        }
+
+        // ---------- Name, hit points, Armor Class ----------
+        void Lower(VisualElement root)
+        {
+            HitPoints(root);
+            ArmorClass(root);
+
+            string name = string.IsNullOrWhiteSpace(sheet.Name) ? "Unnamed" : sheet.Name.Trim();
+            root.Add(Fitted(name, "name", LegendText.Black, 158, 40, 460, 774, 1000, 218));
+            Lineage(root);
+
+            var row = Box("facts", 460, 990, 1000, 60);
+            Fact(row, Ui.Signed(sheet.Initiative), "Initiative");
+            Fact(row, sheet.Speed + " ft", "Speed");
+            Fact(row, Ui.Signed(sheet.ProficiencyBonus), "Proficiency");
+            Fact(row, sheet.PassivePerception.ToString(), "Passive Perception");
+            Fact(row, string.IsNullOrEmpty(sheet.Size) ? None : sheet.Size, "Size");
+            root.Add(row);
+        }
+
+        void Lineage(VisualElement root)
+        {
+            string type = string.IsNullOrEmpty(sheet.Subclass) ? sheet.Class : sheet.Class + " (" + sheet.Subclass + ")";
+            var parts = new[] { Join(", ", Join(" ", sheet.Race, type), "level " + sheet.Level), sheet.Background, sheet.Alignment }
+                .Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+            float gaps = 45 * (parts.Count - 1);
+            float size = LegendText.Fit(LegendText.Line, string.Concat(parts), 1000 - gaps, 30, 16);
+            var row = Box("lineage", 460, 946, 1000, 40);
+            for (int i = 0; i < parts.Count; i++)
             {
-                var box = Ui.Box("ability");
-                box.Add(Ui.Text(a.FullName ?? a.Name, "ability__name"));
-                box.Add(Ui.Text(a.Score.HasValue ? Ui.Signed(a.Modifier) : "\u2014", "ability__modifier"));
-                box.Add(Ui.Text(a.Score?.ToString() ?? "\u2014", "ability__score"));
-                row.Add(box);
+                if (i > 0) row.Add(Ignored(Ui.Box("lineage__gem")));
+                var label = Ignored(Ui.Text(parts[i], "lineage__text"));
+                label.style.fontSize = size;
+                row.Add(label);
             }
             root.Add(row);
-            root.Add(Ui.H2("Saving throws"));
-            foreach (var a in sheet.Abilities) root.Add(Line(a.FullName ?? a.Name, null, Ui.Signed(a.Save), a.SaveProficient, false));
         }
 
-        void Skills(VisualElement root)
+        static void Fact(VisualElement row, string value, string name)
         {
-            root.Add(Ui.H2("Skills"));
-            foreach (var s in sheet.Skills) root.Add(Line(s.Name, s.AbilityName, Ui.Signed(s.Modifier), s.Proficient, s.Expertise));
-            root.Add(Ui.Muted("Filled dot: proficient. Ringed dot: expertise."));
+            var box = Ignored(Ui.Box("fact"));
+            box.Add(Ignored(Ui.Text(value, "fact__value")));
+            box.Add(Ignored(Ui.Text(name, "fact__name")));
+            row.Add(box);
         }
 
-        static VisualElement Line(string name, string note, string value, bool proficient, bool expertise)
+        void HitPoints(VisualElement root)
         {
-            var line = Ui.Box("line");
-            var dot = Ui.Box("dot");
-            dot.EnableInClassList("dot--on", proficient || expertise);
-            dot.EnableInClassList("dot--expert", expertise);
-            line.Add(dot);
-            var label = Ui.Text(name, "line__name");
-            label.EnableInClassList("line__name--on", proficient || expertise);
-            line.Add(label);
-            if (!string.IsNullOrEmpty(note)) line.Add(Ui.Text(note, "muted", "line__note"));
-            line.Add(Ui.Text(value, "line__value"));
-            return line;
-        }
+            int max = sheet.HitPoints, now = max; // the game has no damage yet: current is the maximum
+            var gem = Box("gem", 26, 822, 252, 252);
+            if (max == 7 && now == max) gem.Add(art.Picture(0, 0, 252, 252, "rose")); // one petal for each
+            else
+            {
+                gem.Add(art.Picture(0, 0, 252, 252, "rose_ring"));
+                var arc = Place(new RadialArc { pickingMode = PickingMode.Ignore }, 30, 30, 192, 192); // channel of the picture: radius 69 to 96
+                arc.AddToClassList("hp-arc");
+                if (now * 3 <= max) arc.AddToClassList("hp-arc--low");
+                arc.SetValue(max > 0 ? now / (float)max : 0);
+                gem.Add(arc);
+                gem.Add(art.Picture(0, 0, 252, 252, "rose_ring_glass"));
+            }
+            gem.Add(Fitted(max > 0 ? now.ToString() : None, "gem__number", LegendText.Black, 120, 40, 72, 26, 108, 176));
+            string die = "Hit die " + (sheet.HitDie > 0 ? sheet.Level + "d" + sheet.HitDie : None);
+            root.Add(Tip(gem, "Hit points", now + " of " + max + " left. " + die));
+            root.Add(Text("Hit points", "lower__title", 290, 896, 170, 42));
+            root.Add(Text(now + " of " + max + " left", "lower__line", 290, 934, 170, 24));
+            root.Add(Text(die, "lower__line", 290, 958, 170, 24));
 
-        // ---------- Combat ----------
-        void Combat(VisualElement root)
-        {
-            var row = Ui.Box("stats");
-            row.Add(Stat("Hit points", sheet.HitPoints.ToString()));
-            row.Add(Stat("Armor Class", sheet.ArmorClass.ToString()));
-            row.Add(Stat("Initiative", Ui.Signed(sheet.Initiative)));
-            row.Add(Stat("Speed", sheet.Speed + " ft"));
-            row.Add(Stat("Hit die", sheet.HitDie > 0 ? sheet.Level + "d" + sheet.HitDie : "\u2014"));
-            row.Add(Stat("Proficiency", Ui.Signed(sheet.ProficiencyBonus)));
-            row.Add(Stat("Passive Perception", sheet.PassivePerception.ToString()));
-            row.Add(Stat("Size", string.IsNullOrEmpty(sheet.Size) ? "\u2014" : sheet.Size));
-            root.Add(row);
-            if (!string.IsNullOrEmpty(sheet.ArmorClassNote)) root.Add(Ui.Muted("Armor Class: " + sheet.ArmorClassNote));
-        }
-
-        static VisualElement Stat(string name, string value)
-        {
-            var box = Ui.Box("stat");
-            box.Add(Ui.Text(value, "stat__value"));
-            box.Add(Ui.Text(name, "stat__name"));
-            return box;
-        }
-
-        void Warnings(VisualElement root)
-        {
             if (sheet.Warnings.Count == 0) return;
-            root.AddToClassList("warnings");
-            foreach (var w in sheet.Warnings) root.Add(Ui.Text(w, "body", "bad"));
+            string title = sheet.Warnings.Count == 1 ? "1 notice" : sheet.Warnings.Count + " notices";
+            var notice = Tip(Box("plaque plaque--gold plaque--notice", 286, 992, 132, 42), title, null, () => sheet.Warnings);
+            art.Set(notice, "plaque_on");
+            var mark = Ignored(Ui.Box("plaque__icon"));
+            art.Set(mark, "notice");
+            notice.Add(mark);
+            notice.Add(Ignored(Ui.Text(title, "plaque__text")));
+            root.Add(notice);
         }
 
-        void Attacks(VisualElement root)
+        void ArmorClass(VisualElement root)
         {
-            root.Add(Ui.H2("Attacks"));
-            if (sheet.Attacks.Count == 0) root.Add(Ui.Muted("No weapons."));
-            foreach (var a in sheet.Attacks)
+            var gem = Box("gem", 1654, 832, 230, 246);
+            gem.Add(art.Picture(0, 0, 230, 246, "shield"));
+            gem.Add(Fitted(sheet.ArmorClass.ToString(), "gem__number", LegendText.Black, 128, 40, 45, 18, 140, 176));
+            var lines = ArmorLines();
+            root.Add(Tip(gem, "Armor Class " + sheet.ArmorClass, string.Join(" ", lines), () => sheet.Warnings));
+            root.Add(Text("Armor Class", "lower__title lower--right", 1464, 896, 170, 42));
+            for (int i = 0; i < lines.Count && i < 5; i++) root.Add(Fitted(lines[i], "lower__line lower--right", LegendText.Body, 19, 15, 1454, 934 + i * 24, 180, 24));
+        }
+
+        /// <summary>"Unarmored 10 + Dex 3" → "Unarmored 10", "+ Dexterity 3".</summary>
+        List<string> ArmorLines()
+        {
+            var lines = (sheet.ArmorClassNote ?? "").Split(new[] { " + " }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            for (int i = 1; i < lines.Count; i++)
             {
-                var card = Ui.Box("attack");
-                var top = Ui.Box("line");
-                top.Add(Ui.Text(a.Name, "line__name", "line__name--on"));
-                top.Add(Ui.Text(Ui.Signed(a.AttackBonus) + " to hit", "attack__hit"));
-                top.Add(Ui.Text(a.Damage, "attack__damage"));
-                card.Add(top);
-                string note = Join(", ", a.Note, a.Proficient ? null : "not proficient");
-                if (note.Length > 0) card.Add(Ui.Muted(note));
-                root.Add(card);
+                foreach (var a in sheet.Abilities)
+                    if (a.FullName?.Length > 3 && lines[i].StartsWith(a.FullName.Substring(0, 3) + " ", StringComparison.Ordinal)) lines[i] = a.FullName + lines[i].Substring(3);
+                lines[i] = "+ " + lines[i];
             }
+            return lines;
         }
 
-        void Spellcasting(VisualElement root)
+        // ---------- Motion ----------
+        void Enter()
         {
-            var s = sheet.Spellcasting;
-            if (s == null && sheet.RacialSpells.Count == 0) return;
-            root.Add(Ui.H2("Spellcasting"));
-            if (s != null)
+            if (entered) return; // F7 brings the same view back: no second entrance
+            entered = true;
+            Settle(scene, 0.5f, 0, 0.96f, Ease.OutCubic);
+            Settle(ring, 0.5f, 0.05f, 0.97f, Ease.OutCubic);
+            for (int i = 0; i < medals.Count; i++) Settle(medals[i], 0.4f, 0.25f + i * 0.06f, 0.8f, Ease.OutBack);
+            Motion.Enter(numbers, 0.45f, 0.15f, 0);
+        }
+
+        /// <summary>Fade in and grow to full size.</summary>
+        static void Settle(VisualElement e, float seconds, float delay, float from, Func<float, float> ease) =>
+            Tween.Run(e, seconds, t =>
             {
-                var row = Ui.Box("stats");
-                row.Add(Stat("Ability", string.IsNullOrEmpty(s.AbilityName) ? "\u2014" : s.AbilityName.Substring(0, Math.Min(3, s.AbilityName.Length)).ToUpperInvariant()));
-                row.Add(Stat("Save DC", s.SaveDc.ToString()));
-                row.Add(Stat("Spell attack", Ui.Signed(s.AttackBonus)));
-                for (int level = 1; level < s.Slots.Length; level++)
-                    if (s.Slots[level] > 0) row.Add(Stat((s.PactMagic ? "Pact slots, level " : "Slots, level ") + level, s.Slots[level].ToString()));
-                root.Add(row);
-                Spells(root, "Cantrips", s.Cantrips);
-                Spells(root, s.Spellbook.Count > 0 ? "Prepared spells" : "Spells", s.Spells);
-                Spells(root, "Spellbook", s.Spellbook);
-            }
-            Spells(root, "Racial spells", sheet.RacialSpells);
+                e.style.opacity = Mathf.Clamp01(t);
+                float size = Mathf.LerpUnclamped(from, 1, t);
+                e.style.scale = new Scale(new Vector2(size, size));
+            }, null, ease, delay);
+
+        // The inner light of the brass wanders round the ring once a minute.
+        void TurnLight()
+        {
+            if (!Motion.Reduced) light.style.rotate = new Rotate(Time.realtimeSinceStartup * 6 % 360);
         }
 
-        void Spells(VisualElement root, string title, List<SpellLine> spells)
+        // ---------- The other side of the page ----------
+        /// <summary>For Esc: closes the open tip, or turns back from the story. False when there was nothing to close.</summary>
+        public bool CloseOverlay()
         {
-            if (spells.Count == 0) return;
-            root.Add(Ui.Text(title, "subhead"));
-            foreach (var spell in spells)
-                root.Add(Ui.Expander(spell.Name, spell.Note, () => rules.Describe(spell.Id)));
+            if (tips.Pinned) { tips.Hide(); return true; }
+            if (!storyShown) return false;
+            TurnPage();
+            return true;
         }
 
-        // ---------- Features ----------
-        void Features(VisualElement root)
+        void TurnPage()
         {
-            root.Add(Ui.H2("Features and traits"));
-            if (sheet.Features.Count == 0) root.Add(Ui.Muted("None yet."));
-            foreach (var f in sheet.Features) root.Add(Ui.Expander(f.Name, f.Source, () => f.Description));
-        }
-
-        void Proficiencies(VisualElement root)
-        {
-            root.Add(Ui.H2("Proficiencies and languages"));
-            Field(root, "Armor", List(sheet.ArmorProficiencies));
-            Field(root, "Weapons", List(sheet.WeaponProficiencies));
-            Field(root, "Tools", List(sheet.ToolProficiencies));
-            Field(root, "Languages", List(sheet.Languages));
-        }
-
-        static string List(List<string> names) => names.Count == 0 ? "None" : string.Join(", ", names);
-
-        static void Field(VisualElement root, string name, string value)
-        {
-            if (string.IsNullOrWhiteSpace(value)) return;
-            root.Add(Ui.Text(name, "subhead"));
-            root.Add(Ui.Body(value));
-        }
-
-        // ---------- Gear and bio ----------
-        void Equipment(VisualElement root)
-        {
-            root.Add(Ui.H2("Equipment"));
-            foreach (var item in sheet.Items)
+            tips.Hide();
+            storyShown = !storyShown;
+            storyButton.text = storyShown ? "\u2039 Numbers" : "Story";
+            if (storyShown && story.childCount == 0) Part(story, Story, 58, 130);
+            VisualElement from = storyShown ? numbers : story, to = storyShown ? story : numbers;
+            Tween.Run(from, 0.12f, t => from.style.opacity = 1 - t, () =>
             {
-                var line = Ui.Box("line");
-                line.Add(Ui.Text(item.Quantity > 1 ? item.Name + " \u00d7 " + item.Quantity : item.Name, "line__name"));
-                if (item.Worn) line.Add(Ui.Tag("Worn"));
-                if (item.WeightLb.HasValue) line.Add(Ui.Text(item.WeightLb.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " lb", "muted", "line__note"));
-                root.Add(line);
-            }
-            if (sheet.Items.Count == 0) root.Add(Ui.Muted("Nothing carried."));
-            Field(root, "Money", Ui.Coins(sheet.Copper));
-            double weight = sheet.Items.Sum(i => i.WeightLb ?? 0);
-            if (weight > 0) Field(root, "Known weight", weight.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " lb");
-        }
-
-        void Personality(VisualElement root)
-        {
-            Field(root, "Personality", sheet.Personality);
-            Field(root, "Ideals", sheet.Ideals);
-            Field(root, "Bonds", sheet.Bonds);
-            Field(root, "Flaws", sheet.Flaws);
-            if (root.childCount > 0) root.Insert(0, Ui.H2("Personality"));
-        }
-
-        void Bio(VisualElement root)
-        {
-            Field(root, "Deity", draft.Deity);
-            Field(root, "Age", draft.Age);
-            Field(root, "Height", draft.Height);
-            Field(root, "Weight", draft.Weight);
-            Field(root, "Eyes", draft.Eyes);
-            Field(root, "Skin", draft.Skin);
-            Field(root, "Hair", draft.Hair);
-            Field(root, "Appearance", draft.Appearance);
-            Field(root, "Backstory", draft.Backstory);
-            if (root.childCount > 0) root.Insert(0, Ui.H2("Bio"));
+                from.style.display = DisplayStyle.None;
+                from.style.opacity = 1;
+                to.style.display = DisplayStyle.Flex;
+                Motion.Enter(to, 0.25f, 0, 10);
+            });
         }
     }
 }

@@ -135,6 +135,7 @@ namespace Adventure.Characters.UI
         void Update()
         {
             Attach();
+            LegendArt.Sweep();
             bool f7 = Input.GetKeyDown(KeyCode.F7), escape = Input.GetKeyDown(KeyCode.Escape);
             if (!f7 && !escape) return;
             if (!open)
@@ -252,7 +253,7 @@ namespace Adventure.Characters.UI
         void Back()
         {
             if (view is BuilderView builder) builder.Leave();
-            else if (view is CharacterSheetView) ShowList();
+            else if (view is CharacterSheetView sheet) { if (!sheet.CloseOverlay()) ShowList(); }
             else if (!(view is CharacterListView list && list.CancelDelete())) Close();
         }
 

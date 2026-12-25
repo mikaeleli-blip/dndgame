@@ -1,0 +1,376 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Adventure.Characters.UI
+{
+    // Right parchment: spells, attacks and gear. A Plan holds the sizes; Choose takes the roomiest plan that fits.
+    public sealed partial class CharacterSheetView
+    {
+        const float RightX = 1450, RightTop = 78, RightWidth = 422, RightRoom = 708, HeadingHeight = 52;
+        const float TwoLines = 58; // attack rows from this height have the damage under the name
+
+        sealed class Plan
+        {
+            /// <summary>Row height of the known or prepared spells (on a round chip from 40), and of cantrips.</summary>
+            public float Spell = 51, Small = 30;
+            /// <summary>Row height of the attacks; 0 = as in the design: large, and the unarmed strike small.</summary>
+            public float Attack;
+            /// <summary>Row height of gear with icons; 0 = gear as running text.</summary>
+            public float Gear;
+            /// <summary>Lines of running text to show; the rest scrolls.</summary>
+            public int GearLines = int.MaxValue;
+            public float Gap = 14;
+        }
+
+        sealed class SpellGroup
+        {
+            public string Title;
+            public List<SpellLine> Spells;
+            public bool Small, Running;
+        }
+
+        List<SpellGroup> groups;
+        List<string> gearNames;
+
+        void RightWing(VisualElement root)
+        {
+            groups = SpellGroups();
+            gearNames = sheet.Items.Select(i => i.Quantity > 1 ? i.Name + " \u00d7" + i.Quantity : i.Name).ToList();
+            var plan = Choose();
+            var area = Ui.Scroll("wing-scroll");
+            Place(area, RightX - 10, RightTop, RightWidth + 26, RightRoom + 4);
+            var content = Ignored(Ui.Box("wing-content"));
+            content.style.width = RightWidth + 10;
+            area.Add(content);
+            root.Add(area);
+
+            float y = 0;
+            if (sheet.Spellcasting != null) y = Spells(content, plan, y) + plan.Gap;
+            y = Attacks(content, plan, y);
+            if (sheet.Spellcasting == null && groups.Count > 0) y = Groups(content, plan, y + 10);
+            y = Gear(content, plan, y + plan.Gap);
+            content.style.height = y;
+        }
+
+        // ---------- The plan ----------
+        Plan Choose()
+        {
+            bool caster = sheet.Spellcasting != null;
+            var plans = new List<Plan>();
+            if (caster)
+            {
+                plans.Add(new Plan { Attack = TwoLines, Gear = 32 });
+                if (sheet.Attacks.Count <= 3) plans.Add(new Plan { Gear = 30 });
+                if (sheet.Attacks.Count <= 3) plans.Add(new Plan());
+                plans.Add(new Plan { Attack = 40, Gear = 30 });
+                plans.Add(new Plan { Attack = 40 });
+                plans.Add(new Plan { Spell = 44, Small = 28, Attack = 36, Gap = 10 });
+                plans.Add(new Plan { Spell = 30, Small = 27, Attack = 33, Gap = 8 });
+            }
+            else
+            {
+                plans.Add(new Plan { Attack = 76, Gear = 36 });
+                plans.Add(new Plan { Attack = TwoLines, Gear = 32 });
+                plans.Add(new Plan { Attack = 44, Gear = 30 });
+                plans.Add(new Plan { Attack = TwoLines });
+                plans.Add(new Plan { Attack = 44 });
+                plans.Add(new Plan { Attack = 36, Gap = 8 });
+            }
+            foreach (var plan in plans)
+            {
+                float left = RightRoom - Height(plan);
+                if (left < 0) continue;
+                Spread(plan, left);
+                return plan;
+            }
+            // Only the gear is too long: it scrolls on its own, so that every title stays in sight.
+            foreach (var plan in new[] { new Plan { Attack = caster ? 40 : TwoLines }, plans[plans.Count - 1] })
+            {
+                plan.GearLines = 3;
+                float left = RightRoom - Height(plan);
+                if (left < 0) continue;
+                plan.GearLines += (int)(left / 23);
+                return plan;
+            }
+            return new Plan { Attack = 44, Spell = 44, Small = 28 }; // the whole wing scrolls
+        }
+
+        /// <summary>Use what is left over: larger attacks first, then gear rows, then the space between the parts.</summary>
+        void Spread(Plan plan, float left)
+        {
+            int attacks = Mathf.Max(1, sheet.Attacks.Count), rows = (sheet.Items.Count + 1) / 2;
+            if (plan.Attack >= TwoLines)
+            {
+                float more = Mathf.Min(left / attacks, (sheet.Spellcasting == null ? 104 : 80) - plan.Attack);
+                plan.Attack += more;
+                left -= more * attacks;
+            }
+            if (plan.Gear > 0 && rows > 0)
+            {
+                float more = Mathf.Min(left / rows, 40 - plan.Gear);
+                plan.Gear += more;
+                left -= more * rows;
+            }
+            if (left > 30) plan.Gap += Mathf.Min(30, (left - 20) / (sheet.Spellcasting == null ? 1 : 2));
+        }
+
+        float Height(Plan p)
+        {
+            float y = HeadingHeight + AttacksHeight(p) + p.Gap + HeadingHeight + GearHeight(p);
+            if (sheet.Spellcasting != null) y += SpellTop + groups.Sum(g => GroupHeight(p, g)) + p.Gap;
+            else if (groups.Count > 0) y += 10 + groups.Sum(g => GroupHeight(p, g));
+            return y;
+        }
+
+        // ---------- Spells ----------
+        const float SpellTop = 144; // title and the row with save DC, attack and slots
+
+        List<SpellGroup> SpellGroups()
+        {
+            var list = new List<SpellGroup>();
+            var s = sheet.Spellcasting;
+            void Add(string title, List<SpellLine> spells, bool small = false, bool running = false)
+            {
+                if (spells.Count > 0) list.Add(new SpellGroup { Title = title, Spells = spells, Small = small, Running = running });
+            }
+            var racial = sheet.RacialSpells.Where(x => x != null).ToList();
+            if (s != null)
+            {
+                bool prepares = draft.Choices?.ContainsKey("spells/prepared") == true;
+                Add(prepares ? "Prepared" : "Known", s.Spells.Where(x => x != null && x.Note == null).ToList());
+                foreach (var g in s.Spells.Where(x => x?.Note != null).GroupBy(x => x.Note)) Add(g.Key, g.ToList()); // "Life domain, always prepared"
+                // A racial cantrip with the same ability is one more cantrip; with another it says so.
+                bool Same(SpellLine x) => x.Level == 0 && x.Note?.EndsWith(s.AbilityName ?? "?", StringComparison.Ordinal) == true;
+                Add("Cantrips, at will", s.Cantrips.Concat(racial.Where(Same)).ToList(), true);
+                racial.RemoveAll(Same);
+            }
+            foreach (var g in racial.GroupBy(x => x.Note ?? ""))
+                Add(Join(" from ", g.All(x => x.Level == 0) ? "Cantrip" : "Spells", g.Key), g.ToList(), s != null);
+            if (s != null) Add("Also in the spellbook", s.Spellbook.Where(b => b != null && s.Spells.All(x => x?.Id != b.Id)).ToList(), true, true);
+            return list;
+        }
+
+        static float GroupHeight(Plan p, SpellGroup g)
+        {
+            if (g.Running) return 24 + 23 * WordLines(null, g.Spells.Select(x => x.Name).ToList(), RightWidth, 18) + 2;
+            return 24 + (g.Spells.Count + 1) / 2 * (g.Small ? p.Small : p.Spell) + (p.Spell < 40 ? 4 : 8);
+        }
+
+        float Spells(VisualElement root, Plan p, float y)
+        {
+            var s = sheet.Spellcasting;
+            string sum = Ui.Signed(sheet.ProficiencyBonus) + " proficiency, " + Ui.Signed(s.AttackBonus - sheet.ProficiencyBonus) + " " + s.AbilityName;
+            root.Add(Heading("Spells", 10, y, 412));
+            var row = Box("casting", 10, y + 60, RightWidth, 72);
+            row.Add(Number(s.SaveDc.ToString(), "save DC", "Spell save DC " + s.SaveDc, "8, " + sum));
+            row.Add(Number(Ui.Signed(s.AttackBonus), "to hit", "Spell attack " + Ui.Signed(s.AttackBonus), sum));
+            for (int level = 1; level < s.Slots.Length; level++)
+            {
+                int count = s.Slots[level];
+                if (count <= 0) continue;
+                var slots = Ignored(Ui.Box("casting__slots"));
+                for (int i = 0; i < count; i++) slots.Add(Gem("casting__slot"));
+                slots.Add(Ignored(Ui.Text("level " + level + (s.PactMagic ? "\npact slot" : "\nslot") + (count == 1 ? "" : "s"), "casting__name")));
+                row.Add(Tip(slots, count + (s.PactMagic ? " Pact Magic slot" : " spell slot") + (count == 1 ? "" : "s") + ", level " + level,
+                    s.PactMagic ? "Back after a short or long rest" : "Back after a long rest"));
+            }
+            root.Add(row);
+            return Groups(root, p, y + SpellTop);
+        }
+
+        VisualElement Number(string value, string name, string title, string summary)
+        {
+            var box = Ui.Box("casting__number");
+            box.Add(Ignored(Ui.Text(value, "red", "casting__value")));
+            box.Add(Ignored(Ui.Text(name, "casting__name")));
+            return Tip(box, title, summary);
+        }
+
+        float Groups(VisualElement root, Plan p, float y)
+        {
+            foreach (var g in groups)
+            {
+                root.Add(Fitted(g.Title, "cap", LegendText.Bold, 16, 15, 10, y, RightWidth, 20));
+                if (g.Running)
+                {
+                    var words = Place(Ignored(Ui.Box("words")), 10, y + 22, RightWidth + 2, GroupHeight(p, g) - 24);
+                    for (int i = 0; i < g.Spells.Count; i++)
+                        words.Add(SpellTip(Word(g.Spells[i].Name + (i < g.Spells.Count - 1 ? "," : ""), "words__word", 18, 23), g.Spells[i]));
+                    root.Add(words);
+                }
+                else for (int i = 0; i < g.Spells.Count; i++)
+                {
+                    float h = g.Small ? p.Small : p.Spell;
+                    root.Add(SpellTip(SpellBox(g.Spells[i], g.Small || h < 40, 6 + i % 2 * 206, y + 24 + i / 2 * h, h), g.Spells[i]));
+                }
+                y += GroupHeight(p, g);
+            }
+            return y;
+        }
+
+        VisualElement SpellBox(SpellLine s, bool small, float x, float y, float h)
+        {
+            if (small)
+            {
+                var line = Box("small", x, y, 206, h);
+                line.Add(art.Icon(s.Id, "spell", "small__icon"));
+                var label = Ignored(Ui.Text(s.Name, "small__name"));
+                Fit(label, LegendText.Body, 170, 18.5f, 15);
+                line.Add(label);
+                return line;
+            }
+            float chip = Mathf.Min(46, h - 2);
+            var box = Box("spell", x, y, 206, h);
+            box.Add(Chip(s.Id, "spell", 0, (h - chip) / 2 - (h > 48 ? 2.5f : 0), chip));
+            box.Add(Fitted(s.Name, "ink", LegendText.Heading, h > 48 ? 23 : 21, 15, chip + 8, h > 48 ? -2 : 0, 150, h));
+            return box;
+        }
+
+        /// <summary>A round piece of class glass with a white icon on it.</summary>
+        VisualElement Chip(string id, string kind, float x, float y, float size)
+        {
+            var chip = Box("chip", x, y, size, size);
+            float edge = size * 5 / 46;
+            chip.Add(art.Picture(-edge, -edge, size + 2 * edge, size + 2 * edge, look.ClassArt("chip")));
+            chip.Add(Place(art.Icon(id, kind, "chip__icon"), size * 0.195f, size * 0.195f, size * 0.61f, size * 0.61f));
+            return chip;
+        }
+
+        VisualElement SpellTip(VisualElement e, SpellLine s) => Tip(e, s.Name, Join("\n", rules.Summary(s.Id), s.Note), () => rules.Describe(s.Id));
+
+        // ---------- Attacks ----------
+        ItemLine ItemOf(AttackLine a) => sheet.Items.Find(i => i.Name == a.Name); // null for the unarmed strike
+
+        float AttackHeight(Plan p, AttackLine a) => p.Attack > 0 ? p.Attack : ItemOf(a) == null ? 42 : 56;
+        float AttacksHeight(Plan p) => sheet.Attacks.Sum(a => AttackHeight(p, a));
+
+        float Attacks(VisualElement root, Plan p, float y)
+        {
+            root.Add(Heading("Attacks", 10, y, RightWidth));
+            y += HeadingHeight;
+            foreach (var a in sheet.Attacks)
+            {
+                float h = AttackHeight(p, a);
+                root.Add(AttackBox(a, y, h, p.Attack == 0));
+                y += h;
+            }
+            return y;
+        }
+
+        VisualElement AttackBox(AttackLine a, float y, float h, bool design)
+        {
+            var item = ItemOf(a);
+            var box = Box("attack", 6, y, RightWidth + 4, h);
+            float x = 4, number = design ? h > 50 ? 50 : 36 : Mathf.Min(62, h * 0.8f), column = design ? 72 : number * 1.44f;
+            if (!design)
+            {
+                float chip = Mathf.Min(66, h - 6);
+                // The unarmed strike has no gear entry of its own; the monk's Martial Arts has the right icon.
+                box.Add(Chip(item?.Id ?? "feature.martial-arts", "weapon", 0, (h - chip) / 2, chip));
+                x = chip + 12;
+            }
+            box.Add(Fitted(Ui.Signed(a.AttackBonus), "red", LegendText.Black, number, 20, x, 0, column, h));
+            x += column;
+            float width = RightWidth + 4 - x;
+            string details = Details(a);
+            if (h < 50) // one line: name and damage
+            {
+                float name = Mathf.Min(23, h * 0.6f), nameWidth = Mathf.Ceil(LegendText.Width(LegendText.Heading, a.Name, name)) + 4;
+                box.Add(Text(a.Name, "ink", x, 0, nameWidth, h));
+                box[box.childCount - 1].style.fontSize = name;
+                box.Add(Fitted(a.Damage, "attack__damage", LegendText.Body, 17.5f, 15, x + nameWidth + 5, 1, width - nameWidth - 5, h));
+            }
+            else
+            {
+                // Lines around the middle: name, damage and, when there is room, the notes under it.
+                bool third = !design && h >= 72 && details != a.Damage;
+                float name = design ? 23 : Mathf.Clamp(h * 0.31f, 21, 28), middle = h / 2 - (third ? 11 : 0);
+                box.Add(Fitted(a.Name, "ink", LegendText.Heading, name, 17, x, middle - name / 2 - 30, width, 40));
+                box.Add(Fitted(third ? a.Damage : details, "attack__damage", LegendText.Body, third ? 19 : 17.5f, 15, x, middle, width, 24));
+                if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "attack__note", LegendText.Body, 17, 15, x, middle + 22, width, 24));
+            }
+            string note = Join("\n", a.Damage, a.Note, a.Proficient ? null : "Not proficient: no proficiency bonus");
+            return Tip(box, a.Name + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)));
+        }
+
+        /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and the short notes. Long ones are in the tip.</summary>
+        static string Details(AttackLine a)
+        {
+            string text = a.Damage;
+            if (!a.Proficient) text += ", not proficient";
+            foreach (var note in (a.Note ?? "").Split(new[] { "; " }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (note.Length > 30) continue;
+                text += note.EndsWith(" two-handed", StringComparison.Ordinal) ? ", or " + note : ", " + char.ToLowerInvariant(note[0]) + note.Substring(1);
+            }
+            return text;
+        }
+
+        // ---------- Gear ----------
+        int GearTextLines => sheet.Items.Count == 0 ? 1 : WordLines(null, gearNames, 412, 17.5f);
+
+        float GearHeight(Plan p) => p.Gear > 0 ? Mathf.Max(1, (sheet.Items.Count + 1) / 2) * p.Gear : Mathf.Min(p.GearLines, GearTextLines) * 23;
+
+        float Gear(VisualElement root, Plan p, float y)
+        {
+            var totals = Ignored(Ui.Box("totals"));
+            foreach (var coin in Ui.Coins(sheet.Copper).Split(new[] { ", " }, StringSplitOptions.None))
+            {
+                int space = coin.IndexOf(' ');
+                Total(totals, coin.Substring(0, space), coin.Substring(space + 1));
+            }
+            double weight = sheet.Items.Sum(i => i.WeightLb ?? 0);
+            if (weight > 0) Total(totals, weight.ToString("0.#", CultureInfo.InvariantCulture), "lb");
+            root.Add(Heading("Gear", 10, y, RightWidth, totals));
+            y += HeadingHeight;
+
+            float height = GearHeight(p);
+            if (sheet.Items.Count == 0) root.Add(Text("Nothing carried", "small__name", 10, y - 2, 300, 23));
+            else if (p.Gear > 0)
+                for (int i = 0; i < sheet.Items.Count; i++)
+                {
+                    var item = sheet.Items[i];
+                    var box = Box("small", 6 + i % 2 * 211, y + i / 2 * p.Gear, 210, p.Gear);
+                    box.Add(art.Icon(item.Id, "gear", "small__icon"));
+                    var label = Ignored(Ui.Text(gearNames[i], "small__name"));
+                    Fit(label, LegendText.Body, item.Worn ? 128 : 176, 18.5f, 15);
+                    box.Add(label);
+                    if (item.Worn) box.Add(Ignored(Ui.Text("worn", "small__worn")));
+                    root.Add(GearTip(box, item));
+                }
+            else
+            {
+                var words = Ignored(Ui.Box("words"));
+                if (GearTextLines > p.GearLines)
+                {
+                    var area = Ui.Scroll("wing-scroll");
+                    Place(area, 0, y, RightWidth + 14, height);
+                    words.style.width = 414;
+                    words.style.marginLeft = 10;
+                    area.Add(words);
+                    root.Add(area);
+                }
+                else root.Add(Place(words, 10, y, 414, height));
+                for (int i = 0; i < sheet.Items.Count; i++)
+                    words.Add(GearTip(Word(gearNames[i] + (i < sheet.Items.Count - 1 ? "," : ""), "words__word", 17.5f, 23), sheet.Items[i]));
+            }
+            return y + height;
+        }
+
+        static void Total(VisualElement row, string number, string unit)
+        {
+            row.Add(Ignored(Ui.Text(number, "red", "totals__number")));
+            row.Add(Ignored(Ui.Text(unit, "totals__unit")));
+        }
+
+        VisualElement GearTip(VisualElement e, ItemLine item)
+        {
+            string weight = item.WeightLb is double w && w > 0 ? w.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
+            return Tip(e, item.Quantity > 1 ? item.Name + " \u00d7" + item.Quantity : item.Name, Join(", ", item.Worn ? "Worn" : null, weight), () => rules.Describe(item.Id));
+        }
+    }
+}

@@ -1,0 +1,168 @@
+/* The character sheet, "The Legend": stained glass, brass and parchment. All sizes are units of a 1920x1080 sheet; places
+   and sizes that depend on the character are set in CharacterSheetView. Every rule starts with .legend, so nothing here
+   touches the builder. */
+
+.legend {
+    --ink: rgb(42, 35, 88);
+    --body: rgb(42, 35, 71);
+    --red: rgb(163, 55, 47);
+    --teal: rgb(23, 96, 111);
+    --cream: rgb(255, 240, 200);
+    background-color: rgb(13, 36, 49);
+    overflow: hidden;
+    color: var(--body);
+    font-size: 18.5px;
+    -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-500");
+    -unity-font-style: normal;
+}
+
+/* Heading ink per class, at least 7:1 on the parchment. */
+.legend--barbarian { --ink: rgb(116, 32, 26); }
+.legend--bard { --ink: rgb(107, 24, 72); }
+.legend--cleric { --ink: rgb(98, 58, 10); }
+.legend--druid { --ink: rgb(31, 74, 42); }
+.legend--fighter { --ink: rgb(43, 65, 82); }
+.legend--monk { --ink: rgb(122, 48, 16); }
+.legend--paladin { --ink: rgb(30, 58, 110); }
+.legend--ranger { --ink: rgb(45, 70, 30); }
+.legend--rogue { --ink: rgb(74, 35, 80); }
+.legend--sorcerer { --ink: rgb(125, 18, 48); }
+.legend--warlock { --ink: rgb(67, 24, 122); }
+.legend--wizard { --ink: rgb(42, 35, 88); }
+
+.legend .unity-label { color: var(--body); font-size: 18.5px; white-space: nowrap; -unity-text-align: middle-left; }
+
+/* ---------- Shared ---------- */
+
+.legend .cap { font-size: 16px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .ink { color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .red { color: var(--red); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .error { color: var(--red); white-space: normal; -unity-text-align: upper-left; }
+
+.legend .heading { flex-direction: row; align-items: center; }
+.legend .heading__text { font-size: 46px; height: 64px; flex-shrink: 0; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .heading__rule { flex-grow: 1; height: 2px; margin: 8px 0 0 16px; background-color: rgb(63, 51, 87); opacity: 0.35; }
+
+/* Everything with a tip. */
+.legend .hot { border-radius: 6px; transition-property: background-color; transition-duration: 0.12s; }
+.legend .hot:hover { background-color: rgba(214, 154, 60, 0.22); }
+.legend.keyboard-focus .hot:focus { background-color: rgba(214, 154, 60, 0.34); }
+.legend.reduced-motion .hot { transition-duration: 0s; }
+
+.legend .plaque {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 17px;
+    color: rgb(255, 243, 210);
+    -unity-text-align: middle-center;
+    -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700");
+    -unity-slice-left: 48;
+    -unity-slice-right: 48;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.5px;
+}
+.legend .plaque:hover { background-color: rgba(0, 0, 0, 0); -unity-text-outline: 0.6px rgb(255, 243, 210); }
+.legend.keyboard-focus .plaque:focus { background-color: rgba(0, 0, 0, 0); -unity-text-outline: 0.6px rgb(255, 208, 122); }
+.legend .plaque--gold { color: rgb(42, 31, 75); }
+.legend .plaque--gold:hover, .legend.keyboard-focus .plaque--gold:focus { -unity-text-outline: 0.5px rgb(42, 31, 75); }
+.legend .plaque--notice { flex-direction: row; justify-content: center; align-items: center; }
+.legend .plaque__icon { width: 18px; height: 18px; margin-right: 6px; -unity-background-image-tint-color: rgb(140, 40, 34); }
+.legend .plaque__text { font-size: 17px; color: rgb(42, 31, 75); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+/* ---------- Ring ---------- */
+
+.legend .scene { border-radius: 380px; }
+.legend .ring-light { opacity: 0.5; -unity-background-image-tint-color: rgb(255, 236, 178); }
+.legend .medal:hover, .legend.keyboard-focus .medal:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .medal__glow { opacity: 0; -unity-background-image-tint-color: rgb(255, 214, 128); transition-property: opacity; transition-duration: 0.18s; }
+.legend .medal:hover .medal__glow, .legend.keyboard-focus .medal:focus .medal__glow { opacity: 1; }
+.legend.reduced-motion .medal__glow { transition-duration: 0s; }
+.legend .medal .unity-label { -unity-text-align: middle-center; }
+.legend .medal .medal__name { font-size: 15.5px; color: rgb(255, 223, 156); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .medal .medal__modifier { font-size: 62px; color: rgb(255, 243, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .medal .medal__score { font-size: 18px; color: rgb(207, 233, 234); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .medal--main .medal__name { font-size: 18px; }
+.legend .medal--main .medal__modifier { font-size: 92px; color: rgb(255, 224, 143); }
+.legend .medal--main .medal__score { font-size: 21px; }
+.legend .save { flex-direction: row; justify-content: center; align-items: center; padding-bottom: 1px; }
+.legend .medal .save__word { font-size: 16.5px; margin-right: 4px; color: rgb(240, 230, 202); }
+.legend .medal .save__value { font-size: 16.5px; color: rgb(240, 230, 202); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .save--on .save__word, .legend .save--on .save__value { color: rgb(42, 31, 75); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+/* ---------- Wings ---------- */
+
+.legend .wing-content { flex-shrink: 0; }
+.legend .skill { flex-direction: row; align-items: center; padding-left: 4px; }
+.legend .skill__value { width: 34px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .small { flex-direction: row; align-items: center; padding-left: 4px; }
+.legend .small__icon { width: 21px; height: 21px; margin-right: 8px; flex-shrink: 0; -unity-background-image-tint-color: rgb(47, 127, 143); }
+.legend .small__name { flex-shrink: 1; }
+.legend .small__worn { font-size: 15px; margin-left: 8px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .words { flex-direction: row; flex-wrap: wrap; align-content: flex-start; flex-shrink: 0; }
+.legend .words .unity-label { margin-right: 4px; }
+.legend .words__name { -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .chip__icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
+
+.legend .casting { flex-direction: row; align-items: center; }
+.legend .casting__number { flex-direction: row; align-items: center; height: 60px; margin-right: 22px; flex-shrink: 0; }
+.legend .casting__value { font-size: 62px; margin-right: 8px; }
+.legend .casting__name { font-size: 17px; }
+.legend .casting__slots { flex-direction: row; align-items: center; height: 60px; flex-shrink: 0; }
+.legend .casting__slot { width: 36px; height: 46px; margin-right: 4px; flex-shrink: 0; }
+
+.legend .attack__damage { font-size: 17.5px; }
+.legend .attack__note { color: var(--teal); }
+
+.legend .totals { flex-direction: row; align-items: center; height: 46px; margin-left: 6px; flex-shrink: 0; }
+.legend .totals__number { font-size: 28px; margin: 2px 0 0 8px; }
+.legend .totals__unit { font-size: 18px; margin: 5px 0 0 4px; }
+
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__tracker { background-color: rgba(63, 51, 87, 0.12); }
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgba(63, 51, 87, 0.55); }
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--ink); }
+
+.legend .story__text { font-size: 19px; width: 412px; margin: 2px 0 18px 10px; white-space: normal; -unity-text-align: upper-left; }
+
+/* ---------- Below ---------- */
+
+.legend .name { font-size: 158px; color: var(--cream); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .lineage { flex-direction: row; justify-content: center; align-items: center; }
+.legend .lineage__text { font-size: 30px; color: rgb(255, 217, 138); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .lineage__gem { width: 9px; height: 9px; margin: 0 18px; rotate: 45deg; background-color: rgb(111, 208, 207); }
+.legend .facts { flex-direction: row; justify-content: center; }
+.legend .fact { align-items: center; margin: 0 20px; flex-shrink: 0; }
+.legend .fact .unity-label { -unity-text-align: middle-center; }
+.legend .fact__value { font-size: 38px; height: 40px; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .fact__name { font-size: 17px; height: 20px; margin-top: -3px; color: rgb(214, 230, 226); }
+.legend .gem { border-radius: 126px; }
+.legend .gem:hover, .legend.keyboard-focus .gem:focus { background-color: rgba(255, 208, 122, 0.16); }
+.legend .gem__number { color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .hp-arc { --arc-width: 27; --arc-color: rgb(232, 67, 75); --arc-track-color: rgba(0, 0, 0, 0); }
+.legend .hp-arc--low { --arc-color: rgb(196, 42, 66); }
+.legend .lower__title { font-size: 32px; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .lower__line { font-size: 19px; color: rgb(214, 230, 226); }
+.legend .lower--right { -unity-text-align: middle-right; }
+
+/* ---------- Tips ---------- */
+
+.legend .glass {
+    position: absolute;
+    width: 460px;
+    padding: 14px 18px 12px 18px;
+    background-color: rgba(9, 27, 40, 0.96);
+    border-width: 2px;
+    border-color: rgb(185, 120, 42);
+    border-radius: 8px;
+}
+.legend .glass--pinned { border-color: rgb(255, 211, 107); }
+.legend .glass .unity-label { white-space: normal; -unity-text-align: upper-left; }
+.legend .glass .glass__title { font-size: 25px; margin-bottom: 2px; color: rgb(255, 224, 143); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .glass .glass__summary { font-size: 17px; margin-bottom: 4px; color: rgb(143, 216, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .glass .glass__text { font-size: 17.5px; margin: 6px 8px 2px 0; color: rgb(249, 242, 218); }
+.legend .glass .glass__hint { font-size: 15px; margin-top: 8px; color: rgb(255, 217, 138); }

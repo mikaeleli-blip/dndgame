@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Adventure.Characters.UI
+{
+    /// <summary>What a tip says. The text is only asked for when the tip is shown.</summary>
+    public sealed class TipText
+    {
+        public string Title, Summary;
+        public Func<IEnumerable<string>> Text;
+    }
+
+    /// <summary>
+    /// Shows a dark glass panel beside an element while the pointer or the keyboard is on it. A click or Enter pins it: then
+    /// it stays, and long text can be scrolled. A click elsewhere, or Esc, closes it.
+    /// </summary>
+    public sealed class LegendTip : Manipulator
+    {
+        readonly LegendTips tips;
+        readonly TipText text;
+
+        public LegendTip(LegendTips tips, TipText text) { this.tips = tips; this.text = text; }
+
+        protected override void RegisterCallbacksOnTarget()
+        {
+            target.focusable = true;
+            target.AddToClassList("hot");
+            target.RegisterCallback<PointerEnterEvent>(OnEnter);
+            target.RegisterCallback<PointerLeaveEvent>(OnLeave);
+            target.RegisterCallback<FocusInEvent>(OnFocusIn);
+            target.RegisterCallback<FocusOutEvent>(OnFocusOut);
+            target.RegisterCallback<ClickEvent>(OnClick);
+            target.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
+        }
+
+        protected override void UnregisterCallbacksFromTarget()
+        {
+            target.UnregisterCallback<PointerEnterEvent>(OnEnter);
+            target.UnregisterCallback<PointerLeaveEvent>(OnLeave);
+            target.UnregisterCallback<FocusInEvent>(OnFocusIn);
+            target.UnregisterCallback<FocusOutEvent>(OnFocusOut);
+            target.UnregisterCallback<ClickEvent>(OnClick);
+            target.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
+        }
+
+        void OnEnter(PointerEnterEvent e) => tips.Request(target, text);
+        void OnLeave(PointerLeaveEvent e) => tips.Release(target);
+        void OnFocusIn(FocusInEvent e) { if (KeyboardFocus.Active) tips.Request(target, text); }
+        void OnFocusOut(FocusOutEvent e) => tips.Release(target);
+        void OnClick(ClickEvent e) => tips.Pin(target, text);
+        void OnSubmit(NavigationSubmitEvent e) { tips.Pin(target, text); e.StopPropagation(); }
+    }
+
+    /// <summary>The layer the tips are drawn in: the last child of the canvas, so they scale with the sheet.</summary>
+    public sealed class LegendTips : VisualElement
+    {
+        const float Gap = 10, Margin = 14, LongestText = 430;
+        const long Delay = 300, NextDelay = 40;
+
+        readonly LegendStage stage;
+        readonly VisualElement bubble = Ui.Box("glass"), body = new VisualElement();
+        readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("Click to keep open and scroll", "glass__hint");
+        readonly ScrollView scroll;
+        readonly IVisualElementScheduledItem opening;
+        VisualElement anchor, wantedAnchor, watched;
+        TipText wanted;
+        Tween fade;
+
+        public bool Pinned { get; private set; }
+
+        public LegendTips(LegendStage stage)
+        {
+            this.stage = stage;
+            pickingMode = PickingMode.Ignore;
+            this.StretchToParentSize();
+            scroll = Ui.Scroll("glass__scroll");
+            scroll.style.maxHeight = LongestText;
+            scroll.Add(body);
+            bubble.Add(title);
+            bubble.Add(summary);
+            bubble.Add(scroll);
+            bubble.Add(hint);
+            bubble.style.display = DisplayStyle.None;
+            bubble.pickingMode = PickingMode.Ignore;
+            bubble.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            Add(bubble);
+            opening = schedule.Execute(Open);
+            opening.Pause();
+            RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                watched = stage.hierarchy.parent;
+                watched?.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+                watched?.RegisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
+            });
+            RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                watched?.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+                watched?.UnregisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
+                watched = null;
+                Hide();
+            });
+        }
+
+        bool Inside(EventBase e) => e.target is VisualElement v && (v == bubble || bubble.Contains(v));
+        void OnPointerDown(PointerDownEvent e)
+        {
+            // On the anchor itself the click that follows pins or closes it.
+            if (!Inside(e) && !(anchor != null && e.target is VisualElement v && (v == anchor || anchor.Contains(v)))) Hide();
+        }
+        void OnWheel(WheelEvent e) { if (!Inside(e)) Hide(); }
+
+        public void Request(VisualElement at, TipText text)
+        {
+            if (Pinned || at == anchor) return;
+            bool warm = anchor != null;
+            wantedAnchor = at;
+            wanted = text;
+            opening.ExecuteLater(warm ? NextDelay : Delay);
+        }
+
+        public void Release(VisualElement at)
+        {
+            if (!Pinned && (at == anchor || at == wantedAnchor)) Hide();
+        }
+
+        public void Pin(VisualElement at, TipText text)
+        {
+            if (Pinned && at == anchor) { Hide(); return; }
+            opening.Pause();
+            wantedAnchor = at;
+            wanted = text;
+            Pinned = true;
+            Open();
+        }
+
+        public void Hide()
+        {
+            opening.Pause();
+            fade?.Stop();
+            Pinned = false;
+            anchor = wantedAnchor = null;
+            wanted = null;
+            bubble.style.display = DisplayStyle.None;
+            body.Clear();
+        }
+
+        void Open()
+        {
+            opening.Pause();
+            if (wantedAnchor?.panel == null || wanted == null) { Hide(); return; }
+            bool same = anchor == wantedAnchor;
+            anchor = wantedAnchor;
+            title.text = wanted.Title ?? "";
+            summary.text = wanted.Summary ?? "";
+            summary.style.display = string.IsNullOrEmpty(wanted.Summary) ? DisplayStyle.None : DisplayStyle.Flex;
+            body.Clear();
+            var text = wanted.Text;
+            if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) body.Add(Ui.Text(p, "glass__text")); }, out var error))
+                body.Add(Ui.Text(error, "glass__text"));
+            scroll.style.display = body.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            scroll.scrollOffset = Vector2.zero;
+            bubble.EnableInClassList("glass--pinned", Pinned);
+            SetPicking(bubble, Pinned ? PickingMode.Position : PickingMode.Ignore);
+            hint.style.display = DisplayStyle.None;
+            bubble.style.display = DisplayStyle.Flex;
+            Place();
+            fade?.Stop();
+            if (same) bubble.style.opacity = 1;
+            else fade = Tween.Run(bubble, 0.14f, t => bubble.style.opacity = t, null, Ease.Linear);
+        }
+
+        // An open tip must not take the pointer from the element that shows it.
+        static void SetPicking(VisualElement e, PickingMode mode)
+        {
+            e.pickingMode = mode;
+            foreach (var child in e.hierarchy.Children()) SetPicking(child, mode);
+        }
+
+        void Place()
+        {
+            if (anchor == null) return;
+            if (anchor.panel == null) { Hide(); return; }
+            float w = bubble.layout.width, h = bubble.layout.height;
+            if (!(w > 0) || !(h > 0)) return;
+            bool cut = !Pinned && body.layout.height > LongestText + 1;
+            if (cut == (hint.style.display == DisplayStyle.None))
+            {
+                hint.style.display = cut ? DisplayStyle.Flex : DisplayStyle.None;
+                return; // comes back with the new size
+            }
+            var at = Beside(this.WorldToLocal(anchor.worldBound), new Vector2(w, h), stage.Visible);
+            bubble.style.left = at.x;
+            bubble.style.top = at.y;
+        }
+
+        /// <summary>Above the anchor, else below, else beside it; always inside the bounds as far as it fits.</summary>
+        static Vector2 Beside(Rect anchor, Vector2 size, Rect bounds)
+        {
+            float left = bounds.xMin + Margin, top = bounds.yMin + Margin;
+            float right = bounds.xMax - Margin - size.x, bottom = bounds.yMax - Margin - size.y;
+            float x = anchor.center.x - size.x / 2, y = anchor.yMin - Gap - size.y;
+            if (y < top) y = anchor.yMax + Gap;
+            if (y > bottom)
+            {
+                x = anchor.xMax + Gap;
+                if (x > right) x = anchor.xMin - Gap - size.x;
+                y = anchor.center.y - size.y / 2;
+            }
+            return new Vector2(Mathf.Max(left, Mathf.Min(x, right)), Mathf.Max(top, Mathf.Min(y, bottom)));
+        }
+    }
+}
