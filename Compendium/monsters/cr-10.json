@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "monster.aboleth",
+    "name": "Aboleth",
+    "size": "Large",
+    "type": "aberration",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 135,
+    "hitDice": "18d10",
+    "hitPointsRoll": "18d10+36",
+    "speed": {
+      "walkFt": 10,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 21,
+      "dex": 9,
+      "con": 15,
+      "int": 18,
+      "wis": 15,
+      "cha": 18
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.int",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.history",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 10
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 20
+    },
+    "languages": "Deep Speech, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The aboleth can breathe air and water."
+      },
+      {
+        "name": "Mucous Cloud",
+        "description": "While underwater, the aboleth is surrounded by transformative mucus. A creature that touches the aboleth or that hits it with a melee attack while within 5 ft. of it must make a DC 14 Constitution saving throw. On a failure, the creature is diseased for 1d4 hours. The diseased creature can breathe only underwater.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Probing Telepathy",
+        "description": "If a creature communicates telepathically with the aboleth, the aboleth learns the creature's greatest desires if the aboleth can see the creature."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The aboleth makes three tentacle attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Tentacle",
+              "count": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "Tentacle",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 14 Constitution saving throw or become diseased. The disease has no effect for 1 minute and can be removed by any magic that cures disease. After 1 minute, the diseased creature's skin becomes translucent and slimy, the creature can't regain hit points unless it is underwater, and the disease can be removed only by heal or another disease-curing spell of 6th level or higher. When the creature is outside a body of water, it takes 6 (1d12) acid damage every 10 minutes unless moisture is applied to the skin before 10 minutes have passed.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+5",
+            "average": 12,
+            "typeId": "damage.bludgeoning"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 15 (3d6 + 5) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d6+5",
+            "average": 15,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Enslave",
+        "description": "The aboleth targets one creature it can see within 30 ft. of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth's control and can't take reactions, and the aboleth and the target can communicate telepathically with each other over any distance.\nWhenever the charmed target takes damage, the target can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 14,
+          "onSuccess": "none"
+        },
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The aboleth makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Swipe",
+        "description": "The aboleth makes one tail attack."
+      },
+      {
+        "name": "Psychic Drain",
+        "description": "One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points equal to the damage the creature takes.",
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.deva",
+    "name": "Deva",
+    "size": "Medium",
+    "type": "celestial",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 136,
+    "hitDice": "16d8",
+    "hitPointsRoll": "16d8+64",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 90
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 18,
+      "con": 18,
+      "int": 17,
+      "wis": 20,
+      "cha": 20
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.wis",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 9
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 9
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.radiant"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 19
+    },
+    "languages": "all, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "traits": [
+      {
+        "name": "Angelic Weapons",
+        "description": "The deva's weapon attacks are magical. When the deva hits with any weapon, the weapon deals an extra 4d8 radiant damage (included in the attack)."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The deva's spellcasting ability is Charisma (spell save DC 17). The deva can innately cast the following spells, requiring only verbal components:\nAt will: detect evil and good\n1/day each: commune, raise dead"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The deva has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The deva makes two melee attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Mace",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mace",
+        "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 18 (4d8) radiant damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+4",
+            "average": 7,
+            "typeId": "damage.bludgeoning"
+          },
+          {
+            "dice": "4d8",
+            "average": 18,
+            "typeId": "damage.radiant"
+          }
+        ]
+      },
+      {
+        "name": "Healing Touch",
+        "description": "The deva touches another creature. The target magically regains 20 (4d8 + 2) hit points and is freed from any curse, disease, poison, blindness, or deafness.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      },
+      {
+        "name": "Change Shape",
+        "description": "The deva magically polymorphs into a humanoid or beast that has a challenge rating equal to or less than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the deva's choice).\nIn a new form, the deva retains its game statistics and ability to speak, but its AC, movement modes, Strength, Dexterity, and special senses are replaced by those of the new form, and it gains any statistics and capabilities (except class features, legendary actions, and lair actions) that the new form has but that it lacks."
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 17,
+        "spells": [
+          {
+            "spellId": "spell.detect-evil-and-good",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.commune",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.raise-dead",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.guardian-naga",
+    "name": "Guardian Naga",
+    "size": "Large",
+    "type": "monstrosity",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 127,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+45",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 18,
+      "con": 16,
+      "int": 16,
+      "wis": 19,
+      "cha": 18
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.int",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 14
+    },
+    "languages": "Celestial, Common",
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "traits": [
+      {
+        "name": "Rejuvenation",
+        "description": "If it dies, the naga returns to life in 1d6 days and regains all its hit points. Only a wish spell can prevent this trait from functioning."
+      },
+      {
+        "name": "Spellcasting",
+        "description": "The naga is an 11th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 16, +8 to hit with spell attacks), and it needs only verbal components to cast its spells. It has the following cleric spells prepared:\n\n- Cantrips (at will): mending, sacred flame, thaumaturgy\n- 1st level (4 slots): command, cure wounds, shield of faith\n- 2nd level (3 slots): calm emotions, hold person\n- 3rd level (3 slots): bestow curse, clairvoyance\n- 4th level (3 slots): banishment, freedom of movement\n- 5th level (2 slots): flame strike, geas\n- 6th level (1 slot): true seeing"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature. Hit: 8 (1d8 + 4) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 45 (10d8) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d8+4",
+            "average": 8,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 15,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "10d8",
+              "average": 45,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Spit Poison",
+        "description": "Ranged Weapon Attack: +8 to hit, range 15/30 ft., one creature. Hit: The target must make a DC 15 Constitution saving throw, taking 45 (10d8) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 8,
+          "rangeFt": {
+            "normal": 15,
+            "long": 30
+          },
+          "targets": "one creature"
+        },
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 15,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "10d8",
+              "average": 45,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "innate": false,
+        "abilityId": "ability.wis",
+        "saveDc": 16,
+        "attackBonus": 8,
+        "casterLevel": 11,
+        "spellcastingClass": "cleric",
+        "slots": {
+          "1": 4,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 2,
+          "6": 1
+        },
+        "spells": [
+          {
+            "spellId": "spell.mending",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.sacred-flame",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.thaumaturgy",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.command",
+            "level": 1
+          },
+          {
+            "spellId": "spell.cure-wounds",
+            "level": 1
+          },
+          {
+            "spellId": "spell.shield-of-faith",
+            "level": 1
+          },
+          {
+            "spellId": "spell.calm-emotions",
+            "level": 2
+          },
+          {
+            "spellId": "spell.hold-person",
+            "level": 2
+          },
+          {
+            "spellId": "spell.bestow-curse",
+            "level": 3
+          },
+          {
+            "spellId": "spell.clairvoyance",
+            "level": 3
+          },
+          {
+            "spellId": "spell.banishment",
+            "level": 4
+          },
+          {
+            "spellId": "spell.freedom-of-movement",
+            "level": 4
+          },
+          {
+            "spellId": "spell.flame-strike",
+            "level": 5
+          },
+          {
+            "spellId": "spell.geas",
+            "level": 5
+          },
+          {
+            "spellId": "spell.true-seeing",
+            "level": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.stone-golem",
+    "name": "Stone Golem",
+    "size": "Large",
+    "type": "construct",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 178,
+    "hitDice": "17d10",
+    "hitPointsRoll": "17d10+85",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 22,
+      "dex": 9,
+      "con": 20,
+      "int": 3,
+      "wis": 11,
+      "cha": 1
+    },
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison",
+          "damage.psychic"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't adamantine"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 10
+    },
+    "languages": "understands the languages of its creator but can't speak",
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "traits": [
+      {
+        "name": "Immutable Form",
+        "description": "The golem is immune to any spell or effect that would alter its form."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The golem has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The golem's weapon attacks are magical."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The golem makes two slam attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Slam",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Slam",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+6",
+            "average": 19,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Slow",
+        "description": "The golem targets one or more creatures it can see within 10 ft. of it. Each target must make a DC 17 Wisdom saving throw against this magic. On a failed save, a target can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the target can take either an action or a bonus action on its turn, not both. These effects last for 1 minute. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 17,
+          "onSuccess": "none"
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-gold-dragon",
+    "name": "Young Gold Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 178,
+    "hitDice": "17d10",
+    "hitPointsRoll": "17d10+85",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 14,
+      "con": 21,
+      "int": 16,
+      "wis": 13,
+      "cha": 20
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 9
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.persuasion",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 19
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+6",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nFire Breath. The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 55 (10d10) fire damage on a failed save, or half as much damage on a successful one.\nWeakening Breath. The dragon exhales gas in a 30-foot cone. Each creature in that area must succeed on a DC 17 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "options": [
+          {
+            "name": "Fire Breath",
+            "description": "The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 55 (10d10) fire damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 17,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "10d10",
+                  "average": 55,
+                  "typeId": "damage.fire"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          },
+          {
+            "name": "Weakening Breath",
+            "description": "The dragon exhales gas in a 30-foot cone. Each creature in that area must succeed on a DC 17 Strength saving throw or have disadvantage on Strength-based attack rolls, Strength checks, and Strength saving throws for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "save": {
+              "abilityId": "ability.str",
+              "dc": 17,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-red-dragon",
+    "name": "Young Red Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 178,
+    "hitDice": "17d10",
+    "hitPointsRoll": "17d10+85",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "climbFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 10,
+      "con": 21,
+      "int": 14,
+      "wis": 11,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 18
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 10,
+    "proficiencyBonus": 4,
+    "xp": 5900,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 3 (1d6) fire damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "1d6",
+            "average": 3,
+            "typeId": "damage.fire"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+6",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Fire Breath",
+        "description": "The dragon exhales fire in a 30-foot cone. Each creature in that area must make a DC 17 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 17,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "16d6",
+              "average": 56,
+              "typeId": "damage.fire"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 30
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  }
+]

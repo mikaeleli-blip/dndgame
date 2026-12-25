@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "monster.assassin",
+    "name": "Assassin",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "any race",
+    "alignment": "any non-good alignment",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "armor",
+        "armorIds": [
+          "gear.studded-leather-armor"
+        ]
+      }
+    ],
+    "hitPoints": 78,
+    "hitDice": "12d8",
+    "hitPointsRoll": "12d8+24",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 11,
+      "dex": 16,
+      "con": 14,
+      "int": 13,
+      "wis": 11,
+      "cha": 10
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.int",
+        "bonus": 4
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.acrobatics",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.deception",
+        "bonus": 3
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 3
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 9
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "Thieves' cant plus any two languages",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "description": [
+      "Trained in the use of poison, assassins are remorseless killers who work for nobles, guildmasters, sovereigns, and anyone else who can afford them."
+    ],
+    "traits": [
+      {
+        "name": "Assassinate",
+        "description": "During its first turn, the assassin has advantage on attack rolls against any creature that hasn't taken a turn. Any hit the assassin scores against a surprised creature is a critical hit."
+      },
+      {
+        "name": "Evasion",
+        "description": "If the assassin is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, the assassin instead takes no damage if it succeeds on the saving throw, and only half damage if it fails."
+      },
+      {
+        "name": "Sneak Attack (1/Turn)",
+        "description": "The assassin deals an extra 14 (4d6) damage when it hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 ft. of an ally of the assassin that isn't incapacitated and the assassin doesn't have disadvantage on the attack roll.",
+        "damage": [
+          {
+            "dice": "4d6",
+            "average": 14
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The assassin makes two shortsword attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Shortsword",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Shortsword",
+        "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 6,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d6+3",
+            "average": 6,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 15,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "7d6",
+              "average": 24,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Light Crossbow",
+        "description": "Ranged Weapon Attack: +6 to hit, range 80/320 ft., one target. Hit: 7 (1d8 + 3) piercing damage, and the target must make a DC 15 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 6,
+          "rangeFt": {
+            "normal": 80,
+            "long": 320
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "average": 7,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 15,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "7d6",
+              "average": 24,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.chain-devil",
+    "name": "Chain Devil",
+    "size": "Medium",
+    "type": "fiend",
+    "subtype": "devil",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 16,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 85,
+    "hitDice": "10d8",
+    "hitPointsRoll": "10d8+40",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 15,
+      "con": 18,
+      "int": 11,
+      "wis": 12,
+      "cha": 14
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't silvered"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 11
+    },
+    "languages": "Infernal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Devil's Sight",
+        "description": "Magical darkness doesn't impede the devil's darkvision."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The devil makes two attacks with its chains.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Chain",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Chain",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 11 (2d6 + 4) slashing damage. The target is grappled (escape DC 14) if the devil isn't already grappling a creature. Until this grapple ends, the target is restrained and takes 7 (2d6) piercing damage at the start of each of its turns.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Animate Chains",
+        "description": "Up to four chains the devil can see within 60 feet of it magically sprout razor-edged barbs and animate under the devil's control, provided that the chains aren't being worn or carried.\nEach animated chain is an object with AC 20, 20 hit points, resistance to piercing damage, and immunity to psychic and thunder damage. When the devil uses Multiattack on its turn, it can use each animated chain to make one additional chain attack. An animated chain can grapple one creature of its own but can't make attacks while grappling. An animated chain reverts to its inanimate state if reduced to 0 hit points or if the devil is incapacitated or dies.",
+        "usage": {
+          "type": "per-rest",
+          "rest": [
+            "short rest",
+            "long rest"
+          ]
+        }
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Unnerving Mask",
+        "description": "When a creature the devil can see starts its turn within 30 feet of the devil, the devil can create the illusion that it looks like one of the creature's departed loved ones or bitter enemies. If the creature can see the devil, it must succeed on a DC 14 Wisdom saving throw or be frightened until the end of its turn.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.cloaker",
+    "name": "Cloaker",
+    "size": "Large",
+    "type": "aberration",
+    "alignment": "chaotic neutral",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 78,
+    "hitDice": "12d10",
+    "hitPointsRoll": "12d10+12",
+    "speed": {
+      "walkFt": 10,
+      "flyFt": 40
+    },
+    "abilityScores": {
+      "str": 17,
+      "dex": 15,
+      "con": 12,
+      "int": 13,
+      "wis": 12,
+      "cha": 14
+    },
+    "skills": [
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 11
+    },
+    "languages": "Deep Speech, Undercommon",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Damage Transfer",
+        "description": "While attached to a creature, the cloaker takes only half the damage dealt to it (rounded down). and that creature takes the other half."
+      },
+      {
+        "name": "False Appearance",
+        "description": "While the cloaker remains motionless without its underside exposed, it is indistinguishable from a dark leather cloak."
+      },
+      {
+        "name": "Light Sensitivity",
+        "description": "While in bright light, the cloaker has disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The cloaker makes two attacks: one with its bite and one with its tail.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Tail",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one creature. Hit: 10 (2d6 + 3) piercing damage, and if the target is Large or smaller, the cloaker attaches to it. If the cloaker has advantage against the target, the cloaker attaches to the target's head, and the target is blinded and unable to breathe while the cloaker is attached. While attached, the cloaker can make this attack only against the target and has advantage on the attack roll. The cloaker can detach itself by spending 5 feet of its movement. A creature, including the target, can take its action to detach the cloaker by succeeding on a DC 16 Strength check.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 6,
+          "reachFt": 5,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "2d6+3",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +6 to hit, reach 10 ft., one creature. Hit: 7 (1d8 + 3) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 6,
+          "reachFt": 10,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "average": 7,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Moan",
+        "description": "Each creature within 60 feet of the cloaker that can hear its moan and that isn't an aberration must succeed on a DC 13 Wisdom saving throw or become frightened until the end of the cloaker's next turn. If a creature's saving throw is successful, the creature is immune to the cloaker's moan for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 13,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 60
+        }
+      },
+      {
+        "name": "Phantasms",
+        "description": "The cloaker magically creates three illusory duplicates of itself if it isn't in bright light. The duplicates move with it and mimic its actions, shifting position so as to make it impossible to track which cloaker is the real one. If the cloaker is ever in an area of bright light, the duplicates disappear.\nWhenever any creature targets the cloaker with an attack or a harmful spell while a duplicate remains, that creature rolls randomly to determine whether it targets the cloaker or one of the duplicates. A creature is unaffected by this magical effect if it can't see or if it relies on senses other than sight.\nA duplicate has the cloaker's AC and uses its saving throws. If an attack hits a duplicate, or if a duplicate fails a saving throw against an effect that deals damage, the duplicate disappears.",
+        "usage": {
+          "type": "per-rest",
+          "rest": [
+            "short rest",
+            "long rest"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.frost-giant",
+    "name": "Frost Giant",
+    "size": "Huge",
+    "type": "giant",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "armor",
+        "note": "patchwork armor"
+      }
+    ],
+    "hitPoints": 138,
+    "hitDice": "12d12",
+    "hitPointsRoll": "12d12+60",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 9,
+      "con": 21,
+      "int": 9,
+      "wis": 10,
+      "cha": 12
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 3
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 4
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.athletics",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 3
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "Giant",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The giant makes two greataxe attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Greataxe",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Greataxe",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 25 (3d12 + 6) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d12+6",
+            "average": 25,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +9 to hit, range 60/240 ft., one target. Hit: 28 (4d10 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 9,
+          "rangeFt": {
+            "normal": 60,
+            "long": 240
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d10+6",
+            "average": 28,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.hezrou",
+    "name": "Hezrou",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "demon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 16,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 136,
+    "hitDice": "13d10",
+    "hitPointsRoll": "13d10+65",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 17,
+      "con": 20,
+      "int": 5,
+      "wis": 12,
+      "cha": 13
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.str",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold",
+          "damage.fire",
+          "damage.lightning"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 11
+    },
+    "languages": "Abyssal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The hezrou has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Stench",
+        "description": "Any creature that starts its turn within 10 feet of the hezrou must succeed on a DC 14 Constitution saving throw or be poisoned until the start of its next turn. On a successful saving throw, the creature is immune to the hezrou's stench for 24 hours.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The hezrou makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claws",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claws",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.slashing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.hydra",
+    "name": "Hydra",
+    "size": "Huge",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 172,
+    "hitDice": "15d12",
+    "hitPointsRoll": "15d12+75",
+    "speed": {
+      "walkFt": 30,
+      "swimFt": 30
+    },
+    "abilityScores": {
+      "str": 20,
+      "dex": 12,
+      "con": 20,
+      "int": 2,
+      "wis": 10,
+      "cha": 7
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 6
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 16
+    },
+    "languages": "—",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The hydra can hold its breath for 1 hour."
+      },
+      {
+        "name": "Multiple Heads",
+        "description": "The hydra has five heads. While it has more than one head, the hydra has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned, and knocked unconscious.\nWhenever the hydra takes 25 or more damage in a single turn, one of its heads dies. If all its heads die, the hydra dies.\nAt the end of its turn, it grows two heads for each of its heads that died since its last turn, unless it has taken fire damage since its last turn. The hydra regains 10 hit points for each head regrown in this way."
+      },
+      {
+        "name": "Reactive Heads",
+        "description": "For each head the hydra has beyond one, it gets an extra reaction that can be used only for opportunity attacks."
+      },
+      {
+        "name": "Wakeful",
+        "description": "While the hydra sleeps, at least one of its heads is awake."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The hydra makes as many bite attacks as it has heads."
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 10 (1d10 + 5) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d10+5",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.spirit-naga",
+    "name": "Spirit Naga",
+    "size": "Large",
+    "type": "monstrosity",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 75,
+    "hitDice": "10d10",
+    "hitPointsRoll": "10d10+20",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 17,
+      "con": 14,
+      "int": 16,
+      "wis": 15,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 12
+    },
+    "languages": "Abyssal, Common",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Rejuvenation",
+        "description": "If it dies, the naga returns to life in 1d6 days and regains all its hit points. Only a wish spell can prevent this trait from functioning."
+      },
+      {
+        "name": "Spellcasting",
+        "description": "The naga is a 10th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 14, +6 to hit with spell attacks), and it needs only verbal components to cast its spells. It has the following wizard spells prepared:\n\n- Cantrips (at will): mage hand, minor illusion, ray of frost\n- 1st level (4 slots): charm person, detect magic, sleep\n- 2nd level (3 slots): detect thoughts, hold person\n- 3rd level (3 slots): lightning bolt, water breathing\n- 4th level (3 slots): blight, dimension door\n- 5th level (2 slots): dominate person"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +7 to hit, reach 10 ft., one creature. Hit: 7 (1d6 + 4) piercing damage, and the target must make a DC 13 Constitution saving throw, taking 31 (7d8) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 10,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "1d6+4",
+            "average": 7,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 13,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "7d8",
+              "average": 31,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "innate": false,
+        "abilityId": "ability.int",
+        "saveDc": 14,
+        "attackBonus": 6,
+        "casterLevel": 10,
+        "spellcastingClass": "wizard",
+        "slots": {
+          "1": 4,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 2
+        },
+        "spells": [
+          {
+            "spellId": "spell.mage-hand",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.minor-illusion",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.ray-of-frost",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.charm-person",
+            "level": 1
+          },
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1
+          },
+          {
+            "spellId": "spell.sleep",
+            "level": 1
+          },
+          {
+            "spellId": "spell.detect-thoughts",
+            "level": 2
+          },
+          {
+            "spellId": "spell.hold-person",
+            "level": 2
+          },
+          {
+            "spellId": "spell.lightning-bolt",
+            "level": 3
+          },
+          {
+            "spellId": "spell.water-breathing",
+            "level": 3
+          },
+          {
+            "spellId": "spell.blight",
+            "level": 4
+          },
+          {
+            "spellId": "spell.dimension-door",
+            "level": 4
+          },
+          {
+            "spellId": "spell.dominate-person",
+            "level": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.tyrannosaurus-rex",
+    "name": "Tyrannosaurus Rex",
+    "size": "Huge",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 13,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 136,
+    "hitDice": "13d12",
+    "hitPointsRoll": "13d12+52",
+    "speed": {
+      "walkFt": 50
+    },
+    "abilityScores": {
+      "str": 25,
+      "dex": 10,
+      "con": 19,
+      "int": 2,
+      "wis": 12,
+      "cha": 9
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "passivePerception": 14
+    },
+    "languages": "—",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The tyrannosaurus makes two attacks: one with its bite and one with its tail. It can't make both attacks against the same target.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Tail",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 33 (4d12 + 7) piercing damage. If the target is a Medium or smaller creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the tyrannosaurus can't bite another target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d12+7",
+            "average": 33,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+7",
+            "average": 20,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.young-bronze-dragon",
+    "name": "Young Bronze Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 142,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+60",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 21,
+      "dex": 10,
+      "con": 19,
+      "int": 14,
+      "wis": 13,
+      "cha": 17
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 3
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 6
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 4
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 3
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 17
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "average": 16,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+5",
+            "average": 12,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nLightning Breath. The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.\nRepulsion Breath. The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 15 Strength saving throw. On a failed save, the creature is pushed 40 feet away from the dragon.",
+        "options": [
+          {
+            "name": "Lightning Breath",
+            "description": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 15 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 15,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "10d10",
+                  "average": 55,
+                  "typeId": "damage.lightning"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "line",
+              "size": 60,
+              "widthFt": 5
+            }
+          },
+          {
+            "name": "Repulsion Breath",
+            "description": "The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 15 Strength saving throw. On a failed save, the creature is pushed 40 feet away from the dragon.",
+            "save": {
+              "abilityId": "ability.str",
+              "dc": 15,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-green-dragon",
+    "name": "Young Green Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 136,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+48",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 12,
+      "con": 17,
+      "int": 16,
+      "wis": 13,
+      "cha": 15
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.deception",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 17
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 8,
+    "proficiencyBonus": 3,
+    "xp": 3900,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage plus 7 (2d6) poison damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.poison"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Poison Breath",
+        "description": "The dragon exhales poisonous gas in a 30-foot cone. Each creature in that area must make a DC 14 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "12d6",
+              "average": 42,
+              "typeId": "damage.poison"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 30
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,532 @@
+[
+  {
+    "id": "monster.ancient-bronze-dragon",
+    "name": "Ancient Bronze Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 22,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 444,
+    "hitDice": "24d20",
+    "hitPointsRoll": "24d20+192",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 29,
+      "dex": 10,
+      "con": 27,
+      "int": 18,
+      "wis": 17,
+      "cha": 21
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 15
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 12
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 10
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 17
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 7
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 27
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 22,
+    "proficiencyBonus": 7,
+    "xp": 41000,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      },
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 20 (2d10 + 9) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+9",
+            "average": 20,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 16 (2d6 + 9) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+9",
+            "average": 16,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +16 to hit, reach 20 ft., one target. Hit: 18 (2d8 + 9) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+9",
+            "average": 18,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 20,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nLightning Breath. The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 23 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.\nRepulsion Breath. The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 23 Strength saving throw. On a failed save, the creature is pushed 60 feet away from the dragon.",
+        "options": [
+          {
+            "name": "Lightning Breath",
+            "description": "The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 23 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 23,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "16d10",
+                  "average": 88,
+                  "typeId": "damage.lightning"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "line",
+              "size": 120,
+              "widthFt": 10
+            }
+          },
+          {
+            "name": "Repulsion Breath",
+            "description": "The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 23 Strength saving throw. On a failed save, the creature is pushed 60 feet away from the dragon.",
+            "save": {
+              "abilityId": "ability.str",
+              "dc": 23,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      },
+      {
+        "name": "Change Shape",
+        "description": "The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).\nIn a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form."
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 24 Dexterity saving throw or take 16 (2d6 + 9) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 24,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+9",
+              "average": 16,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.ancient-green-dragon",
+    "name": "Ancient Green Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 21,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 385,
+    "hitDice": "22d20",
+    "hitPointsRoll": "22d20+154",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 27,
+      "dex": 12,
+      "con": 25,
+      "int": 20,
+      "wis": 17,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 14
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 11
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.deception",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.insight",
+        "bonus": 10
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 17
+      },
+      {
+        "skillId": "skill.persuasion",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 8
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 27
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 22,
+    "proficiencyBonus": 7,
+    "xp": 41000,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      },
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +15 to hit, reach 15 ft., one target. Hit: 19 (2d10 + 8) piercing damage plus 10 (3d6) poison damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 15,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+8",
+            "average": 19,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "3d6",
+            "average": 10,
+            "typeId": "damage.poison"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +15 to hit, reach 10 ft., one target. Hit: 22 (4d6 + 8) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 15,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d6+8",
+            "average": 22,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +15 to hit, reach 20 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 15,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+8",
+            "average": 17,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 19,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Poison Breath",
+        "description": "The dragon exhales poisonous gas in a 90-foot cone. Each creature in that area must make a DC 22 Constitution saving throw, taking 77 (22d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 22,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "22d6",
+              "average": 77,
+              "typeId": "damage.poison"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 90
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 23 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 23,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+8",
+              "average": 15,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  }
+]

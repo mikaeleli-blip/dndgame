@@ -1,0 +1,759 @@
+[
+  {
+    "id": "monster.ancient-brass-dragon",
+    "name": "Ancient Brass Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "chaotic good",
+    "armorClass": [
+      {
+        "value": 20,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 297,
+    "hitDice": "17d20",
+    "hitPointsRoll": "17d20+119",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "burrowFt": 40
+    },
+    "abilityScores": {
+      "str": 27,
+      "dex": 10,
+      "con": 25,
+      "int": 16,
+      "wis": 15,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 13
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 10
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.history",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 14
+      },
+      {
+        "skillId": "skill.persuasion",
+        "bonus": 10
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 24
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 20,
+    "proficiencyBonus": 6,
+    "xp": 25000,
+    "traits": [
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 19 (2d10 + 8) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+8",
+            "average": 19,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 15 (2d6 + 8) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+8",
+            "average": 15,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +14 to hit, reach 20 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+8",
+            "average": 17,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 18,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons:\nFire Breath. The dragon exhales fire in a 90-foot line that is 10 feet wide. Each creature in that line must make a DC 21 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.\nSleep Breath. The dragon exhales sleep gas in a 90-foot cone. Each creature in that area must succeed on a DC 21 Constitution saving throw or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or someone uses an action to wake it.",
+        "options": [
+          {
+            "name": "Fire Breath",
+            "description": "The dragon exhales fire in a 90-foot line that is 10 feet wide. Each creature in that line must make a DC 21 Dexterity saving throw, taking 56 (16d6) fire damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 21,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "16d6",
+                  "average": 56,
+                  "typeId": "damage.fire"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "line",
+              "size": 90,
+              "widthFt": 10
+            }
+          },
+          {
+            "name": "Sleep Breath",
+            "description": "The dragon exhales sleep gas in a 90-foot cone. Each creature in that area must succeed on a DC 21 Constitution saving throw or fall unconscious for 10 minutes. This effect ends for a creature if the creature takes damage or someone uses an action to wake it.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 21,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 90
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      },
+      {
+        "name": "Change Shape",
+        "description": "The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).\nIn a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form."
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 22,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+8",
+              "average": 15,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.ancient-white-dragon",
+    "name": "Ancient White Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 20,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 333,
+    "hitDice": "18d20",
+    "hitPointsRoll": "18d20+144",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40,
+      "burrowFt": 40
+    },
+    "abilityScores": {
+      "str": 26,
+      "dex": 10,
+      "con": 26,
+      "int": 10,
+      "wis": 13,
+      "cha": 14
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 14
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 13
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 23
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 20,
+    "proficiencyBonus": 6,
+    "xp": 25000,
+    "traits": [
+      {
+        "name": "Ice Walk",
+        "description": "The dragon can move across and climb icy surfaces without needing to make an ability check. Additionally, difficult terrain composed of ice or snow doesn't cost it extra movement."
+      },
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 19 (2d10 + 8) piercing damage plus 9 (2d8) cold damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+8",
+            "average": 19,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "2d8",
+            "average": 9,
+            "typeId": "damage.cold"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 15 (2d6 + 8) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+8",
+            "average": 15,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +14 to hit, reach 20 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+8",
+            "average": 17,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 16,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Cold Breath",
+        "description": "The dragon exhales an icy blast in a 90-foot cone. Each creature in that area must make a DC 22 Constitution saving throw, taking 72 (16d8) cold damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 22,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "16d8",
+              "average": 72,
+              "typeId": "damage.cold"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 90
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 22,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+8",
+              "average": 15,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.pit-fiend",
+    "name": "Pit Fiend",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "devil",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 300,
+    "hitDice": "24d10",
+    "hitPointsRoll": "24d10+168",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 60
+    },
+    "abilityScores": {
+      "str": 26,
+      "dex": 14,
+      "con": 24,
+      "int": 22,
+      "wis": 18,
+      "cha": 24
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 13
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 10
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't silvered"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 14
+    },
+    "languages": "Infernal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 20,
+    "proficiencyBonus": 6,
+    "xp": 25000,
+    "traits": [
+      {
+        "name": "Fear Aura",
+        "description": "Any creature hostile to the pit fiend that starts its turn within 20 feet of the pit fiend must make a DC 21 Wisdom saving throw, unless the pit fiend is incapacitated. On a failed save, the creature is frightened until the start of its next turn. If a creature's saving throw is successful, the creature is immune to the pit fiend's Fear Aura for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 21,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The pit fiend has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The pit fiend's weapon attacks are magical."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The pit fiend's spellcasting ability is Charisma (spell save DC 21). The pit fiend can innately cast the following spells, requiring no material components:\nAt will: detect magic, fireball\n3/day each: hold monster, wall of fire"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The pit fiend makes four attacks: one with its bite, one with its claw, one with its mace, and one with its tail.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 1
+            },
+            {
+              "action": "Mace",
+              "count": 1
+            },
+            {
+              "action": "Tail",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 22 (4d6 + 8) piercing damage. The target must succeed on a DC 21 Constitution saving throw or become poisoned. While poisoned in this way, the target can't regain hit points, and it takes 21 (6d6) poison damage at the start of each of its turns. The poisoned target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d6+8",
+            "average": 22,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 21,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 17 (2d8 + 8) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+8",
+            "average": 17,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Mace",
+        "description": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 15 (2d6 + 8) bludgeoning damage plus 21 (6d6) fire damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+8",
+            "average": 15,
+            "typeId": "damage.bludgeoning"
+          },
+          {
+            "dice": "6d6",
+            "average": 21,
+            "typeId": "damage.fire"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 24 (3d10 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 14,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d10+8",
+            "average": 24,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 21,
+        "spells": [
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.fireball",
+            "level": 3,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.hold-monster",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.wall-of-fire",
+            "level": 4,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

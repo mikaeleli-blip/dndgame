@@ -49,7 +49,7 @@ namespace Adventure.Data
         public List<MonsterAbility> Actions = new List<MonsterAbility>();
         public List<MonsterAbility> Reactions = new List<MonsterAbility>();
         public List<MonsterAbility> LegendaryActions;
-        /// <summary>Legendary actions per round (3 for most); null when it has none.</summary>
+        /// <summary>Legendary actions per round (3 for every SRD creature); null when it has none.</summary>
         public int? LegendaryActionsPerRound;
         /// <summary>Spellcasting or Innate Spellcasting, parsed from the trait of that name.</summary>
         public List<MonsterSpellcasting> Spellcasting;
@@ -122,6 +122,9 @@ namespace Adventure.Data
     {
         public List<string> TypeIds = new List<string>();
         public string Note;
+        /// <summary>Damage from spells, of any type (the archmage's resistance to "damage from spells"). TypeIds is
+        /// empty then.</summary>
+        public bool FromSpells;
     }
 
     public sealed class MonsterSenses
@@ -138,7 +141,11 @@ namespace Adventure.Data
     /// <summary>A trait, action, reaction or legendary action.</summary>
     public sealed class MonsterAbility
     {
+        /// <summary>The plain name: "Claw" for "Claw (Oni Form Only)", whose form is in <see cref="Forms"/>.</summary>
         public string Name;
+        /// <summary>The forms it is limited to, lower case as written: ["oni"] for "(Oni Form Only)", ["bat", "vampire"]
+        /// for "(Bat or Vampire Form Only)". Null when every form has it.</summary>
+        public List<string> Forms;
         public string Description;
         public MonsterAttack Attack;
         /// <summary>Damage on a hit (attacks), or dealt without a saving throw (a Charge trait's extra damage).
@@ -203,7 +210,9 @@ namespace Adventure.Data
         public List<string> Rest;
     }
 
-    /// <summary>What a Multiattack does: Attacks all happen; Options are alternative sets ("or ...").</summary>
+    /// <summary>What a Multiattack does: Attacks all happen; Options are alternative sets ("or ..."). A part the
+    /// creature may skip or that depends on something ("can use its Frightful Presence", "if that attack hits") is in one
+    /// set and left out of another; the description says when it applies.</summary>
     public sealed class Multiattack
     {
         public List<MultiattackPart> Attacks = new List<MultiattackPart>();
@@ -212,9 +221,12 @@ namespace Adventure.Data
 
     public sealed class MultiattackPart
     {
-        /// <summary>Name of one of the creature's actions ("Bite").</summary>
+        /// <summary>Name of one of the creature's actions ("Bite"), or with <see cref="CastSpell"/> the name of its
+        /// spellcasting trait ("Innate Spellcasting").</summary>
         public string Action;
         public int Count;
+        /// <summary>The part casts a spell from the trait named in Action (the glabrezu's "casts one spell").</summary>
+        public bool CastSpell;
     }
 
     public sealed class MonsterSpellcasting

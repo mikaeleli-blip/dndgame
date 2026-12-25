@@ -1,0 +1,739 @@
+[
+  {
+    "id": "monster.ancient-blue-dragon",
+    "name": "Ancient Blue Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 22,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 481,
+    "hitDice": "26d20",
+    "hitPointsRoll": "26d20+208",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "burrowFt": 40
+    },
+    "abilityScores": {
+      "str": 29,
+      "dex": 10,
+      "con": 27,
+      "int": 18,
+      "wis": 17,
+      "cha": 21
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 15
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 12
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 17
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 7
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 27
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 23,
+    "proficiencyBonus": 7,
+    "xp": 50000,
+    "traits": [
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +16 to hit, reach 15 ft., one target. Hit: 20 (2d10 + 9) piercing damage plus 11 (2d10) lightning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+9",
+            "average": 20,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "2d10",
+            "average": 11,
+            "typeId": "damage.lightning"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +16 to hit, reach 10 ft., one target. Hit: 16 (2d6 + 9) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+9",
+            "average": 16,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +16 to hit, reach 20 ft., one target. Hit: 18 (2d8 + 9) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 16,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+9",
+            "average": 18,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 20 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 20,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Lightning Breath",
+        "description": "The dragon exhales lightning in a 120-foot line that is 10 feet wide. Each creature in that line must make a DC 23 Dexterity saving throw, taking 88 (16d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 23,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "16d10",
+              "average": 88,
+              "typeId": "damage.lightning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "line",
+          "size": 120,
+          "widthFt": 10
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 24 Dexterity saving throw or take 16 (2d6 + 9) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 24,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+9",
+              "average": 16,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.ancient-silver-dragon",
+    "name": "Ancient Silver Dragon",
+    "size": "Gargantuan",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 22,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 487,
+    "hitDice": "25d20",
+    "hitPointsRoll": "25d20+225",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80
+    },
+    "abilityScores": {
+      "str": 30,
+      "dex": 10,
+      "con": 29,
+      "int": 18,
+      "wis": 15,
+      "cha": 23
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 16
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 13
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.history",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 16
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 7
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 26
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 23,
+    "proficiencyBonus": 7,
+    "xp": 50000,
+    "traits": [
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +17 to hit, reach 15 ft., one target. Hit: 21 (2d10 + 10) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 17,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+10",
+            "average": 21,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +17 to hit, reach 10 ft., one target. Hit: 17 (2d6 + 10) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 17,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+10",
+            "average": 17,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +17 to hit, reach 20 ft., one target. Hit: 19 (2d8 + 10) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 17,
+          "reachFt": 20,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+10",
+            "average": 19,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 21 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 21,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nCold Breath. The dragon exhales an icy blast in a 90-foot cone. Each creature in that area must make a DC 24 Constitution saving throw, taking 67 (15d8) cold damage on a failed save, or half as much damage on a successful one.\nParalyzing Breath. The dragon exhales paralyzing gas in a 90-foot cone. Each creature in that area must succeed on a DC 24 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "options": [
+          {
+            "name": "Cold Breath",
+            "description": "The dragon exhales an icy blast in a 90-foot cone. Each creature in that area must make a DC 24 Constitution saving throw, taking 67 (15d8) cold damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 24,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "15d8",
+                  "average": 67,
+                  "typeId": "damage.cold"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 90
+            }
+          },
+          {
+            "name": "Paralyzing Breath",
+            "description": "The dragon exhales paralyzing gas in a 90-foot cone. Each creature in that area must succeed on a DC 24 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 24,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 90
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      },
+      {
+        "name": "Change Shape",
+        "description": "The dragon magically polymorphs into a humanoid or beast that has a challenge rating no higher than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the dragon's choice).\nIn a new form, the dragon retains its alignment, hit points, Hit Dice, ability to speak, proficiencies, Legendary Resistance, lair actions, and Intelligence, Wisdom, and Charisma scores, as well as this action. Its statistics and capabilities are otherwise replaced by those of the new form, except any class features or legendary actions of that form."
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 15 ft. of the dragon must succeed on a DC 25 Dexterity saving throw or take 17 (2d6 + 10) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 25,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+10",
+              "average": 17,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 15
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.kraken",
+    "name": "Kraken",
+    "size": "Gargantuan",
+    "type": "monstrosity",
+    "subtype": "titan",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 472,
+    "hitDice": "27d20",
+    "hitPointsRoll": "27d20+189",
+    "speed": {
+      "walkFt": 20,
+      "swimFt": 60
+    },
+    "abilityScores": {
+      "str": 30,
+      "dex": 11,
+      "con": 25,
+      "int": 22,
+      "wis": 18,
+      "cha": 20
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.str",
+        "bonus": 17
+      },
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 14
+      },
+      {
+        "abilityId": "ability.int",
+        "bonus": 13
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 11
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.frightened",
+      "condition.paralyzed"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 14
+    },
+    "languages": "understands Abyssal, Celestial, Infernal, and Primordial but can't speak, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 23,
+    "proficiencyBonus": 7,
+    "xp": 50000,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The kraken can breathe air and water."
+      },
+      {
+        "name": "Freedom of Movement",
+        "description": "The kraken ignores difficult terrain, and magical effects can't reduce its speed or cause it to be restrained. It can spend 5 feet of movement to escape from nonmagical restraints or being grappled."
+      },
+      {
+        "name": "Siege Monster",
+        "description": "The kraken deals double damage to objects and structures."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The kraken makes three tentacle attacks, each of which it can replace with one use of Fling.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Tentacle",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "action": "Tentacle",
+                "count": 2
+              },
+              {
+                "action": "Fling",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Tentacle",
+                "count": 1
+              },
+              {
+                "action": "Fling",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Fling",
+                "count": 3
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +17 to hit, reach 5 ft., one target. Hit: 23 (3d8 + 10) piercing damage. If the target is a Large or smaller creature grappled by the kraken, that creature is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the kraken, and it takes 42 (12d6) acid damage at the start of each of the kraken's turns. If the kraken takes 50 damage or more on a single turn from a creature inside it, the kraken must succeed on a DC 25 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the kraken. If the kraken dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 17,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+10",
+            "average": 23,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Tentacle",
+        "description": "Melee Weapon Attack: +17 to hit, reach 30 ft., one target. Hit: 20 (3d6 + 10) bludgeoning damage, and the target is grappled (escape DC 18). Until this grapple ends, the target is restrained. The kraken has ten tentacles, each of which can grapple one target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 17,
+          "reachFt": 30,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d6+10",
+            "average": 20,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Fling",
+        "description": "One Large or smaller object held or creature grappled by the kraken is thrown up to 60 feet in a random direction and knocked prone. If a thrown target strikes a solid surface, the target takes 3 (1d6) bludgeoning damage for every 10 feet it was thrown. If the target is thrown at another creature, that creature must succeed on a DC 18 Dexterity saving throw or take the same damage and be knocked prone.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 18,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Lightning Storm",
+        "description": "The kraken magically creates three bolts of lightning, each of which can strike a target the kraken can see within 120 feet of it. A target must make a DC 23 Dexterity saving throw, taking 22 (4d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 23,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "4d10",
+              "average": 22,
+              "typeId": "damage.lightning"
+            }
+          ]
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Tentacle Attack or Fling",
+        "description": "The kraken makes one tentacle attack or uses its Fling."
+      },
+      {
+        "name": "Lightning Storm",
+        "description": "The kraken uses Lightning Storm.",
+        "cost": 2
+      },
+      {
+        "name": "Ink Cloud",
+        "description": "While underwater, the kraken expels an ink cloud in a 60-foot radius. The cloud spreads around corners, and that area is heavily obscured to creatures other than the kraken. Each creature other than the kraken that ends its turn there must succeed on a DC 23 Constitution saving throw, taking 16 (3d10) poison damage on a failed save, or half as much damage on a successful one. A strong current disperses the cloud, which otherwise disappears at the end of the kraken's next turn.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 23,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "3d10",
+              "average": 16,
+              "typeId": "damage.poison"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 60
+        },
+        "cost": 3
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  }
+]

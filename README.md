@@ -39,7 +39,7 @@ Browse the [fifth-edition compendium](Compendium/README.md) for
 [rules](Compendium/rules/README.md), [spells](Compendium/spells/README.md),
 [equipment](Compendium/equipment/README.md), [magic items](Compendium/items/README.md),
 [races](Compendium/characters/races/README.md), [classes](Compendium/characters/classes/README.md) and
-[monsters](Compendium/monsters/README.md) (up to challenge rating 1 so far).
+[monsters](Compendium/monsters/README.md) (the whole SRD bestiary, challenge rating 0 to 30).
 These are design references and JSON catalogs.
 See [sources and licenses](Compendium/SOURCES.md).
 

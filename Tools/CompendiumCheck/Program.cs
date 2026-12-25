@@ -83,6 +83,19 @@ static class Program
             Expect("CR 1/4 monsters", c.MonstersOfCr(0.25).Count(), 32);
             var specter = c.Get<Monster>("monster.specter");
             Expect("specter flies and hovers", specter.Speed?.WalkFt == 0 && specter.Speed?.FlyFt == 50 && specter.Speed.Hover, true);
+            var red = c.Get<Monster>("monster.adult-red-dragon");
+            Expect("adult red dragon legendary actions", red.LegendaryActionsPerRound, 3);
+            var fireBreath = red.Actions.FirstOrDefault(a => a.Name == "Fire Breath");
+            Expect("adult red dragon fire breath", fireBreath?.Save?.Dc + " " + fireBreath?.Save?.Damage?.FirstOrDefault()?.Dice + " " + fireBreath?.Usage?.RechargeOn, "21 18d6 5");
+            Expect("lich ninth-level slots", At(c.Get<Monster>("monster.lich").Spellcasting?.FirstOrDefault()?.Slots, 9), 1);
+            var unarmed = c.Get<Monster>("monster.vampire-vampire").Actions.FirstOrDefault(a => a.Name == "Unarmed Strike");
+            Expect("vampire unarmed strike forms", unarmed?.Forms != null ? string.Join(",", unarmed.Forms) : null, "vampire");
+            Expect("archmage resists damage from spells", c.Get<Monster>("monster.archmage").DamageResistances.Any(d => d.FromSpells && d.TypeIds.Count == 0), true);
+            var glabrezu = c.Get<Monster>("monster.glabrezu").Actions.FirstOrDefault(a => a.Name == "Multiattack")?.Multiattack;
+            Expect("glabrezu casts a spell in its multiattack", glabrezu?.Options?.Any(o => o.Any(p => p.CastSpell && p.Action == "Innate Spellcasting")), true);
+            var tarrasque = c.Get<Monster>("monster.tarrasque");
+            Expect("tarrasque CR", tarrasque.ChallengeRating, 30.0);
+            Expect("tarrasque XP", tarrasque.Xp, 155000);
         }
 
         bool clean = c.Ok && c.Warnings.Count == 0 && failed == 0;

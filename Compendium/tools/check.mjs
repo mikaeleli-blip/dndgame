@@ -169,18 +169,31 @@ assert.equal(byId.get('feature.rage').uses.countFrom, 'rageCount')
 assert.equal(byId.get('feature.lay-on-hands').resource.multiplier, 5)
 assert.equal(byId.get('trait.darkvision').darkvisionFt, 60)
 
-// Monsters: one file per challenge rating, a card per monster, XP by rating, multiattacks name real actions.
+// Monsters: one file per challenge rating, a card per monster, XP by rating, legendary actions as on the card,
+// multiattacks name real actions (or the spellcasting trait for a spell).
 const crFile = cr => 'monsters/cr-' + ({0.125: '1-8', 0.25: '1-4', 0.5: '1-2'}[cr] ?? String(cr)) + '.json'
-const crXp = {0: [0, 10], 0.125: [25], 0.25: [50], 0.5: [100], 1: [200], 2: [450], 3: [700], 4: [1100], 5: [1800]}
+const crXp = {0: [0, 10], 0.125: [25], 0.25: [50], 0.5: [100], 1: [200], 2: [450], 3: [700], 4: [1100], 5: [1800],
+  6: [2300], 7: [2900], 8: [3900], 9: [5000], 10: [5900], 11: [7200], 12: [8400], 13: [10000], 14: [11500], 15: [13000],
+  16: [15000], 17: [18000], 18: [20000], 19: [22000], 20: [25000], 21: [33000], 22: [41000], 23: [50000], 24: [62000],
+  25: [75000], 26: [90000], 27: [105000], 28: [120000], 29: [135000], 30: [155000]}
 for (const m of entries('monster')) {
   assert(text(crFile(m.challengeRating)).includes('"id": "' + m.id + '"'), m.id + ' in wrong file')
-  assert(text(crFile(m.challengeRating).replace('.json', '.md')).includes('## ' + m.name + '\n'), m.id + ' card')
-  if (crXp[m.challengeRating]) assert(crXp[m.challengeRating].includes(m.xp), m.id + ' xp ' + m.xp)
-  const names = new Set([...m.actions ?? [], ...m.traits ?? []].map(a => a.name))
+  const cards = text(crFile(m.challengeRating).replace('.json', '.md'))
+  assert(cards.includes('## ' + m.name + '\n'), m.id + ' card')
+  assert(crXp[m.challengeRating].includes(m.xp), m.id + ' xp ' + m.xp)
+  assert.equal(Boolean(m.legendaryActions), Number.isInteger(m.legendaryActionsPerRound), m.id + ' legendary actions per round')
+  const card = cards.slice(cards.indexOf('## ' + m.name + '\n')).split('\n## ')[0]
+  const legendary = card.slice(card.indexOf('**Legendary Actions**'))
+  for (const a of m.legendaryActions ?? []) {
+    const costs = legendary.match(new RegExp('\\*\\*\\*' + a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?: \\(Costs (\\d+) Actions\\))?\\.\\*\\*\\*'))
+    assert(costs && Number(costs[1] ?? 1) === (a.cost ?? 1) && !a.description.includes('(Costs'), m.id + ' legendary cost ' + a.name)
+  }
+  const actions = new Set((m.actions ?? []).map(a => a.name))
+  const casting = new Set((m.spellcasting ?? []).map(c => c.name))
   for (const a of m.actions ?? []) for (const part of [...a.multiattack?.attacks ?? [], ...(a.multiattack?.options ?? []).flat()])
-    assert(names.has(part.action), m.id + ' multiattack ' + part.action)
+    assert((part.castSpell ? casting : actions).has(part.action), m.id + ' multiattack ' + part.action)
 }
-assert.equal(entries('monster').length, 138)
+assert.equal(entries('monster').length, 334)
 assert.equal(byId.get('monster.goblin').armorClass[0].value, 15)
 assert.equal(byId.get('monster.goblin').actions[0].damage[0].dice, '1d6+2')
 assert.equal(byId.get('monster.brass-dragon-wyrmling').actions.find(a => a.name.startsWith('Breath')).options.length, 2)
