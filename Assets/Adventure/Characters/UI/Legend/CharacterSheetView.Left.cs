@@ -106,8 +106,7 @@ namespace Adventure.Characters.UI
                 var f = sheet.Features[i];
                 var box = Box("small", 6 + i / rows * 212, i % rows * row, 210, row);
                 box.Add(art.Icon(f.RefId, Kind(f.RefId, "feature"), "small__icon"));
-                int dash = f.Name.IndexOf(" - ", System.StringComparison.Ordinal); // "Dragon Ancestor: Blue - Lightning Damage"
-                var label = Ignored(Ui.Text(dash > 0 ? f.Name.Substring(0, dash) : f.Name, "small__name"));
+                var label = Ignored(Ui.Text(ShortName(f.Name), "small__name"));
                 Fit(label, LegendText.Body, 176, Mathf.Min(18.5f, size + 1), 15);
                 box.Add(label);
                 grid.Add(Tip(box, f.Name, f.Source, () => f.Description));
@@ -115,6 +114,17 @@ namespace Adventure.Characters.UI
             if (sheet.Features.Count == 0) root.Add(Text("None yet", "small__name", LeftX, 574, 200, 24));
             area.Add(grid);
             foreach (var words in lists) area.Add(Paragraph(words, scrolls ? 420 : Width, size, line));
+        }
+
+        /// <summary>"Dragon Ancestor: Blue - Lightning Damage" and "Favored Enemy (1 type)" without their tails; the tip has all.</summary>
+        static string ShortName(string name)
+        {
+            foreach (var tail in new[] { " - ", " (1 " })
+            {
+                int at = name.IndexOf(tail, System.StringComparison.Ordinal);
+                if (at > 0) name = name.Substring(0, at);
+            }
+            return name;
         }
 
         static string Kind(string id, string otherwise)
