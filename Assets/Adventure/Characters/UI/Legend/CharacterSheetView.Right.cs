@@ -183,13 +183,36 @@ namespace Adventure.Characters.UI
                 int count = s.Slots[level];
                 if (count <= 0) continue;
                 var slots = Ignored(Ui.Box("casting__slots"));
-                for (int i = 0; i < count; i++) slots.Add(Gem("casting__slot"));
+                for (int i = 0; i < count; i++) slots.Add(SlotGem(level, i, s.PactMagic));
                 slots.Add(Ignored(Ui.Text("level " + level + (s.PactMagic ? "\npact slot" : "\nslot") + (count == 1 ? "" : "s"), "casting__name")));
-                row.Add(Tip(slots, count + (s.PactMagic ? " Pact Magic slot" : " spell slot") + (count == 1 ? "" : "s") + ", level " + level,
-                    s.PactMagic ? "Back after a short or long rest" : "Back after a long rest"));
+                row.Add(slots);
             }
             root.Add(row);
             return Groups(root, p, y + SpellTop);
+        }
+
+        /// <summary>One slot. Casting uses them from the right; a click uses one or gives one back.</summary>
+        VisualElement SlotGem(int level, int index, bool pact)
+        {
+            var gem = Ui.Box("casting__slot");
+            var spent = art.Picture(0, 0, 36, 46, "pip_spent");
+            var full = art.Picture(0, 0, 36, 46, look.ClassArt("pip"));
+            gem.Add(spent);
+            gem.Add(full);
+            void Update()
+            {
+                bool left = index < session.SlotsLeft(level);
+                full.style.opacity = left ? 1 : 0;
+                spent.style.opacity = left ? 0 : 1;
+            }
+            refresh.Add(Update);
+            Update();
+            return Act(gem, (pact ? "Pact Magic slot" : "Spell slot") + ", level " + level, pact ? "Back after a short or long rest" : "Back after a long rest", null,
+                "Casting a spell uses one. Click to use or restore it yourself.", _ =>
+                {
+                    session.ToggleSlot(level, index < session.SlotsLeft(level));
+                    return null;
+                });
         }
 
         VisualElement Number(string value, string name, string title, string summary)
@@ -209,7 +232,7 @@ namespace Adventure.Characters.UI
                 {
                     var words = Place(Ignored(Ui.Box("words")), 10, y + 22, RightWidth + 2, GroupHeight(p, g) - 24);
                     for (int i = 0; i < g.Spells.Count; i++)
-                        words.Add(SpellTip(Word(g.Spells[i].Name + (i < g.Spells.Count - 1 ? "," : ""), "words__word", 18, 23), g.Spells[i]));
+                        words.Add(SpellTip(Word(g.Spells[i].Name + (i < g.Spells.Count - 1 ? "," : ""), "words__word", 18, 23), g.Spells[i], true));
                     root.Add(words);
                 }
                 else for (int i = 0; i < g.Spells.Count; i++)
@@ -260,7 +283,13 @@ namespace Adventure.Characters.UI
             return chip;
         }
 
-        VisualElement SpellTip(VisualElement e, SpellLine s) => Tip(e, s.Name, Join("\n", rules.Summary(s.Id), s.Note), () => rules.Describe(s.Id));
+        /// <summary>Spells that are only in the book, not prepared, can be cast as rituals or not at all.</summary>
+        VisualElement SpellTip(VisualElement e, SpellLine s, bool onlyRitual = false)
+        {
+            string summary = Join("\n", rules.Summary(s.Id), s.Note);
+            if (!session.CanCast(s, onlyRitual)) return Tip(e, s.Name, summary, () => rules.Describe(s.Id));
+            return Act(e, s.Name, summary, () => rules.Describe(s.Id), onlyRitual ? "Not prepared. Click to cast as a ritual." : "Click to cast", adv => session.Cast(s, onlyRitual, adv));
+        }
 
         // ---------- Attacks ----------
         ItemLine ItemOf(AttackLine a) => sheet.Items.Find(i => i.Name == a.Name); // null for the unarmed strike
@@ -314,7 +343,7 @@ namespace Adventure.Characters.UI
                 if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "strike__note", LegendText.Body, 17, 15, x, middle + 20, width, 24));
             }
             string note = Join("\n", a.Damage, a.Note, a.Proficient ? null : "Not proficient: no proficiency bonus");
-            return Tip(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)));
+            return Act(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)), RollHint, adv => session.Attack(a, adv));
         }
 
         /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and as many short notes as fit. All are in the tip.</summary>

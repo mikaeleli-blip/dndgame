@@ -69,7 +69,8 @@ namespace Adventure.Characters.UI
             int ability = sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Modifier ?? 0;
             string bonus = s.Expertise ? ", expertise " + Ui.Signed(2 * sheet.ProficiencyBonus)
                 : s.Proficient ? ", proficient " + Ui.Signed(sheet.ProficiencyBonus) : ", not proficient";
-            return Tip(box, s.Name + " " + Ui.Signed(s.Modifier), s.AbilityName + " " + Ui.Signed(ability) + bonus, () => rules.Describe(s.Id));
+            return Act(box, s.Name + " " + Ui.Signed(s.Modifier), s.AbilityName + " " + Ui.Signed(ability) + bonus
+                + (s.Disadvantage == null ? "" : ", disadvantage from " + s.Disadvantage), () => rules.Describe(s.Id), RollHint, adv => session.Skill(s, adv));
         }
 
         // ---------- Features and proficiencies ----------
@@ -107,9 +108,23 @@ namespace Adventure.Characters.UI
                 var box = Box("small", 6 + i / rows * 212, i % rows * row, 210, row);
                 box.Add(art.Icon(f.RefId, Kind(f.RefId, "feature"), "small__icon"));
                 var label = Ignored(Ui.Text(ShortName(f.Name), "small__name"));
-                Fit(label, LegendText.Body, 176, Mathf.Min(18.5f, size + 1), 15);
+                bool limited = session.Uses(f.RefId) != null;
+                Fit(label, LegendText.Body, limited ? 134 : 176, Mathf.Min(18.5f, size + 1), 15);
                 box.Add(label);
-                grid.Add(Tip(box, f.Name, f.Source, () => f.Description));
+                if (limited)
+                {
+                    var left = Ignored(Ui.Text("", "small__uses"));
+                    box.Add(left);
+                    void Update()
+                    {
+                        int n = session.UsesLeft(f.RefId);
+                        left.text = n + "/" + session.Uses(f.RefId);
+                        left.EnableInClassList("small__uses--none", n == 0);
+                    }
+                    refresh.Add(Update);
+                    Update();
+                }
+                grid.Add(session.CanUse(f.RefId) ? Act(box, f.Name, f.Source, () => f.Description, "Click to use", _ => session.Use(f)) : Tip(box, f.Name, f.Source, () => f.Description));
             }
             if (sheet.Features.Count == 0) root.Add(Text("None yet", "small__name", LeftX, 574, 200, 24));
             area.Add(grid);

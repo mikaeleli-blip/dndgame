@@ -12,7 +12,7 @@ namespace Adventure.Characters
     public enum EquipmentMode { Package, Gold }
 
     /// <summary>
-    /// Everything the player chose, and nothing derived: this is what is saved (one JSON file per character).
+    /// Everything the player chose (and what was spent while playing), and nothing derived: this is what is saved (one JSON file per character).
     /// The numbers on the sheet always come from <see cref="CharacterRules.Compute"/>. Change it through
     /// <see cref="CharacterRules"/> so dependent choices are cleaned up. Ids are compendium ids.
     /// </summary>
@@ -50,6 +50,9 @@ namespace Adventure.Characters
         public string Deity = "", Age = "", Height = "", Weight = "", Eyes = "", Skin = "", Hair = "", Appearance = "", Backstory = "";
         /// <summary>Optional free text that replaces the background's suggestions when not empty.</summary>
         public string Personality = "", Ideals = "", Bonds = "", Flaws = "";
+
+        /// <summary>The one part that is not a choice: hit points lost, slots used... since the last rest.</summary>
+        public CharacterPlay Play = new CharacterPlay();
     }
 
     /// <summary>

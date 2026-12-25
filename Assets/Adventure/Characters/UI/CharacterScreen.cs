@@ -147,7 +147,7 @@ namespace Adventure.Characters.UI
             if (Ui.IsInTextField(focused))
             {
                 // Esc in the search field of a picker closes the picker at once.
-                if (escape && !(view is BuilderView b && b.CloseOverlay())) screen.Focus();
+                if (escape && !(view is BuilderView b ? b.CloseOverlay() : view is CharacterSheetView s && s.CloseOverlay())) screen.Focus();
                 return;
             }
             if (f7) Close();
@@ -270,6 +270,7 @@ namespace Adventure.Characters.UI
         {
             Edit = () => ShowBuilder(draft, true),
             Back = ShowList,
+            Save = () => store.Save(draft),
         });
 
         void ShowBuilder(CharacterDraft draft, bool saved) => Show(() => new BuilderView(rules, store, draft, saved)
