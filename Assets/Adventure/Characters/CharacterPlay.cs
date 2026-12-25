@@ -20,12 +20,23 @@ namespace Adventure.Characters
         public string Concentration;
         /// <summary>What happened to the gear and money. Null = nothing yet. Never changed in place: a change makes a new one.</summary>
         public CharacterInventory Inventory;
+        /// <summary>condition.* ids, without exhaustion. Unconscious at 0 hit points is not written down here.</summary>
+        public List<string> Conditions = new List<string>();
+        /// <summary>0 to 6; 6 is death.</summary>
+        public int Exhaustion;
+        /// <summary>The rage is a frenzy: a level of exhaustion when it ends.</summary>
+        public bool Frenzied;
+        /// <summary>item.* ids of potions that still work. Never changed in place, like Inventory.</summary>
+        public List<string> Potions;
+        /// <summary>After a long rest, until the prepared spells were chosen again.</summary>
+        public bool MayPrepare;
 
         public CharacterPlay Copy()
         {
             var copy = (CharacterPlay)MemberwiseClone();
             copy.SlotsSpent = new Dictionary<int, int>(SlotsSpent);
             copy.UsesSpent = new Dictionary<string, int>(UsesSpent);
+            copy.Conditions = new List<string>(Conditions ?? new List<string>());
             return copy;
         }
     }
@@ -36,7 +47,7 @@ namespace Adventure.Characters
     /// </summary>
     public sealed class CharacterInventory
     {
-        /// <summary>gear.* or item.* id → pieces more or fewer than at the start.</summary>
+        /// <summary>Item id (see CharacterRules.Item) → pieces more or fewer than at the start.</summary>
         public Dictionary<string, int> Changes = new Dictionary<string, int>();
         /// <summary>Copper pieces more or fewer than at the start.</summary>
         public long Copper;
@@ -45,8 +56,16 @@ namespace Adventure.Characters
         public string ArmorId, ShieldId;
         /// <summary>Weapons put away: no attacks with them on the sheet.</summary>
         public List<string> PutAway = new List<string>();
-        /// <summary>gear.* id → uses taken from the open one (healer's kit).</summary>
+        /// <summary>Item id → uses or charges taken (healer's kit, wands).</summary>
         public Dictionary<string, int> Used = new Dictionary<string, int>();
+        /// <summary>Item id → charges it was found with, for items where that is rolled.</summary>
+        public Dictionary<string, int> Charges = new Dictionary<string, int>();
+        /// <summary>Magic items attuned to (at most three), and those worn that need no attunement.</summary>
+        public List<string> Attuned = new List<string>(), Wearing = new List<string>();
+        /// <summary>Manuals and tomes that were read: their ability points stay.</summary>
+        public List<string> Studied = new List<string>();
+        /// <summary>"item|spell" cast today, for items that do it once a day.</summary>
+        public Dictionary<string, int> Today = new Dictionary<string, int>();
 
         public CharacterInventory Copy()
         {
@@ -54,6 +73,11 @@ namespace Adventure.Characters
             copy.Changes = new Dictionary<string, int>(Changes ?? new Dictionary<string, int>());
             copy.PutAway = new List<string>(PutAway ?? new List<string>());
             copy.Used = new Dictionary<string, int>(Used ?? new Dictionary<string, int>());
+            copy.Charges = new Dictionary<string, int>(Charges ?? new Dictionary<string, int>());
+            copy.Attuned = new List<string>(Attuned ?? new List<string>());
+            copy.Wearing = new List<string>(Wearing ?? new List<string>());
+            copy.Studied = new List<string>(Studied ?? new List<string>());
+            copy.Today = new Dictionary<string, int>(Today ?? new Dictionary<string, int>());
             return copy;
         }
     }

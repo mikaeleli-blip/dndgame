@@ -74,7 +74,29 @@ the top of the ring. Most changes have **Undo**. Everything is saved in the char
 - `CharacterSession` (no Unity code) does the rules and returns a `RollCard` to show; `CharacterPlay` is the saved state and
   holds what is spent, not what is left. The sheet's side is `UI/Legend/CharacterSheetView.Play.cs`.
 - The sheet applies by itself: disadvantage from armor and heavy weapons, critical hits, halfling Lucky, Savage Attacks, Great
-  Weapon Fighting, rage, Disciple of Life. It does not track conditions or enemies.
+  Weapon Fighting, rage, Disciple of Life. It does not know enemies: advantage against them because of a condition of yours is up to the game.
+
+### Conditions and spells of the day
+
+Conditions, exhaustion and potions that still work stand as plaques at the top of the ring; click one to see what it does. The
+sheet applies them to every roll, to speed and to hit points. After a long rest clerics, druids, paladins and wizards can
+choose their prepared spells again (the **Prepare spells** plaque).
+
+- The game puts conditions on and takes them off: `CharacterSession.AddCondition("condition.poisoned")`, `RemoveCondition`,
+  `Exhaust(levels)`. Effects are in `CharacterSession.Conditions.cs`.
+
+### Magic items
+
+All magic items of the compendium can be carried, but players get them from the game only. Attune to them (three at most), wear
+them, spend their charges, cast their spells, drink potions, read scrolls and study tomes from the inventory. Bonuses to Armor
+Class, saves, ability scores, attacks, damage, spells, speed and resistances count by themselves; everything else is in the
+item's text. Charges come back after a long rest.
+
+- An item's id says exactly what it is: `item.ring-of-protection`, but `item.flame-tongue|gear.longsword` and
+  `item.spell-scroll-3rd|spell.fireball`. `CharacterRules.Forms(id)` lists all precise ids of an open one, for loot tables;
+  `CharacterSession.Take(id, 1)` hands it over. `LiftCurse` is for Remove Curse.
+- **Test**, at the lower left of a sheet, gives any item, money or condition. It is there only in the Unity editor
+  (`CharacterSheetView.Test.cs`).
 
 ### Inventory
 
@@ -88,8 +110,8 @@ compared with Strength x 15 lb as a warning only.
   rewards and merchants call `CharacterSession.Take`, `Coins`, `Buy` and `Sell`.
 - `CharacterInventory` (in `CharacterPlay`) holds the difference from the starting gear, so editing the character in the
   builder keeps what was found and bought. The rules are in `CharacterSession.Items.cs` and `CharacterRules.Items.cs`.
-- Until the player changes armor, the sheet wears the best set by itself. The number of hands is not checked, coins have
-  no weight, and of the magic items only the healing potions are there.
+- Until the player changes armor, the sheet wears the best set by itself. The number of hands is not checked, and coins
+  have no weight.
 
 Test the rules without Unity: `dotnet run --project Tools/CharacterTests`.
 

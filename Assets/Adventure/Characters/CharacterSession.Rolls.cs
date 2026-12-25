@@ -126,6 +126,7 @@ namespace Adventure.Characters
             var roll = Throw("check", a.Modifier + a.CheckBonus);
             RageHelps(roll, a.Id);
             ArmorHinders(roll, a.Id);
+            Hinder(roll, Rolls.Check, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " check", null, roll, Might(a.Id));
         }
@@ -135,6 +136,7 @@ namespace Adventure.Characters
             var roll = Throw("check", s.Modifier);
             RageHelps(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
             ArmorHinders(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
+            Hinder(roll, Rolls.Check, null);
             if (s.Disadvantage != null) Bend(roll, false, s.Disadvantage);
             Bend(roll, advantage);
             if (s.Proficient && Sheet.FeatureIds.Contains(Ids.ReliableTalent)) roll.Floor = 10;
@@ -152,6 +154,7 @@ namespace Adventure.Characters
         {
             var roll = Throw("initiative", Sheet.Initiative);
             ArmorHinders(roll, "ability.dex");
+            Hinder(roll, Rolls.Check, "ability.dex");
             if (Sheet.FeatureIds.Contains(Ids.FeralInstinct)) Bend(roll, true, "Feral Instinct");
             Bend(roll, advantage);
             return D20Card("Initiative", null, roll);
@@ -159,9 +162,12 @@ namespace Adventure.Characters
 
         public RollCard Save(AbilityLine a, bool? advantage = null)
         {
+            if ((a.Id == "ability.str" || a.Id == "ability.dex") && Limp is string limp)
+                return new RollCard { Title = a.FullName + " save", Headline = "Fails by itself", Bad = true, Notes = { limp } };
             var roll = Throw("save", a.Save);
             RageHelps(roll, a.Id);
             ArmorHinders(roll, a.Id);
+            Hinder(roll, Rolls.Save, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " save", a.SaveProficient ? "Proficient" : null, roll, card => card.Notes.AddRange(SaveNotes(a.Id)));
         }
@@ -180,8 +186,10 @@ namespace Adventure.Characters
         {
             var con = Sheet.Abilities.Find(a => a.Id == "ability.con");
             if (Play.Concentration == null || con == null) return null;
+            var roll = Throw("save", con.Save);
+            Hinder(roll, Rolls.Save, con.Id);
             // Losing the spell is a click, because advantage may still be added.
-            return D20Card("Concentration", "Constitution save, DC " + dc, Throw("save", con.Save), card =>
+            return D20Card("Concentration", "Constitution save, DC " + dc, roll, card =>
             {
                 bool kept = card.D20.Total >= dc;
                 card.Headline = kept ? "You keep " + ConcentrationName : "You lose " + ConcentrationName;
@@ -204,6 +212,7 @@ namespace Adventure.Characters
         // ---------- Attacks ----------
         public RollCard Attack(AttackLine a, bool? advantage = null)
         {
+            if (Helpless is string helpless) return Refuse(a.Name, "You cannot act", helpless);
             if (a.AmmunitionId == null) return Strike(a, advantage);
             if (Has(a.AmmunitionId) == 0) return Refuse(a.Name, "Out of ammunition", "It needs " + Many(a.AmmunitionId) + ".");
             return Do(() =>
@@ -218,12 +227,15 @@ namespace Adventure.Characters
             var roll = Throw("to hit", a.AttackBonus);
             if (a.Disadvantage != null) Bend(roll, false, a.Disadvantage);
             ArmorHinders(roll, a.AbilityId);
+            Hinder(roll, Rolls.Attack, a.AbilityId);
             Bend(roll, advantage);
             int left = a.AmmunitionId == null ? 0 : Has(a.AmmunitionId);
             var damage = new List<DiceThrow>();
             bool twoHands = a.TwoHanded;
             if (a.Dice != null) damage.Add(Roll(a.Dice, a.DamageModifier, Named(a.DamageType)));
             if (a.Weapon && a.Melee && Sheet.FeatureIds.Contains(Ids.ImprovedSmite)) damage.Add(Roll("1d8", 0, "radiant damage, Improved Divine Smite"));
+            if (a.Extra != null && a.Extra.When == null && !a.Extra.OnTwenty) damage.Add(Roll(a.Extra.Dice, 0, Named(a.Extra.Type)));
+            DiceThrow onTwenty = null;
             bool rage = Play.Raging && a.Melee && a.AbilityId == "ability.str";
             if (rage && Sheet.LevelTable?.RageDamageBonus is int bonus && damage.Count > 0) damage[0].Text.Flat += bonus;
             string style = Sheet.FeatureIds.FirstOrDefault(f => f.EndsWith("fighting-style-great-weapon-fighting", StringComparison.Ordinal));
@@ -234,6 +246,11 @@ namespace Adventure.Characters
             {
                 int more = !a.Melee || !a.Weapon ? 0 : (Sheet.FeatureIds.Contains(Ids.SavageAttacks) ? 1 : 0) + (Sheet.LevelTable?.BrutalCriticalDice ?? 0);
                 bool critical = Critical(card, damage, more, Sheet.CriticalFrom);
+                if (a.Extra?.OnTwenty == true && card.D20.Kept == 20)
+                {
+                    onTwenty = onTwenty ?? Roll(a.Extra.Dice, 0, "extra " + Named(a.Extra.Type));
+                    card.Dice.Add(onTwenty); // not doubled: it is there because of the 20
+                }
                 if (a.AmmunitionId != null) card.Notes.Add(left == 0 ? "That was the last of your " + Many(a.AmmunitionId) + "." : left + " " + (left == 1 ? One(a.AmmunitionId) : Many(a.AmmunitionId)) + " left.");
                 if (rage) card.Notes.Add("Rage: +" + (Sheet.LevelTable?.RageDamageBonus ?? 0) + " damage");
                 if (twoHands && a.Melee && style != null && damage.Count > 0)
@@ -256,6 +273,7 @@ namespace Adventure.Characters
                         int flat = damage[0].Text.Flat - (used.Contains("Dueling +2") ? 2 : 0);
                         damage[0] = Roll(a.TwoHandedDice, flat, damage[0].Name);
                     });
+                if (a.Extra?.When is string when && !used.Contains(when)) Extra(when, () => damage.Add(Roll(a.Extra.Dice, 0, Named(a.Extra.Type) + ", " + when.ToLowerInvariant())));
                 if (a.Weapon && Sheet.LevelTable?.SneakAttack is DiceSpec sneak && (a.Finesse || !a.Melee) && !used.Contains("Sneak Attack"))
                     Extra("Sneak Attack", () => damage.Add(Roll(sneak.ToString(), 0, "sneak attack damage")));
                 if (a.Weapon && Sheet.FeatureIds.Contains(Ids.DivineStrike) && !used.Contains("Divine Strike"))
@@ -318,6 +336,7 @@ namespace Adventure.Characters
             if (!(data.Find(line.Id) is Spell spell)) return null;
             if (Play.Raging) return Refuse(spell.Name, "No spells while raging");
             if (Sheet.Untrained != null) return Refuse(spell.Name, "No spells in this armor", "You are not proficient with " + Sheet.Untrained + ". Take it off to cast.");
+            if (Helpless is string helpless) return Refuse(spell.Name, "You cannot act", helpless);
             ritual |= line.RitualOnly;
             bool canRitual = spell.Ritual && RitualCasters.Contains(draft.ClassId);
             int slot = 0, level = spell.Level;
@@ -361,11 +380,7 @@ namespace Adventure.Characters
                     Play.SlotsSpent[slot] = Slots(slot) - SlotsLeft(slot) + 1;
                     how = "Level " + slot + (Sheet.Spellcasting.PactMagic ? " pact slot used, " : " slot used, ") + SlotsLeft(slot) + " left";
                 }
-                if (spell.Concentration)
-                {
-                    if (Play.Concentration != null && Play.Concentration != spell.Id) ended = ConcentrationName;
-                    Play.Concentration = spell.Id;
-                }
+                if (spell.Concentration) ended = Concentrate(spell);
                 return SpellCard(line, spell, level, how, advantage, ended, 1);
             }
             var before = Play.Copy();
@@ -380,10 +395,18 @@ namespace Adventure.Characters
             return card;
         }
 
+        /// <summary>Returns the name of the spell that ends by it, or null.</summary>
+        string Concentrate(Spell spell)
+        {
+            string ended = Play.Concentration != null && Play.Concentration != spell.Id ? ConcentrationName : null;
+            Play.Concentration = spell.Id;
+            return ended;
+        }
+
         /// <param name="beam">Which of several attacks (Eldritch Blast, Scorching Ray): each has a card of its own.</param>
         RollCard SpellCard(SpellLine line, Spell spell, int level, string how, bool? advantage, string ended, int beam)
         {
-            int mod = Mod(line.AbilityId), attack = Sheet.ProficiencyBonus + mod, power = spell.IsCantrip ? Sheet.Level : level, beams = 1;
+            int mod = Mod(line.AbilityId), attack = line.AttackBonus ?? Sheet.ProficiencyBonus + mod + Sheet.SpellAttackBonus, dc = line.SaveDc ?? 8 + Sheet.ProficiencyBonus + mod + Sheet.SpellDcBonus, power = spell.IsCantrip ? Sheet.Level : level, beams = 1;
             var roll = spell.AttackTypes.Count > 0 ? Throw("to hit", attack) : null;
             var dice = new List<DiceThrow>();
             foreach (var d in spell.Damage)
@@ -418,7 +441,7 @@ namespace Adventure.Characters
                 if (spell.SaveAbilityIds.Count > 0)
                 {
                     bool half = spell.SaveSuccess == "half" || spell.IsCantrip && dice.Count > 0 && Sheet.FeatureIds.Contains(Ids.PotentCantrip);
-                    card.Notes.Insert(0, string.Join(" or ", spell.SaveAbilityIds.Select(id => (data.Find(id) as Ability)?.FullName)) + " save, DC " + (8 + attack)
+                    card.Notes.Insert(0, string.Join(" or ", spell.SaveAbilityIds.Select(id => (data.Find(id) as Ability)?.FullName)) + " save, DC " + dc
                         + (half ? ": half damage on a success" : spell.SaveSuccess == "none" ? ": no effect on a success" : ""));
                 }
                 card.Notes.AddRange(gains.Select(g => g.note));
@@ -433,6 +456,7 @@ namespace Adventure.Characters
             string subtitle = beams > 1 ? "Attack " + beam + " of " + beams + ". " + how : how;
             if (roll != null)
             {
+                Hinder(roll, Rolls.Attack, line.AbilityId);
                 Bend(roll, advantage);
                 return D20Card(spell.Name, subtitle, roll, Finish);
             }

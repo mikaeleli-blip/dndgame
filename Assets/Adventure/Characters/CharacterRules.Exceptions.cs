@@ -13,6 +13,24 @@ namespace Adventure.Characters
         /// </summary>
         static class Exceptions
         {
+            // ---------- Magic items whose numbers are only in their text ----------
+            public const string BracersOfDefense = "item.bracers-of-defense", RobeOfTheArchmagi = "item.robe-of-the-archmagi", MithralArmor = "item.mithral-armor", SunBlade = "item.sun-blade";
+
+            static readonly Dictionary<string, (string when, string dice, string type, bool onTwenty)> ExtraDice = new Dictionary<string, (string, string, string, bool)>
+            {
+                ["item.flame-tongue"] = ("Ablaze", "2d6", "fire", false), ["item.frost-brand"] = (null, "1d6", "cold", false),
+                ["item.dragon-slayer"] = ("Dragon", "3d6", null, false), ["item.giant-slayer"] = ("Giant", "2d6", null, false),
+                ["item.holy-avenger"] = ("Fiend or undead", "2d10", "radiant", false), ["item.mace-of-disruption"] = ("Fiend or undead", "2d6", "radiant", false),
+                ["item.dwarven-thrower"] = ("Thrown", "1d8", null, false), ["item.oathbow"] = ("Sworn enemy", "3d6", null, false),
+                ["item.sword-of-life-stealing"] = (null, "3d6", "necrotic", true), ["item.sword-of-sharpness"] = (null, "4d6", "slashing", true),
+                ["item.vicious-weapon"] = (null, "2d6", null, true), ["item.mace-of-smiting"] = (null, "2d6", "bludgeoning", true),
+            };
+            public static IEnumerable<string> ItemsByName => ExtraDice.Keys.Concat(new[] { BracersOfDefense, RobeOfTheArchmagi, MithralArmor, SunBlade });
+
+            /// <summary>Without a type it is the weapon's own.</summary>
+            public static ExtraDamage ExtraOf(string itemId, string weaponType) => !ExtraDice.TryGetValue(itemId, out var x) ? null
+                : new ExtraDamage { When = x.when, Dice = x.dice, Type = x.type ?? weaponType, OnTwenty = x.onTwenty };
+
             /// <summary>Languages a feature or trait gives. Druidic and Thieves' Cant are not entries in languages.json, so they are plain names.</summary>
             public static readonly Dictionary<string, string[]> Languages = new Dictionary<string, string[]>
             {

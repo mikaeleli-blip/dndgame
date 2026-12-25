@@ -272,6 +272,7 @@ namespace Adventure.Characters.UI
             Back = ShowList,
             Save = () => store.Save(draft),
             LevelUp = () => ShowLevelUp(draft),
+            PrepareSpells = () => ShowPrepare(draft),
         });
 
         /// <summary>On a copy, one level higher: it takes the place of the character when it is finished.</summary>
@@ -285,6 +286,14 @@ namespace Adventure.Characters.UI
                 Finished = ShowSheet,
                 CloseScreen = Close,
             };
+        });
+
+        /// <summary>After a long rest, on a copy as well.</summary>
+        void ShowPrepare(CharacterDraft draft) => Show(() => new BuilderView(rules, store, store.Copy(draft), true, false, true)
+        {
+            Left = () => ShowSheet(draft),
+            Finished = ShowSheet,
+            CloseScreen = Close,
         });
 
         void ShowBuilder(CharacterDraft draft, bool saved) => Show(() => new BuilderView(rules, store, draft, saved)

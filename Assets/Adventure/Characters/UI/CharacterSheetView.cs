@@ -17,7 +17,7 @@ namespace Adventure.Characters.UI
         const float RingX = 960, RingY = 404, RingRadius = 392;
         const string None = "\u2014";
 
-        public Action Edit, Back, LevelUp;
+        public Action Edit, Back, LevelUp, PrepareSpells;
 
         readonly CharacterRules rules;
         readonly CharacterDraft draft;
@@ -44,7 +44,7 @@ namespace Adventure.Characters.UI
         {
             this.rules = rules;
             this.draft = draft;
-            session = new CharacterSession(rules, draft, sides => Dice.Next(1, sides + 1)) { Changed = OnPlayed };
+            session = new CharacterSession(rules, draft, sides => Dice.Next(1, sides + 1)) { Changed = OnPlayed, PrepareSpells = () => PrepareSpells?.Invoke() };
             sheet = session.Sheet;
             look = new LegendLook(draft.ClassId, draft.RaceId);
             this.StretchToParentSize();
@@ -94,6 +94,7 @@ namespace Adventure.Characters.UI
             inventoryButton = Plaque("Inventory", !draft.Complete ? 424 : sheet.Level < CharacterRules.MaxLevel ? 352 : 216, 132, "plaque", () => TurnTo(inventory));
             canvas.Add(inventoryButton);
             if (!draft.Complete) canvas.Add(Text("Draft, not finished", "cap", 216, 33, 200, 20));
+            AddTestPage(canvas);
             BuildCardLayer();
             canvas.Add(tips);
             Add(stage);
@@ -132,8 +133,13 @@ namespace Adventure.Characters.UI
             sheet = session.Sheet;
             BuildParts();
             ShowInventory();
+            RefreshTestPage();
             if (!string.IsNullOrEmpty(from)) cardFrom = page.Q(from) ?? circle.Q(from) ?? lower.Q(from);
         }
+
+        /// <summary>Only in the Unity editor: CharacterSheetView.Test.</summary>
+        partial void AddTestPage(VisualElement canvas);
+        partial void RefreshTestPage();
 
         static void Part(VisualElement root, Action<VisualElement> build, float x, float y)
         {
@@ -276,7 +282,7 @@ namespace Adventure.Characters.UI
             Act(save, name + " save " + Ui.Signed(a.Save), a.SaveProficient ? "Proficient" : "Not proficient", null, RollHint, adv => session.Save(a, adv));
             medal.Add(save);
             string score = !a.Score.HasValue ? "No score yet"
-                : "Score " + a.Score + (a.RacialBonus != 0 || a.Raised > 0 ? " (" + Join(", ", a.Base.ToString(), a.RacialBonus != 0 ? Ui.Signed(a.RacialBonus) + " race" : null, a.Raised > 0 ? Ui.Signed(a.Raised) + " levels" : null) + ")" : "") + ", modifier " + Ui.Signed(a.Modifier);
+                : "Score " + a.Score + (a.RacialBonus != 0 || a.Raised > 0 || a.FromItems != 0 ? " (" + Join(", ", a.Base.ToString(), a.RacialBonus != 0 ? Ui.Signed(a.RacialBonus) + " race" : null, a.Raised > 0 ? Ui.Signed(a.Raised) + " levels" : null, a.FromItems != 0 ? Ui.Signed(a.FromItems) + " magic items" : null) + ")" : "") + ", modifier " + Ui.Signed(a.Modifier);
             return Act(medal, name, score + "\nSaving throw " + Ui.Signed(a.Save) + (a.SaveProficient ? ", proficient" : ""), () => rules.Describe(a.Id), RollHint, adv => session.Check(a, adv));
         }
 
@@ -295,7 +301,9 @@ namespace Adventure.Characters.UI
             var row = Box("facts", 460, 990, 1000, 60);
             var initiative = Fact(row, Ui.Signed(sheet.Initiative), "Initiative");
             Act(initiative, "Initiative " + Ui.Signed(sheet.Initiative), "Dexterity check for the order in a fight", null, RollHint, adv => session.Initiative(adv));
-            Fact(row, sheet.Speed + " ft", "Speed");
+            var speed = Fact(row, session.Speed + " ft", sheet.Movement.Count > 0 ? "Speed, " + sheet.Movement[0].Split(' ')[0] : "Speed");
+            Tip(speed, "Speed " + sheet.Speed + " ft", Join("\n", sheet.Movement.Concat(sheet.Senses).Select(m => char.ToUpperInvariant(m[0]) + m.Substring(1)).ToArray()));
+            refresh.Add(() => ((Label)speed[0]).text = session.Speed + " ft");
             Fact(row, Ui.Signed(sheet.ProficiencyBonus), "Proficiency");
             Fact(row, sheet.PassivePerception.ToString(), "Passive Perception");
             Fact(row, string.IsNullOrEmpty(sheet.Size) ? None : sheet.Size, "Size");
@@ -331,7 +339,7 @@ namespace Adventure.Characters.UI
 
         void HitPoints(VisualElement root)
         {
-            int max = session.MaxHitPoints;
+            int max = session.MaxHitPoints; // the most there can be now: exhaustion may halve it
             var gem = Box("gem", 26, 822, 252, 252);
             // One petal for each of seven points; the ring for all other numbers.
             var rose = max == 7 ? art.Picture(0, 0, 252, 252, "rose") : null;
@@ -356,6 +364,7 @@ namespace Adventure.Characters.UI
             void Update()
             {
                 int now = session.HitPoints;
+                max = session.MaxHitPoints;
                 var play = session.Play;
                 number.text = max > 0 ? now.ToString() : None;
                 if (rose != null) rose.style.opacity = now == max ? 1 : 0;

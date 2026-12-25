@@ -116,6 +116,8 @@ static partial class Program
         s.Take("gear.healers-kit", 1);
         Check(Says(s.ItemCard("gear.healers-kit"), "10 of 10"), "a new one is full");
 
+        Check(s.Suffers("prone"), "fell down at 0");
+        Press(s.ConditionCard("condition.prone"), "Stand up");
         s.Take("gear.acid-vial", 1);
         Fall(14, 3, 6);
         card = s.UseUp("gear.acid-vial");
@@ -152,7 +154,6 @@ static partial class Program
         s.Coins(253);
         Equal(CharacterSession.Money(s.Sheet.Copper), "2 gp, 5 sp, 3 cp", "in words");
         Equal(CharacterSession.Money(0), "0 gp", "nothing");
-        Equal(rules.Stock().Count(x => rules.KindOfItem(x.Id) == "potion"), 4, "four potions, no ointment");
         Check(s.ItemCard("gear.arrow") == null, "no card for what is not there");
 
         // Weight.
@@ -252,27 +253,39 @@ static partial class Program
     /// <summary>Everything there is, with every button on its card.</summary>
     static void ItemEverything()
     {
-        var random = new Random(77);
-        var d = Knight();
+        foreach (var (seed, d) in new[] { (77, Knight()), (78, Mage(5)), (79, Knight()), (80, Mage()) }) Everything(new Random(seed), d);
+    }
+
+    static void Everything(Random random, CharacterDraft d)
+    {
         var s = new CharacterSession(rules, d, sides => random.Next(1, sides + 1));
         s.Coins(100000000);
         Check(rules.Stock().Count > 220 && rules.Stock().Select(x => x.Id).Distinct().Count() == rules.Stock().Count, "stock");
         foreach (var def in rules.Stock())
         {
             Check(Array.IndexOf(CharacterRules.StockOrder, rules.KindOfItem(def.Id)) >= 0, def.Id + " has a kind");
-            int had = s.Has(def.Id);
-            if (rules.PriceOf(def.Id) != null) s.Buy(def.Id, 1);
-            s.Take(def.Id, 1);
-            Check(s.Has(def.Id) > had, def.Id + " carried");
-            Check(!s.ItemCard(def.Id).Actions.Any(a => a.Label == "Sell" || a.Label == "Buy" || a.Label.StartsWith("Take for")), def.Id + ": no trade from the sheet");
-            foreach (string label in s.ItemCard(def.Id).Actions.Select(a => a.Label).ToList())
-            {
-                if (s.ItemCard(def.Id) == null) s.Take(def.Id, 2);
-                if (!Has(s.ItemCard(def.Id), label)) continue;
-                var card = Press(s.ItemCard(def.Id), label, 1);
-                Check(card != null && !string.IsNullOrEmpty(card.Title), def.Id + ": " + label);
-                Check(s.Sheet.Copper >= 0 && s.Sheet.Items.All(i => i.Quantity > 0) && s.Sheet.ArmorClass >= 10, def.Id + ": " + label + " leaves a sound sheet");
-            }
+            var forms = rules.Forms(def.Id);
+            Check(forms.Count > 0 && forms.All(f => rules.Item(f) != null), def.Id + " can be carried");
+            string id = forms[random.Next(forms.Count)];
+            int had = s.Has(id);
+            if (rules.PriceOf(id) != null) s.Buy(id, 1);
+            s.Take(id, 1);
+            Check(s.Has(id) > had && rules.Item(id).Name.Length > 0 && rules.Describe(id).Count > 0, id + " carried");
+            Check(!s.ItemCard(id).Actions.Any(a => a.Label == "Sell" || a.Label == "Buy" || a.Label.StartsWith("Take for")), id + ": no trade from the sheet");
+            for (int round = 0; round < 2; round++)
+                foreach (string label in s.ItemCard(id).Actions.Select(a => a.Label).ToList())
+                {
+                    if (s.ItemCard(id) == null) s.Take(id, 2);
+                    if (!Has(s.ItemCard(id), label)) continue;
+                    var card = Press(s.ItemCard(id), label, 1);
+                    Check(card != null && !string.IsNullOrEmpty(card.Title) && card.Notes.All(n => !string.IsNullOrWhiteSpace(n)), id + ": " + label);
+                    Check(s.Sheet.Copper >= 0 && s.Sheet.Items.All(i => i.Quantity > 0) && s.Sheet.ArmorClass >= 10 && s.HitPoints >= 0 && s.HitPoints <= s.MaxHitPoints
+                        && s.Play.Inventory.Attuned.Count <= 3, id + ": " + label + " leaves a sound sheet");
+                    if (s.ItemCard(id) == null) s.Take(id, 2);
+                }
+            foreach (var attuned in s.Play.Inventory.Attuned.ToList()) s.LiftCurse(attuned);
+            foreach (var worn in s.Play.Inventory.Wearing.ToList()) s.Don(worn, false);
+            if (s.Down || random.Next(10) == 0) { s.Heal(999); s.LongRest(); }
         }
     }
 }

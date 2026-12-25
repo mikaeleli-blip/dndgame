@@ -402,8 +402,8 @@
 .legend .save.hot:hover, .legend.keyboard-focus .save.hot:focus { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 226, 160); }
 .legend .casting__slot.hot { border-radius: 14px; }
 
-.legend .status { flex-direction: row; justify-content: center; }
-.legend .status__chip { flex-direction: row; justify-content: center; align-items: center; margin: 0 6px; flex-shrink: 0; }
+.legend .status { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.legend .status__chip { flex-direction: row; justify-content: center; align-items: center; margin: 0 6px 6px 6px; flex-shrink: 0; }
 .legend .play-error { padding: 6px 12px; border-radius: 8px; color: rgb(255, 243, 210); background-color: rgb(140, 40, 34); }
 
 .legend .card-layer { justify-content: center; }
@@ -470,3 +470,9 @@
 .legend .bag__name { font-size: 20px; flex-grow: 1; flex-shrink: 1; white-space: nowrap; color: var(--ink); }
 .legend .bag__name--away { opacity: 0.65; }
 .legend .bag__state { font-size: 16.5px; margin-left: 8px; flex-shrink: 0; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .bag__picture { -unity-background-image-tint-color: rgb(47, 127, 143); }
+.legend .bag__shop { border-top-width: 1px; border-color: rgba(120, 92, 40, 0.25); }
+.legend .bag__facts { font-size: 16px; white-space: nowrap; }
+.legend .bag__kind { padding: 0; margin: 0; border-width: 1px; border-color: rgba(120, 92, 40, 0.55); border-radius: 16px; background-color: rgba(255, 252, 240, 0.6); font-size: 18px; color: var(--ink); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .bag__kind:hover, .legend.keyboard-focus .bag__kind:focus { background-color: rgba(214, 154, 60, 0.4); }
+.legend .bag__kind--on, .legend .bag__kind--on:hover { background-color: rgb(58, 53, 160); border-color: rgb(185, 120, 42); color: rgb(255, 243, 210); }

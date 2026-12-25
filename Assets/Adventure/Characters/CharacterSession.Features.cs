@@ -20,7 +20,8 @@ namespace Adventure.Characters
                 DivineSmite = "feature.divine-smite", ImprovedSmite = "feature.improved-divine-smite", DivineStrike = "feature.divine-strike",
                 ColossusSlayer = "feature.hunters-prey-colossus-slayer", AgonizingBlast = "feature.eldritch-invocation-agonizing-blast",
                 EmpoweredEvocation = "feature.empowered-evocation", ElementalAffinity = "feature.elemental-affinity", PotentCantrip = "feature.potent-cantrip",
-                SupremeHealing = "feature.supreme-healing", IndomitableMight = "feature.indomitable-might";
+                SupremeHealing = "feature.supreme-healing", IndomitableMight = "feature.indomitable-might", Frenzy = "feature.frenzy", MindlessRage = "feature.mindless-rage",
+                AuraOfCourage = "feature.aura-of-courage", PurityOfBody = "feature.purity-of-body", UseMagicDevice = "feature.use-magic-device";
         }
 
         /// <summary>For the tests: these must exist.</summary>
@@ -30,7 +31,7 @@ namespace Adventure.Characters
             Ids.BreathWeapon, Ids.RelentlessEndurance, Ids.Lucky, Ids.SavageAttacks, Ids.NaturalRecovery, Ids.FontOfMagic,
             Ids.SorcerousRestoration, Ids.EldritchMaster, Ids.ReliableTalent, Ids.FeralInstinct, Ids.DangerSense, Ids.DivineSmite, Ids.ImprovedSmite,
             Ids.DivineStrike, Ids.ColossusSlayer, Ids.AgonizingBlast, Ids.EmpoweredEvocation, Ids.ElementalAffinity, Ids.PotentCantrip,
-            Ids.SupremeHealing, Ids.IndomitableMight,
+            Ids.SupremeHealing, Ids.IndomitableMight, Ids.Frenzy, Ids.MindlessRage, Ids.AuraOfCourage, Ids.PurityOfBody, Ids.UseMagicDevice,
         };
 
         FeatureUses UsesOf(string id)
@@ -139,6 +140,7 @@ namespace Adventure.Characters
         public RollCard Use(FeatureLine f)
         {
             string id = f.RefId, first = rules.FirstVersion(id);
+            if (Helpless is string still && Activation(id) != null && !(id == Ids.Rage && Play.Raging) && id != Ids.RelentlessEndurance) return Refuse(f.Name, "You cannot act", still);
             if (Uses(id) == null && !Unlimited(id) && CostOf(id) is (string pool, int amount)) return UseFromPool(f, pool, amount);
             if (id == Ids.DarkBlessing)
             {
@@ -148,7 +150,13 @@ namespace Adventure.Characters
                 return blessing;
             }
             if (id == Ids.Rage && Play.Raging)
-                return Do(() => { Play.Raging = false; return new RollCard { Title = f.Name, Headline = "The rage is over", Quiet = true }; });
+                return Do(() =>
+                {
+                    string tired = EndRage();
+                    var over = new RollCard { Title = f.Name, Headline = "The rage is over", Quiet = true };
+                    if (tired.Length > 0) over.Notes.Add(tired.Trim());
+                    return over;
+                });
             if (UsesLeft(id) <= 0) return Refuse(f.Name, "Nothing left", "Back after a " + (RechargeOf(id) == "short-rest" ? "short or long" : "long") + " rest.");
             switch (id)
             {
@@ -176,6 +184,13 @@ namespace Adventure.Characters
                         Play.Concentration = null;
                         card.Notes.Add("Advantage on Strength checks and saves, +" + (Sheet.LevelTable?.RageDamageBonus ?? 0) + " damage with Strength melee attacks: the sheet adds them.");
                         card.Notes.Add("Half damage from bludgeoning, piercing and slashing. Click Rage again when it ends.");
+                        if (Sheet.FeatureIds.Contains(Ids.Frenzy))
+                            card.Actions.Add(new CardAction { Label = "Frenzy", Run = _ => Do(() =>
+                            {
+                                Play.Frenzied = true;
+                                return new RollCard { Title = "Frenzy", Headline = "Raging in a frenzy", Notes = { "One melee weapon attack as a bonus action on each of your turns after this one.", "One level of exhaustion when the rage ends." } };
+                            }) });
+                        if (Sheet.FeatureIds.Contains(Ids.MindlessRage) && Play.Conditions.RemoveAll(c => c == Charmed || c == Frightened) > 0) card.Notes.Add("Mindless Rage: no longer charmed or frightened.");
                         break;
                     case Ids.SecondWind:
                         var wind = Roll("1d10", Sheet.Level, "hit points");

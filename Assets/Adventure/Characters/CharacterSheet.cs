@@ -35,6 +35,12 @@ namespace Adventure.Characters
         public int? CapacityLb;
         /// <summary>Worn armor or shield without proficiency: disadvantage with Strength and Dexterity, and no spells. Or null.</summary>
         public string Untrained;
+        /// <summary>From magic items: "fly 60 ft", "darkvision 60 ft", "fire" (half damage), "poison" (none).</summary>
+        public List<string> Movement = new List<string>(), Senses = new List<string>(), Resistances = new List<string>(), Immunities = new List<string>();
+        /// <summary>condition.* ids that magic items keep away.</summary>
+        public HashSet<string> ConditionImmunities = new HashSet<string>();
+        /// <summary>From magic items, in the numbers of Spellcasting already.</summary>
+        public int SpellAttackBonus, SpellDcBonus;
         /// <summary>Null when the character cannot cast class spells.</summary>
         public SpellcastingBlock Spellcasting;
         /// <summary>Spells from race (high elf cantrip, thaumaturgy), with their own ability.</summary>
@@ -64,6 +70,8 @@ namespace Adventure.Characters
         public int Modifier, Save;
         /// <summary>Points from Ability Score Improvements.</summary>
         public int Raised;
+        /// <summary>From magic items.</summary>
+        public int FromItems;
         /// <summary>Half the proficiency bonus on checks without a skill (Jack of All Trades, Remarkable Athlete).</summary>
         public int CheckBonus;
         public bool SaveProficient;
@@ -81,7 +89,7 @@ namespace Adventure.Characters
     public sealed class AttackLine
     {
         public string Name;
-        /// <summary>gear.* ids; null for the unarmed strike and weapons without ammunition.</summary>
+        /// <summary>Item ids; null for the unarmed strike and weapons without ammunition.</summary>
         public string GearId, AmmunitionId;
         public int AttackBonus;
         /// <summary>"1d8+3 slashing" ("1d10+3 two-handed" in Note).</summary>
@@ -91,6 +99,8 @@ namespace Adventure.Characters
         /// <summary>Damage dice without the ability modifier ("1d8", "1"), in one hand and in two; null when there are none.</summary>
         public string Dice, TwoHandedDice;
         public int DamageModifier;
+        /// <summary>Extra dice of a magic weapon, or null.</summary>
+        public ExtraDamage Extra;
         /// <summary>"slashing", or null.</summary>
         public string DamageType;
         /// <summary>The ability used: ability.str or ability.dex.</summary>
@@ -98,6 +108,15 @@ namespace Adventure.Characters
         public bool Melee, Weapon, Finesse, TwoHanded;
         /// <summary>Why attacks with it have disadvantage, or null.</summary>
         public string Disadvantage;
+    }
+
+    public sealed class ExtraDamage
+    {
+        /// <summary>"Dragon", "Flames": when it counts. Null = always.</summary>
+        public string When;
+        public string Dice, Type;
+        /// <summary>Only when the die shows a 20.</summary>
+        public bool OnTwenty;
     }
 
     public sealed class FeatureLine
@@ -114,6 +133,8 @@ namespace Adventure.Characters
         public bool Worn;
         /// <summary>A weapon that is put away: no attack for it.</summary>
         public bool PutAway;
+        /// <summary>A magic item that is attuned to.</summary>
+        public bool Attuned;
         /// <summary>Total weight, or null when unknown.</summary>
         public double? WeightLb;
     }
@@ -145,6 +166,8 @@ namespace Adventure.Characters
         public bool AtWill, RitualOnly;
         /// <summary>The ability it is cast with.</summary>
         public string AbilityId;
+        /// <summary>Fixed by the magic item it is cast from.</summary>
+        public int? SaveDc, AttackBonus;
         /// <summary>"Life domain, always prepared", "High Elf, Intelligence" or null.</summary>
         public string Note;
     }

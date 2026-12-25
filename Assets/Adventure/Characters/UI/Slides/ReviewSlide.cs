@@ -26,7 +26,7 @@ namespace Adventure.Characters.UI
 
         protected override void FillGlass(VisualElement glass)
         {
-            sheet = Rules.Compute(Draft) ?? new CharacterSheet();
+            sheet = Rules.Compute(Draft, true) ?? new CharacterSheet();
             var issues = Rules.Validate(Draft) ?? Array.Empty<BuilderIssue>();
             Ring(glass);
             Lower(glass);

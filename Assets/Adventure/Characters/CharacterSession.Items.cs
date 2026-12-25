@@ -24,8 +24,8 @@ namespace Adventure.Characters
 
         public static IEnumerable<string> KnownConsumables => Consumables.Keys;
 
-        /// <summary>Goes down by using it: supplies, kits and ammunition.</summary>
-        public static bool IsUsedUp(Definition item) => item is Gear g && (Consumables.ContainsKey(g.Id) || g.Uses != null || g.GearCategory == "Ammunition");
+        /// <summary>Goes down by using it: supplies, kits, ammunition, potions and scrolls.</summary>
+        public static bool IsUsedUp(ItemInfo i) => i.Kind == "potion" || i.Base != null && !i.IsWeapon && (Consumables.ContainsKey(i.Id) || i.Base.Uses != null || i.Base.GearCategory == "Ammunition");
 
         /// <summary>Pieces carried.</summary>
         public int Has(string id) => ItemOf(id)?.Quantity ?? 0;
@@ -38,7 +38,15 @@ namespace Adventure.Characters
             var next = Play.Inventory?.Copy() ?? new CharacterInventory();
             change(next);
             Play.Inventory = next;
+            Reckon();
+        }
+
+        /// <summary>The sheet again. A lower maximum (an amulet taken off) never takes the last hit point.</summary>
+        void Reckon()
+        {
+            bool down = Down;
             Sheet = rules.Compute(draft);
+            Play.HitPointsLost = Math.Max(0, Math.Min(Play.HitPointsLost, down ? MaxHitPoints : MaxHitPoints - 1));
         }
 
         /// <summary>Counted from what is carried now: after an edit in the builder a saved difference can be larger than that.</summary>
@@ -52,6 +60,9 @@ namespace Adventure.Characters
             if (now > 0) return;
             i.PutAway.Remove(id);
             i.Used.Remove(id);
+            i.Charges.Remove(id);
+            i.Attuned.Remove(id);
+            i.Wearing.Remove(id);
             if (i.ArmorId == id) i.ArmorId = null;
             if (i.ShieldId == id) i.ShieldId = null;
         }
@@ -63,8 +74,8 @@ namespace Adventure.Characters
             i.Copper = Math.Min(MostCopper, Math.Max(0, Sheet.Copper + copper)) - rules.Compute(draft, true).Copper;
 
         // ---------- Words ----------
-        string One(string id) => (data.Find(id)?.Name ?? id).ToLowerInvariant();
-        string Many(string id) => One(id) + "s";
+        string One(string id) => (rules.Item(id)?.Name ?? id).ToLowerInvariant();
+        string Many(string id) => One(id).Contains(" +") ? One(id).Replace(" +", "s +") : One(id) + "s";
 
         /// <summary>"3 gp, 5 sp".</summary>
         public static string Money(long copper)
@@ -78,29 +89,30 @@ namespace Adventure.Characters
         }
 
         string Purse => "You have " + Money(Sheet.Copper);
-        string Piled(string id, int pieces) => pieces == 1 ? data.Find(id).Name : data.Find(id).Name + " \u00d7 " + pieces;
+        string Piled(string id, int pieces) => pieces == 1 ? rules.Item(id).Name : rules.Item(id).Name + " \u00d7 " + pieces;
 
         // ---------- One thing carried ----------
         public RollCard ItemCard(string id)
         {
             var item = ItemOf(id);
             if (item == null) return null;
-            var gear = data.Find(id) as Gear;
+            var info = rules.Item(id);
+            var gear = info.Base;
             string weight = item.WeightLb > 0 ? item.WeightLb.Value.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
             var card = new RollCard { Title = item.Name, Quiet = true };
-            card.Subtitle = string.Join(", ", new[] { item.Quantity > 1 ? "You have " + item.Quantity : null, item.Worn ? "worn" : item.PutAway ? "put away" : null, weight }.Where(x => x != null));
+            card.Subtitle = string.Join(", ", new[] { item.Quantity > 1 ? "You have " + item.Quantity : null, item.Worn ? "worn" : item.PutAway ? "put away" : null, item.Attuned ? "attuned" : null, weight }.Where(x => x != null));
             string facts = rules.Summary(id);
             if (!string.IsNullOrEmpty(facts)) card.Notes.Add(facts);
             void Act(string label, Func<int, RollCard> run, bool main = false) => card.Actions.Add(new CardAction { Label = label, Main = main, Run = run });
 
-            if (gear?.IsArmor == true && gear.ArmorClass != null)
+            if (info.Kind == "armor" && gear.ArmorClass != null)
             {
                 if (item.Worn) Act("Take off", _ => Wear(id, false), true);
                 else if (rules.WhyNotWorn(draft, id) is string why) card.Notes.Add(why);
                 else Act(rules.IsShield(id) ? "Hold" : "Wear", _ => Wear(id, true), true);
             }
-            if (gear?.IsWeapon == true) Act(item.PutAway ? "Ready" : "Put away", _ => Ready(id, item.PutAway), item.PutAway);
-            if (CharacterRules.IsPotion(data.Find(id))) Act("Drink", _ => Drink(id), true);
+            if (info.IsWeapon) Act(item.PutAway ? "Ready" : "Put away", _ => Ready(id, item.PutAway), item.PutAway);
+            if (info.Magic != null) MagicActions(card, item, info);
             else if (Consumables.TryGetValue(id, out var use)) Act(use.label, _ => UseUp(id), true);
             else if (gear?.Uses is int uses)
             {
@@ -119,8 +131,10 @@ namespace Adventure.Characters
         /// <summary>Armor takes the place of other armor, a shield of another shield.</summary>
         public RollCard Wear(string id, bool on)
         {
-            if (!(data.Find(id) is Gear g) || Has(id) == 0) return null;
-            if (on && rules.WhyNotWorn(draft, id) is string why) return Refuse(g.Name, "Not worn", why);
+            var info = rules.Item(id);
+            if (Has(id) == 0 || info.Kind != "armor") return null;
+            var g = info.Base;
+            if (on && rules.WhyNotWorn(draft, id) is string why) return Refuse(info.Name, "Not worn", why);
             return Do(() =>
             {
                 Change(i =>
@@ -128,14 +142,14 @@ namespace Adventure.Characters
                     // What the sheet had chosen by itself stays on until it is changed.
                     if (!i.Dressed)
                     {
-                        i.ArmorId = Sheet.Items.Find(x => x.Worn && !rules.IsShield(x.Id))?.Id;
+                        i.ArmorId = Sheet.Items.Find(x => x.Worn && rules.Item(x.Id).Kind == "armor" && !rules.IsShield(x.Id))?.Id;
                         i.ShieldId = Sheet.Items.Find(x => x.Worn && rules.IsShield(x.Id))?.Id;
                         i.Dressed = true;
                     }
                     if (rules.IsShield(id)) i.ShieldId = on ? id : null;
                     else i.ArmorId = on ? id : null;
                 });
-                var card = new RollCard { Title = g.Name, Headline = "Armor Class " + Sheet.ArmorClass, Subtitle = on ? "Worn" : "Taken off" };
+                var card = new RollCard { Title = info.Name, Headline = "Armor Class " + Sheet.ArmorClass, Subtitle = on ? "Worn" : "Taken off" };
                 string time = on ? g.DonTime : g.DoffTime;
                 if (time != null) card.Notes.Add((on ? "Putting it on takes " : "Taking it off takes ") + time + ".");
                 if (on && Sheet.Untrained != null) card.Notes.Add(Sheet.Warnings.Find(w => w.StartsWith("Not proficient", StringComparison.Ordinal)) + ".");
@@ -145,7 +159,7 @@ namespace Adventure.Characters
 
         public RollCard Ready(string id, bool ready)
         {
-            if (!(data.Find(id) is Gear g) || !g.IsWeapon || Has(id) == 0) return null;
+            if (Has(id) == 0 || !rules.Item(id).IsWeapon) return null;
             return Do(() =>
             {
                 Change(i =>
@@ -153,14 +167,14 @@ namespace Adventure.Characters
                     i.PutAway.RemoveAll(x => x == id);
                     if (!ready) i.PutAway.Add(id);
                 });
-                return new RollCard { Title = g.Name, Headline = ready ? "Ready" : "Put away", Subtitle = ready ? "It is among your attacks again" : "No longer among your attacks" };
+                return new RollCard { Title = rules.Item(id).Name, Headline = ready ? "Ready" : "Put away", Subtitle = ready ? "It is among your attacks again" : "No longer among your attacks" };
             });
         }
 
         // ---------- Using ----------
         public RollCard Drink(string id)
         {
-            if (Has(id) == 0 || !(data.Find(id) is MagicItem potion) || potion.HealingDice == null) return null;
+            if (Has(id) == 0 || !(rules.Item(id).Magic is MagicItem potion) || potion.HealingDice == null) return null;
             if (Play.Dead) return Refuse(potion.Name, "Too late for a potion");
             return Do(() =>
             {
@@ -181,7 +195,8 @@ namespace Adventure.Characters
         public RollCard UseUp(string id)
         {
             if (Has(id) == 0) return null;
-            string name = data.Find(id).Name;
+            string name = rules.Item(id).Name;
+            if (Helpless is string helpless) return Refuse(name, "You cannot act", helpless);
             if (data.Find(id) is Gear kit && kit.Uses is int uses)
                 return Do(() =>
                 {
@@ -206,6 +221,7 @@ namespace Adventure.Characters
                 // An improvised weapon, thrown: Dexterity, no proficiency.
                 var roll = Throw("to hit", Mod("ability.dex"));
                 ArmorHinders(roll, "ability.dex");
+                Hinder(roll, Rolls.Attack, "ability.dex");
                 var damage = new List<DiceThrow>();
                 if (use.dice != null) damage.Add(Roll(use.dice, 0, use.damage));
                 return D20Card(name, "Thrown up to 20 feet", roll, card =>
@@ -252,7 +268,7 @@ namespace Adventure.Characters
             if (!(rules.PriceOf(id) is long price)) return null;
             if (bundles <= 0) return null;
             long cost = price * bundles;
-            if (cost > Sheet.Copper) return Refuse(data.Find(id).Name, "Too expensive", "That costs " + Money(cost) + ". " + Purse + ".");
+            if (cost > Sheet.Copper) return Refuse(rules.Item(id).Name, "Too expensive", "That costs " + Money(cost) + ". " + Purse + ".");
             return Do(() =>
             {
                 Change(i => { Pay(i, -cost); Add(i, id, bundles * rules.BundleOf(id)); });
@@ -260,14 +276,18 @@ namespace Adventure.Characters
             });
         }
 
-        /// <summary>Found, given or looted.</summary>
+        /// <summary>Found, given or looted. A magic item needs its precise id: see CharacterRules.Forms.</summary>
         public RollCard Take(string id, int bundles)
         {
-            if (data.Find(id) == null) return null;
-            if (bundles <= 0) return null;
+            if (rules.Item(id) == null || bundles <= 0) return null;
             return Do(() =>
             {
-                Change(i => Add(i, id, bundles * rules.BundleOf(id)));
+                Change(i =>
+                {
+                    Add(i, id, bundles * rules.BundleOf(id));
+                    // A luck blade or a necklace of fireballs: how many it has is rolled once.
+                    if (rules.Item(id).Magic?.Charges?.MaxDice is string dice && !i.Charges.ContainsKey(id)) i.Charges[id] = Roll(dice, 0, "charges").Total;
+                });
                 return new RollCard { Title = Piled(id, bundles * rules.BundleOf(id)), Headline = "Added to your gear", Subtitle = "You carry " + Has(id) };
             });
         }
@@ -277,7 +297,7 @@ namespace Adventure.Characters
             pieces = Math.Min(pieces, Has(id));
             if (pieces <= 0) return null;
             long worth = rules.WorthOf(id, pieces);
-            if (worth <= 0) return Refuse(data.Find(id).Name, "Worth less than a copper", "Sell more of them at once.");
+            if (worth <= 0) return Refuse(rules.Item(id).Name, "Worth less than a copper", "Sell more of them at once.");
             return Do(() =>
             {
                 Change(i => { Pay(i, worth); Add(i, id, -pieces); });
