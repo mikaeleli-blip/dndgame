@@ -2,3 +2,5 @@
 @import url("Builder.uss");
 @import url("Slides.uss");
 @import url("Legend.uss");
+@import url("LegendSlidesA.uss");
+@import url("LegendSlidesB.uss");
