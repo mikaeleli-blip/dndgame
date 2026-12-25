@@ -338,6 +338,8 @@ namespace Adventure.Characters
                 if (g.HasProperty("property.reach")) note.Add("Reach");
                 if (twoHanded) note.Add("Two-handed");
                 if (g.HasProperty("property.loading")) note.Add("Loading");
+                var extra = wakes ? Exceptions.ExtraOf(info.Magic.Id, NameOf(damageType)?.ToLowerInvariant()) : null;
+                if (extra != null) note.Insert(0, (extra.OnTwenty ? "On a 20" : extra.When ?? "Always") + ": +" + extra.Dice + " " + extra.Type);
                 if (info.NeedsAttunement && !wakes) note.Add("Not attuned: no magic");
                 bool empty = g.AmmunitionId != null && s.Items.All(i => i.Id != g.AmmunitionId);
                 if (!ranged && !twoHanded && HasStyle(a, Exceptions.Dueling)) note.Add("Dueling: +2 damage in one hand with no other weapon");
@@ -350,7 +352,7 @@ namespace Adventure.Characters
                 {
                     Name = info.Name + (shot == null ? "" : ", " + shot.Name), GearId = info.Id, AmmunitionId = shot?.Id ?? g.AmmunitionId, Proficient = proficient,
                     Note = note.Count > 0 || empty && shot == null ? string.Join("; ", empty && shot == null ? note.Concat(new[] { "No ammunition (" + NameOf(g.AmmunitionId) + ")" }) : note) : null,
-                    Extra = wakes ? Exceptions.ExtraOf(info.Magic.Id, NameOf(damageType)?.ToLowerInvariant()) : null,
+                    Extra = extra,
                     AttackBonus = (bonuses?.Attack ?? 0) + (shot?.Magic.Bonuses?.Attack ?? 0) + ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
                     Damage = g.Damage == null ? "—" : DamageText(dice, ability + (bonuses?.Damage ?? 0) + (shot?.Magic.Bonuses?.Damage ?? 0), damageType),
                     Dice = dice, TwoHandedDice = twoHandedDice, DamageModifier = ability + (bonuses?.Damage ?? 0) + (shot?.Magic.Bonuses?.Damage ?? 0),

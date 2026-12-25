@@ -141,7 +141,7 @@ namespace Adventure.Characters.UI
                 return;
             }
             var slots = Rules.Slots(Draft, BuilderStep.Background);
-            var sheet = Rules.Compute(Draft);
+            var sheet = Rules.Compute(Draft, true);
 
             Kit.Heading(root, "What you get");
             var skills = Kit.Box(root, "gains");

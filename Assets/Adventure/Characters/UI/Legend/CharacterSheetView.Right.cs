@@ -346,7 +346,7 @@ namespace Adventure.Characters.UI
             {
                 float chip = Mathf.Min(66, h - 6);
                 // The unarmed strike has no gear entry of its own; the monk's Martial Arts has the right icon.
-                box.Add(Chip(item?.Id ?? "feature.martial-arts", "weapon", 0, (h - chip) / 2, chip));
+                box.Add(Chip(item == null ? "feature.martial-arts" : rules.IconOf(item.Id), "weapon", 0, (h - chip) / 2, chip));
                 x = chip + 12;
             }
             box.Add(Fitted(Ui.Signed(a.AttackBonus), "red", LegendText.Black, number, 20, x, 0, column, h));
@@ -412,11 +412,11 @@ namespace Adventure.Characters.UI
                 {
                     var item = sheet.Items[i];
                     var box = Box("small", 6 + i % 2 * 211, y + i / 2 * p.Gear, 210, p.Gear);
-                    box.Add(art.Icon(item.Id, "gear", "small__icon"));
+                    box.Add(art.Icon(rules.IconOf(item.Id), IconKind(item.Id), "small__icon"));
                     var label = Ignored(Ui.Text(gearNames[i], "small__name"));
-                    Fit(label, LegendText.Body, State(item) != null ? 128 : 176, 18.5f, 15);
+                    Fit(label, LegendText.Body, item.Worn ? 128 : item.PutAway ? 108 : 176, 18.5f, 15);
                     box.Add(label);
-                    if (State(item) is string state) box.Add(Ignored(Ui.Text(state, "small__worn")));
+                    if (item.Worn || item.PutAway) box.Add(Ignored(Ui.Text(item.PutAway ? "put away" : "worn", "small__worn")));
                     root.Add(GearTip(box, item));
                 }
             else
@@ -459,7 +459,7 @@ namespace Adventure.Characters.UI
         VisualElement GearTip(VisualElement e, ItemLine item)
         {
             string weight = item.WeightLb is double w && w > 0 ? w.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
-            return Act(e, GearName(item), Join(", ", item.Worn ? "Worn" : item.PutAway ? "Put away" : null, weight), () => rules.Describe(item.Id), GearHint, _ => session.ItemCard(item.Id));
+            return Act(e, GearName(item), Join(", ", item.Worn ? "Worn" : item.PutAway ? "Put away" : null, item.Attuned ? "attuned" : null, weight), () => rules.Describe(item.Id), GearHint, _ => session.ItemCard(item.Id));
         }
     }
 }

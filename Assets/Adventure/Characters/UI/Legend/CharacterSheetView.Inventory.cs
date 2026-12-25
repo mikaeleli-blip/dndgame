@@ -32,7 +32,7 @@ namespace Adventure.Characters.UI
 
         string CarriedText() => sheet.CarriedLb.ToString("0.#", CultureInfo.InvariantCulture) + (sheet.CapacityLb is int most ? " of " + most : "") + " lb carried";
 
-        static string State(ItemLine item) => item.Worn ? "worn" : item.PutAway ? "put away" : null;
+        static string State(ItemLine item) => item.PutAway ? "put away" : item.Attuned ? item.Worn ? "worn, attuned" : "attuned" : item.Worn ? "worn" : null;
 
         // ---------- What is carried ----------
         void FillBag()
@@ -52,9 +52,9 @@ namespace Adventure.Characters.UI
             page.Add(Tip(money, "Money", coins));
 
             var groups = sheet.Items.GroupBy(GroupOf).ToDictionary(g => g.Key, g => g.OrderBy(i => Natural(i.Name), StringComparer.OrdinalIgnoreCase).ToList());
-            BagSide(page, 0, LeftX, 190, groups, BagGroups[0]);
+            BagSide(page, 0, LeftX, 190, groups, BagGroups[0], BagGroups[1]);
             page.Add(Heading("Belongings", RightX, 78, 412));
-            BagSide(page, 1, RightX, 130, groups, BagGroups[1], BagGroups[2]);
+            BagSide(page, 1, RightX, 130, groups, BagGroups[2], BagGroups[3]);
             bag.Add(page);
         }
 
@@ -75,20 +75,20 @@ namespace Adventure.Characters.UI
             if (!any) area.Add(Ignored(Ui.Text(side == 0 ? "No weapons or armor." : "Nothing else carried.", "bag__group")));
         }
 
-        static readonly string[] BagGroups = { "Weapons and armor", "Potions and supplies", "Everything else" };
+        static readonly string[] BagGroups = { "Weapons and armor", "Magic items", "Potions and supplies", "Everything else" };
 
         string GroupOf(ItemLine item)
         {
             string kind = rules.KindOfItem(item.Id);
             return kind == "weapon" || kind == "armor" ? BagGroups[0]
-                : kind == "potion" || CharacterSession.IsUsedUp(rules.Data.Find(item.Id)) ? BagGroups[1] : BagGroups[2];
+                : kind == "magic" ? BagGroups[1] : CharacterSession.IsUsedUp(rules.Item(item.Id)) ? BagGroups[2] : BagGroups[3];
         }
 
         VisualElement BagLine(ItemLine item)
         {
             var row = Ignored(Ui.Box("bag__row"));
             row.style.height = BagRow;
-            row.Add(bagArt.Icon(item.Id, IconKind(item.Id), "bag__icon"));
+            row.Add(bagArt.Icon(rules.IconOf(item.Id), IconKind(item.Id), "bag__icon"));
             string name = GearName(item), state = State(item);
             float room = 356 - (state == null ? 0 : LegendText.Width(LegendText.Bold, state, 16.5f) + 12);
             var label = Ignored(Ui.Text(name, "bag__name"));
@@ -103,7 +103,7 @@ namespace Adventure.Characters.UI
         string IconKind(string id)
         {
             string kind = rules.KindOfItem(id);
-            return kind == "potion" ? "gear.antitoxin-vial" : kind == "weapon" || kind == "armor" ? kind : "gear";
+            return kind == "weapon" || kind == "armor" ? kind : "gear";
         }
     }
 }

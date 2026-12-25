@@ -34,10 +34,10 @@ namespace Adventure.Characters.UI
         protected override void FillGlass(VisualElement glass)
         {
             glass.Add(Kit.Art.Picture(414, 78, 1484, 834, "book_spread"));
-            StageUi.Text(glass, "Choose your spells", "kicker", 48, 82, 350, 50);
+            StageUi.Text(glass, Context.Prepare ? "Prepare spells" : "Choose your spells", "kicker", 48, 82, 350, 50);
             Data.TryGet<CharacterClass>(Draft.ClassId, out var caster);
             slots = Rules.Slots(Draft, BuilderStep.Spells) ?? Array.Empty<ChoiceSlot>();
-            sheet = Rules.Compute(Draft) ?? new CharacterSheet();
+            sheet = Rules.Compute(Draft, true) ?? new CharacterSheet();
             if (slots.Count == 0)
             {
                 Kit.Text(StageUi.Box(glass, "st-box", LeftX, 190, LeftWidth, 80), caster == null ? "Choose a class first: it decides whether you cast spells, and which."
@@ -51,6 +51,7 @@ namespace Adventure.Characters.UI
                 tabsOf = Draft.ClassId;
                 tab = (slots.FirstOrDefault(s => !s.Done) ?? slots[0]).Key;
             }
+            if (Context.Prepare && Slot("prepared") != null) tab = "spells/prepared";
             Counts(glass);
             Casting(glass);
             LeftPage(glass, slots.First(s => s.Key == tab), caster);
@@ -60,6 +61,7 @@ namespace Adventure.Characters.UI
         // ---------- On the glass ----------
         void Counts(VisualElement glass)
         {
+            var slots = Context.Prepare ? this.slots.Where(s => s.Key == "spells/prepared").ToList() : this.slots;
             for (int i = 0; i < slots.Count; i++)
             {
                 var slot = slots[i];
@@ -245,7 +247,7 @@ namespace Adventure.Characters.UI
                 if (at < 0) StageUi.Fitted(box, Before(always[i].Note), "st-source", LegendText.Bold, x - wide / 2, below - 2, wide, 22, 16, 15);
                 else if (book != null && id != null && prepared != null) Prepare(box, prepared, id, ready, x - 60, below);
             }
-            if (book == null && prepared != null) StageUi.Text(glass, "You can prepare others after a long rest.", "kit-note", RightX, 794, RightWidth, 24);
+            if (book == null && prepared != null && !Context.Prepare) StageUi.Text(glass, "You can prepare others after a long rest.", "kit-note", RightX, 794, RightWidth, 24);
         }
 
         /// <summary>A lens with its name, or an empty place. Returns where the next line can stand.</summary>

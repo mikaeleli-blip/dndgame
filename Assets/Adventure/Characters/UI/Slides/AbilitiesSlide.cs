@@ -73,7 +73,7 @@ namespace Adventure.Characters.UI
         {
             if (!own) { Drop(); confirmRoll = false; }
             own = false;
-            lines = Rules.Compute(Draft).Abilities;
+            lines = Rules.Compute(Draft, true).Abilities;
             pool = UsesPool ? Rules.ScorePool(Draft) : Array.Empty<int>();
             owners = new string[pool.Count];
             foreach (var line in lines.Where(l => l.Base.HasValue))
@@ -534,7 +534,7 @@ namespace Adventure.Characters.UI
             }
             string name = chosen.Name.ToLowerInvariant();
             Kit.Heading(root, "What " + ("aeiou".IndexOf(name[0]) >= 0 ? "an " : "a ") + name + " needs", null, true, null, TextWidth);
-            var spells = Rules.Compute(Draft).Spellcasting;
+            var spells = Rules.Compute(Draft, true).Spellcasting;
             var list = (AbilitiesWords.Of(chosen.Id) ?? General(chosen)).ToList();
             foreach (string save in chosen.SavingThrows)
                 if (list.All(n => n.ability != save)) list.Add((save, null));

@@ -180,6 +180,8 @@ namespace Adventure.Characters
         public string WhyNotWorn(CharacterDraft d, string id) => Data.Find(d.ClassId) is CharacterClass c && c.ArmorRestriction != null
             && Item(id) is ItemInfo i && i.Kind == "armor" && !Exceptions.NonMetalArmor.Contains(i.Base?.Id) ? c.ArmorRestriction : null;
 
+        public bool IsProficient(CharacterDraft d, string gearId) => Resolve(d).GearProficiency.Contains(gearId) || Data.Find(gearId) is Gear g && !g.IsWeapon && !g.IsArmor;
+
         /// <summary>A worn piece that is a shield, and not body armor.</summary>
         public bool IsShield(string id) => IsShield(Item(id)?.Base);
 

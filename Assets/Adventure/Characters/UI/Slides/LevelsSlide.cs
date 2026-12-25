@@ -97,7 +97,7 @@ namespace Adventure.Characters.UI
 
         void HitPoints(VisualElement root, CharacterClass chosen)
         {
-            var sheet = Rules.Compute(Draft);
+            var sheet = Rules.Compute(Draft, true);
             int con = sheet.Abilities.Find(a => a.Id == "ability.con")?.Modifier ?? 0, fix = CharacterRules.FixedHitPoints(chosen.HitDie), at = level, roll = 0;
             bool rolled = Draft.HitPointRolls != null && Draft.HitPointRolls.TryGetValue(level, out roll);
             int die = rolled ? roll : fix;

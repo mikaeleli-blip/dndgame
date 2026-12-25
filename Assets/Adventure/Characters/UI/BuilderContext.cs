@@ -26,6 +26,8 @@ namespace Adventure.Characters.UI
         public Action Finish;
         /// <summary>True on the level-up pages: a copy that is saved only at the end.</summary>
         public bool LevelUp;
+        /// <summary>True after a long rest: only the prepared spells can change.</summary>
+        public bool Prepare;
     }
 
     /// <summary>

@@ -195,7 +195,7 @@ namespace Adventure.Characters.UI
             var d = Draft;
             Heading(glass, "Character", CharacterX, CharacterWidth);
             // The sheet has the texts picked on Background where the draft has none of its own.
-            var sheet = Rules.Compute(d);
+            var sheet = Rules.Compute(d, true);
             const string Empty = "Empty. Pick one on Background or write your own.";
             void Text(string label, int column, int row, string value, string picked, Action<string> write) =>
                 Field(glass, label, CharacterX + column * 349, 418 + row * 118, 337, 78, value, write, string.IsNullOrWhiteSpace(picked) ? Empty : picked, -1);
