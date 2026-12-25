@@ -37,7 +37,7 @@ namespace Adventure.Characters.UI
         void BuildStage(VisualElement stage, BuilderContext context);
     }
 
-    public enum LegendParchment { Side, Wide, Low }
+    public enum LegendParchment { Side, Wide, Low, None }
 
     /// <summary>For an ILegendSlide that needs other places than the usual two.</summary>
     public interface ILegendLayout
@@ -46,6 +46,22 @@ namespace Adventure.Characters.UI
         /// <summary>The scrolling part, in sheet units; Kit.Width is 34 less. Without a width there is none: everything is on the stage.</summary>
         Rect Page { get; }
         /// <summary>Esc: close what is open over the slide. False when there was nothing.</summary>
+        bool CloseOverlay();
+    }
+
+    public enum LegendPaper { None, Narrow, Wide }
+
+    /// <summary>
+    /// A slide that places everything on the stage itself, the text on the parchment too: the frame's scrolling page is
+    /// hidden, and Build's root is only there to keep its pictures loaded.
+    /// </summary>
+    public interface IStageSlide : ILegendSlide
+    {
+        /// <summary>The parchment behind the stage; it may depend on the draft. None: the slide brings its own.</summary>
+        LegendPaper Paper(BuilderContext context);
+        /// <summary>Tips of what is left of 'left' or right of 'right' open on the other side of that line.</summary>
+        (float left, float right) TipSides(BuilderContext context);
+        /// <summary>Esc: close what lies over the slide. False when there was nothing.</summary>
         bool CloseOverlay();
     }
 

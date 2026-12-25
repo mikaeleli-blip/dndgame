@@ -187,6 +187,7 @@ namespace Adventure.Characters.UI
             plate.EnableInClassList("plate--on", selected);
             plate.EnableInClassList("plate--blocked", blocked != null);
             Art.Set(plate, selected ? "skill_on" : "skill");
+            if (selected) RaceParts.Glass(this, plate, "skill_on_glass", "pick-plate__glass"); // the class's colour
             if (blocked != null) note = null; // the reason needs the whole width
             var words = Box(plate, "plate__words");
             float room = width - 54 - (note == null ? 0 : LegendText.Width(LegendText.Body, note, 16.5f) + 6);

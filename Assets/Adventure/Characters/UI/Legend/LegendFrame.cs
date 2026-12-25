@@ -64,7 +64,8 @@ namespace Adventure.Characters.UI
             }
         }
 
-        public void SetParchment(bool toWide) => SetParchment(toWide ? LegendParchment.Wide : LegendParchment.Side);
+        /// <summary>shown: false for a slide that brings its own.</summary>
+        public void SetParchment(bool toWide, bool shown = true) => SetParchment(!shown ? LegendParchment.None : toWide ? LegendParchment.Wide : LegendParchment.Side);
 
         public void SetParchment(LegendParchment to)
         {
