@@ -59,6 +59,7 @@ namespace Adventure.Characters.UI
             if (content > Room + 24)
             {
                 const float Top = 652;
+                windowScroll = Mathf.Min(content - Room, RaceParts.InSight(windowScroll, Room, races.FindIndex(r => r.Id == Draft.RaceId), FirstX, Pitch));
                 row = RaceParts.Sideways(glass, 0, Top, Room, 300, content, windowScroll, v => windowScroll = v)[0];
                 down = -Top;
             }
@@ -86,7 +87,7 @@ namespace Adventure.Characters.UI
             var picture = Kit.Art.Picture(on ? -2 : 4, on ? 6 : 28, on ? 136 : 124, on ? 241 : 220, "racewin_" + RaceParts.ArtName(id), "racewin_human");
             picture.AddToClassList("race-window__picture");
             button.Add(picture);
-            RaceParts.Line(button, race.Name, "race-window__name", 0, 248, 132, 26, LegendText.Fit(on ? LegendText.Heading : LegendText.Line, race.Name, 126, on ? 20 : 18, 15));
+            RaceParts.Line(button, race.Name, "race-window__name", 0, 248, 132, 26, LegendText.Fit(on ? LegendText.Heading : LegendText.Line, race.Name, 126, on ? 20 : 18, 15)).AddToClassList("cut");
             return Kit.Tip(button, race.Name, Rules.Summary(id), () => new[] { RaceWords.Of(id) }, true);
         }
 

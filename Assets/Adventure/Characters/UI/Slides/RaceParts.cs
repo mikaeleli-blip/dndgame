@@ -205,6 +205,13 @@ namespace Adventure.Characters.UI
             return view;
         }
 
+        /// <summary>The scroll position kept, or one that shows the chosen picture when that would be out of sight.</summary>
+        public static float InSight(float scroll, float room, int chosen, float first, float pitch)
+        {
+            float left = first + chosen * pitch;
+            return chosen < 0 || left >= scroll && left + pitch <= scroll + room ? scroll : Mathf.Max(0, left - (room - pitch) / 2);
+        }
+
         /// <summary>Keep an upright list's position over a rebuild, without the one frame at the top.</summary>
         public static void KeepScroll(ScrollView view, float start, Action<float> store)
         {

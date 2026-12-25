@@ -292,6 +292,8 @@ namespace Adventure.Characters.UI
                 LegendFrame.Place(page, at.x, at.y, at.width, at.height);
             }
             Show(page, width > 0);
+            saved.EnableInClassList("frame-saved--glass", layout?.Parchment == LegendParchment.Low); // no paper behind it
+            Show(title, layout == null); // its glass reaches up there
 
             if (!Ui.Try(() => FillSlide(slide, legend, width), out var error))
             {
