@@ -9,6 +9,7 @@ namespace Adventure.Characters.UI
     public sealed partial class CharacterSheetView
     {
         const float LeftX = 58;
+        float leftScroll;
 
         void LeftWing(VisualElement root)
         {
@@ -98,6 +99,7 @@ namespace Adventure.Characters.UI
             // When it scrolls, the bar must stay clear of the Constitution medallion.
             float width = scrolls ? 444 : Width + 14;
             Place(area, LeftX - 10, Top, width, Room);
+            SlideUi.KeepScroll(area, leftScroll, v => leftScroll = v);
             root.Add(area);
 
             var grid = Ignored(Ui.Box("wing-content"));

@@ -113,7 +113,7 @@ namespace Adventure.Characters
             copy.Id = Guid.NewGuid().ToString("N");
             copy.Name = (d.Name ?? "") + " (copy)";
             copy.CreatedUtc = copy.UpdatedUtc = null;
-            copy.Play = new CharacterPlay(); // a copy starts rested
+            copy.Play = new CharacterPlay { Inventory = copy.Play?.Inventory }; // a copy starts rested, with the same gear
             return copy;
         }
 

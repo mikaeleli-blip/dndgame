@@ -74,7 +74,18 @@ the top of the ring. Most changes have **Undo**. Everything is saved in the char
 - `CharacterSession` (no Unity code) does the rules and returns a `RollCard` to show; `CharacterPlay` is the saved state and
   holds what is spent, not what is left. The sheet's side is `UI/Legend/CharacterSheetView.Play.cs`.
 - The sheet applies by itself: disadvantage from armor and heavy weapons, critical hits, halfling Lucky, Savage Attacks, Great
-  Weapon Fighting, rage, Disciple of Life. It does not track conditions, ammunition or enemies.
+  Weapon Fighting, rage, Disciple of Life. It does not track conditions or enemies.
+
+### Inventory
+
+**Inventory** on the sheet (or a click on Gear) shows what the character carries on the left and the shop on the right. Click
+a row to wear, ready, use, unpack, sell, drop or buy it; Armor Class and attacks follow at once. Shots use ammunition,
+healing potions heal, and carried weight is compared with Strength x 15 lb as a warning only. Gear sells at list price.
+
+- `CharacterInventory` (in `CharacterPlay`) holds the difference from the starting gear, so editing the character in the
+  builder keeps what was found and bought. The rules are in `CharacterSession.Items.cs` and `CharacterRules.Items.cs`.
+- Until the player changes armor, the sheet wears the best set by itself. The number of hands is not checked, coins have
+  no weight, and of the magic items only the healing potions are there.
 
 Test the rules without Unity: `dotnet run --project Tools/CharacterTests`.
 

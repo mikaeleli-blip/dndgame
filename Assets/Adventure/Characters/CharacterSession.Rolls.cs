@@ -116,10 +116,16 @@ namespace Adventure.Characters
             if (Play.Raging && abilityId == "ability.str") Bend(roll, true, "raging");
         }
 
+        void ArmorHinders(D20Throw roll, string abilityId)
+        {
+            if (Sheet.Untrained != null && (abilityId == "ability.str" || abilityId == "ability.dex")) Bend(roll, false, "not proficient with " + Sheet.Untrained);
+        }
+
         public RollCard Check(AbilityLine a, bool? advantage = null)
         {
             var roll = Throw("check", a.Modifier + a.CheckBonus);
             RageHelps(roll, a.Id);
+            ArmorHinders(roll, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " check", null, roll, Might(a.Id));
         }
@@ -128,6 +134,7 @@ namespace Adventure.Characters
         {
             var roll = Throw("check", s.Modifier);
             RageHelps(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
+            ArmorHinders(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
             if (s.Disadvantage != null) Bend(roll, false, s.Disadvantage);
             Bend(roll, advantage);
             if (s.Proficient && Sheet.FeatureIds.Contains(Ids.ReliableTalent)) roll.Floor = 10;
@@ -144,6 +151,7 @@ namespace Adventure.Characters
         public RollCard Initiative(bool? advantage = null)
         {
             var roll = Throw("initiative", Sheet.Initiative);
+            ArmorHinders(roll, "ability.dex");
             if (Sheet.FeatureIds.Contains(Ids.FeralInstinct)) Bend(roll, true, "Feral Instinct");
             Bend(roll, advantage);
             return D20Card("Initiative", null, roll);
@@ -153,6 +161,7 @@ namespace Adventure.Characters
         {
             var roll = Throw("save", a.Save);
             RageHelps(roll, a.Id);
+            ArmorHinders(roll, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " save", a.SaveProficient ? "Proficient" : null, roll, card => card.Notes.AddRange(SaveNotes(a.Id)));
         }
@@ -195,9 +204,22 @@ namespace Adventure.Characters
         // ---------- Attacks ----------
         public RollCard Attack(AttackLine a, bool? advantage = null)
         {
+            if (a.AmmunitionId == null) return Strike(a, advantage);
+            if (Has(a.AmmunitionId) == 0) return Refuse(a.Name, "Out of ammunition", "It needs " + Many(a.AmmunitionId) + ".");
+            return Do(() =>
+            {
+                Change(i => Add(i, a.AmmunitionId, -1));
+                return Strike(a, advantage);
+            });
+        }
+
+        RollCard Strike(AttackLine a, bool? advantage)
+        {
             var roll = Throw("to hit", a.AttackBonus);
             if (a.Disadvantage != null) Bend(roll, false, a.Disadvantage);
+            ArmorHinders(roll, a.AbilityId);
             Bend(roll, advantage);
+            int left = a.AmmunitionId == null ? 0 : Has(a.AmmunitionId);
             var damage = new List<DiceThrow>();
             bool twoHands = a.TwoHanded;
             if (a.Dice != null) damage.Add(Roll(a.Dice, a.DamageModifier, Named(a.DamageType)));
@@ -212,6 +234,7 @@ namespace Adventure.Characters
             {
                 int more = !a.Melee || !a.Weapon ? 0 : (Sheet.FeatureIds.Contains(Ids.SavageAttacks) ? 1 : 0) + (Sheet.LevelTable?.BrutalCriticalDice ?? 0);
                 bool critical = Critical(card, damage, more, Sheet.CriticalFrom);
+                if (a.AmmunitionId != null) card.Notes.Add(left == 0 ? "That was the last of your " + Many(a.AmmunitionId) + "." : left + " " + (left == 1 ? One(a.AmmunitionId) : Many(a.AmmunitionId)) + " left.");
                 if (rage) card.Notes.Add("Rage: +" + (Sheet.LevelTable?.RageDamageBonus ?? 0) + " damage");
                 if (twoHands && a.Melee && style != null && damage.Count > 0)
                 {
@@ -294,6 +317,7 @@ namespace Adventure.Characters
         {
             if (!(data.Find(line.Id) is Spell spell)) return null;
             if (Play.Raging) return Refuse(spell.Name, "No spells while raging");
+            if (Sheet.Untrained != null) return Refuse(spell.Name, "No spells in this armor", "You are not proficient with " + Sheet.Untrained + ". Take it off to cast.");
             ritual |= line.RitualOnly;
             bool canRitual = spell.Ritual && RitualCasters.Contains(draft.ClassId);
             int slot = 0, level = spell.Level;

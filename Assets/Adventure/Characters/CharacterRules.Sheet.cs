@@ -8,7 +8,8 @@ namespace Adventure.Characters
     // From the choices to the numbers.
     public sealed partial class CharacterRules
     {
-        public CharacterSheet Compute(CharacterDraft d)
+        /// <param name="starting">Only the gear and money from the builder, without what happened while playing.</param>
+        public CharacterSheet Compute(CharacterDraft d, bool starting = false)
         {
             var a = Resolve(d);
             var s = new CharacterSheet
@@ -69,8 +70,9 @@ namespace Adventure.Characters
             s.LevelTable = a.Class == null ? null : LevelRow(a.Class.Id, null, a.Level)?.ClassSpecific;
             s.BreathWeapon = a.Features.Select(f => f.Key).OfType<RacialTrait>().Select(t => t.TraitSpecific?.BreathWeapon).FirstOrDefault(b => b != null);
             FillProficiencies(a, s);
-            FillItems(d, a, s);
-            FillArmor(a, s, Mod);
+            var inventory = starting ? null : d.Play?.Inventory;
+            FillItems(d, a, s, inventory);
+            FillArmor(a, s, Mod, inventory);
             // Both need the armor to be settled: the monk wears none, the barbarian no heavy armor.
             var wornGear = s.Items.Where(x => x.Worn).Select(x => Data.Find(x.Id) as Gear).ToList();
             if (wornGear.Count == 0) s.Speed += s.LevelTable?.UnarmoredMovement ?? 0;
@@ -137,15 +139,16 @@ namespace Adventure.Characters
         }
 
         // ---------- Items ----------
-        void FillItems(CharacterDraft d, Analysis a, CharacterSheet s)
+        void FillItems(CharacterDraft d, Analysis a, CharacterSheet s, CharacterInventory inventory)
         {
             void Add(string id, long quantity)
             {
-                if (!(Data.Find(id) is Gear g) || quantity <= 0) return;
                 var line = s.Items.Find(i => i.Id == id);
-                if (line == null) s.Items.Add(line = new ItemLine { Id = id, Name = g.Name });
-                line.Quantity = (int)Math.Min(int.MaxValue, line.Quantity + quantity);
-                line.WeightLb = Weight(g) * line.Quantity / Math.Max(1, g.BundleSize ?? 1);
+                if (!IsItem(Data.Find(id)) || quantity <= 0 && line == null) return;
+                if (line == null) s.Items.Add(line = new ItemLine { Id = id, Name = NameOf(id) });
+                line.Quantity = (int)Math.Max(0, Math.Min(int.MaxValue, line.Quantity + quantity));
+                if (line.Quantity == 0) { s.Items.Remove(line); return; }
+                line.WeightLb = PieceWeight(id) * line.Quantity;
             }
             if (d.EquipmentMode == EquipmentMode.Package)
             {
@@ -162,22 +165,37 @@ namespace Adventure.Characters
                     if (Data.Find(p.Key) is Gear g && IsForSale(g)) Add(p.Key, (long)p.Value * Math.Max(1, g.BundleSize ?? 1));
                 s.Copper = CopperLeft(d);
             }
+            if (inventory != null)
+            {
+                foreach (var change in inventory.Changes ?? new Dictionary<string, int>()) Add(change.Key, change.Value);
+                s.Copper = Math.Max(0, s.Copper + inventory.Copper);
+                foreach (var item in s.Items) item.PutAway = inventory.PutAway?.Contains(item.Id) == true && Data.Find(item.Id) is Gear g && g.IsWeapon;
+            }
+            s.CarriedLb = s.Items.Sum(i => Data.Find(i.Id) is Gear g && g.Category == "mounts-and-vehicles" ? 0 : i.WeightLb ?? 0);
+            s.CapacityLb = s.Abilities.Find(x => x.Id == "ability.str")?.Score * BuilderNumbers.CarryPerStrength;
+            if (s.CarriedLb > s.CapacityLb) s.Warnings.Add("Carrying " + Number(s.CarriedLb) + " lb, more than the " + s.CapacityLb + " lb your Strength allows");
         }
-
-        /// <summary>Of one lot; a pack weighs what its contents weigh. Null when unknown.</summary>
-        double? Weight(Gear g) => g.WeightLb ?? (Safe(g.Contents).Count == 0 ? null
-            : g.Contents.Aggregate((double?)0, (sum, i) => sum + (Data.Find(i.GearId) as Gear)?.WeightLb * i.Quantity / Math.Max(1, (Data.Find(i.GearId) as Gear)?.BundleSize ?? 1)));
 
         // ---------- Armor Class ----------
         /// <summary>Wear whatever gives the highest Armor Class: armor or none, with or without a shield.</summary>
-        void FillArmor(Analysis a, CharacterSheet s, Func<string, int> mod)
+        void FillArmor(Analysis a, CharacterSheet s, Func<string, int> mod, CharacterInventory inventory)
         {
             var armors = new List<Gear>();
             Gear shield = null;
+            bool dressed = inventory?.Dressed == true;
             foreach (var item in s.Items)
             {
-                var g = (Gear)Data.Find(item.Id);
-                if (!g.IsArmor || g.ArmorClass == null) continue;
+                if (!(Data.Find(item.Id) is Gear g) || !g.IsArmor || g.ArmorClass == null) continue;
+                if (dressed)
+                {
+                    // Worn by the player's own choice, trained or not.
+                    if (g.Id != (IsShield(g) ? inventory.ShieldId : inventory.ArmorId)) continue;
+                    if (IsShield(g)) shield = g;
+                    else armors.Add(g);
+                    if (a.GearProficiency.Contains(g.Id)) continue;
+                    s.Untrained = s.Untrained == null ? g.Name : s.Untrained + " and " + g.Name;
+                    continue;
+                }
                 if (!a.GearProficiency.Contains(g.Id)) s.Warnings.Add("Not proficient with " + g.Name + ": not worn");
                 else if (a.Class?.ArmorRestriction != null && !Exceptions.NonMetalArmor.Contains(g.Id)) s.Warnings.Add(g.Name + " not worn: " + a.Class.ArmorRestriction);
                 else if (!IsShield(g)) armors.Add(g);
@@ -189,8 +207,10 @@ namespace Adventure.Characters
             bool withShield = false;
             void Try(int ac, string note, Gear armor, bool shieldAllowed)
             {
+                if (dressed && (armors.Count > 0 && armor == null || shield != null && !shieldAllowed)) return;
                 foreach (bool use in shield != null && shieldAllowed ? new[] { true, false } : new[] { false })
                 {
+                    if (dressed && shield != null && !use) continue;
                     int total = ac + (use ? shield.ArmorClass.Bonus ?? 0 : 0);
                     if (total <= best) continue;
                     best = total;
@@ -232,9 +252,11 @@ namespace Adventure.Characters
                     s.Warnings.Add("Speed −10: Strength " + need + " needed for " + worn.Name);
                 }
             }
+            if (s.Untrained != null)
+                s.Warnings.Add("Not proficient with " + s.Untrained + ": disadvantage on checks, saves and attacks with Strength and Dexterity" + (CastsAt(a.Class, a.Level) || a.RacialSpells.Count > 0 ? ", and no spells" : ""));
             if (withShield)
             {
-                var weapons = s.Items.Select(i => (Gear)Data.Find(i.Id)).Where(g => g.IsWeapon).ToList();
+                var weapons = s.Items.Where(i => !i.PutAway).Select(i => Data.Find(i.Id) as Gear).Where(g => g?.IsWeapon == true).ToList();
                 if (weapons.Count > 0 && weapons.All(g => g.HasProperty("property.two-handed")))
                     s.Warnings.Add("The shield cannot be used with a two-handed weapon (" + string.Join(", ", weapons.Select(g => g.Name)) + "): Armor Class " + (best - (shield.ArmorClass.Bonus ?? 0)) + " without it");
             }
@@ -257,8 +279,7 @@ namespace Adventure.Characters
 
             foreach (var item in s.Items)
             {
-                var g = (Gear)Data.Find(item.Id);
-                if (!g.IsWeapon) continue;
+                if (item.PutAway || !(Data.Find(item.Id) is Gear g) || !g.IsWeapon) continue;
                 bool ranged = g.WeaponRange == "Ranged", twoHanded = g.HasProperty("property.two-handed");
                 bool monk = martialArts != null && g.HasProperty("property.monk");
                 int ability = monk || g.HasProperty("property.finesse") ? bestOfBoth : ranged ? dex : str;
@@ -285,7 +306,7 @@ namespace Adventure.Characters
                 if (Safe(g.Special).Count > 0) note.Add("Special rules");
                 s.Attacks.Add(new AttackLine
                 {
-                    Name = g.Name, Proficient = proficient, Note = note.Count > 0 ? string.Join("; ", note) : null,
+                    Name = g.Name, GearId = g.Id, AmmunitionId = g.AmmunitionId, Proficient = proficient, Note = note.Count > 0 ? string.Join("; ", note) : null,
                     AttackBonus = ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
                     Damage = g.Damage == null ? "—" : DamageText(dice, ability, g.Damage.TypeId),
                     Dice = dice, TwoHandedDice = twoHandedDice, DamageModifier = ability,

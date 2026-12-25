@@ -29,7 +29,7 @@ namespace Adventure.Characters.UI
         {
             if (!pickerKept) pickerSlot = null; // the slide was left in between
             pickerKept = false;
-            sheet = Rules.Compute(Draft) ?? new CharacterSheet();
+            sheet = Rules.Compute(Draft, true) ?? new CharacterSheet();
             if (IsShop(Draft))
             {
                 pickerSlot = null;
