@@ -113,7 +113,7 @@ namespace Adventure.Characters
             copy.Id = Guid.NewGuid().ToString("N");
             copy.Name = (d.Name ?? "") + " (copy)";
             copy.CreatedUtc = copy.UpdatedUtc = null;
-            copy.Play = new CharacterPlay(); // a copy starts rested
+            copy.Play = new CharacterPlay { Inventory = copy.Play?.Inventory }; // a copy starts rested, with the same gear
             return copy;
         }
 
@@ -148,6 +148,7 @@ namespace Adventure.Characters
                 var d = json.ToObject<CharacterDraft>(JsonSerializer.Create(Settings));
                 string name = Path.GetFileNameWithoutExtension(path);
                 if (!IsSafeId(d.Id) || !string.Equals(d.Id, name, StringComparison.OrdinalIgnoreCase)) { problem = "the id inside does not match the file name"; return null; }
+                d.Started |= d.Complete; // files from before there was Started
                 if (!Enum.IsDefined(typeof(BuilderStep), d.Step)) d.Step = BuilderStep.Race;
                 if (!Enum.IsDefined(typeof(AbilityMethod), d.AbilityMethod) || !Enum.IsDefined(typeof(EquipmentMode), d.EquipmentMode)) { problem = "unknown ability method or equipment mode"; return null; }
                 return d;

@@ -30,6 +30,11 @@ namespace Adventure.Characters
         public List<ItemLine> Items = new List<ItemLine>();
         /// <summary>Money left, in copper pieces.</summary>
         public long Copper;
+        /// <summary>Weight on the character: animals and vehicles are not counted. Capacity is null without a Strength score.</summary>
+        public double CarriedLb;
+        public int? CapacityLb;
+        /// <summary>Worn armor or shield without proficiency: disadvantage with Strength and Dexterity, and no spells. Or null.</summary>
+        public string Untrained;
         /// <summary>Null when the character cannot cast class spells.</summary>
         public SpellcastingBlock Spellcasting;
         /// <summary>Spells from race (high elf cantrip, thaumaturgy), with their own ability.</summary>
@@ -76,6 +81,8 @@ namespace Adventure.Characters
     public sealed class AttackLine
     {
         public string Name;
+        /// <summary>gear.* ids; null for the unarmed strike and weapons without ammunition.</summary>
+        public string GearId, AmmunitionId;
         public int AttackBonus;
         /// <summary>"1d8+3 slashing" ("1d10+3 two-handed" in Note).</summary>
         public string Damage;
@@ -105,6 +112,8 @@ namespace Adventure.Characters
         public int Quantity;
         /// <summary>Worn armor or shield counted in the Armor Class.</summary>
         public bool Worn;
+        /// <summary>A weapon that is put away: no attack for it.</summary>
+        public bool PutAway;
         /// <summary>Total weight, or null when unknown.</summary>
         public double? WeightLb;
     }

@@ -18,7 +18,8 @@ namespace Adventure.Characters
         readonly Compendium data;
         readonly Func<int, int> die;
 
-        public CharacterSheet Sheet { get; }
+        /// <summary>A new one whenever gear or money changes.</summary>
+        public CharacterSheet Sheet { get; private set; }
         public CharacterPlay Play => draft.Play;
         /// <summary>After every change of Play.</summary>
         public Action Changed;
@@ -85,7 +86,9 @@ namespace Adventure.Characters
                 Stays = true,
                 Run = _ =>
                 {
+                    bool gear = before.Inventory != Play.Inventory;
                     draft.Play = before;
+                    if (gear) Sheet = rules.Compute(draft);
                     Changed?.Invoke();
                     return null;
                 },
@@ -355,7 +358,7 @@ namespace Adventure.Characters
             {
                 int dice = Math.Max(0, Play.HitDiceSpent - Math.Max(1, Sheet.Level / 2));
                 string keep = Play.Concentration;
-                draft.Play = new CharacterPlay { HitDiceSpent = dice, Concentration = keep };
+                draft.Play = new CharacterPlay { HitDiceSpent = dice, Concentration = keep, Inventory = Play.Inventory };
                 EndConcentration(8);
                 return new RollCard { Title = "Long rest", Headline = "Rested", Subtitle = HitPointLine() + ". Hit dice: " + HitDiceLeft + " of " + Sheet.Level };
             });

@@ -28,5 +28,8 @@ namespace Adventure.Characters
         };
         /// <summary>For classes missing above (homebrew).</summary>
         public const int DefaultStartingGold = 100;
+
+        /// <summary>Pounds a character can carry for each point of Strength (this one is in the SRD).</summary>
+        public const int CarryPerStrength = 15;
     }
 }

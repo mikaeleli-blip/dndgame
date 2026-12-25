@@ -24,6 +24,11 @@ namespace Adventure.Characters
         public string UpdatedUtc;
         /// <summary>False while the builder is unfinished; set by Finish on the review slide.</summary>
         public bool Complete;
+        /// <summary>
+        /// Finished once, and never false again: the class, background and starting gear can no longer be changed, because
+        /// from then on items and money come from the game only.
+        /// </summary>
+        public bool Started;
         /// <summary>The slide to reopen an unfinished character on.</summary>
         public BuilderStep Step = BuilderStep.Race;
 

@@ -10,7 +10,7 @@ namespace Adventure.Characters.UI
     /// A finished character as a stained-glass legend: the class's scene in the brass ring with the abilities around it,
     /// skills and features on the left parchment, spells, attacks and gear on the right, and the name in the sea below.
     /// Everything is placed in units of a 1920x1080 sheet (LegendStage scales it). Styles: Legend.uss.
-    /// The wings are in CharacterSheetView.Left, .Right and .Story.
+    /// The wings are in CharacterSheetView.Left, .Right, .Story and .Inventory.
     /// </summary>
     public sealed partial class CharacterSheetView : VisualElement
     {
@@ -21,18 +21,24 @@ namespace Adventure.Characters.UI
 
         readonly CharacterRules rules;
         readonly CharacterDraft draft;
-        readonly CharacterSheet sheet;
+        /// <summary>Another one after every change of the gear: see Rebuild.</summary>
+        CharacterSheet sheet;
         readonly LegendLook look;
-        readonly LegendArt art;
+        /// <summary>Of the whole view, except while BuildParts runs: the numbers have their own, which goes with them.</summary>
+        LegendArt art;
         readonly LegendStage stage;
         readonly LegendTips tips;
-        /// <summary>The two sides of the page: the numbers, and the character's story.</summary>
-        readonly VisualElement numbers = LegendStage.Layer(), story = LegendStage.Layer();
+        /// <summary>What stands on the two parchments: the numbers, the character's story, or the gear with the shop.</summary>
+        readonly VisualElement numbers = LegendStage.Layer(), story = LegendStage.Layer(), inventory = LegendStage.Layer();
+        /// <summary>Always in sight: the abilities on the ring, and the name with hit points and Armor Class.</summary>
+        readonly VisualElement circle = LegendStage.Layer(), lower = LegendStage.Layer();
+        VisualElement parts;
         readonly List<VisualElement> medals = new List<VisualElement>();
         readonly VisualElement scene, ring, light;
-        readonly Button storyButton;
+        readonly Button storyButton, inventoryButton;
         Tween turning;
-        bool storyShown, entered;
+        VisualElement page;
+        bool entered;
 
         public CharacterSheetView(CharacterRules rules, CharacterDraft draft)
         {
@@ -65,28 +71,28 @@ namespace Adventure.Characters.UI
             canvas.Add(ring);
 
             canvas.Add(numbers);
-            canvas.Add(story);
-            story.style.display = DisplayStyle.None;
-            var circle = LegendStage.Layer();
+            page = numbers;
+            foreach (var other in new[] { story, inventory })
+            {
+                canvas.Add(other);
+                other.style.display = DisplayStyle.None;
+            }
             canvas.Add(circle);
             canvas.Add(stage.Bottom);
-
-            // One part that fails must not take the rest of the sheet with it.
-            Part(numbers, LeftWing, 58, 130);
-            Part(numbers, RightWing, 1450, 130);
-            Part(circle, Abilities, 700, 380);
-            Part(circle, BuildStatus, 700, 74);
-            Part(stage.Bottom, Lower, 760, 880);
+            stage.Bottom.Add(lower);
+            BuildParts();
 
             canvas.Add(Plaque("\u2039 Characters", 40, 164, "plaque", () => Back?.Invoke()));
             canvas.Add(Plaque("Edit", 1754, 116, "plaque plaque--gold", () => Edit?.Invoke()));
             if (StoryParts().Count > 0)
             {
-                storyButton = Plaque("Story", 1598, 144, "plaque", TurnPage);
+                storyButton = Plaque("Story", 1598, 144, "plaque", () => TurnTo(story));
                 canvas.Add(storyButton);
             }
             if (session.MaxHitPoints > 0) canvas.Add(Plaque("Rest", StoryParts().Count > 0 ? 1482 : 1638, 106, "plaque", () => Do(null, _ => session.RestCard(), null)));
             if (draft.Complete && sheet.Level < CharacterRules.MaxLevel) canvas.Add(Plaque("Level up", 216, 124, "plaque plaque--gold", () => LevelUp?.Invoke()));
+            inventoryButton = Plaque("Inventory", !draft.Complete ? 424 : sheet.Level < CharacterRules.MaxLevel ? 352 : 216, 132, "plaque", () => TurnTo(inventory));
+            canvas.Add(inventoryButton);
             if (!draft.Complete) canvas.Add(Text("Draft, not finished", "cap", 216, 33, 200, 20));
             BuildCardLayer();
             canvas.Add(tips);
@@ -94,6 +100,39 @@ namespace Adventure.Characters.UI
 
             RegisterCallback<AttachToPanelEvent>(e => { if (e.target == this) Enter(); });
             light.schedule.Execute(TurnLight).Every(33);
+        }
+
+        /// <summary>Everything that shows numbers of the sheet.</summary>
+        void BuildParts()
+        {
+            var whole = art;
+            var old = parts;
+            parts = new VisualElement { pickingMode = PickingMode.Ignore }; // the pictures come and go with this element
+            parts.style.position = Position.Absolute;
+            art = new LegendArt(parts);
+            foreach (var layer in new[] { numbers, circle, lower }) layer.Clear();
+            medals.Clear();
+            refresh.Clear();
+            // One part that fails must not take the rest of the sheet with it.
+            Part(numbers, LeftWing, 58, 130);
+            Part(numbers, RightWing, 1450, 130);
+            Part(circle, Abilities, 700, 380);
+            Part(circle, BuildStatus, 700, 74);
+            Part(lower, Lower, 760, 880);
+            stage.Canvas.Insert(0, parts); // the new pictures before the old ones go: most are the same
+            old?.RemoveFromHierarchy();
+            art = whole;
+        }
+
+        /// <summary>After a change of the gear, which can touch anything on the sheet.</summary>
+        void Rebuild()
+        {
+            string from = cardFrom?.name;
+            tips.WaitForMove();
+            sheet = session.Sheet;
+            BuildParts();
+            ShowInventory();
+            if (!string.IsNullOrEmpty(from)) cardFrom = page.Q(from) ?? circle.Q(from) ?? lower.Q(from);
         }
 
         static void Part(VisualElement root, Action<VisualElement> build, float x, float y)
@@ -398,20 +437,23 @@ namespace Adventure.Characters.UI
         {
             if (tips.Pinned) { tips.Hide(); return true; }
             if (card != null) { CloseCard(); return true; }
-            if (!storyShown) return false;
-            TurnPage();
+            if (page == numbers) return false;
+            TurnTo(numbers);
             return true;
         }
 
-        void TurnPage()
+        /// <summary>Another page, or back to the numbers from the one that is open.</summary>
+        void TurnTo(VisualElement next)
         {
             if (turning != null && turning.Running) return;
             tips.Hide();
             CloseCard();
-            storyShown = !storyShown;
-            storyButton.text = storyShown ? "\u2039 Numbers" : "Story";
-            if (storyShown && story.childCount == 0) Part(story, Story, 58, 130);
-            VisualElement from = storyShown ? numbers : story, to = storyShown ? story : numbers;
+            VisualElement from = page, to = page == next ? numbers : next;
+            page = to;
+            if (storyButton != null) storyButton.text = to == story ? "\u2039 Numbers" : "Story";
+            inventoryButton.text = to == inventory ? "\u2039 Numbers" : "Inventory";
+            if (to == story && story.childCount == 0) Part(story, Story, 58, 130);
+            if (to == inventory && inventory.childCount == 0) Part(inventory, Inventory, 58, 130);
             turning = Tween.Run(from, 0.12f, t => from.style.opacity = 1 - t, () =>
             {
                 from.style.display = DisplayStyle.None;

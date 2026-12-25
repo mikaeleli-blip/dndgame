@@ -29,10 +29,16 @@ namespace Adventure.Characters.UI
         /// <summary>A tip on hover, and a click (or Enter) that shows a card. 'act' gets advantage (Shift), disadvantage (Ctrl) or null.</summary>
         T Act<T>(T e, string title, string summary, Func<IEnumerable<string>> text, string hint, Func<bool?, RollCard> act) where T : VisualElement
         {
+            if (string.IsNullOrEmpty(e.name)) e.name = title; // finds the element again after Rebuild
+            return Act(e, new TipText { Title = title, Summary = summary, Text = text, Choice = true, Hint = hint }, act);
+        }
+
+        T Act<T>(T e, TipText tip, Func<bool?, RollCard> act) where T : VisualElement
+        {
             e.pickingMode = PickingMode.Position;
             e.focusable = true;
             e.AddToClassList("hot");
-            e.AddManipulator(new LegendTip(tips, new TipText { Title = title, Summary = summary, Text = text, Choice = true, Hint = hint }));
+            e.AddManipulator(new LegendTip(tips, tip));
             // At the press or at the release: a quick tap of the key counts too.
             bool shift = false, control = false;
             e.RegisterCallback<PointerDownEvent>(p =>
@@ -77,7 +83,8 @@ namespace Adventure.Characters.UI
         /// <summary>After a change of the state.</summary>
         void OnPlayed()
         {
-            foreach (var part in refresh) part();
+            if (sheet != session.Sheet) Rebuild();
+            else foreach (var part in refresh) part();
             if (Ui.Try(() => Save?.Invoke(), out var error)) return;
             var note = Text("Not saved: " + error, "error", 700, 780, 520, 40);
             note.AddToClassList("play-error");

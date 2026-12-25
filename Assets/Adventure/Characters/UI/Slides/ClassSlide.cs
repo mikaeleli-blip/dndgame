@@ -42,7 +42,7 @@ namespace Adventure.Characters.UI
             if (shownWindow != null && shownWindow != (Draft.ClassId ?? "")) Motion.Enter(window, 0.35f, 0, 0);
             shownWindow = Draft.ClassId ?? "";
 
-            if (chosen) glass.Add(LegendFrame.Text("Choose your class", "kicker", 48, 82, 640, 50));
+            if (chosen) glass.Add(LegendFrame.Text(Rules.ClassFixed(Draft) ? "Your class" : "Choose your class", "kicker", 48, 82, 640, 50));
             string name = chosen ? current.Name : "Choose your class";
             // The windows leave less room the further right a name reaches.
             float size = LegendText.Fit(LegendText.Black, name, 672, chosen ? 220 : 84, 60);
@@ -70,7 +70,7 @@ namespace Adventure.Characters.UI
             float pitch = count > 12 ? RowWidth / count : Pitch, height = LancetHeight(index, count), top = Foot - height;
             var button = Kit.Press(null, "s:class:" + id, () =>
             {
-                if (Draft.ClassId == id) return;
+                if (Draft.ClassId == id || Rules.ClassFixed(Draft)) return;
                 Rules.SetClass(Draft, id);
                 Context.ToTop();
                 clicked = true;
@@ -86,7 +86,8 @@ namespace Adventure.Characters.UI
             button.Add(picture);
             button.Add(LegendFrame.Text(entry.Name, "lancet__name", -6, height + 10, pitch + 12, 34));
 
-            float rest = anyChosen && !on ? 0.86f : 1, up = lifted == id ? 1 : 0;
+            bool shut = !on && Rules.ClassFixed(Draft);
+            float rest = shut ? 0.35f : anyChosen && !on ? 0.86f : 1, up = lifted == id ? 1 : 0;
             Tween moving = null;
             void Show(float t)
             {
@@ -96,7 +97,7 @@ namespace Adventure.Characters.UI
             }
             void Lift(bool raise)
             {
-                if (button.panel == null) return; // the old one of a slide that was just built again
+                if (shut || button.panel == null) return; // the old one of a slide that was just built again
                 if (raise) lifted = id;
                 else if (lifted == id) lifted = null;
                 float from = up, to = raise ? 1 : 0;
@@ -108,7 +109,7 @@ namespace Adventure.Characters.UI
             button.RegisterCallback<PointerLeaveEvent>(_ => Lift(false));
             button.RegisterCallback<FocusInEvent>(_ => { if (KeyboardFocus.Active) Lift(true); });
             button.RegisterCallback<FocusOutEvent>(_ => Lift(false));
-            return Kit.Tip(button, entry.Name, Rules.Summary(id), () => new[] { ClassWords.Of(id) }, true);
+            return Kit.Tip(button, entry.Name, shut ? "The class of a finished character stays" : Rules.Summary(id), () => new[] { ClassWords.Of(id) }, true);
         }
 
         // ---------- Parchment ----------
@@ -127,6 +128,7 @@ namespace Adventure.Characters.UI
                 return;
             }
 
+            if (Rules.ClassFixed(Draft)) Kit.Note(root, "Class and starting gear are fixed once a character is finished.");
             Numbers(root, chosen);
             Training(root, chosen);
             Subclasses(root, chosen);

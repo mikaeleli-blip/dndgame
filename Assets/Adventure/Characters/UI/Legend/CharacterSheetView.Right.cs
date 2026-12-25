@@ -38,6 +38,7 @@ namespace Adventure.Characters.UI
         }
 
         List<SpellGroup> groups;
+        float rightScroll, gearScroll;
         List<string> gearNames;
 
         void RightWing(VisualElement root)
@@ -47,6 +48,7 @@ namespace Adventure.Characters.UI
             var plan = Choose();
             var area = Ui.Scroll("wing-scroll");
             Place(area, RightX - 10, RightTop, RightWidth + 26, RightRoom + 4);
+            SlideUi.KeepScroll(area, rightScroll, v => rightScroll = v);
             var content = Ignored(Ui.Box("wing-content"));
             content.style.width = RightWidth + 10;
             area.Add(content);
@@ -316,7 +318,7 @@ namespace Adventure.Characters.UI
         }
 
         // ---------- Attacks ----------
-        ItemLine ItemOf(AttackLine a) => sheet.Items.Find(i => i.Name == a.Name); // null for the unarmed strike
+        ItemLine ItemOf(AttackLine a) => a.GearId == null ? null : sheet.Items.Find(i => i.Id == a.GearId); // null for the unarmed strike
 
         float AttackHeight(Plan p, AttackLine a) => p.Attack > 0 ? p.Attack : ItemOf(a) == null ? 42 : 56;
         float AttacksHeight(Plan p) => sheet.Attacks.Sum(a => AttackHeight(p, a));
@@ -399,9 +401,8 @@ namespace Adventure.Characters.UI
                 int space = coin.IndexOf(' ');
                 Total(totals, coin.Substring(0, space), coin.Substring(space + 1));
             }
-            double weight = sheet.Items.Sum(i => i.WeightLb ?? 0);
-            if (weight > 0) Total(totals, weight.ToString("0.#", CultureInfo.InvariantCulture), "lb");
-            root.Add(Heading("Gear", 10, y, RightWidth, totals));
+            if (sheet.CarriedLb > 0) Total(totals, sheet.CarriedLb.ToString("0.#", CultureInfo.InvariantCulture), "lb");
+            root.Add(Act(Heading("Gear", 10, y, RightWidth, totals), "Gear", CarriedText(), null, "Click for the inventory", _ => { TurnTo(inventory); return null; }));
             y += HeadingHeight;
 
             float height = GearHeight(p);
@@ -413,9 +414,9 @@ namespace Adventure.Characters.UI
                     var box = Box("small", 6 + i % 2 * 211, y + i / 2 * p.Gear, 210, p.Gear);
                     box.Add(art.Icon(item.Id, "gear", "small__icon"));
                     var label = Ignored(Ui.Text(gearNames[i], "small__name"));
-                    Fit(label, LegendText.Body, item.Worn ? 128 : 176, 18.5f, 15);
+                    Fit(label, LegendText.Body, State(item) != null ? 128 : 176, 18.5f, 15);
                     box.Add(label);
-                    if (item.Worn) box.Add(Ignored(Ui.Text("worn", "small__worn")));
+                    if (State(item) is string state) box.Add(Ignored(Ui.Text(state, "small__worn")));
                     root.Add(GearTip(box, item));
                 }
             else
@@ -425,6 +426,7 @@ namespace Adventure.Characters.UI
                 {
                     var area = Ui.Scroll("wing-scroll");
                     Place(area, 0, y, RightWidth + 14, height);
+                    SlideUi.KeepScroll(area, gearScroll, v => gearScroll = v);
                     words.style.width = 414;
                     words.style.marginLeft = 10;
                     area.Add(words);
@@ -457,7 +459,7 @@ namespace Adventure.Characters.UI
         VisualElement GearTip(VisualElement e, ItemLine item)
         {
             string weight = item.WeightLb is double w && w > 0 ? w.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
-            return Tip(e, GearName(item), Join(", ", item.Worn ? "Worn" : null, weight), () => rules.Describe(item.Id));
+            return Act(e, GearName(item), Join(", ", item.Worn ? "Worn" : item.PutAway ? "Put away" : null, weight), () => rules.Describe(item.Id), GearHint, _ => session.ItemCard(item.Id));
         }
     }
 }

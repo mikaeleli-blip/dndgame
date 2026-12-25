@@ -103,7 +103,7 @@ namespace Adventure.Characters
         /// <summary>Choices and purchases of the other mode are kept (and ignored), so switching back loses nothing.</summary>
         public void SetEquipmentMode(CharacterDraft d, EquipmentMode mode)
         {
-            d.EquipmentMode = mode;
+            if (!d.Started) d.EquipmentMode = mode;
             Prune(d);
         }
 
@@ -132,7 +132,7 @@ namespace Adventure.Characters
         /// <summary>Buy (+1) or return (−1). False when it costs too much or there is none to return.</summary>
         public bool Buy(CharacterDraft d, string gearId, int change)
         {
-            if (change == 0 || !(Data.Find(gearId) is Gear g) || !IsForSale(g)) return false;
+            if (change == 0 || d.Started || !(Data.Find(gearId) is Gear g) || !IsForSale(g)) return false;
             if (d.Purchases == null) d.Purchases = new Dictionary<string, int>();
             d.Purchases.TryGetValue(gearId, out int have);
             long now = (long)Math.Max(0, have) + change;

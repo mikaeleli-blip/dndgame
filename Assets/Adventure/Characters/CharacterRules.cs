@@ -18,10 +18,14 @@ namespace Adventure.Characters
         public CharacterRules(Compendium data) { Data = data ?? throw new ArgumentNullException(nameof(data)); }
 
         // ---------- Slides ----------
-        /// <summary>The slides this draft needs, in order. Spells only for classes that cast at level 1.</summary>
+        /// <summary>
+        /// The slides this draft needs, in order. Spells only for classes that cast at this level; Equipment not for a character
+        /// that was finished before, unless a choice came open again.
+        /// </summary>
         public IReadOnlyList<BuilderStep> Steps(CharacterDraft d)
         {
-            var steps = new List<BuilderStep> { BuilderStep.Race, BuilderStep.Class, BuilderStep.Abilities, BuilderStep.Background, BuilderStep.Equipment };
+            var steps = new List<BuilderStep> { BuilderStep.Race, BuilderStep.Class, BuilderStep.Abilities, BuilderStep.Background };
+            if (!d.Started || Slots(d, BuilderStep.Equipment).Any(s => s.Required && !s.Done)) steps.Add(BuilderStep.Equipment);
             if (LevelOf(d) > 1) steps.Add(BuilderStep.Levels);
             if (CastsAt(Data.Find(d.ClassId) as CharacterClass, LevelOf(d))) steps.Add(BuilderStep.Spells);
             steps.Add(BuilderStep.Bio);
@@ -54,7 +58,7 @@ namespace Adventure.Characters
         /// <summary>A new class starts over with its subclass, class choices, class gear, purchases and spells.</summary>
         public void SetClass(CharacterDraft d, string classId)
         {
-            if (d.ClassId != classId && (classId == null || Data.Find(classId) is CharacterClass))
+            if (d.ClassId != classId && !ClassFixed(d) && (classId == null || Data.Find(classId) is CharacterClass))
             {
                 d.ClassId = classId;
                 d.SubclassId = null;
@@ -67,6 +71,15 @@ namespace Adventure.Characters
             Prune(d);
         }
 
+        /// <summary>Whether the class can no longer change (see CharacterDraft.Started). A class that is gone can be replaced.</summary>
+        public bool ClassFixed(CharacterDraft d) => d.Started && Data.Find(d.ClassId) is CharacterClass;
+
+        /// <summary>The same for the background: it gives gear and gold too.</summary>
+        public bool BackgroundFixed(CharacterDraft d) => d.Started && Data.Find(d.BackgroundId) is Background;
+
+        /// <summary>Starting gear that was chosen stays; only a choice that came open again can be made.</summary>
+        static bool GearFixed(CharacterDraft d, Node n) => d.Started && n.Slot.Step == BuilderStep.Equipment && n.Valid.Count >= n.Slot.Choose;
+
         public void SetSubclass(CharacterDraft d, string subclassId)
         {
             if (subclassId == null || Subclasses(d.ClassId, LevelOf(d)).Any(s => s.Id == subclassId)) d.SubclassId = subclassId;
@@ -75,7 +88,7 @@ namespace Adventure.Characters
 
         public void SetBackground(CharacterDraft d, string backgroundId)
         {
-            if (backgroundId == null || Data.Find(backgroundId) is Background) d.BackgroundId = backgroundId;
+            if (!BackgroundFixed(d) && (backgroundId == null || Data.Find(backgroundId) is Background)) d.BackgroundId = backgroundId;
             Prune(d);
         }
 
@@ -174,7 +187,7 @@ namespace Adventure.Characters
             bool changed = Prune(d);
             var node = FindNode(d, slotKey);
             var entry = node?.Entries.Find(e => e.Key == optionKey);
-            if (entry == null) return changed;
+            if (entry == null || GearFixed(d, node)) return changed;
 
             var picks = new List<string>(node.Valid);
             var slot = node.Slot;
@@ -198,7 +211,7 @@ namespace Adventure.Characters
         public bool Remove(CharacterDraft d, string slotKey, string optionKey)
         {
             bool changed = Prune(d);
-            if (slotKey == null || FindNode(d, slotKey) == null || !d.Choices.TryGetValue(slotKey, out var picks)) return changed;
+            if (slotKey == null || !(FindNode(d, slotKey) is Node node) || GearFixed(d, node) || !d.Choices.TryGetValue(slotKey, out var picks)) return changed;
             int i = picks.LastIndexOf(optionKey);
             if (i < 0) return changed;
             picks.RemoveAt(i);

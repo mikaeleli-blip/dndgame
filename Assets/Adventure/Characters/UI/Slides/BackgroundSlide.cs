@@ -34,7 +34,7 @@ namespace Adventure.Characters.UI
         {
             var all = Data.All<Background>().ToList();
             bool chosen = Data.TryGet<Background>(Draft.BackgroundId, out var background), several = all.Count > 1;
-            RaceParts.Title(glass, "Choose your background", chosen ? background.Name : "Background", 120, 150);
+            RaceParts.Title(glass, Rules.BackgroundFixed(Draft) ? "Your background" : "Choose your background", chosen ? background.Name : "Background", 120, 150);
 
             float x = 344, y = several ? 532 : 598, scale = several ? 0.6f : 0.72f, size = 760 * scale;
             var large = chosen ? background : several ? null : all.FirstOrDefault();
@@ -119,7 +119,7 @@ namespace Adventure.Characters.UI
 
         void Choose(string id)
         {
-            if (Draft.BackgroundId == id) return;
+            if (Draft.BackgroundId == id || Rules.BackgroundFixed(Draft)) return;
             Rules.SetBackground(Draft, id);
             tab = null;
             scrolls.Clear();
