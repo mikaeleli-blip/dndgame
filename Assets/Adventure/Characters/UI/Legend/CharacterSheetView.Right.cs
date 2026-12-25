@@ -402,7 +402,7 @@ namespace Adventure.Characters.UI
                 Total(totals, coin.Substring(0, space), coin.Substring(space + 1));
             }
             if (sheet.CarriedLb > 0) Total(totals, sheet.CarriedLb.ToString("0.#", CultureInfo.InvariantCulture), "lb");
-            root.Add(Act(Heading("Gear", 10, y, RightWidth, totals), "Gear", CarriedText(), null, "Click for the inventory and the shop", _ => { TurnTo(inventory); return null; }));
+            root.Add(Act(Heading("Gear", 10, y, RightWidth, totals), "Gear", CarriedText(), null, "Click for the inventory", _ => { TurnTo(inventory); return null; }));
             y += HeadingHeight;
 
             float height = GearHeight(p);

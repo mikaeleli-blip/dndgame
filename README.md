@@ -78,10 +78,12 @@ the top of the ring. Most changes have **Undo**. Everything is saved in the char
 
 ### Inventory
 
-**Inventory** on the sheet (or a click on Gear) shows what the character carries on the left and the shop on the right. Click
-a row to wear, ready, use, unpack, sell, drop or buy it; Armor Class and attacks follow at once. Shots use ammunition,
-healing potions heal, and carried weight is compared with Strength x 15 lb as a warning only. Gear sells at list price.
+**Inventory** on the sheet (or a click on Gear) shows everything the character carries. Click a row to wear, ready, use,
+unpack or drop it; Armor Class and attacks follow at once. Shots use ammunition, healing potions heal, and carried weight is
+compared with Strength x 15 lb as a warning only.
 
+- The player cannot add items or money here: they come from the builder at the start and from the game after that. Loot,
+  rewards and merchants call `CharacterSession.Take`, `Coins`, `Buy` and `Sell`.
 - `CharacterInventory` (in `CharacterPlay`) holds the difference from the starting gear, so editing the character in the
   builder keeps what was found and bought. The rules are in `CharacterSession.Items.cs` and `CharacterRules.Items.cs`.
 - Until the player changes armor, the sheet wears the best set by itself. The number of hands is not checked, coins have

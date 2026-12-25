@@ -152,7 +152,6 @@ static partial class Program
         s.Coins(253);
         Equal(CharacterSession.Money(s.Sheet.Copper), "2 gp, 5 sp, 3 cp", "in words");
         Equal(CharacterSession.Money(0), "0 gp", "nothing");
-        Check(!Has(s.ShopCard("item.potion-of-healing-greater"), "Buy") && Has(s.ShopCard("item.potion-of-healing-common"), "Buy"), "only the common potion has a price");
         Equal(rules.Stock().Count(x => rules.KindOfItem(x.Id) == "potion"), 4, "four potions, no ointment");
         Check(s.ItemCard("gear.arrow") == null, "no card for what is not there");
 
@@ -200,7 +199,7 @@ static partial class Program
         Equal(s.Has("gear.torch"), 1, "a damaged file still works");
     }
 
-    /// <summary>Everything in the shop, with every button on its card.</summary>
+    /// <summary>Everything there is, with every button on its card.</summary>
     static void ItemEverything()
     {
         var random = new Random(77);
@@ -212,8 +211,10 @@ static partial class Program
         {
             Check(Array.IndexOf(CharacterRules.StockOrder, rules.KindOfItem(def.Id)) >= 0, def.Id + " has a kind");
             int had = s.Has(def.Id);
-            foreach (string label in s.ShopCard(def.Id).Actions.Select(a => a.Label).ToList()) Press(s.ShopCard(def.Id), label, 1);
+            if (rules.PriceOf(def.Id) != null) s.Buy(def.Id, 1);
+            s.Take(def.Id, 1);
             Check(s.Has(def.Id) > had, def.Id + " carried");
+            Check(!s.ItemCard(def.Id).Actions.Any(a => a.Label == "Sell" || a.Label == "Buy" || a.Label.StartsWith("Take for")), def.Id + ": no trade from the sheet");
             foreach (string label in s.ItemCard(def.Id).Actions.Select(a => a.Label).ToList())
             {
                 if (s.ItemCard(def.Id) == null) s.Take(def.Id, 2);

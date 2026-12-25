@@ -6,7 +6,7 @@ using Adventure.Data;
 
 namespace Adventure.Characters
 {
-    // Gear and money while playing: wear, use, buy, sell, drop.
+    // Gear and money while playing: the player wears, uses and drops; the game gives, sells and pays.
     public sealed partial class CharacterSession
     {
         /// <summary>What "Use" does with things that go down by one. Dice: thrown at a target.</summary>
@@ -108,13 +108,7 @@ namespace Adventure.Characters
                 Act("Use", _ => UseUp(id), true);
             }
             if (gear?.Contents?.Count > 0) Act("Unpack", _ => Unpack(id), true);
-            int bundle = Math.Min(rules.BundleOf(id), item.Quantity);
-            if (item.Quantity > 1) card.Amount = bundle;
-            if (rules.PriceOf(id) != null)
-            {
-                card.Notes.Add("Sells for " + Money(rules.WorthOf(id, bundle)) + (item.Quantity > 1 ? bundle > 1 ? " for " + bundle : " each" : "") + ".");
-                Act("Sell", n => Sell(id, item.Quantity > 1 ? n : 1));
-            }
+            if (item.Quantity > 1) card.Amount = 1;
             Act("Drop", n => Drop(id, item.Quantity > 1 ? n : 1));
             return card;
         }
@@ -238,28 +232,25 @@ namespace Adventure.Characters
             });
         }
 
-        // ---------- Buying, selling, dropping ----------
-        /// <summary>One thing in the shop. The amount counts bundles.</summary>
-        public RollCard ShopCard(string id)
+        public RollCard Drop(string id, int pieces)
         {
-            var def = data.Find(id);
-            if (def == null) return null;
-            int bundle = rules.BundleOf(id), have = Has(id);
-            var price = rules.PriceOf(id);
-            var card = new RollCard { Title = def.Name + (bundle > 1 ? " \u00d7 " + bundle : ""), Quiet = true, Amount = 1 };
-            card.Subtitle = (price is long p ? Money(p) + ". " + Purse : "Not for sale: it has to be found") + ".";
-            string facts = rules.Summary(id);
-            if (!string.IsNullOrEmpty(facts)) card.Notes.Add(facts);
-            if (have > 0) card.Notes.Add("You carry " + have + ".");
-            if (price != null) card.Actions.Add(new CardAction { Label = "Buy", Main = true, Run = n => Buy(id, n) });
-            card.Actions.Add(new CardAction { Label = "Take for free", Run = n => Take(id, n) });
-            return card;
+            pieces = Math.Min(pieces, Has(id));
+            if (pieces <= 0) return ItemCard(id);
+            return Do(() =>
+            {
+                Change(i => Add(i, id, -pieces));
+                return new RollCard { Title = Piled(id, pieces), Headline = "Dropped", Subtitle = Has(id) > 0 ? "You still carry " + Has(id) : null };
+            });
         }
 
+        // ---------- For the game: loot, merchants, rewards ----------
+        // The sheet has no buttons for these: the player gets items and money from the game only.
+
+        /// <summary>From a merchant, at list price. A bundle is 20 arrows, or one of most things.</summary>
         public RollCard Buy(string id, int bundles)
         {
             if (!(rules.PriceOf(id) is long price)) return null;
-            if (bundles <= 0) return ShopCard(id);
+            if (bundles <= 0) return null;
             long cost = price * bundles;
             if (cost > Sheet.Copper) return Refuse(data.Find(id).Name, "Too expensive", "That costs " + Money(cost) + ". " + Purse + ".");
             return Do(() =>
@@ -273,7 +264,7 @@ namespace Adventure.Characters
         public RollCard Take(string id, int bundles)
         {
             if (data.Find(id) == null) return null;
-            if (bundles <= 0) return ShopCard(id);
+            if (bundles <= 0) return null;
             return Do(() =>
             {
                 Change(i => Add(i, id, bundles * rules.BundleOf(id)));
@@ -284,7 +275,7 @@ namespace Adventure.Characters
         public RollCard Sell(string id, int pieces)
         {
             pieces = Math.Min(pieces, Has(id));
-            if (pieces <= 0) return ItemCard(id);
+            if (pieces <= 0) return null;
             long worth = rules.WorthOf(id, pieces);
             if (worth <= 0) return Refuse(data.Find(id).Name, "Worth less than a copper", "Sell more of them at once.");
             return Do(() =>
@@ -294,33 +285,10 @@ namespace Adventure.Characters
             });
         }
 
-        public RollCard Drop(string id, int pieces)
-        {
-            pieces = Math.Min(pieces, Has(id));
-            if (pieces <= 0) return ItemCard(id);
-            return Do(() =>
-            {
-                Change(i => Add(i, id, -pieces));
-                return new RollCard { Title = Piled(id, pieces), Headline = "Dropped", Subtitle = Has(id) > 0 ? "You still carry " + Has(id) : null };
-            });
-        }
-
-        // ---------- Money ----------
-        public RollCard MoneyCard(int amount = 1)
-        {
-            var card = new RollCard { Title = "Money", Subtitle = Purse + ".", Quiet = true, Amount = Math.Max(1, amount) };
-            foreach (var (name, worth) in new[] { ("gold", 100), ("silver", 10), ("copper", 1) })
-            {
-                card.Actions.Add(new CardAction { Label = "Add " + name, Main = worth == 100, Run = n => Coins(n * worth) });
-                card.Actions.Add(new CardAction { Label = "Spend " + name, Run = n => Coins(-n * worth) });
-            }
-            return card;
-        }
-
         /// <summary>Copper pieces found (+) or spent (−).</summary>
         public RollCard Coins(long copper)
         {
-            if (copper == 0) return MoneyCard();
+            if (copper == 0) return null;
             if (Sheet.Copper + copper < 0) return Refuse("Money", "Not enough", "That is " + Money(-copper) + ". " + Purse + ".");
             return Do(() =>
             {
