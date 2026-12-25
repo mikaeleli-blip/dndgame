@@ -109,7 +109,7 @@ namespace Adventure.Characters.UI
         public VisualElement Columns(VisualElement parent, float width, float least, int most, out float each)
         {
             int columns = Mathf.Max(1, Mathf.Min(most, (int)((width + Gap) / (least + Gap))));
-            each = Mathf.Floor((width + Gap) / columns - Gap);
+            each = Mathf.Floor((width + Gap) / columns - Gap - 0.5f); // a little less, so that rounding never wraps the last one
             return Box(parent, "kit-columns");
         }
 

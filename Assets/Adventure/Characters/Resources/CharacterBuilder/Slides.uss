@@ -43,25 +43,6 @@
 .slide-chip-label { font-size: 15px; }
 
 /* Choice slots */
-.slide-slot { margin-top: 10px; padding-top: 4px; }
-.slide-slot--child { border-left-width: 2px; border-left-color: var(--highlight); padding-left: 14px; margin-top: 0; }
-.slide-group { font-size: 15px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 4px; }
-.slide-group--list { color: var(--gold); margin-left: 6px; }
-.slide-rows { flex-direction: column; }
-.slide-list {
-    height: 340px; margin-top: 6px; margin-bottom: 8px; padding: 6px;
-    background-color: var(--ink); border-width: 1px; border-color: var(--highlight); border-radius: 4px;
-}
-.card.slide-row {
-    flex-direction: row; align-items: center; justify-content: flex-start; flex-shrink: 0;
-    min-height: 38px; margin: 0 0 4px 0; padding: 6px 10px; white-space: normal; -unity-text-align: middle-left;
-}
-.slide-row-title { font-size: 15px; color: var(--paper); }
-.slide-row-title--column { width: 240px; flex-shrink: 0; margin-right: 12px; }
-.slide-row-title--wide { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-right: 12px; }
-.slide-row-summary { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-right: 10px; }
-.slide-chosen { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 4px; min-height: 38px; }
-.slide-chosen-name { margin-right: 6px; }
 
 .btn.slide-step { width: 32px; min-width: 32px; height: 30px; margin: 0; padding: 0; font-size: 18px; -unity-text-align: middle-center; }
 .slide-count { width: 36px; font-size: 16px; -unity-text-align: middle-center; color: var(--paper); }

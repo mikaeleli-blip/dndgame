@@ -15,23 +15,13 @@ namespace Adventure.Characters.UI
         /// <summary>A label that shows the text as it is (no rich text tags: names and notes are the player's own words).</summary>
         public static Label Text(string text, params string[] classes) =>
             With(new Label(text ?? "") { enableRichText = false }, classes);
-        public static Label H1(string text) => Text(text, "h1");
         public static Label H2(string text) => Text(text, "h2");
         public static Label Body(string text) => Text(text, "body");
         public static Label Muted(string text) => Text(text, "muted");
-        public static Label Tag(string text, params string[] classes) => With(Text(text, "tag"), classes);
-
-        public static void Paragraphs(VisualElement parent, IEnumerable<string> paragraphs)
-        {
-            if (paragraphs == null) return;
-            foreach (var p in paragraphs)
-                if (!string.IsNullOrWhiteSpace(p)) parent.Add(With(Body(p), "paragraph"));
-        }
 
         // ---------- Boxes ----------
         public static VisualElement Box(params string[] classes) => With(new VisualElement(), classes);
         public static VisualElement Row(params VisualElement[] children) => Fill(Box("row"), children);
-        public static VisualElement Col(params VisualElement[] children) => Fill(Box("col"), children);
 
         public static ScrollView Scroll(params string[] classes) => With(new ScrollView(ScrollViewMode.Vertical)
         {
@@ -43,37 +33,6 @@ namespace Adventure.Characters.UI
         /// <summary>A .btn; add "btn--primary", "btn--quiet" or "btn--small".</summary>
         public static Button Button(string text, Action clicked, params string[] classes) =>
             With(new Button(clicked) { text = text, enableRichText = false }, With("btn", classes));
-
-        /// <summary>A button without text of its own, to hold other elements (rows, cards). Works with the keyboard.</summary>
-        public static Button Press(Action clicked, params string[] classes) => With(new Button(clicked), With("press", classes));
-
-        /// <summary>A line that opens to show paragraphs; the text is only fetched when it is first opened.</summary>
-        public static VisualElement Expander(string title, string note, Func<IEnumerable<string>> paragraphs)
-        {
-            var box = Box("expander");
-            var mark = Text("+", "expander__mark");
-            VisualElement content = null;
-            var head = Press(() =>
-            {
-                if (content == null)
-                {
-                    content = Box("expander__content");
-                    if (!Try(() => Paragraphs(content, paragraphs()), out var error)) content.Add(Text(error, "body", "bad"));
-                    if (content.childCount == 0) content.Add(Muted("No description."));
-                    box.Add(content);
-                    mark.text = "\u2212";
-                    return;
-                }
-                bool show = content.style.display == DisplayStyle.None;
-                content.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-                mark.text = show ? "\u2212" : "+";
-            }, "expander__head");
-            head.Add(Text(title, "expander__title"));
-            if (!string.IsNullOrEmpty(note)) head.Add(Text(note, "muted", "expander__note"));
-            head.Add(mark);
-            box.Add(head);
-            return box;
-        }
 
         public static VisualElement ErrorCard(string title, string message)
         {
