@@ -223,7 +223,7 @@ namespace Adventure.Characters.UI
             int places = always.Count + Mathf.Max(main.Choose, main.Selected.Count);
             bool small = places > 6;
             int columns = small ? 4 : 3;
-            float wide = RightWidth / columns, high = small ? 175 : 230, size = small ? 84 : 104;
+            float wide = RightWidth / columns, high = small ? book != null ? 210 : 175 : 230, size = small ? 84 : 104;
             VisualElement box = glass;
             float left = RightX, top = y + 66;
             int rows = (places + columns - 1) / columns;
