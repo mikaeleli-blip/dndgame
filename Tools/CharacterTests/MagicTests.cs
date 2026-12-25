@@ -32,9 +32,12 @@ static partial class Program
         while (!Directory.Exists(Path.Combine(folder, "Assets"))) folder = Path.GetDirectoryName(folder);
         folder = Path.Combine(folder, "Assets/Adventure/Characters/Resources/CharacterBuilder/Art/Icons");
         var map = File.ReadAllLines(Path.Combine(folder, "map.txt")).Select(l => l.Split(' ')).ToDictionary(l => l[0], l => l[1]);
-        var files = Directory.GetFiles(folder, "*.png").Select(Path.GetFileNameWithoutExtension).ToHashSet();
-        foreach (var kv in map) Check(files.Contains(kv.Value), kv.Key + ": picture " + kv.Value);
-        foreach (var f in files) Check(map.ContainsValue(f), f + " is used");
+        foreach (string size in new[] { "Big", "Small" })
+        {
+            var files = Directory.GetFiles(Path.Combine(folder, size), "*.png").Select(Path.GetFileNameWithoutExtension).ToHashSet();
+            foreach (var kv in map) Check(files.Contains(kv.Value), kv.Key + ": " + size + " picture " + kv.Value);
+            foreach (var f in files) Check(map.ContainsValue(f), size + " " + f + " is used");
+        }
         foreach (var def in data.Spells.Cast<Definition>().Concat(data.Gear).Concat(data.MagicItems).Concat(data.Features).Concat(data.All<RacialTrait>()).Concat(data.Skills).Concat(data.Languages)
             .Concat(data.All<Condition>()).Concat(data.All<Ability>()).Concat(data.All<DamageType>()).Concat(data.All<Feat>()).Concat(data.All<Background>()).Concat(data.All<GearCategory>()))
             Check(map.ContainsKey(def.Id), def.Id + " has an icon");

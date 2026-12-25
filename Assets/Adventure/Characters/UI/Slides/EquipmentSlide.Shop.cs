@@ -205,9 +205,7 @@ namespace Adventure.Characters.UI
                 e.userData = row;
                 row.Back = StageUi.Box(e, "st-shop__back", 0, 1, Width - 14, RowHeight - 3);
                 row.Line = StageUi.Box(e, "st-line", 68, 0, Width - 90, 1);
-                var chip = kit.Look.ClassArt("chip");
-                e.Add(art.Picture(3, 5, 58, 58, chip.name, chip.fallback));
-                row.Icon = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, 18, 20, 28, 28);
+                row.Icon = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, 8, 10, 48, 48);
                 row.Icon.AddToClassList("kit-icon");
                 e.Add(row.Icon);
                 row.Name = StageUi.Text(e, "", "st-pick__name", 74, 4, 630, 34);

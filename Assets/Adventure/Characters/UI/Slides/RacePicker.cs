@@ -149,8 +149,7 @@ namespace Adventure.Characters.UI
             if (spell?.SchoolId != null)
             {
                 picture = kit.Box(row);
-                picture.Add(kit.Art.Picture(0, 0, 58, 58, "school_" + RaceParts.ArtName(spell.SchoolId), "gear_off"));
-                var icon = LegendFrame.Place(kit.Icon(option.RefId), 14, 14, 30, 30);
+                var icon = LegendFrame.Place(kit.Icon(option.RefId), 4, 4, 50, 50);
                 picture.Add(icon);
                 LegendFrame.Place(picture, 6, 0, 58, 58);
             }

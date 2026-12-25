@@ -276,7 +276,7 @@ namespace Adventure.Characters.UI
             if (small)
             {
                 var line = Box("small", x, y, 206, h);
-                line.Add(art.Icon(s.Id, "spell", "small__icon"));
+                line.Add(art.Icon(s.Id, "spell", "small__icon", true));
                 var label = Ignored(Ui.Text(s.Name, "small__name"));
                 Fit(label, LegendText.Body, 170, 18.5f, 15);
                 line.Add(label);
@@ -299,13 +299,12 @@ namespace Adventure.Characters.UI
             return best < 0 ? name : name.Substring(0, best) + "\n" + name.Substring(best + 1);
         }
 
-        /// <summary>A round piece of class glass with a white icon on it.</summary>
+        /// <summary>An icon at its full size.</summary>
         VisualElement Chip(string id, string kind, float x, float y, float size)
         {
             var chip = Box("round-chip", x, y, size, size);
-            float edge = size * 5 / 46;
-            chip.Add(art.Picture(-edge, -edge, size + 2 * edge, size + 2 * edge, look.ClassArt("chip")));
-            chip.Add(Place(art.Icon(id, kind, "round-chip__icon"), size * 0.195f, size * 0.195f, size * 0.61f, size * 0.61f));
+            float edge = size * 0.03f;
+            chip.Add(Place(art.Icon(id, kind, "round-chip__icon"), -edge, -edge, size + 2 * edge, size + 2 * edge));
             return chip;
         }
 
@@ -412,7 +411,7 @@ namespace Adventure.Characters.UI
                 {
                     var item = sheet.Items[i];
                     var box = Box("small", 6 + i % 2 * 211, y + i / 2 * p.Gear, 210, p.Gear);
-                    box.Add(art.Icon(rules.IconOf(item.Id), IconKind(item.Id), "small__icon"));
+                    box.Add(art.Icon(rules.IconOf(item.Id), IconKind(item.Id), "small__icon", true));
                     var label = Ignored(Ui.Text(gearNames[i], "small__name"));
                     Fit(label, LegendText.Body, item.Worn ? 128 : item.PutAway ? 108 : 176, 18.5f, 15);
                     box.Add(label);

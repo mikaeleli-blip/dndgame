@@ -115,7 +115,7 @@ namespace Adventure.Characters.UI
 
         // ---------- Pictures and tips ----------
         /// <summary>
-        /// White icon of a compendium entry on the class's round chip. Entries without a picture of their own get the one of
+        /// Icon of a compendium entry in a box of this size. Entries without a picture of their own get the one of
         /// their kind, so any id works; without an id give the kind: feature, gear, spell, trait, skill, armor, weapon, background.
         /// </summary>
         public VisualElement Chip(VisualElement parent, string id, string kind = null, float size = 46)
@@ -123,18 +123,15 @@ namespace Adventure.Characters.UI
             var chip = Box(parent, "kit-chip");
             chip.style.width = size;
             chip.style.height = size;
-            var art = Look.ClassArt("chip");
-            float edge = size * 0.11f; // the picture has a shadow around it
-            chip.Add(Art.Picture(-edge, -edge, size + 2 * edge, size + 2 * edge, art));
             var icon = Icon(id, kind);
             icon.style.position = Position.Absolute;
-            icon.style.left = icon.style.top = Mathf.Round(size * 0.2f);
-            icon.style.width = icon.style.height = Mathf.Round(size * 0.6f);
+            icon.style.left = icon.style.top = 0;
+            icon.style.width = icon.style.height = size;
             chip.Add(icon);
             return chip;
         }
 
-        /// <summary>The same icon alone; class kit-icon gives it its colour, the caller its size.</summary>
+        /// <summary>The same icon alone; the caller gives it its size.</summary>
         public VisualElement Icon(string id, string kind = null)
         {
             if (rules.Data.Find(id) is Proficiency p && p.Reference != null) id = p.Reference;

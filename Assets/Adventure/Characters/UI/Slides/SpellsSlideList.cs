@@ -13,7 +13,7 @@ namespace Adventure.Characters.UI
     /// </summary>
     internal sealed class SpellList
     {
-        const float X = 488, RowHeight = 70, Width = 612, Lens = 54;
+        const float X = 488, RowHeight = 70, Width = 612;
         static readonly string[] Schools = { "abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation" };
 
         /// <summary>One recycled row. Handlers are added once and read the option the row shows now.</summary>
@@ -23,7 +23,7 @@ namespace Adventure.Characters.UI
             public int Index;
             public readonly TipText Tip = new TipText { Choice = true };
             public Button Button;
-            public VisualElement Glass, Icon, Tick, Line;
+            public VisualElement Icon, Tick, Line;
             public Label Name, Facts, Add, State;
         }
 
@@ -154,9 +154,7 @@ namespace Adventure.Characters.UI
             {
                 if (row.Option != null) ChoiceControl.Click(slot, row.Option, context);
             }, "st-pick"), 0, 1, Width - 14, 66);
-            row.Glass = art.Picture(3, 2, Lens * 1.153f, Lens * 1.153f, "school_evocation");
-            b.Add(row.Glass);
-            row.Icon = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, 18, 17, 31, 31);
+            row.Icon = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, 9, 7, 50, 50);
             row.Icon.AddToClassList("kit-icon");
             b.Add(row.Icon);
             row.Name = StageUi.Text(b, "", "st-pick__name", 74, 5, 380, 34);
@@ -187,7 +185,6 @@ namespace Adventure.Characters.UI
             row.Tip.Title = option.Label;
             row.Tip.Summary = option.Summary;
             row.Tip.Text = () => context.Rules.Describe(option.Key);
-            StageUi.Show(row.Glass, StageUi.SchoolArt(spell?.SchoolId), "school_evocation");
             StageUi.Show(row.Icon, "Icons/" + option.Key, "Icons/spell");
             row.Name.text = option.Label;
 

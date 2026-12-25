@@ -60,7 +60,7 @@ namespace Adventure.Characters.UI
             if (LegendArt.Has(Art(background))) return RaceParts.Round(Kit.Art, x, y, size, Art(background));
             var box = LegendFrame.Place(Ui.Box("round-picture", "background-icon"), x - size / 2, y - size / 2, size, size);
             box.pickingMode = PickingMode.Ignore;
-            box.Add(LegendFrame.Place(Kit.Icon(background.Id, "background"), size * 0.29f, size * 0.29f, size * 0.42f, size * 0.42f));
+            box.Add(LegendFrame.Place(Kit.Icon(background.Id, "background"), size * 0.16f, size * 0.16f, size * 0.68f, size * 0.68f));
             return box;
         }
 
@@ -110,7 +110,7 @@ namespace Adventure.Characters.UI
                     if (!on) small.AddToClassList("background-dim");
                     button.Add(small);
                 }
-                else button.Add(LegendFrame.Place(Kit.Icon(background.Id, "background"), 40, 40, 44, 44));
+                else button.Add(LegendFrame.Place(Kit.Icon(background.Id, "background"), 32, 32, 60, 60));
                 RaceParts.Line(button, background.Name, "background-one__name", 7, 124, 110, 26, LegendText.Fit(on ? LegendText.Heading : LegendText.Line, background.Name, 106, on ? 20 : 17, 15))
                     .AddToClassList("cut");
                 Kit.Tip(button, background.Name, Rules.Summary(background.Id), () => Rules.Describe(background.Id), true);

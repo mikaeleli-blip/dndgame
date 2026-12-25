@@ -313,7 +313,7 @@ namespace Adventure.Characters.UI
                 chip.style.height = 42;
                 var chipArt = new LegendArt(chip); // of its own, so that it goes with the chip
                 chipArt.Set(chip, "plaque_on");
-                if (icon != null) chip.Add(chipArt.Icon(icon, "feature", "status__icon"));
+                if (icon != null) chip.Add(chipArt.Icon(icon, "feature", "status__icon", true));
                 chip.Add(Ignored(Ui.Text(text, "plaque__text")));
                 status.Add(Act(chip, text, tip, null, hint, _ => click()));
             }

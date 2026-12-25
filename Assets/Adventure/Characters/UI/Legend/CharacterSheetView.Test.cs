@@ -165,7 +165,7 @@ namespace Adventure.Characters.UI
             line.Tip.Title = item.Name;
             line.Tip.Summary = facts;
             line.Tip.Text = () => rules.Describe(item.Id);
-            StageUi.Show(line.Icon, "Icons/" + rules.IconOf(item.Id), "Icons/gear");
+            StageUi.Show(line.Icon, "SmallIcons/" + rules.IconOf(item.Id), "SmallIcons/gear");
             line.Name.text = Natural(item.Name);
             line.Facts.text = StageUi.Shorten(facts, 364, 16, 1);
         }
