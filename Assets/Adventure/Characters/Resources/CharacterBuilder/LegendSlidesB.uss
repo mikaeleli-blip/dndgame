@@ -99,12 +99,12 @@
 .legend .st-roundel, .legend .st-roundel:hover, .legend.keyboard-focus .st-roundel:focus { background-color: rgba(0, 0, 0, 0); }
 .legend .st-roundel__glow { opacity: 0; -unity-background-image-tint-color: rgb(255, 214, 128); transition-property: opacity; transition-duration: 0.16s; }
 .legend .st-roundel--waiting .st-roundel__glow { opacity: 0.4; }
-.legend .st-roundel--waiting .st-roundel__icon { -unity-background-image-tint-color: rgb(255, 246, 220); }
+.legend .st-roundel--waiting .st-roundel__icon { opacity: 1; }
 .legend .st-roundel--waiting .st-roundel__name { color: rgb(255, 240, 200); }
 .legend .st-roundel:hover .st-roundel__glow, .legend.keyboard-focus .st-roundel:focus .st-roundel__glow { opacity: 1; }
 .legend.reduced-motion .st-roundel__glow { transition-duration: 0s; }
-.legend .st-roundel__icon { -unity-background-image-tint-color: rgb(169, 188, 194); }
-.legend .st-roundel--on .st-roundel__icon, .legend .st-roundel:hover .st-roundel__icon { -unity-background-image-tint-color: rgb(255, 246, 220); }
+.legend .st-roundel__icon { opacity: 0.72; }
+.legend .st-roundel--on .st-roundel__icon, .legend .st-roundel:hover .st-roundel__icon { opacity: 1; }
 .legend .st-roundel__name { color: rgb(195, 210, 212); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
 .legend .st-roundel--on .st-roundel__name { color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .st-roundel:hover .st-roundel__name, .legend.keyboard-focus .st-roundel:focus .st-roundel__name { color: rgb(255, 211, 107); }

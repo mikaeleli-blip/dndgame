@@ -88,7 +88,7 @@ namespace Adventure.Characters.UI
         {
             var row = Ignored(Ui.Box("bag__row"));
             row.style.height = BagRow;
-            row.Add(bagArt.Icon(rules.IconOf(item.Id), IconKind(item.Id), "bag__icon"));
+            row.Add(bagArt.Icon(rules.IconOf(item.Id), IconKind(item.Id), "bag__icon", true));
             string name = GearName(item), state = State(item);
             float room = 356 - (state == null ? 0 : LegendText.Width(LegendText.Bold, state, 16.5f) + 12);
             var label = Ignored(Ui.Text(name, "bag__name"));

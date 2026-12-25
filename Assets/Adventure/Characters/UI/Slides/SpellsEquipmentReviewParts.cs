@@ -102,19 +102,17 @@ namespace Adventure.Characters.UI
             return e;
         }
 
-        /// <summary>A spell: its school's lens with its icon. The size is that of the glass; the picture is a little larger.</summary>
+        /// <summary>A spell: its icon on a dark lens. The size is that of the glass; the picture is a little larger.</summary>
         public static VisualElement Lens(LegendKit kit, Spell spell, float x, float y, float size)
         {
             var box = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, x - size / 2, y - size / 2, size, size);
-            float picture = size * 1.153f, icon = Mathf.Round(size * 0.58f);
+            float picture = size * 1.153f, icon = Mathf.Round(size * 0.84f);
             var glass = LegendFrame.Place(new VisualElement { pickingMode = PickingMode.Ignore }, (size - picture) / 2, (size - picture) / 2, picture, picture);
-            kit.Art.Set(glass, SchoolArt(spell.SchoolId), "school_evocation", true);
+            kit.Art.Set(glass, "gear_off", null, true);
             box.Add(glass);
             box.Add(LegendFrame.Place(kit.Icon(spell.Id, "spell"), (size - icon) / 2, (size - icon) / 2, icon, icon));
             return box;
         }
-
-        public static string SchoolArt(string schoolId) => "school_" + (schoolId ?? "").Substring((schoolId ?? "").IndexOf('.') + 1);
 
         /// <summary>For recycled rows: they change their picture often, so it is set directly. Only for small shared pictures.</summary>
         public static void Show(VisualElement e, string name, string fallback)

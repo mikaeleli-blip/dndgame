@@ -188,7 +188,7 @@ namespace Adventure.Characters.UI
             var glass = Kit.Art.Picture(cx - size / 2, disc - size / 2, size, size, on ? "gear_on" : "gear_off");
             glass.AddToClassList("st-roundel__glass");
             b.Add(glass);
-            float picture = Mathf.Round(92 * fit.Scale);
+            float picture = Mathf.Round(112 * fit.Scale);
             bool kind = icon == "weapon" || icon == "gear";
             var image = LegendFrame.Place(Kit.Icon(kind ? null : icon, kind ? icon : null), cx - picture / 2, disc - picture / 2, picture, picture);
             image.AddToClassList("st-roundel__icon");
@@ -288,9 +288,9 @@ namespace Adventure.Characters.UI
         {
             Data.TryGet<CharacterClass>(Draft.ClassId, out var chosen);
             Data.TryGet<Background>(Draft.BackgroundId, out var background);
-            var things = new List<(string id, int count, string source, string chip)>();
-            if (chosen != null) foreach (var i in chosen.StartingEquipment) things.Add((i.Equipment, i.Quantity, chosen.Name, null));
-            if (background != null) foreach (var i in background.StartingEquipment) things.Add((i.Equipment, i.Quantity, background.Name, "chip_none"));
+            var things = new List<(string id, int count, string source)>();
+            if (chosen != null) foreach (var i in chosen.StartingEquipment) things.Add((i.Equipment, i.Quantity, chosen.Name));
+            if (background != null) foreach (var i in background.StartingEquipment) things.Add((i.Equipment, i.Quantity, background.Name));
             var gold = background?.StartingGold;
             int all = things.Count + (gold != null ? 1 : 0);
             if (all == 0)
@@ -310,9 +310,7 @@ namespace Adventure.Characters.UI
                 if (coin) b.Add(Kit.Art.Picture(middle - 62, -4, 124, 124, "coin"));
                 else
                 {
-                    var art = Kit.Look.ClassArt("chip");
-                    b.Add(Kit.Art.Picture(middle - 58, 0, 116, 116, things[i].chip ?? art.name, art.fallback));
-                    b.Add(LegendFrame.Place(Kit.Icon(things[i].id), middle - 29, 29, 58, 58));
+                    b.Add(LegendFrame.Place(Kit.Icon(things[i].id), middle - 48, 10, 96, 96));
                 }
                 string name = coin ? gold.Quantity + (gold.Unit == "gp" ? " gold pieces" : " " + gold.Unit) : Times(StageUi.Natural(SlideUi.Name(Data, things[i].id)), things[i].count);
                 StageUi.Fitted(b, name, "st-shelf__name", LegendText.Line, 0, 118, middle * 2, 32, 19, 15);

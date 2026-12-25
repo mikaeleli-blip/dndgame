@@ -108,7 +108,7 @@ namespace Adventure.Characters.UI
             {
                 var f = sheet.Features[i];
                 var box = Box("small", 6 + i / rows * 212, i % rows * row, 210, row);
-                box.Add(art.Icon(LegendArt.Has("Icons/" + f.RefId) ? f.RefId : rules.FirstVersion(f.RefId), Kind(f.RefId, "feature"), "small__icon"));
+                box.Add(art.Icon(LegendArt.Has("Icons/" + f.RefId) ? f.RefId : rules.FirstVersion(f.RefId), Kind(f.RefId, "feature"), "small__icon", true));
                 var label = Ignored(Ui.Text(ShortName(f.Name), "small__name"));
                 bool limited = session.UsesText(f.RefId) != null;
                 Fit(label, LegendText.Body, limited ? 134 : 176, Mathf.Min(18.5f, size + 1), 15);

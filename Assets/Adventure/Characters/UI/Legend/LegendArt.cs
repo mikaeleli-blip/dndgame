@@ -41,13 +41,15 @@ namespace Adventure.Characters.UI
         public static bool Has(string name) => Find(name) != null;
 
         /// <summary>
-        /// "Icons/spell.fireball" gives the picture that the list in Icons/map.txt names for this entry; other names are files.
+        /// "Icons/spell.fireball" gives the picture that the list in Icons/map.txt names for this entry; "SmallIcons/spell.fireball"
+        /// the simpler drawing of it for sizes under about 34; other names are files.
         /// The list and the pictures are made by Tools/Icons.
         /// </summary>
         public static Texture2D Find(string name)
         {
             if (name == null) return null;
-            if (!name.StartsWith(IconFolder, StringComparison.Ordinal)) return Resources.Load<Texture2D>(Folder + name);
+            bool small = name.StartsWith(SmallIcons, StringComparison.Ordinal);
+            if (!small && !name.StartsWith(IconFolder, StringComparison.Ordinal)) return Resources.Load<Texture2D>(Folder + name);
             if (icons == null)
             {
                 icons = new Dictionary<string, string>();
@@ -58,9 +60,9 @@ namespace Adventure.Characters.UI
                     if (space > 0) icons[line.Substring(0, space)] = line.Substring(space + 1).Trim();
                 }
             }
-            return icons.TryGetValue(name.Substring(IconFolder.Length), out var picture) ? Resources.Load<Texture2D>(Folder + IconFolder + picture) : null;
+            return icons.TryGetValue(name.Substring((small ? SmallIcons : IconFolder).Length), out var picture) ? Resources.Load<Texture2D>(Folder + IconFolder + (small ? "Small/" : "Big/") + picture) : null;
         }
-        const string IconFolder = "Icons/";
+        const string IconFolder = "Icons/", SmallIcons = "SmallIcons/";
         static Dictionary<string, string> icons;
 
         /// <summary>An element that shows a picture and never takes the pointer.</summary>
@@ -86,12 +88,16 @@ namespace Adventure.Characters.UI
             if (loaded) Show(entry);
         }
 
-        /// <summary>A white icon named after a compendium entry ("spell.fire-bolt"); its kind ("spell") when it has none.</summary>
-        public VisualElement Icon(string id, string kind, string ussClass)
+        /// <summary>
+        /// The stained-glass icon of a compendium entry ("spell.fire-bolt"); that of its kind ("spell") when it has none.
+        /// Small: the simpler drawing, for icons beside a line of text.
+        /// </summary>
+        public VisualElement Icon(string id, string kind, string ussClass, bool small = false)
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore };
             e.AddToClassList(ussClass);
-            Set(e, "Icons/" + (string.IsNullOrEmpty(id) ? kind : id), "Icons/" + kind, true);
+            string folder = small ? SmallIcons : IconFolder;
+            Set(e, folder + (string.IsNullOrEmpty(id) ? kind : id), folder + kind, true);
             return e;
         }
 

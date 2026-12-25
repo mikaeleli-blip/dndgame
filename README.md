@@ -47,9 +47,10 @@ Esc goes back.
 - The sheet ("The Legend") is `CharacterSheetView` with `UI/Legend`; its styles are in `Legend.uss`. The class picks the scene,
   the medallions and the colours, the race picks the wreath: pictures in `Resources/CharacterBuilder/Art` as `scene_wizard`,
   `wreath_elf` and so on. `Icons/map.txt` says which
-  icon each compendium entry uses. 51 icons (`own-…`) are drawn for this game (`Tools/Icons/own.py`); the others come
-  from game-icons.net (CC BY 3.0: the authors in `CREDITS.txt` must be named in the game before a release). To change
-  one, edit `Tools/Icons/choices.txt` and run `Tools/Icons/build.py`. Fonts: Grenze and Alegreya Sans (OFL).
+  icon each compendium entry uses; `Big` and `Small` hold the two drawings of it. All icons are stained glass in one style:
+  the rules are in `Tools/Icons/glass/RULES.md`, the drawings in `Tools/Icons/glass/batches`. To change one, edit its drawing (or
+  `Tools/Icons/choices.txt` for another icon) and run `Tools/Icons/build.py`. 979 are drawn from scratch, 35 build on shapes from
+  game-icons.net (CC BY 3.0: the five authors in `CREDITS.txt` must be named in the game before a release). Fonts: Grenze and Alegreya Sans (OFL).
 - `BuilderNumbers.cs`: standard array, point buy and starting gold. The SRD 5.1 does not have these; change them there.
 - The choices come from the compendium JSON, so new races, classes and backgrounds appear without code changes.
 - No feats at level 1: they come with levels.

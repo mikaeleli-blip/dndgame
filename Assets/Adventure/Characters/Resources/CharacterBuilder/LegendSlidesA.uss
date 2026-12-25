@@ -148,8 +148,8 @@
 .legend.keyboard-focus .background-only:focus { background-color: rgba(255, 226, 160, 0.18); }
 .legend .background-name { color: rgb(255, 211, 107); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .background-one:hover, .legend.keyboard-focus .background-one:focus { background-color: rgba(0, 0, 0, 0); }
-.legend .background-one .kit-icon { -unity-background-image-tint-color: rgb(185, 205, 208); }
-.legend .background-one:hover .kit-icon, .legend.keyboard-focus .background-one:focus .kit-icon, .legend .background-one--on .kit-icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
+.legend .background-one .kit-icon { opacity: 0.8; }
+.legend .background-one:hover .kit-icon, .legend.keyboard-focus .background-one:focus .kit-icon, .legend .background-one--on .kit-icon { opacity: 1; }
 .legend .background-one:hover .background-dim, .legend.keyboard-focus .background-one:focus .background-dim { -unity-background-image-tint-color: rgb(255, 255, 255); }
 .legend .background-one__name { color: rgb(239, 227, 194); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
 .legend .background-one:hover .background-one__name, .legend.keyboard-focus .background-one:focus .background-one__name { color: rgb(255, 243, 210); -unity-text-outline: 0.5px rgb(255, 243, 210); }
@@ -199,7 +199,6 @@
 .legend .bio-name.unity-base-text-field--placeholder .unity-text-element,
 .legend .bio-name .unity-base-text-field__input--placeholder .unity-text-element,
 .legend .bio-name .unity-text-element.unity-base-text-field--placeholder { color: rgb(125, 159, 174); }
-.legend .bio-quill { -unity-background-image-tint-color: rgb(255, 227, 154); }
 .legend .bio-heading { color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .bio-label { color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 .legend .bio-note { font-size: 17px; white-space: normal; -unity-text-align: upper-left; }

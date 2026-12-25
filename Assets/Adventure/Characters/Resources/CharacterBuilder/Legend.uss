@@ -103,7 +103,7 @@
 .legend .skill__value { width: 34px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 
 .legend .small { flex-direction: row; align-items: center; padding-left: 4px; }
-.legend .small__icon { width: 21px; height: 21px; margin-right: 8px; flex-shrink: 0; -unity-background-image-tint-color: rgb(47, 127, 143); }
+.legend .small__icon { width: 21px; height: 21px; margin-right: 8px; flex-shrink: 0; }
 .legend .small__name { flex-shrink: 1; }
 .legend .small__worn { font-size: 15px; margin-left: 8px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 
@@ -111,7 +111,6 @@
 .legend .words .unity-label { margin-right: 4px; }
 .legend .words__name { -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 
-.legend .round-chip__icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
 
 .legend .casting { flex-direction: row; align-items: center; }
 .legend .casting__number { flex-direction: row; align-items: center; height: 60px; margin-right: 22px; flex-shrink: 0; }
@@ -236,7 +235,6 @@
 .legend .kit-columns > * { margin-right: 8px; margin-bottom: 8px; }
 
 .legend .kit-chip { flex-shrink: 0; margin-right: 12px; }
-.legend .kit-icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
 
 /* Plates: a toggle for a short name. */
 .legend .plate {
@@ -403,7 +401,7 @@
 .legend .casting__slot.hot { border-radius: 14px; }
 
 .legend .status { flex-direction: row; justify-content: center; flex-wrap: wrap; }
-.legend .status__icon { width: 22px; height: 22px; margin-right: 6px; flex-shrink: 0; -unity-background-image-tint-color: rgb(58, 34, 12); }
+.legend .status__icon { width: 22px; height: 22px; margin-right: 6px; flex-shrink: 0; }
 .legend .status__chip { flex-direction: row; justify-content: center; align-items: center; margin: 0 6px 6px 6px; flex-shrink: 0; }
 .legend .play-error { padding: 6px 12px; border-radius: 8px; color: rgb(255, 243, 210); background-color: rgb(140, 40, 34); }
 
@@ -467,11 +465,10 @@
 .legend .purse { border-radius: 8px; border-width: 1px; border-color: rgba(120, 92, 40, 0.45); }
 .legend .bag__group { font-size: 18px; margin: 8px 0 2px 10px; color: var(--teal); flex-shrink: 0; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 .legend .bag__row { flex-direction: row; align-items: center; width: 420px; margin-left: 6px; padding: 0 8px 0 6px; flex-shrink: 0; border-top-width: 1px; border-color: rgba(120, 92, 40, 0.25); }
-.legend .bag__icon { width: 26px; height: 26px; margin-right: 12px; flex-shrink: 0; -unity-background-image-tint-color: rgb(47, 127, 143); }
+.legend .bag__icon { width: 26px; height: 26px; margin-right: 12px; flex-shrink: 0; }
 .legend .bag__name { font-size: 20px; flex-grow: 1; flex-shrink: 1; white-space: nowrap; color: var(--ink); }
 .legend .bag__name--away { opacity: 0.65; }
 .legend .bag__state { font-size: 16.5px; margin-left: 8px; flex-shrink: 0; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
-.legend .bag__picture { -unity-background-image-tint-color: rgb(47, 127, 143); }
 .legend .bag__shop { border-top-width: 1px; border-color: rgba(120, 92, 40, 0.25); }
 .legend .bag__facts { font-size: 16px; white-space: nowrap; }
 .legend .bag__kind { padding: 0; margin: 0; border-width: 1px; border-color: rgba(120, 92, 40, 0.55); border-radius: 16px; background-color: rgba(255, 252, 240, 0.6); font-size: 18px; color: var(--ink); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
