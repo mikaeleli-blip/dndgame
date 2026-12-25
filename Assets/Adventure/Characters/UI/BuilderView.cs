@@ -297,6 +297,14 @@ namespace Adventure.Characters.UI
 
             if (!Ui.Try(() => FillSlide(slide, legend, width), out var error))
             {
+                if (width <= 0)
+                {
+                    // It had no page of its own to say so on.
+                    width = 1200;
+                    frame.SetParchment(true);
+                    LegendFrame.Place(page, 672, 78, width + 28, 814);
+                    Show(page, true);
+                }
                 var box = Start(legend, width);
                 context.Kit.Heading(box, "This page could not be shown");
                 context.Kit.Text(box, error, "error");
