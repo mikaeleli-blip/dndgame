@@ -17,7 +17,7 @@ namespace Adventure.Characters.UI
         const float RingX = 960, RingY = 404, RingRadius = 392;
         const string None = "\u2014";
 
-        public Action Edit, Back;
+        public Action Edit, Back, LevelUp;
 
         readonly CharacterRules rules;
         readonly CharacterDraft draft;
@@ -86,6 +86,7 @@ namespace Adventure.Characters.UI
                 canvas.Add(storyButton);
             }
             if (session.MaxHitPoints > 0) canvas.Add(Plaque("Rest", StoryParts().Count > 0 ? 1482 : 1638, 106, "plaque", () => Do(null, _ => session.RestCard(), null)));
+            if (draft.Complete && sheet.Level < CharacterRules.MaxLevel) canvas.Add(Plaque("Level up", 216, 124, "plaque plaque--gold", () => LevelUp?.Invoke()));
             if (!draft.Complete) canvas.Add(Text("Draft, not finished", "cap", 216, 33, 200, 20));
             BuildCardLayer();
             canvas.Add(tips);
@@ -236,7 +237,7 @@ namespace Adventure.Characters.UI
             Act(save, name + " save " + Ui.Signed(a.Save), a.SaveProficient ? "Proficient" : "Not proficient", null, RollHint, adv => session.Save(a, adv));
             medal.Add(save);
             string score = !a.Score.HasValue ? "No score yet"
-                : "Score " + a.Score + (a.RacialBonus != 0 ? " (" + a.Base + " and " + Ui.Signed(a.RacialBonus) + " from race)" : "") + ", modifier " + Ui.Signed(a.Modifier);
+                : "Score " + a.Score + (a.RacialBonus != 0 || a.Raised > 0 ? " (" + Join(", ", a.Base.ToString(), a.RacialBonus != 0 ? Ui.Signed(a.RacialBonus) + " race" : null, a.Raised > 0 ? Ui.Signed(a.Raised) + " levels" : null) + ")" : "") + ", modifier " + Ui.Signed(a.Modifier);
             return Act(medal, name, score + "\nSaving throw " + Ui.Signed(a.Save) + (a.SaveProficient ? ", proficient" : ""), () => rules.Describe(a.Id), RollHint, adv => session.Check(a, adv));
         }
 

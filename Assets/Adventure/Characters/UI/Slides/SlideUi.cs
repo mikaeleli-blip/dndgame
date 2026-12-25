@@ -45,6 +45,7 @@ namespace Adventure.Characters.UI
                 case BuilderStep.Abilities: return "Abilities";
                 case BuilderStep.Background: return "Background";
                 case BuilderStep.Equipment: return "Equipment";
+                case BuilderStep.Levels: return "Levels";
                 case BuilderStep.Spells: return "Spells";
                 case BuilderStep.Bio: return "Bio";
                 case BuilderStep.Review: return "Review";

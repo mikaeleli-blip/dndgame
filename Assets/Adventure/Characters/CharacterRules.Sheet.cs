@@ -263,13 +263,17 @@ namespace Adventure.Characters
                 bool monk = martialArts != null && g.HasProperty("property.monk");
                 int ability = monk || g.HasProperty("property.finesse") ? bestOfBoth : ranged ? dex : str;
                 bool proficient = a.GearProficiency.Contains(g.Id);
+                // Monk weapons may use the Martial Arts die once it is the larger one.
+                string dice = g.Damage?.Dice, largerDie = monk && dice != null && martialArts.DiceValue > DiceText.Parse(dice).Dice.Select(x => x.sides).DefaultIfEmpty(0).Max() ? martialArts.ToString() : null;
+                dice = largerDie ?? dice;
+                string twoHandedDice = g.TwoHandedDamage == null || largerDie != null && martialArts.DiceValue > DiceText.Parse(g.TwoHandedDamage.Dice).Dice.Select(x => x.sides).DefaultIfEmpty(0).Max() ? null : g.TwoHandedDamage.Dice;
                 var note = new List<string>();
                 if (small && g.HasProperty("property.heavy"))
                 {
                     note.Add("Disadvantage: heavy weapon, Small character");
                     heavy.Add(g.Name);
                 }
-                if (g.TwoHandedDamage != null) note.Add(DamageText(g.TwoHandedDamage.Dice, ability, null) + " two-handed");
+                if (twoHandedDice != null) note.Add(DamageText(twoHandedDice, ability, null) + " two-handed");
                 if (g.ThrownRangeFt != null) note.Add("Thrown " + Range(g.ThrownRangeFt));
                 else if (g.RangeFt != null) note.Add("Range " + Range(g.RangeFt));
                 if (g.HasProperty("property.reach")) note.Add("Reach");
@@ -283,8 +287,8 @@ namespace Adventure.Characters
                 {
                     Name = g.Name, Proficient = proficient, Note = note.Count > 0 ? string.Join("; ", note) : null,
                     AttackBonus = ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
-                    Damage = g.Damage == null ? "—" : DamageText(g.Damage.Dice, ability, g.Damage.TypeId),
-                    Dice = g.Damage?.Dice, TwoHandedDice = g.TwoHandedDamage?.Dice, DamageModifier = ability,
+                    Damage = g.Damage == null ? "—" : DamageText(dice, ability, g.Damage.TypeId),
+                    Dice = dice, TwoHandedDice = twoHandedDice, DamageModifier = ability,
                     DamageType = NameOf(g.Damage?.TypeId)?.ToLowerInvariant(),
                     AbilityId = (monk || g.HasProperty("property.finesse") ? dex > str : ranged) ? "ability.dex" : "ability.str",
                     Melee = !ranged, Weapon = true, Finesse = g.HasProperty("property.finesse"), TwoHanded = twoHanded,

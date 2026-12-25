@@ -41,7 +41,7 @@ namespace Adventure.Characters.UI
 
         VisualElement TrainedSkill(SkillLine s, float y, float row)
         {
-            float number = Mathf.Min(62, row * 0.87f), name = Mathf.Min(28, row * 0.55f);
+            float number = Mathf.Min(sheet.Skills.Any(x => x.Modifier > 9) ? 48 : 62, row * 0.87f), name = Mathf.Min(28, row * 0.55f);
             var box = Box("skill", LeftX - 4, y, 254, row);
             box.Add(Fitted(Ui.Signed(s.Modifier), "red", LegendText.Black, number, 24, 4, 0, 84, row));
             float down = row > 40 ? 2 : 1;
@@ -106,9 +106,9 @@ namespace Adventure.Characters.UI
             {
                 var f = sheet.Features[i];
                 var box = Box("small", 6 + i / rows * 212, i % rows * row, 210, row);
-                box.Add(art.Icon(f.RefId, Kind(f.RefId, "feature"), "small__icon"));
+                box.Add(art.Icon(LegendArt.Has("Icons/" + f.RefId) ? f.RefId : rules.FirstVersion(f.RefId), Kind(f.RefId, "feature"), "small__icon"));
                 var label = Ignored(Ui.Text(ShortName(f.Name), "small__name"));
-                bool limited = session.Uses(f.RefId) != null;
+                bool limited = session.UsesText(f.RefId) != null;
                 Fit(label, LegendText.Body, limited ? 134 : 176, Mathf.Min(18.5f, size + 1), 15);
                 box.Add(label);
                 if (limited)
@@ -117,9 +117,8 @@ namespace Adventure.Characters.UI
                     box.Add(left);
                     void Update()
                     {
-                        int n = session.UsesLeft(f.RefId);
-                        left.text = n + "/" + session.Uses(f.RefId);
-                        left.EnableInClassList("small__uses--none", n == 0);
+                        left.text = session.UsesText(f.RefId);
+                        left.EnableInClassList("small__uses--none", session.UsesLeft(f.RefId) == 0);
                     }
                     refresh.Add(Update);
                     Update();
@@ -134,6 +133,8 @@ namespace Adventure.Characters.UI
         /// <summary>"Dragon Ancestor: Blue - Lightning Damage" and "Favored Enemy (1 type)" without their tails; the tip has all.</summary>
         static string ShortName(string name)
         {
+            foreach (var head in new[] { "Eldritch Invocation: ", "Channel Divinity: ", "Metamagic: " })
+                if (name.StartsWith(head, System.StringComparison.Ordinal)) name = name.Substring(head.Length);
             foreach (var tail in new[] { " - ", " (1 " })
             {
                 int at = name.IndexOf(tail, System.StringComparison.Ordinal);

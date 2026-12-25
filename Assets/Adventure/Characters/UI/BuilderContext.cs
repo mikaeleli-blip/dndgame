@@ -24,6 +24,8 @@ namespace Adventure.Characters.UI
         public Action<BuilderStep> GoTo;
         /// <summary>Review slide: marks the character complete, saves and opens its sheet.</summary>
         public Action Finish;
+        /// <summary>True on the level-up pages: a copy that is saved only at the end.</summary>
+        public bool LevelUp;
     }
 
     /// <summary>

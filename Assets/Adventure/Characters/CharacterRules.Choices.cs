@@ -807,7 +807,12 @@ namespace Adventure.Characters
             {
                 if (n.Increase)
                 {
-                    foreach (var e in n.Entries) e.Blocked = a.ScoreOf(e.Key) >= BuilderNumbers.ScoreCap ? "Already " + BuilderNumbers.ScoreCap : null;
+                    foreach (var e in n.Entries)
+                    {
+                        int? score = a.ScoreOf(e.Key);
+                        e.Blocked = score >= BuilderNumbers.ScoreCap ? "Already " + BuilderNumbers.ScoreCap : null;
+                        e.Summary = score == null ? "No score yet" : "Now " + score + ", modifier " + Signed(Modifier(score));
+                    }
                     continue;
                 }
                 int extras = 0;

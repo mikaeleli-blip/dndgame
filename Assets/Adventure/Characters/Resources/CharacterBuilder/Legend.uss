@@ -443,3 +443,19 @@
 .legend .roll-card__step { width: 44px; height: 44px; margin: 0 5px; border-radius: 22px; font-size: 20px; }
 .legend .roll-card__actions { flex-direction: row; flex-wrap: wrap; margin: 14px -4px -6px -4px; }
 .legend .roll-card__action { margin: 0 4px 6px 4px; flex-shrink: 0; }
+
+/* ---------- Levels ---------- */
+
+.legend .level-coin { border-width: 2px; border-color: rgb(185, 120, 42); border-radius: 24px; background-color: rgb(16, 52, 74); justify-content: center; align-items: center; }
+.legend .level-coin:hover, .legend.keyboard-focus .level-coin:focus { background-color: rgb(34, 88, 112); }
+.legend .level-coin .level-coin__number { font-size: 22px; color: rgb(239, 227, 194); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .level-coin--open { background-color: rgb(150, 42, 40); }
+.legend .level-coin--open:hover { background-color: rgb(180, 60, 52); }
+.legend .level-coin--on, .legend .level-coin--on:hover { border-color: rgb(255, 224, 143); background-color: rgb(247, 205, 106); }
+.legend .level-coin--on .level-coin__number { color: rgb(42, 31, 75); }
+.legend .level-points { flex-direction: row; align-items: center; height: 74px; margin-bottom: 6px; flex-shrink: 0; }
+.legend .level-points .kit-tabs { margin: 0 0 0 40px; }
+.legend .level-gain { margin-bottom: 4px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-count--low { background-color: rgba(255, 217, 138, 0.16); border-radius: 12px; }
+.legend .st-slot__count { font-size: 21px; color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-slot__level { -unity-text-align: middle-center; }

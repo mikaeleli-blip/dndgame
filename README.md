@@ -50,7 +50,18 @@ Esc goes back.
   `CREDITS.txt`: the authors must still be named before a release). Fonts: Grenze and Alegreya Sans (OFL).
 - `BuilderNumbers.cs`: standard array, point buy and starting gold. The SRD 5.1 does not have these; change them there.
 - The choices come from the compendium JSON, so new races, classes and backgrounds appear without code changes.
-- No feats at level 1 and no level-up yet.
+- No feats at level 1: they come with levels.
+
+### Level up
+
+**Level up** on the sheet of a finished character opens the next level, up to 20: hit points (fixed or rolled), what the class
+gives, the subclass, ability points or a feat, and spells. It works on a copy, so nothing changes until **Take level**.
+Earlier levels can be changed there or on the builder's **Levels** page, which can also take the last level away.
+
+- `CharacterDraft.Level` and `HitPointRolls` are saved; the choices stand with the others in `Choices`. `CharacterRules` walks the
+  level rows of class and subclass (`AddClass`), so new classes in the compendium level up without code.
+- Rules the compendium has only as text are in `CharacterRules.Exceptions`; what features do in play is in `CharacterSession`.
+- One class per character: no multiclassing yet. The SRD has one subclass per class and one feat (Grappler).
 
 ### Play from the sheet
 

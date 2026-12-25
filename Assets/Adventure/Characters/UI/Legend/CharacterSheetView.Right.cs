@@ -33,6 +33,8 @@ namespace Adventure.Characters.UI
             public string Title;
             public List<SpellLine> Spells;
             public bool Small, Running;
+            /// <summary>The slots of this level stand in the title. 0 = none there.</summary>
+            public int Slots;
         }
 
         List<SpellGroup> groups;
@@ -51,12 +53,17 @@ namespace Adventure.Characters.UI
             root.Add(area);
 
             float y = 0;
+            // With many spell levels the wing scrolls: the attacks come first then, so that they are always in sight.
+            if (ManyLevels) y = Attacks(content, plan, y) + plan.Gap;
             if (sheet.Spellcasting != null) y = Spells(content, plan, y) + plan.Gap;
-            y = Attacks(content, plan, y);
+            if (!ManyLevels) y = Attacks(content, plan, y);
             if (sheet.Spellcasting == null && groups.Count > 0) y = Groups(content, plan, y + 10);
             y = Gear(content, plan, y + plan.Gap - GearCloser);
             content.style.height = y;
         }
+
+        /// <summary>Slots of more than one level: each spell level is a group with its slots.</summary>
+        bool ManyLevels => sheet.Spellcasting != null && sheet.Spellcasting.Slots.Count(n => n > 0) > 1;
 
         // ---------- The plan ----------
         Plan Choose()
@@ -151,8 +158,20 @@ namespace Adventure.Characters.UI
             if (s != null)
             {
                 bool prepares = draft.Choices?.ContainsKey("spells/prepared") == true;
-                Add(prepares ? "Prepared" : "Known", s.Spells.Where(x => x != null && x.Note == null).ToList());
-                foreach (var g in s.Spells.Where(x => x?.Note != null).GroupBy(x => x.Note)) Add(g.Key, g.ToList()); // "Life domain, always prepared"
+                if (ManyLevels)
+                    for (int level = 1; level <= 9; level++)
+                    {
+                        var spells = s.Spells.Where(x => x != null && x.Level == level).OrderBy(x => x.Name, StringComparer.Ordinal).ToList();
+                        if (spells.Count > 0 || s.Slots[level] > 0) list.Add(new SpellGroup { Title = "Level " + level, Spells = spells, Small = true, Slots = level });
+                    }
+                else if (s.Spells.Any(x => x?.Level > 1)) // the warlock: one kind of slot for all levels
+                    foreach (var g in s.Spells.Where(x => x != null).GroupBy(x => x.Level).OrderBy(g => g.Key)) Add("Level " + g.Key, g.OrderBy(x => x.Name, StringComparer.Ordinal).ToList(), true);
+                else
+                {
+                    Add(prepares ? "Prepared" : "Known", s.Spells.Where(x => x != null && x.Note == null).ToList());
+                    foreach (var g in s.Spells.Where(x => x?.Note != null).GroupBy(x => x.Note)) Add(g.Key, g.ToList()); // "Life domain, always prepared"
+                }
+                foreach (var g in s.Special.Where(x => x != null).GroupBy(x => x.Note)) Add(g.Key, g.ToList(), true);
                 // A racial cantrip with the same ability is one more cantrip; with another it says so.
                 bool Same(SpellLine x) => x.Level == 0 && x.Note?.EndsWith(s.AbilityName ?? "?", StringComparison.Ordinal) == true;
                 Add("Cantrips, at will", s.Cantrips.Concat(racial.Where(Same)).ToList(), true);
@@ -167,7 +186,7 @@ namespace Adventure.Characters.UI
         static float GroupHeight(Plan p, SpellGroup g)
         {
             if (g.Running) return 24 + 23 * WordLines(Words(g.Spells.Select(x => x.Name)), RightWidth, 18) + 2;
-            return 24 + (g.Spells.Count + 1) / 2 * (g.Small ? p.Small : p.Spell) + (p.Spell < 40 ? 4 : 8);
+            return (g.Slots > 0 ? 32 : 24) + (g.Spells.Count + 1) / 2 * (g.Small ? p.Small : p.Spell) + (p.Spell < 40 ? 4 : 8);
         }
 
         float Spells(VisualElement root, Plan p, float y)
@@ -178,12 +197,12 @@ namespace Adventure.Characters.UI
             var row = Box("casting", 10, y + 60, RightWidth, 72);
             row.Add(Number(s.SaveDc.ToString(), "save DC", "Spell save DC " + s.SaveDc, "8, " + sum));
             row.Add(Number(Ui.Signed(s.AttackBonus), "to hit", "Spell attack " + Ui.Signed(s.AttackBonus), sum));
-            for (int level = 1; level < s.Slots.Length; level++)
+            for (int level = 1; level < s.Slots.Length && !ManyLevels; level++)
             {
                 int count = s.Slots[level];
                 if (count <= 0) continue;
                 var slots = Ignored(Ui.Box("casting__slots"));
-                for (int i = 0; i < count; i++) slots.Add(SlotGem(level, i, s.PactMagic));
+                for (int i = 0; i < count; i++) slots.Add(count > 2 ? SlotGem(level, i, s.PactMagic, 26, 33) : SlotGem(level, i, s.PactMagic));
                 slots.Add(Ignored(Ui.Text("level " + level + (s.PactMagic ? "\npact slot" : "\nslot") + (count == 1 ? "" : "s"), "casting__name")));
                 row.Add(slots);
             }
@@ -192,11 +211,13 @@ namespace Adventure.Characters.UI
         }
 
         /// <summary>One slot. Casting uses them from the right; a click uses one or gives one back.</summary>
-        VisualElement SlotGem(int level, int index, bool pact)
+        VisualElement SlotGem(int level, int index, bool pact, float width = 36, float height = 46)
         {
             var gem = Ui.Box("casting__slot");
-            var spent = art.Picture(0, 0, 36, 46, "pip_spent");
-            var full = art.Picture(0, 0, 36, 46, look.ClassArt("pip"));
+            gem.style.width = width;
+            gem.style.height = height;
+            var spent = art.Picture(0, 0, width, height, "pip_spent");
+            var full = art.Picture(0, 0, width, height, look.ClassArt("pip"));
             gem.Add(spent);
             gem.Add(full);
             void Update()
@@ -227,7 +248,10 @@ namespace Adventure.Characters.UI
         {
             foreach (var g in groups)
             {
-                root.Add(Fitted(g.Title, "cap", LegendText.Bold, 16, 15, 10, y, RightWidth, 20));
+                float head = g.Slots > 0 ? 30 : g.Small ? 22 : 24;
+                root.Add(Fitted(g.Title, "cap", LegendText.Bold, g.Slots > 0 ? 18 : 16, 15, 10, g.Slots > 0 ? y + 4 : y, g.Slots > 0 ? 70 : RightWidth, 20));
+                for (int i = 0; g.Slots > 0 && i < sheet.Spellcasting.Slots[g.Slots]; i++)
+                    root.Add(Place(SlotGem(g.Slots, i, false, 22, 28), 76 + i * 27, y, 24, 30));
                 if (g.Running)
                 {
                     var words = Place(Ignored(Ui.Box("words")), 10, y + 22, RightWidth + 2, GroupHeight(p, g) - 24);
@@ -238,7 +262,7 @@ namespace Adventure.Characters.UI
                 else for (int i = 0; i < g.Spells.Count; i++)
                 {
                     float h = g.Small ? p.Small : p.Spell;
-                    root.Add(SpellTip(SpellBox(g.Spells[i], g.Small || h < 40, 6 + i % 2 * 206, y + (g.Small ? 22 : 24) + i / 2 * h, h), g.Spells[i]));
+                    root.Add(SpellTip(SpellBox(g.Spells[i], g.Small || h < 40, 6 + i % 2 * 206, y + head + i / 2 * h, h), g.Spells[i]));
                 }
                 y += GroupHeight(p, g);
             }
@@ -315,6 +339,7 @@ namespace Adventure.Characters.UI
             var item = ItemOf(a);
             var box = Box("strike", 6, y, RightWidth + 4, h);
             float x = 4, number = design ? h > 50 ? 50 : 36 : Mathf.Min(62, h * 0.8f), column = design ? 72 : number * 1.44f;
+            if (sheet.Attacks.Any(x => x.AttackBonus > 9)) column = LegendText.Width(LegendText.Black, "+00", number) + 12;
             if (!design)
             {
                 float chip = Mathf.Min(66, h - 6);

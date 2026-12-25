@@ -33,6 +33,7 @@ namespace Adventure.Characters.UI
         BuilderStep current;
         LegendLook look;
 
+        readonly bool levelUp;
         bool onDisk, dirty, building, toTop;
         string saveError, rulesError;
         int typed;
@@ -58,15 +59,17 @@ namespace Adventure.Characters.UI
         }
 
         /// <param name="saved">False for a brand-new character: its file is written at the first change.</param>
-        public BuilderView(CharacterRules rules, CharacterStore store, CharacterDraft draft, bool saved)
+        /// <param name="levelUp">The pages of a new level only, on a copy of the character: nothing is written before Finish.</param>
+        public BuilderView(CharacterRules rules, CharacterStore store, CharacterDraft draft, bool saved, bool levelUp = false)
         {
+            this.levelUp = levelUp;
             this.rules = rules;
             this.store = store;
             this.draft = draft;
             onDisk = saved;
             context = new BuilderContext
             {
-                Rules = rules, Draft = draft, Changed = OnChanged, SaveQuietly = OnTyped, GoTo = GoTo, Finish = Finish,
+                Rules = rules, Draft = draft, Changed = OnChanged, SaveQuietly = OnTyped, GoTo = GoTo, Finish = Finish, LevelUp = levelUp,
                 Redraw = () => { if (!building) RefreshSlide(); }, ToTop = () => toTop = true,
             };
 
@@ -86,7 +89,7 @@ namespace Adventure.Characters.UI
             page.Add(content);
             canvas.Add(page);
 
-            canvas.Add(LegendFrame.Place(LegendKit.Plaque(art, "\u2039 Characters", "plaque", Leave), 40, 22, 164, 42));
+            canvas.Add(LegendFrame.Place(LegendKit.Plaque(art, levelUp ? "\u2039 Cancel" : "\u2039 Characters", "plaque", Leave), 40, 22, 164, 42));
             canvas.Add(LegendFrame.Place(LegendKit.Plaque(art, "Close", "plaque", () => CloseScreen?.Invoke()), 1754, 22, 116, 42));
             title = LegendFrame.Text("", "frame-title", 220, 22, 420, 42);
             canvas.Add(title);
@@ -104,7 +107,7 @@ namespace Adventure.Characters.UI
             next = LegendKit.Plaque(art, "", "plaque plaque--next", () => Move(1));
             bottom.Add(back);
             bottom.Add(next);
-            finish = LegendFrame.Place(LegendKit.Plaque(art, "Finish character", "plaque plaque--text plaque--finish", Finish), 1548, 978, 330, 84);
+            finish = LegendFrame.Place(LegendKit.Plaque(art, levelUp ? "Take level " + draft.Level : "Finish character", "plaque plaque--text plaque--finish", Finish), 1548, 978, 330, 84);
             art.Set(finish, "finish");
             bottom.Add(finish);
             missing = LegendFrame.Text("", "frame-missing", 1130, 1057, NextRight - 1130 - 4, 21);
@@ -117,7 +120,7 @@ namespace Adventure.Characters.UI
             canvas.Add(prompt);
             canvas.Add(frame.Tips);
 
-            steps = rules.Steps(draft);
+            steps = StepsNow();
             if (steps.Count == 0) throw new InvalidOperationException("There are no slides for this character.");
             current = draft.Complete || !steps.Contains(draft.Step) ? steps[0] : draft.Step;
             foreach (var step in steps)
@@ -212,7 +215,10 @@ namespace Adventure.Characters.UI
             bool wasComplete = draft.Complete;
             draft.Complete = true;
             dirty = true;
-            if (Write()) Finished?.Invoke(draft);
+            finishing = true;
+            bool written = Write();
+            finishing = false;
+            if (written) Finished?.Invoke(draft);
             else
             {
                 draft.Complete = wasComplete;
@@ -220,13 +226,21 @@ namespace Adventure.Characters.UI
             }
         }
 
+        IReadOnlyList<BuilderStep> StepsNow() => levelUp ? rules.Steps(draft).Where(s => s == BuilderStep.Levels || s == BuilderStep.Spells).ToList() : rules.Steps(draft);
+        bool finishing;
+
         // ---------- Saving ----------
         /// <summary>Write what has not been written yet. False when that failed (the header says why).</summary>
-        public bool Flush() => !dirty || Write();
+        public bool Flush() => levelUp || !dirty || Write();
 
         bool Write()
         {
             RefreshIssues();
+            if (levelUp && !finishing)
+            {
+                dirty = false;
+                return true;
+            }
             if (draft.Complete && rulesError == null && issues.Count > 0) draft.Complete = false;
             if (Ui.Try(() => store.Save(draft), out saveError))
             {
@@ -369,7 +383,7 @@ namespace Adventure.Characters.UI
         {
             if (Ui.Try(() =>
                 {
-                    var now = rules.Steps(draft);
+                    var now = StepsNow();
                     if (now.Count > 0) steps = now;
                 }, out var error)) return;
             rulesError = error;
@@ -392,9 +406,9 @@ namespace Adventure.Characters.UI
 
         void RefreshHeader()
         {
-            title.text = (string.IsNullOrWhiteSpace(draft.Name) ? "New character" : draft.Name) + (draft.Complete ? "" : "  \u00b7  draft");
+            title.text = (string.IsNullOrWhiteSpace(draft.Name) ? "New character" : draft.Name) + (levelUp ? "  \u00b7  to level " + draft.Level : draft.Complete ? "" : "  \u00b7  draft");
             bool failed = saveError != null;
-            saved.text = failed ? "Not saved: " + saveError : dirty ? "Saving" : onDisk ? "Saved" : "Nothing to save yet";
+            saved.text = levelUp && !failed ? "Nothing changes until you take the level" : failed ? "Not saved: " + saveError : dirty ? "Saving" : onDisk ? "Saved" : "Nothing to save yet";
             saved.style.width = failed ? 314 : 440;
             saved.EnableInClassList("frame-saved--bad", failed);
             again.style.display = failed ? DisplayStyle.Flex : DisplayStyle.None;
@@ -509,7 +523,7 @@ namespace Adventure.Characters.UI
             missing.EnableInClassList("frame-missing--open", rulesError != null || here.Count > 0);
             missing.text = rulesError != null ? "The rules could not be checked: " + rulesError
                 : here.Count == 0 ? (last ? "Everything is chosen" : "Nothing missing here")
-                : last ? (here.Count == 1 ? "One thing is missing. See the list above." : here.Count + " things are missing. See the list above.")
+                : last && current == BuilderStep.Review ? (here.Count == 1 ? "One thing is missing. See the list above." : here.Count + " things are missing. See the list above.")
                 : "Missing: " + Trim(here[0].Message) + (here.Count > 1 ? " and " + (here.Count - 1) + " more" : "");
         }
 

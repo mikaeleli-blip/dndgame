@@ -100,6 +100,40 @@ namespace Adventure.Characters
         }
 
         // ---------- Level ----------
+        /// <summary>The numbers that grow at a level, in words: "Proficiency bonus +3", "Spell slots: 4 of level 1, 2 of level 2".</summary>
+        public IReadOnlyList<string> NumbersAt(CharacterDraft d, int level)
+        {
+            var lines = new List<string>();
+            ClassLevel row = LevelRow(d.ClassId, null, level), before = LevelRow(d.ClassId, null, level - 1);
+            if (row == null) return lines;
+            if (D20.ProficiencyBonus(level) > D20.ProficiencyBonus(level - 1)) lines.Add("Proficiency bonus +" + D20.ProficiencyBonus(level));
+            if (row.Spellcasting is LevelSpellcasting now)
+            {
+                var old = before?.Spellcasting ?? new LevelSpellcasting();
+                bool pact = d.ClassId == "class.warlock";
+                if (Enumerable.Range(1, 9).Any(l => now.Slots(l) != old.Slots(l)))
+                    lines.Add((pact ? "Pact slots: " : "Spell slots: ") + string.Join(", ", Enumerable.Range(1, 9).Where(l => now.Slots(l) > 0).Select(l => now.Slots(l) + " of level " + l)));
+                if ((now.CantripsKnown ?? 0) > (old.CantripsKnown ?? 0)) lines.Add("Cantrips known: " + now.CantripsKnown);
+                if ((now.SpellsKnown ?? 0) > (old.SpellsKnown ?? 0)) lines.Add("Spells known: " + now.SpellsKnown);
+                if (Exceptions.SpellbookSpells.ContainsKey(d.ClassId)) lines.Add(Exceptions.SpellbookPerLevel + " more spells in the spellbook");
+            }
+            if (row.ClassSpecific is ClassSpecific c)
+            {
+                var o = before?.ClassSpecific ?? new ClassSpecific();
+                void Grows(string name, int? value, int? earlier) { if ((value ?? 0) > (earlier ?? 0)) lines.Add(name + " " + value); }
+                if (c.UnlimitedRages == true && o.UnlimitedRages != true) lines.Add("Rages: no limit");
+                Grows("Rages per long rest:", c.RageCount, o.RageCount);
+                Grows("Rage damage: +", c.RageDamageBonus, o.RageDamageBonus);
+                Grows("Ki points:", c.KiPoints, o.KiPoints);
+                Grows("Sorcery points:", c.SorceryPoints, o.SorceryPoints);
+                Grows("Invocations known:", c.InvocationsKnown, o.InvocationsKnown);
+                if (c.SneakAttack != null && c.SneakAttack.ToString() != o.SneakAttack?.ToString()) lines.Add("Sneak Attack: " + c.SneakAttack);
+                if (c.MartialArts != null && c.MartialArts.ToString() != o.MartialArts?.ToString()) lines.Add("Martial Arts die: " + c.MartialArts);
+                Grows("Unarmored speed: +", c.UnarmoredMovement, o.UnarmoredMovement);
+            }
+            return lines.Select(l => l.Replace("+ ", "+")).ToList();
+        }
+
         /// <summary>The level inside 1 to 20, whatever the file says.</summary>
         public static int LevelOf(CharacterDraft d) => Math.Max(1, Math.Min(MaxLevel, d.Level));
 

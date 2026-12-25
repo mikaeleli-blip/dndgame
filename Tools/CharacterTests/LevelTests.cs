@@ -249,6 +249,7 @@ static partial class Program
         Raise(d, 6, "ability.dex");
         s = rules.Compute(d);
         Equal((s.Speed, s.Attacks.Last().Damage), (45, "1d6+4 bludgeoning"), "30 + 15; martial arts d6");
+        Check(s.Attacks.Where(a => a.Name == "Dagger" || a.Name == "Club" || a.Name == "Handaxe").All(a => a.Dice == "1d6"), "monk weapons are at least a d6");
         p = Session(d);
         p.Use(FeatureOf(p, "Flurry of Blows"));
         Equal(p.UsesText("feature.ki"), "5/6", "one ki");

@@ -27,6 +27,8 @@ namespace Adventure.Characters.UI
         IReadOnlyList<ChoiceSlot> slots;
         CharacterSheet sheet;
 
+        static readonly HashSet<string> Main = new HashSet<string> { "spells/cantrips", "spells/known", "spells/book", "spells/prepared" };
+
         ChoiceSlot Slot(string kind) => slots.FirstOrDefault(s => s.Key == "spells/" + kind);
 
         protected override void FillGlass(VisualElement glass)
@@ -39,7 +41,7 @@ namespace Adventure.Characters.UI
             if (slots.Count == 0)
             {
                 Kit.Text(StageUi.Box(glass, "st-box", LeftX, 190, LeftWidth, 80), caster == null ? "Choose a class first: it decides whether you cast spells, and which."
-                    : "The " + caster.Name.ToLowerInvariant() + " has no spells to choose at level 1.");
+                    : "The " + caster.Name.ToLowerInvariant() + " has no spells to choose at level " + sheet.Level + ".");
                 ToStep(glass, caster == null ? "Go to class" : "Change class", BuilderStep.Class, LeftX, 270);
                 return;
             }
@@ -70,6 +72,20 @@ namespace Adventure.Characters.UI
                     list?.ToTop();
                     Refresh();
                 }, "st-count");
+                if (slots.Count > 3)
+                {
+                    // Up to six at high levels: one line each.
+                    LegendFrame.Place(card, 30, 140 + i * 78, 372, 74);
+                    card.EnableInClassList("st-count--on", on);
+                    card.EnableInClassList("st-count--low", on);
+                    string few = slot.Selected.Count.ToString();
+                    float wide = LegendText.Width(LegendText.Black, few, 46);
+                    StageUi.Text(card, few, "st-count__number", 18, -4, wide + 6, 78, 46);
+                    StageUi.Text(card, "of " + slot.Choose, "st-count__of", 24 + wide, 20, 60, 36, 20);
+                    StageUi.Fitted(card, NameOf(slot), "st-count__name", LegendText.Line, 120, 10, 236, 32, 23, 16);
+                    StageUi.Text(card, slot.Done ? "done" : slot.Choose - slot.Selected.Count + " to go", slot.Done ? "st-count__done" : "st-count__open", 120, 40, 200, 24);
+                    continue;
+                }
                 LegendFrame.Place(card, 30, 140 + i * 150, 372, 140);
                 card.EnableInClassList("st-count--on", on);
                 if (on)
@@ -103,18 +119,20 @@ namespace Adventure.Characters.UI
             }
         }
 
+        int MaxLevel => Mathf.Max(1, sheet.Spellcasting == null ? 1 : Array.FindLastIndex(sheet.Spellcasting.Slots, n => n > 0));
+
         string WordsOf(ChoiceSlot slot)
         {
             switch (slot.Key)
             {
                 case "spells/cantrips": return "Known by heart, cast at will";
-                case "spells/known": return "Level 1 spells you can always cast";
-                case "spells/book": return "Level 1 spells you own";
+                case "spells/known": return MaxLevel == 1 ? "Level 1 spells you can always cast" : "Up to level " + MaxLevel + ". Swap freely when you gain a level";
+                case "spells/book": return MaxLevel == 1 ? "Level 1 spells you own" : "Spells you own, up to level " + MaxLevel;
                 case "spells/prepared":
                     var ability = CastingAbility();
                     if (ability == null) return "Ready to cast today";
                     if (!ability.Score.HasValue) return "Set " + ability.FullName + " to see how many";
-                    return ability.Modifier < 1 ? "Ready to cast today: at least one" : "Ready to cast today: 1 + " + ability.FullName + " " + ability.Modifier;
+                    return ability.Modifier < 1 ? "Ready to cast today: at least one" : sheet.Level > 1 ? "Ready to cast today" : "Ready to cast today: 1 + " + ability.FullName + " " + ability.Modifier;
                 default: return "";
             }
         }
@@ -134,10 +152,23 @@ namespace Adventure.Characters.UI
             }
             Number(casting.SaveDc.ToString(), "save DC");
             Number(SlideUi.Signed(casting.AttackBonus), "to hit");
-            int slotCount = casting.Slots != null && casting.Slots.Length > 1 ? casting.Slots[1] : 0;
-            for (int i = 0; i < slotCount && i < 4; i++) glass.Add(Kit.Art.Picture(46 + i * 42, 732, 42, 53, Kit.Look.ClassArt("pip")));
-            string count = slotCount == 1 ? "one" : slotCount == 2 ? "two" : slotCount.ToString();
-            if (slotCount > 0) StageUi.Text(glass, count + (casting.PactMagic ? " Pact Magic slot" : " level 1 spell slot") + (slotCount == 1 ? "" : "s"), "st-pale", 56 + Mathf.Min(slotCount, 4) * 42, 746, 270, 24);
+            var levels = Enumerable.Range(1, casting.Slots.Length - 1).Where(l => casting.Slots[l] > 0).ToList();
+            if (levels.Count == 1)
+            {
+                int slotCount = casting.Slots[levels[0]];
+                for (int i = 0; i < slotCount && i < 4; i++) glass.Add(Kit.Art.Picture(46 + i * 42, 732, 42, 53, Kit.Look.ClassArt("pip")));
+                string count = slotCount == 1 ? "one" : slotCount == 2 ? "two" : slotCount.ToString();
+                StageUi.Text(glass, count + (casting.PactMagic ? " Pact Magic slot" : " spell slot") + (slotCount == 1 ? "" : "s") + ", level " + levels[0], "st-pale", 56 + Mathf.Min(slotCount, 4) * 42, 746, 270, 24);
+            }
+            else
+                for (int i = 0; i < levels.Count; i++)
+                {
+                    // "4 x level 1" as a small gem with the number of slots, the level under it.
+                    float x = 46 + i * 40;
+                    glass.Add(Kit.Art.Picture(x, 732, 34, 43, Kit.Look.ClassArt("pip")));
+                    StageUi.Text(glass, casting.Slots[levels[i]] + "", "st-slot__count", x, 740, 34, 26);
+                    StageUi.Text(glass, "L" + levels[i], "st-pale st-slot__level", x, 776, 34, 22);
+                }
 
             var ability = CastingAbility();
             if (ability == null || ability.Score.HasValue) return;
@@ -152,7 +183,8 @@ namespace Adventure.Characters.UI
         {
             if (list == null) list = new SpellList(Context);
             string title = slot.Key == "spells/cantrips" ? caster.Name + " cantrips"
-                : slot.Key == "spells/prepared" && Slot("book") != null ? "In your spellbook" : caster.Name + " spells, level 1";
+                : slot.Key == "spells/prepared" && Slot("book") != null ? "In your spellbook"
+                : Main.Contains(slot.Key) ? caster.Name + (MaxLevel == 1 ? " spells, level 1" : " spells, up to level " + MaxLevel) : slot.Title;
             StageUi.Heading(Kit, glass, LeftX, 118, LeftWidth, title, slot.Options.Count + (slot.Key == "spells/cantrips" ? " cantrip" : " spell") + (slot.Options.Count == 1 ? "" : "s"));
             list.Show(glass, slot, Context, slot.Options.Count > 0 ? null : "Your spellbook is empty. Fill it first, then choose what to prepare.");
         }
@@ -167,23 +199,25 @@ namespace Adventure.Characters.UI
             {
                 int choose = cantrips?.Choose ?? 0, all = choose + racial.Count;
                 StageUi.Heading(Kit, glass, RightX, y, RightWidth, "Cantrips", cantrips == null ? null : cantrips.Selected.Count + " of " + choose, cantrips?.Done ?? true);
-                float pitch = Mathf.Min(157, RightWidth / all);
+                float pitch = Mathf.Min(157, RightWidth / all), lens = Mathf.Min(82, pitch - 14);
                 for (int i = 0; i < all; i++)
                 {
                     float x = RightX + pitch / 2 + i * pitch;
                     string id = i >= choose ? racial[i - choose].Id : i < cantrips.Selected.Count ? cantrips.Selected[i] : null;
-                    Place(glass, id, x, 208, 82, pitch - 4, 254, "Empty");
+                    Place(glass, id, x, 208, lens, pitch - 4, 254, "Empty");
                     if (i >= choose) StageUi.Fitted(glass, "from " + Before(racial[i - choose].Note), "st-source", LegendText.Bold, x - pitch / 2, 278, pitch, 22, 16, 15);
                 }
                 y = 304;
             }
 
             ChoiceSlot book = Slot("book"), prepared = Slot("prepared"), known = Slot("known"), main = book ?? prepared ?? known;
+            var special = Main.Contains(tab) ? null : slots.First(s => s.Key == tab); // Magical Secrets, Mystic Arcanum...
+            if (special != null) { book = prepared = null; main = known = special; }
             if (main == null) return;
             // Subclass spells of those who prepare are always there and do not count.
             var always = prepared == null ? new List<SpellLine>() : sheet.Spellcasting?.Spells.Where(s => !string.IsNullOrEmpty(s.Note)).ToList() ?? new List<SpellLine>();
             var counted = prepared ?? known;
-            StageUi.Heading(Kit, glass, RightX, y, RightWidth, book != null ? "Your spellbook" : prepared != null ? "Prepared" : "Spells known",
+            StageUi.Heading(Kit, glass, RightX, y, RightWidth, book != null ? "Your spellbook" : prepared != null ? "Prepared" : special != null ? special.Title : "Spells known",
                 counted.Selected.Count + " of " + counted.Choose + (book != null ? " prepared" : ""), counted.Done);
 
             int places = always.Count + Mathf.Max(main.Choose, main.Selected.Count);
@@ -228,6 +262,7 @@ namespace Adventure.Characters.UI
             parent.Add(Kit.Tip(lens, id));
             float font = LegendText.Fit(LegendText.Heading, spell.Name, width - 2, 21, 18);
             bool one = LegendText.Width(LegendText.Heading, spell.Name, font) <= width - 2;
+            if (!one && spell.Name.IndexOf(' ') < 0) { font = LegendText.Fit(LegendText.Heading, spell.Name, width - 2, 18, 13); one = true; }
             if (!one) font = LegendText.Lines(LegendText.Heading, spell.Name, width - 4, 19) <= 2 ? 19 : 16;
             StageUi.Text(parent, spell.Name, one ? "st-name" : "st-name st-name--wrap", x - width / 2, nameY - 3, width, one ? 30 : 54, font);
             return nameY + (one ? 26 : 50);

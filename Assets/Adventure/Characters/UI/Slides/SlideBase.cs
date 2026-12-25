@@ -66,6 +66,7 @@ namespace Adventure.Characters.UI
             Context.GoTo?.Invoke(step);
         }
 
+        protected void AddSlots(VisualElement parent, System.Collections.Generic.IReadOnlyList<ChoiceSlot> slots) => choices.Build(parent, slots, Context);
         protected void AddSlots(VisualElement parent, BuilderStep step) => choices.Build(parent, Rules.Slots(Draft, step), Context);
 
         /// <summary>The clicked button is gone after a rebuild: give its replacement the focus, so the keyboard keeps its place.</summary>

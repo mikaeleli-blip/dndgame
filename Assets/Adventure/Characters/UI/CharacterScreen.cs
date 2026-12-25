@@ -271,6 +271,20 @@ namespace Adventure.Characters.UI
             Edit = () => ShowBuilder(draft, true),
             Back = ShowList,
             Save = () => store.Save(draft),
+            LevelUp = () => ShowLevelUp(draft),
+        });
+
+        /// <summary>On a copy, one level higher: it takes the place of the character when it is finished.</summary>
+        void ShowLevelUp(CharacterDraft draft) => Show(() =>
+        {
+            var next = store.Copy(draft);
+            rules.SetLevel(next, next.Level + 1);
+            return new BuilderView(rules, store, next, true, true)
+            {
+                Left = () => ShowSheet(draft),
+                Finished = ShowSheet,
+                CloseScreen = Close,
+            };
         });
 
         void ShowBuilder(CharacterDraft draft, bool saved) => Show(() => new BuilderView(rules, store, draft, saved)
