@@ -14,6 +14,7 @@ namespace Adventure.Characters
     public sealed partial class CharacterSession
     {
         readonly CharacterDraft draft;
+        readonly CharacterRules rules;
         readonly Compendium data;
         readonly Func<int, int> die;
 
@@ -25,6 +26,7 @@ namespace Adventure.Characters
         /// <summary>'die' rolls one die: sides → 1 to sides.</summary>
         public CharacterSession(CharacterRules rules, CharacterDraft draft, Func<int, int> die)
         {
+            this.rules = rules;
             this.draft = draft;
             this.die = die;
             data = rules.Data;
@@ -55,7 +57,8 @@ namespace Adventure.Characters
             p.HitDiceSpent = Clamp(p.HitDiceSpent, Sheet.Level);
             foreach (int level in p.SlotsSpent.Keys.ToList()) p.SlotsSpent[level] = Clamp(p.SlotsSpent[level], Slots(level));
             foreach (var id in p.UsesSpent.Keys.ToList())
-                if (Uses(id) is int max) p.UsesSpent[id] = Clamp(p.UsesSpent[id], max);
+                if (Unlimited(id)) p.UsesSpent.Remove(id);
+                else if (Uses(id) is int max) p.UsesSpent[id] = Clamp(p.UsesSpent[id], max);
                 else p.UsesSpent.Remove(id);
             if (!Down) Revive();
             p.DeathSuccesses = Clamp(p.DeathSuccesses, 3);
@@ -299,7 +302,7 @@ namespace Adventure.Characters
 
         string ShortRestReturns()
         {
-            var back = Sheet.Features.Where(f => Uses(f.RefId) != null && RechargeOf(f.RefId) == "short-rest").Select(f => f.Name).ToList();
+            var back = Sheet.Features.Where(f => Uses(f.RefId) != null && !Unlimited(f.RefId) && RechargeOf(f.RefId) == "short-rest").Select(f => f.Name).ToList();
             if (Sheet.Spellcasting?.PactMagic == true) back.Add("pact slots");
             return back.Count == 0 ? "" : ", and get back " + string.Join(", ", back);
         }
@@ -311,6 +314,7 @@ namespace Adventure.Characters
             {
                 foreach (var id in Play.UsesSpent.Keys.Where(id => RechargeOf(id) == "short-rest").ToList()) Play.UsesSpent.Remove(id);
                 if (Sheet.Spellcasting?.PactMagic == true) Play.SlotsSpent.Clear();
+                if (Sheet.FeatureIds.Contains(Ids.SorcerousRestoration) && Play.UsesSpent.TryGetValue(Ids.FontOfMagic, out int points)) Play.UsesSpent[Ids.FontOfMagic] = Math.Max(0, points - 4);
                 Play.Raging = false;
                 EndConcentration(1);
                 return RestedCard("Short rest");
@@ -322,8 +326,9 @@ namespace Adventure.Characters
             var card = new RollCard { Title = title, Subtitle = HitPointLine() + ". Hit dice: " + HitDiceLeft + " of " + Sheet.Level };
             if (HitDiceLeft > 0 && Play.HitPointsLost > 0 && Sheet.HitDie > 0)
                 card.Actions.Add(new CardAction { Label = "Spend a hit die", Main = true, Run = _ => SpendHitDie() });
-            if (UsesLeft(Ids.ArcaneRecovery) > 0 && RecoverableSlots().Count > 0)
-                card.Actions.Add(new CardAction { Label = "Arcane Recovery", Run = _ => ArcaneRecovery() });
+            foreach (var id in new[] { Ids.ArcaneRecovery, Ids.NaturalRecovery })
+                if (UsesLeft(id) > 0 && RecoverableSlots().Count > 0)
+                    card.Actions.Add(new CardAction { Label = data.Find(id).Name, Run = _ => RecoverSlots(id) });
             return card;
         }
 

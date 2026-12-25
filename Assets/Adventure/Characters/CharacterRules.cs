@@ -22,7 +22,8 @@ namespace Adventure.Characters
         public IReadOnlyList<BuilderStep> Steps(CharacterDraft d)
         {
             var steps = new List<BuilderStep> { BuilderStep.Race, BuilderStep.Class, BuilderStep.Abilities, BuilderStep.Background, BuilderStep.Equipment };
-            if (CastsAt(Data.Find(d.ClassId) as CharacterClass, CreationLevel)) steps.Add(BuilderStep.Spells);
+            if (LevelOf(d) > 1) steps.Add(BuilderStep.Levels);
+            if (CastsAt(Data.Find(d.ClassId) as CharacterClass, LevelOf(d))) steps.Add(BuilderStep.Spells);
             steps.Add(BuilderStep.Bio);
             steps.Add(BuilderStep.Review);
             return steps;
@@ -68,7 +69,7 @@ namespace Adventure.Characters
 
         public void SetSubclass(CharacterDraft d, string subclassId)
         {
-            if (subclassId == null || SubclassesAtLevel1(d.ClassId).Any(s => s.Id == subclassId)) d.SubclassId = subclassId;
+            if (subclassId == null || Subclasses(d.ClassId, LevelOf(d)).Any(s => s.Id == subclassId)) d.SubclassId = subclassId;
             Prune(d);
         }
 
@@ -83,12 +84,84 @@ namespace Adventure.Characters
             raceId == null ? (IReadOnlyList<Subrace>)Array.Empty<Subrace>() : Data.Subraces.Where(s => s.Race == raceId).ToList();
 
         /// <summary>Subclasses chosen at level 1 (cleric, sorcerer, warlock), otherwise empty.</summary>
-        public IReadOnlyList<Subclass> SubclassesAtLevel1(string classId)
+        public IReadOnlyList<Subclass> SubclassesAtLevel1(string classId) => Subclasses(classId, 1);
+
+        /// <summary>Subclasses to choose from at this level: empty before the level at which the class chooses.</summary>
+        public IReadOnlyList<Subclass> Subclasses(string classId, int level) =>
+            classId == null || level < SubclassLevel(classId) ? (IReadOnlyList<Subclass>)Array.Empty<Subclass>() : Data.Subclasses.Where(s => s.Class == classId).ToList();
+
+        readonly Dictionary<string, int> subclassLevels = new Dictionary<string, int>();
+        /// <summary>The level at which the class chooses its subclass: the first row of any of them. int.MaxValue without subclasses.</summary>
+        public int SubclassLevel(string classId)
         {
-            if (classId == null) return Array.Empty<Subclass>();
-            var all = Data.Subclasses.Where(s => s.Class == classId).ToList();
-            // A subclass that already has a level 1 row means the class chooses at level 1.
-            return all.Any(s => LevelRow(classId, s.Id, 1) != null) ? all : (IReadOnlyList<Subclass>)Array.Empty<Subclass>();
+            if (!subclassLevels.TryGetValue(classId, out int level))
+                subclassLevels[classId] = level = Data.All<ClassLevel>().Where(l => l.Class == classId && l.Subclass != null).Select(l => l.Level).DefaultIfEmpty(int.MaxValue).Min();
+            return level;
+        }
+
+        // ---------- Level ----------
+        /// <summary>The numbers that grow at a level, in words: "Proficiency bonus +3", "Spell slots: 4 of level 1, 2 of level 2".</summary>
+        public IReadOnlyList<string> NumbersAt(CharacterDraft d, int level)
+        {
+            var lines = new List<string>();
+            ClassLevel row = LevelRow(d.ClassId, null, level), before = LevelRow(d.ClassId, null, level - 1);
+            if (row == null) return lines;
+            if (D20.ProficiencyBonus(level) > D20.ProficiencyBonus(level - 1)) lines.Add("Proficiency bonus +" + D20.ProficiencyBonus(level));
+            if (row.Spellcasting is LevelSpellcasting now)
+            {
+                var old = before?.Spellcasting ?? new LevelSpellcasting();
+                bool pact = d.ClassId == "class.warlock";
+                if (Enumerable.Range(1, 9).Any(l => now.Slots(l) != old.Slots(l)))
+                    lines.Add((pact ? "Pact slots: " : "Spell slots: ") + string.Join(", ", Enumerable.Range(1, 9).Where(l => now.Slots(l) > 0).Select(l => now.Slots(l) + " of level " + l)));
+                if ((now.CantripsKnown ?? 0) > (old.CantripsKnown ?? 0)) lines.Add("Cantrips known: " + now.CantripsKnown);
+                if ((now.SpellsKnown ?? 0) > (old.SpellsKnown ?? 0)) lines.Add("Spells known: " + now.SpellsKnown);
+                if (Exceptions.SpellbookSpells.ContainsKey(d.ClassId)) lines.Add(Exceptions.SpellbookPerLevel + " more spells in the spellbook");
+            }
+            if (row.ClassSpecific is ClassSpecific c)
+            {
+                var o = before?.ClassSpecific ?? new ClassSpecific();
+                void Grows(string name, int? value, int? earlier) { if ((value ?? 0) > (earlier ?? 0)) lines.Add(name + " " + value); }
+                if (c.UnlimitedRages == true && o.UnlimitedRages != true) lines.Add("Rages: no limit");
+                Grows("Rages per long rest:", c.RageCount, o.RageCount);
+                Grows("Rage damage: +", c.RageDamageBonus, o.RageDamageBonus);
+                Grows("Ki points:", c.KiPoints, o.KiPoints);
+                Grows("Sorcery points:", c.SorceryPoints, o.SorceryPoints);
+                Grows("Invocations known:", c.InvocationsKnown, o.InvocationsKnown);
+                if (c.SneakAttack != null && c.SneakAttack.ToString() != o.SneakAttack?.ToString()) lines.Add("Sneak Attack: " + c.SneakAttack);
+                if (c.MartialArts != null && c.MartialArts.ToString() != o.MartialArts?.ToString()) lines.Add("Martial Arts die: " + c.MartialArts);
+                Grows("Unarmored speed: +", c.UnarmoredMovement, o.UnarmoredMovement);
+            }
+            return lines.Select(l => l.Replace("+ ", "+")).ToList();
+        }
+
+        /// <summary>The level inside 1 to 20, whatever the file says.</summary>
+        public static int LevelOf(CharacterDraft d) => Math.Max(1, Math.Min(MaxLevel, d.Level));
+
+        /// <summary>Go up or down. What the lost levels gave is removed.</summary>
+        public void SetLevel(CharacterDraft d, int level)
+        {
+            d.Level = Math.Max(1, Math.Min(MaxLevel, level));
+            Prune(d);
+        }
+
+        /// <summary>Hit points of a level after the first: what the die showed, or null for the fixed number.</summary>
+        public void SetHitPointRoll(CharacterDraft d, int level, int? roll)
+        {
+            if (d.HitPointRolls == null) d.HitPointRolls = new Dictionary<int, int>();
+            if (roll is int r) d.HitPointRolls[level] = r;
+            else d.HitPointRolls.Remove(level);
+            Prune(d);
+        }
+
+        /// <summary>Half the hit die, rounded up: 6 for a d10.</summary>
+        public static int FixedHitPoints(int hitDie) => hitDie / 2 + 1;
+
+        /// <summary>A level's features by name, as the level table gives them (for "what you get").</summary>
+        public IReadOnlyList<ClassFeature> FeaturesAt(CharacterDraft d, int level)
+        {
+            var ids = Safe(LevelRow(d.ClassId, null, level)?.Features).ToList();
+            if (d.SubclassId != null) ids.AddRange(Safe(LevelRow(d.ClassId, d.SubclassId, level)?.Features));
+            return ids.Select(id => Data.Find(id) as ClassFeature).Where(f => f != null && !Exceptions.IsScoreIncrease(f.Id) && !Exceptions.IsPlaceholder(f.Id)).ToList();
         }
 
         /// <summary>
@@ -147,15 +220,20 @@ namespace Adventure.Characters
             if (d.Purchases == null) d.Purchases = new Dictionary<string, int>();
             if (d.Choices == null) d.Choices = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);
             if (d.Rolls == null) d.Rolls = new List<int[]>();
+            if (d.HitPointRolls == null) d.HitPointRolls = new Dictionary<int, int>();
+            if (d.Level != LevelOf(d)) { d.Level = LevelOf(d); changed = true; }
 
             if (d.RaceId != null && !(Data.Find(d.RaceId) is Race)) { d.RaceId = null; changed = true; }
             if (d.SubraceId != null && SubracesOf(d.RaceId).All(s => s.Id != d.SubraceId)) { d.SubraceId = null; changed = true; }
             if (d.ClassId != null && !(Data.Find(d.ClassId) is CharacterClass)) { d.ClassId = null; changed = true; }
-            if (d.SubclassId != null && SubclassesAtLevel1(d.ClassId).All(s => s.Id != d.SubclassId)) { d.SubclassId = null; changed = true; }
+            if (d.SubclassId != null && Subclasses(d.ClassId, LevelOf(d)).All(s => s.Id != d.SubclassId)) { d.SubclassId = null; changed = true; }
             if (d.BackgroundId != null && !(Data.Find(d.BackgroundId) is Background)) { d.BackgroundId = null; changed = true; }
             if (d.AlignmentId != null && !(Data.Find(d.AlignmentId) is Alignment)) { d.AlignmentId = null; changed = true; }
             foreach (var id in d.BaseScores.Keys.Where(k => !(Data.Find(k) is Ability)).ToList()) { d.BaseScores.Remove(id); changed = true; }
             foreach (var kv in d.Purchases.Where(p => p.Value <= 0 || !IsForSale(Data.Find(p.Key) as Gear)).ToList()) { d.Purchases.Remove(kv.Key); changed = true; }
+
+            int die = (Data.Find(d.ClassId) as CharacterClass)?.HitDie ?? 0;
+            foreach (int level in d.HitPointRolls.Where(r => r.Key < 2 || r.Key > d.Level || r.Value < 1 || r.Value > die).Select(r => r.Key).ToList()) { d.HitPointRolls.Remove(level); changed = true; }
 
             var valid = Resolve(d).Picks;
             foreach (var key in d.Choices.Keys.ToList())

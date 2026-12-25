@@ -85,6 +85,7 @@ namespace Adventure.Characters
         {
             var card = new RollCard { Title = title, Subtitle = subtitle, D20 = roll, Quiet = again };
             card.Notes.AddRange(roll.Reasons);
+            if (roll.Raised) card.Notes.Add("Reliable Talent: " + roll.Kept + " counts as " + roll.Floor);
             if (roll.Advantage && roll.Disadvantage) card.Notes.Add("Advantage and disadvantage cancel out.");
             finish?.Invoke(card);
             void Offer(bool advantage) => card.Actions.Add(new CardAction
@@ -117,10 +118,10 @@ namespace Adventure.Characters
 
         public RollCard Check(AbilityLine a, bool? advantage = null)
         {
-            var roll = Throw("check", a.Modifier);
+            var roll = Throw("check", a.Modifier + a.CheckBonus);
             RageHelps(roll, a.Id);
             Bend(roll, advantage);
-            return D20Card(a.FullName + " check", null, roll);
+            return D20Card(a.FullName + " check", null, roll, Might(a.Id));
         }
 
         public RollCard Skill(SkillLine s, bool? advantage = null)
@@ -129,12 +130,21 @@ namespace Adventure.Characters
             RageHelps(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
             if (s.Disadvantage != null) Bend(roll, false, s.Disadvantage);
             Bend(roll, advantage);
-            return D20Card(s.Name, s.AbilityName + " check", roll);
+            if (s.Proficient && Sheet.FeatureIds.Contains(Ids.ReliableTalent)) roll.Floor = 10;
+            return D20Card(s.Name, s.AbilityName + " check", roll, Might(Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id));
         }
+
+        /// <summary>Indomitable Might: a Strength check is at least the score.</summary>
+        Action<RollCard> Might(string abilityId) => abilityId != "ability.str" || !Sheet.FeatureIds.Contains(Ids.IndomitableMight) ? (Action<RollCard>)null : card =>
+        {
+            int score = Sheet.Abilities.Find(a => a.Id == abilityId).Score ?? 0;
+            if (card.D20.Total < score) card.Headline = "Indomitable Might makes it " + score;
+        };
 
         public RollCard Initiative(bool? advantage = null)
         {
             var roll = Throw("initiative", Sheet.Initiative);
+            if (Sheet.FeatureIds.Contains(Ids.FeralInstinct)) Bend(roll, true, "Feral Instinct");
             Bend(roll, advantage);
             return D20Card("Initiative", null, roll);
         }
@@ -150,6 +160,7 @@ namespace Adventure.Characters
         /// <summary>"Dwarven Resilience: advantage against poison". It depends on the danger, so the player decides.</summary>
         IEnumerable<string> SaveNotes(string abilityId)
         {
+            if (abilityId == "ability.dex" && Sheet.FeatureIds.Contains(Ids.DangerSense)) yield return "Danger Sense: advantage against what you can see, such as traps and spells";
             foreach (var trait in Sheet.FeatureIds.OrderBy(x => x, StringComparer.Ordinal).Select(data.Find).OfType<RacialTrait>())
                 foreach (var s in trait.SaveAdvantages ?? new List<SaveAdvantage>())
                     if (s.Abilities == null || s.Abilities.Count == 0 || s.Abilities.Contains(abilityId))
@@ -190,6 +201,7 @@ namespace Adventure.Characters
             var damage = new List<DiceThrow>();
             bool twoHands = a.TwoHanded;
             if (a.Dice != null) damage.Add(Roll(a.Dice, a.DamageModifier, Named(a.DamageType)));
+            if (a.Weapon && a.Melee && Sheet.FeatureIds.Contains(Ids.ImprovedSmite)) damage.Add(Roll("1d8", 0, "radiant damage, Improved Divine Smite"));
             bool rage = Play.Raging && a.Melee && a.AbilityId == "ability.str";
             if (rage && Sheet.LevelTable?.RageDamageBonus is int bonus && damage.Count > 0) damage[0].Text.Flat += bonus;
             string style = Sheet.FeatureIds.FirstOrDefault(f => f.EndsWith("fighting-style-great-weapon-fighting", StringComparison.Ordinal));
@@ -198,7 +210,8 @@ namespace Adventure.Characters
 
             void Finish(RollCard card)
             {
-                bool critical = Critical(card, damage, a.Melee && a.Weapon && Sheet.FeatureIds.Contains(Ids.SavageAttacks) ? 1 : 0);
+                int more = !a.Melee || !a.Weapon ? 0 : (Sheet.FeatureIds.Contains(Ids.SavageAttacks) ? 1 : 0) + (Sheet.LevelTable?.BrutalCriticalDice ?? 0);
+                bool critical = Critical(card, damage, more, Sheet.CriticalFrom);
                 if (rage) card.Notes.Add("Rage: +" + (Sheet.LevelTable?.RageDamageBonus ?? 0) + " damage");
                 if (twoHands && a.Melee && style != null && damage.Count > 0)
                 {
@@ -222,6 +235,23 @@ namespace Adventure.Characters
                     });
                 if (a.Weapon && Sheet.LevelTable?.SneakAttack is DiceSpec sneak && (a.Finesse || !a.Melee) && !used.Contains("Sneak Attack"))
                     Extra("Sneak Attack", () => damage.Add(Roll(sneak.ToString(), 0, "sneak attack damage")));
+                if (a.Weapon && Sheet.FeatureIds.Contains(Ids.DivineStrike) && !used.Contains("Divine Strike"))
+                    Extra("Divine Strike", () => damage.Add(Roll((Sheet.Level >= 14 ? 2 : 1) + "d8", 0, "radiant damage, Divine Strike")));
+                if (a.Weapon && Sheet.FeatureIds.Contains(Ids.ColossusSlayer) && !used.Contains("Colossus Slayer"))
+                    Extra("Colossus Slayer", () => damage.Add(Roll("1d8", 0, a.DamageType + " damage, Colossus Slayer")));
+                if (a.Weapon && a.Melee && Sheet.FeatureIds.Contains(Ids.DivineSmite) && !used.Contains("smite"))
+                    for (int level = 1; level <= 9; level++)
+                    {
+                        int slot = level;
+                        if (SlotsLeft(slot) <= 0) continue;
+                        card.Actions.Add(new CardAction { Label = "Smite, level " + slot, Run = _ => Do(() =>
+                        {
+                            used.Add("smite");
+                            Play.SlotsSpent[slot] = Slots(slot) - SlotsLeft(slot) + 1;
+                            damage.Add(Roll(Math.Min(5, 1 + slot) + "d8", 0, "radiant damage, Divine Smite"));
+                            return D20Card(a.Name, "Level " + slot + " slot used, " + SlotsLeft(slot) + " left", roll, Finish, true);
+                        }) });
+                    }
                 if (a.Weapon && a.Melee && !twoHands && damage.Count > 0 && !used.Contains("Dueling +2")
                     && Sheet.FeatureIds.Any(f => f.EndsWith("fighting-style-dueling", StringComparison.Ordinal)))
                     Extra("Dueling +2", () => damage[0].Text.Flat += 2);
@@ -232,9 +262,9 @@ namespace Adventure.Characters
         static string Named(string type) => type == null ? "damage" : type + " damage";
 
         /// <summary>Headline and dice for the natural roll. Returns whether it is a critical hit.</summary>
-        bool Critical(RollCard card, List<DiceThrow> damage, int extraDice = 0)
+        bool Critical(RollCard card, List<DiceThrow> damage, int extraDice = 0, int from = 20)
         {
-            bool critical = card.D20.Kept == 20;
+            bool critical = card.D20.Kept >= from;
             for (int i = 0; i < damage.Count; i++) SetCritical(damage[i], critical, i == 0 ? extraDice : 0);
             card.Dice.AddRange(damage);
             if (critical) card.Headline = "Critical hit";
@@ -259,36 +289,64 @@ namespace Adventure.Characters
 
         static readonly HashSet<string> RitualCasters = new HashSet<string> { "class.bard", "class.cleric", "class.druid", "class.wizard" };
 
-        public RollCard Cast(SpellLine line, bool ritual = false, bool? advantage = null)
+        /// <param name="atLevel">The slot to use. Null: the lowest that works, or a question when a higher one would do more.</param>
+        public RollCard Cast(SpellLine line, bool ritual = false, bool? advantage = null, int? atLevel = null)
         {
             if (!(data.Find(line.Id) is Spell spell)) return null;
             if (Play.Raging) return Refuse(spell.Name, "No spells while raging");
-            int slot = 0;
-            if (spell.Level > 0 && !ritual)
+            ritual |= line.RitualOnly;
+            bool canRitual = spell.Ritual && RitualCasters.Contains(draft.ClassId);
+            int slot = 0, level = spell.Level;
+            string how = ritual ? "Ritual: 10 minutes longer, no slot" : spell.Level == 0 ? "Cantrip" : line.AtWill ? "At will, no slot" : null, once = null;
+            if (how == null && line.OncePer != null)
             {
-                for (int level = spell.Level; level <= 9 && slot == 0; level++) if (SlotsLeft(level) > 0) slot = level;
-                if (slot == 0)
+                if (UsesLeft(OnceKey(line)) > 0)
+                {
+                    once = OnceKey(line);
+                    level = Math.Max(level, line.CastLevel);
+                    how = "At level " + level + ", no slot. Back after a " + (line.OncePer == "short-rest" ? "short or long" : "long") + " rest";
+                }
+                // A signature spell is prepared as well, so it can still use slots.
+                else if (line.OncePer != "short-rest") return Refuse(spell.Name, "Already cast", "Back after a long rest.");
+            }
+            if (how == null)
+            {
+                var open = Enumerable.Range(spell.Level, 10 - spell.Level).Where(l => SlotsLeft(l) > 0).ToList();
+                if (open.Count == 0)
                 {
                     var none = Refuse(spell.Name, "No spell slot left", Sheet.Spellcasting?.PactMagic == true ? "Pact slots come back after a short or long rest." : "Slots come back after a long rest.");
-                    if (spell.Ritual && RitualCasters.Contains(draft.ClassId)) none.Actions.Add(new CardAction { Label = "Cast as a ritual", Main = true, Run = _ => Cast(line, true) });
+                    if (canRitual) none.Actions.Add(new CardAction { Label = "Cast as a ritual", Main = true, Run = _ => Cast(line, true) });
                     return none;
                 }
+                if (atLevel == null && open.Count > 1 && spell.HigherLevels.Count > 0)
+                {
+                    var ask = new RollCard { Title = spell.Name, Subtitle = "Which slot?", Quiet = true };
+                    ask.Notes.AddRange(spell.HigherLevels);
+                    foreach (int l in open)
+                        ask.Actions.Add(new CardAction { Label = "Level " + l + " (" + SlotsLeft(l) + ")", Main = l == open[0], Run = _ => Cast(line, false, advantage, l) });
+                    return ask;
+                }
+                slot = level = atLevel is int wanted && open.Contains(wanted) ? wanted : open[0];
             }
-            bool changes = slot > 0 || spell.Concentration;
             RollCard Build()
             {
                 string ended = null;
-                if (slot > 0) Play.SlotsSpent[slot] = Slots(slot) - SlotsLeft(slot) + 1;
+                if (once != null) Spend(once);
+                if (slot > 0)
+                {
+                    Play.SlotsSpent[slot] = Slots(slot) - SlotsLeft(slot) + 1;
+                    how = "Level " + slot + (Sheet.Spellcasting.PactMagic ? " pact slot used, " : " slot used, ") + SlotsLeft(slot) + " left";
+                }
                 if (spell.Concentration)
                 {
                     if (Play.Concentration != null && Play.Concentration != spell.Id) ended = ConcentrationName;
                     Play.Concentration = spell.Id;
                 }
-                return SpellCard(line, spell, Math.Max(slot, spell.Level), slot, ritual, advantage, ended);
+                return SpellCard(line, spell, level, how, advantage, ended, 1);
             }
             var before = Play.Copy();
-            var card = changes ? Do(Build) : Build();
-            if (slot > 0 && spell.Ritual && RitualCasters.Contains(draft.ClassId))
+            var card = slot > 0 || once != null || spell.Concentration ? Do(Build) : Build();
+            if (slot > 0 && canRitual)
                 card.Actions.Insert(0, new CardAction { Label = "As a ritual instead", Stays = true, Run = _ =>
                 {
                     draft.Play = before;
@@ -298,44 +356,57 @@ namespace Adventure.Characters
             return card;
         }
 
-        RollCard SpellCard(SpellLine line, Spell spell, int level, int slot, bool ritual, bool? advantage, string ended)
+        /// <param name="beam">Which of several attacks (Eldritch Blast, Scorching Ray): each has a card of its own.</param>
+        RollCard SpellCard(SpellLine line, Spell spell, int level, string how, bool? advantage, string ended, int beam)
         {
-            int mod = Mod(line.AbilityId), attack = Sheet.ProficiencyBonus + mod;
-            string subtitle = ritual ? "Ritual: 10 minutes longer, no slot"
-                : slot == 0 ? "Cantrip" : "Level " + slot + (Sheet.Spellcasting.PactMagic ? " pact slot used, " : " slot used, ") + SlotsLeft(slot) + " left";
+            int mod = Mod(line.AbilityId), attack = Sheet.ProficiencyBonus + mod, power = spell.IsCantrip ? Sheet.Level : level, beams = 1;
             var roll = spell.AttackTypes.Count > 0 ? Throw("to hit", attack) : null;
             var dice = new List<DiceThrow>();
             foreach (var d in spell.Damage)
             {
-                var table = spell.IsCantrip ? d.AtCharacterLevel : d.AtSlotLevel;
-                string text = At(table, spell.IsCantrip ? Sheet.Level : level);
+                string text = At(spell.IsCantrip ? d.AtCharacterLevel : d.AtSlotLevel, power);
                 if (text == null) continue;
-                int times = d.Instances == null ? 1 : Math.Max(1, At(d.Instances, spell.IsCantrip ? Sheet.Level : level));
+                int times = d.Instances == null ? 1 : Math.Max(1, At(d.Instances, power));
+                if (roll != null) { beams = Math.Max(beams, times); times = 1; }
                 for (int i = 0; i < times; i++) dice.Add(Roll(text, 0, Named(data.Find(d.TypeId)?.Name.ToLowerInvariant()) + (times > 1 ? ", " + (i + 1) + " of " + times : ""), mod));
             }
+            var gains = SpellGains(spell, mod);
+            if (dice.Count > 0) dice[0].Text.Flat += gains.Sum(g => g.bonus);
             DiceThrow healing = null, temporary = null;
             if (At(spell.Healing?.AtSlotLevel, level) is string heal)
             {
                 bool life = level > 0 && Sheet.FeatureIds.Contains(Ids.DiscipleOfLife);
                 dice.Add(healing = Roll(heal, life ? 2 + level : 0, "hit points" + (life ? ", Disciple of Life included" : ""), mod));
+                if (Sheet.FeatureIds.Contains(Ids.SupremeHealing))
+                {
+                    healing.Faces = healing.Text.Dice.SelectMany(x => Enumerable.Repeat(x.sides, x.count)).ToList();
+                    gains.Add(("Supreme Healing: every die is at its highest", 0));
+                }
             }
             if (At(spell.TemporaryHitPoints?.AtSlotLevel, level) is string temp)
                 dice.Add(temporary = Roll(temp, 0, "temporary hit points", mod));
-            if (SpellDice.TryGetValue(spell.Id, out var own)) dice.Add(Roll(own.dice, 0, own.name));
+            if (SpellDice.TryGetValue(spell.Id, out var own)) dice.Add(Roll(OwnDice(spell.Id, own.dice, level), 0, own.name));
 
             void Finish(RollCard card)
             {
                 if (card.D20 != null) Critical(card, dice);
                 else card.Dice.AddRange(dice);
                 if (spell.SaveAbilityIds.Count > 0)
+                {
+                    bool half = spell.SaveSuccess == "half" || spell.IsCantrip && dice.Count > 0 && Sheet.FeatureIds.Contains(Ids.PotentCantrip);
                     card.Notes.Insert(0, string.Join(" or ", spell.SaveAbilityIds.Select(id => (data.Find(id) as Ability)?.FullName)) + " save, DC " + (8 + attack)
-                        + (spell.SaveSuccess == "half" ? ": half damage on a success" : spell.SaveSuccess == "none" ? ": no effect on a success" : ""));
+                        + (half ? ": half damage on a success" : spell.SaveSuccess == "none" ? ": no effect on a success" : ""));
+                }
+                card.Notes.AddRange(gains.Select(g => g.note));
                 card.Notes.Add(string.Join(", ", new[] { spell.CastingTime, spell.Range, spell.Duration }.Where(x => !string.IsNullOrEmpty(x))));
                 if (spell.MaterialCost != null) card.Notes.Add("Needs: " + spell.Material);
                 if (spell.Concentration) card.Notes.Add("You concentrate on it" + (ended == null ? "." : "; " + ended + " ends."));
+                if (beam < beams)
+                    card.Actions.Add(new CardAction { Label = "Attack " + (beam + 1) + " of " + beams, Main = true, Run = _ => SpellCard(line, spell, level, how, null, null, beam + 1) });
                 if (healing != null && Play.HitPointsLost > 0 && !Play.Dead) card.Actions.Add(new CardAction { Label = "Heal yourself", Main = true, Run = _ => Heal(healing.Total) });
                 if (temporary != null) card.Actions.Add(new CardAction { Label = "Take them", Main = true, Run = _ => Temporary(temporary.Total) });
             }
+            string subtitle = beams > 1 ? "Attack " + beam + " of " + beams + ". " + how : how;
             if (roll != null)
             {
                 Bend(roll, advantage);
@@ -344,6 +415,27 @@ namespace Adventure.Characters
             var plain = new RollCard { Title = spell.Name, Subtitle = subtitle };
             Finish(plain);
             return plain;
+        }
+
+        /// <summary>Sleep and Color Spray grow by two dice per slot level.</summary>
+        static string OwnDice(string spellId, string dice, int level)
+        {
+            int d = dice.IndexOf('d'), count = int.Parse(dice.Substring(0, d));
+            return (spellId == "spell.sleep" || spellId == "spell.color-spray" ? count + 2 * (level - 1) : count) + dice.Substring(d);
+        }
+
+        /// <summary>Class features that add to a spell's damage, each to one roll.</summary>
+        List<(string note, int bonus)> SpellGains(Spell spell, int mod)
+        {
+            var list = new List<(string, int)>();
+            if (spell.Damage.Count == 0) return list;
+            if (spell.Id == "spell.eldritch-blast" && Sheet.FeatureIds.Contains(Ids.AgonizingBlast)) list.Add(("Agonizing Blast: +" + Math.Max(0, Mod("ability.cha")), Math.Max(0, Mod("ability.cha"))));
+            if (spell.SchoolId == "school.evocation" && spell.ClassIds.Contains("class.wizard") && Sheet.FeatureIds.Contains(Ids.EmpoweredEvocation)) list.Add(("Empowered Evocation: +" + Math.Max(0, mod), Math.Max(0, mod)));
+            // "feature.dragon-ancestor-red---fire-damage"
+            if (Sheet.FeatureIds.Contains(Ids.ElementalAffinity)
+                && Sheet.FeatureIds.Any(f => spell.Damage.Any(d => d.TypeId != null && f.EndsWith("---" + d.TypeId.Substring(d.TypeId.IndexOf('.') + 1) + "-damage", StringComparison.Ordinal))))
+                list.Add(("Elemental Affinity: +" + Math.Max(0, Mod("ability.cha")), Math.Max(0, Mod("ability.cha"))));
+            return list;
         }
 
         /// <summary>The entry for this level or the nearest lower one.</summary>

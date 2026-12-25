@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Adventure.Characters
 {
     /// <summary>The builder's slides, in order.</summary>
-    public enum BuilderStep { Race, Class, Abilities, Background, Equipment, Spells, Bio, Review }
+    public enum BuilderStep { Race, Class, Abilities, Background, Equipment, Levels, Spells, Bio, Review }
 
     public enum AbilityMethod { StandardArray, PointBuy, Roll, Custom }
 
@@ -28,6 +28,8 @@ namespace Adventure.Characters
         public BuilderStep Step = BuilderStep.Race;
 
         public int Level = 1;
+        /// <summary>Level → what the hit die showed, for levels where the player rolled. The others take the fixed number.</summary>
+        public Dictionary<int, int> HitPointRolls = new Dictionary<int, int>();
         public string Name = "";
         public string RaceId, SubraceId, ClassId, SubclassId, BackgroundId;
 
@@ -76,6 +78,8 @@ namespace Adventure.Characters
         public bool Required = true;
         /// <summary>0 for top level, 1+ for children of a chosen option.</summary>
         public int Depth;
+        /// <summary>Character level that gives this choice (1 for race, background...).</summary>
+        public int Level = 1;
         /// <summary>True when the same option may be taken more than once (two martial weapons).</summary>
         public bool AllowDuplicates;
         public List<ChoiceOption> Options = new List<ChoiceOption>();

@@ -107,7 +107,7 @@ namespace Adventure.Characters.UI
                 gem.Add(Kit.Art.Picture(0, 0, 252, 252, "rose_ring_glass"));
             }
             StageUi.Fitted(gem, hp > 0 ? hp.ToString() : None, "gem__number", LegendText.Black, 72, 38, 108, 176, 112, 60);
-            glass.Add(Kit.Tip(gem, "Hit points", hp > 0 ? hp + " at level 1, hit die d" + sheet.HitDie : "Choose a class first"));
+            glass.Add(Kit.Tip(gem, "Hit points", hp > 0 ? hp + " at level " + sheet.Level + ", hit die d" + sheet.HitDie : "Choose a class first"));
             StageUi.Text(glass, "Hit points", "st-under", 58, 822, 200, 38);
 
             var shield = LegendFrame.Place(Ui.Box("gem"), 966, 604, 212, 227);
@@ -262,6 +262,12 @@ namespace Adventure.Characters.UI
                 case BuilderStep.Equipment:
                     Equipment(line);
                     return;
+                case BuilderStep.Levels:
+                    line.Add("Level " + sheet.Level + ".");
+                    if (d.SubclassId != null && Rules.SubclassLevel(d.ClassId) > 1) line.Add("Subclass").Pick(SlideUi.Name(Data, d.SubclassId) + ".");
+                    int undone = Rules.Slots(d, BuilderStep.Levels).Count(s => s.Required && !s.Done) + (d.SubclassId == null && d.ClassId != null && Rules.SubclassLevel(d.ClassId) <= sheet.Level && Rules.SubclassLevel(d.ClassId) > 1 ? 1 : 0);
+                    if (undone > 0) line.Open(undone + " still to choose.");
+                    break;
                 case BuilderStep.Spells:
                     Spells(body, line);
                     return;

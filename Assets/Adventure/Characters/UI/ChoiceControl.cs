@@ -114,7 +114,7 @@ namespace Adventure.Characters.UI
         static VisualElement AddRow(VisualElement parent, ChoiceSlot slot, ChoiceOption option, bool summaries, bool counted, float width, BuilderContext context)
         {
             int count = Count(slot, option);
-            string icon = option.RefId == null || slot.Kind == "language" ? "" : option.RefId;
+            string icon = option.RefId == null || slot.Kind == "language" || slot.Kind == "ability" ? "" : option.RefId;
             var row = context.Kit.Row(parent, ButtonName(slot, option), icon, Label(slot, option), summaries ? option.Summary : null, width, count > 0,
                 counted ? (Action)null : () => Click(slot, option, context), option.Blocked, option.RefId);
             if (counted)

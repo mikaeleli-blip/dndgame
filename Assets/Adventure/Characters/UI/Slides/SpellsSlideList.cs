@@ -114,6 +114,13 @@ namespace Adventure.Characters.UI
                 if (school.Length > 0 && spell.SchoolId != "school." + school) continue;
                 if (SlideUi.Matches(search, spell.Name, Facts(spell))) shown.Add(o);
             }
+            // At higher levels the new spells are what one looks for: the highest first.
+            if (shown.Any(o => LevelOf(o) > 1))
+            {
+                var sorted = shown.OrderByDescending(LevelOf).ToList();
+                shown.Clear();
+                shown.AddRange(sorted);
+            }
             foreach (var lens in lenses)
             {
                 lens.Value.EnableInClassList("st-school--on", lens.Key == school);
@@ -124,6 +131,8 @@ namespace Adventure.Characters.UI
             list.RefreshItems();
             if (toTop && shown.Count > 0 && root.panel != null) list.ScrollToItem(0);
         }
+
+        int LevelOf(ChoiceOption o) => context.Rules.Data.TryGet<Spell>(o.Key, out var spell) ? spell.Level : 0;
 
         bool Any(string id)
         {
@@ -212,16 +221,17 @@ namespace Adventure.Characters.UI
         /// <summary>"Evocation · 15-foot cone · fire · concentration": what decides between spells; the tip has the rest.</summary>
         string Facts(Spell s)
         {
-            if (facts.TryGetValue(s.Id, out var text)) return text;
+            string key = slot.Key + s.Id;
+            if (facts.TryGetValue(key, out var text)) return text;
             var data = context.Rules.Data;
             string time = s.CastingTime == "1 action" ? null : s.CastingTime == "1 bonus action" ? "Bonus action" : s.CastingTime == "1 reaction" ? "Reaction" : s.CastingTime;
             var area = s.RangeKind == "self" ? s.AreaOfEffect : null;
             string range = area == null ? s.Range : area.Size + "-foot " + area.Type;
-            var parts = new List<string> { data.Find(s.SchoolId)?.Name, time, range };
+            var parts = new List<string> { s.Level > 0 && slot.Options.Any(o => LevelOf(o) > 1) ? "Level " + s.Level : null, data.Find(s.SchoolId)?.Name, time, range };
             parts.AddRange((s.DamageTypeIds ?? new List<string>()).Take(2).Select(d => data.Find(d)?.Name.ToLowerInvariant()));
             if (s.Concentration) parts.Add("concentration");
             if (s.Ritual) parts.Add("ritual");
-            return facts[s.Id] = StageUi.Join(" \u00b7 ", parts);
+            return facts[key] = StageUi.Join(" \u00b7 ", parts);
         }
     }
 }

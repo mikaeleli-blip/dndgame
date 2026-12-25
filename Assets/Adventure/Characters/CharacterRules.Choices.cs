@@ -10,8 +10,9 @@ namespace Adventure.Characters
     // the sheet) reads the resulting Analysis.
     public sealed partial class CharacterRules
     {
-        /// <summary>The builder makes level 1 characters only.</summary>
+        /// <summary>What the descriptions of classes and subclasses in the builder show.</summary>
         const int CreationLevel = 1;
+        public const int MaxLevel = 20;
 
         // Slot keys: "race/ability", "class/skills", "class/rogue-expertise-1/choice-1/0", "equipment/class-2", "spells/known".
         // A child's key is parent key + "/" + picked option key + "/" + index inside that option.
@@ -41,6 +42,10 @@ namespace Adventure.Characters
             public string Noun;
             /// <summary>Other mode's equipment: kept but not shown and not counted.</summary>
             public bool Hidden;
+            /// <summary>Two points to raise ability scores with, from an Ability Score Improvement.</summary>
+            public bool Increase;
+            /// <summary>Text choices of the same family (Favored Enemy at levels 1, 6 and 14) must differ. Null for others.</summary>
+            public string Family;
             public List<Entry> Entries = new List<Entry>();
             /// <summary>Picked option keys that hold; filled by Check.</summary>
             public List<string> Valid = new List<string>();
@@ -56,6 +61,10 @@ namespace Adventure.Characters
             public List<Choice> Nested = new List<Choice>();
             public List<OptionPrerequisite> Prerequisites = new List<OptionPrerequisite>();
             public AbilityBonus Bonus;
+            /// <summary>What an Eldritch Invocation needs: a level, a spell, a feature.</summary>
+            public List<FeaturePrerequisite> Needs;
+            /// <summary>What a feat needs.</summary>
+            public List<ScorePrerequisite> NeedsScores;
             /// <summary>Not on the slot's own list: offered because too much of that list is already known.</summary>
             public bool Extra;
         }
@@ -69,6 +78,10 @@ namespace Adventure.Characters
 
         sealed class Analysis
         {
+            /// <summary>Character level, 1 to 20.</summary>
+            public int Level;
+            /// <summary>Ability id → score with the picks as they are now; null = not set.</summary>
+            public Func<string, int?> ScoreOf;
             public Race Race;
             public Subrace Subrace;
             public CharacterClass Class;
@@ -93,6 +106,9 @@ namespace Adventure.Characters
             /// <summary>Fixed ability bonuses; the picked ones are read from the nodes (RacialBonus).</summary>
             public readonly List<AbilityBonus> Bonuses = new List<AbilityBonus>();
 
+            /// <summary>Ability id → base score and racial bonus, before any improvement.</summary>
+            public Func<string, int?> StartScore;
+
             public bool Has(string id) => Fixed.ContainsKey(id) || Held.ContainsKey(id);
         }
 
@@ -102,6 +118,8 @@ namespace Adventure.Characters
             public BuilderStep Step;
             public string Source, GrantSource, Owner;
             public bool Hidden;
+            /// <summary>Character level that gives it.</summary>
+            public int Level;
         }
 
         // ---------- Resolve ----------
@@ -135,11 +153,13 @@ namespace Adventure.Characters
 
         Analysis Analyze(CharacterDraft d, Dictionary<string, List<string>> picks)
         {
-            var a = new Analysis { Picks = picks };
+            var a = new Analysis { Picks = picks, Level = LevelOf(d) };
+            a.ScoreOf = id => TotalScore(d, a, id);
+            a.StartScore = id => StartScore(d, a, id);
             a.Race = Data.Find(d.RaceId) as Race;
             if (a.Race != null && Data.Find(d.SubraceId) is Subrace sub && sub.Race == a.Race.Id) a.Subrace = sub;
             a.Class = Data.Find(d.ClassId) as CharacterClass;
-            if (a.Class != null && Data.Find(d.SubclassId) is Subclass sc && SubclassesAtLevel1(a.Class.Id).Contains(sc)) a.Subclass = sc;
+            if (a.Class != null && Data.Find(d.SubclassId) is Subclass sc && Subclasses(a.Class.Id, a.Level).Contains(sc)) a.Subclass = sc;
             a.Background = Data.Find(d.BackgroundId) as Background;
 
             if (a.Race != null) AddRace(a);
@@ -178,10 +198,11 @@ namespace Adventure.Characters
             var s = t.TraitSpecific;
             if (s == null) return;
             foreach (var spell in Safe(s.Spells))
-                if (spell.CharacterLevel <= CreationLevel && Data.Find(spell.Spell) is Spell)
+                if (spell.CharacterLevel <= a.Level && Data.Find(spell.Spell) is Spell known)
                 {
                     a.RacialSpells.Add(new KeyValuePair<string, RacialTrait>(spell.Spell, t));
-                    Gain(a, spell.Spell, race);
+                    // One that can be cast once a day does not keep the class from learning it as well.
+                    if (known.IsCantrip) Gain(a, spell.Spell, race);
                 }
             AddChoice(a, s.SpellOptions, from, key + "/spells", depth);
             AddChoice(a, s.SubtraitOptions, from, key, depth, title: t.Name);
@@ -195,27 +216,102 @@ namespace Adventure.Characters
             foreach (var p in Safe(c.Proficiencies)) GainProficiency(a, p, from, ClassPrefix.TrimEnd('/'));
             foreach (var choice in Safe(c.ProficiencyChoices))
                 AddChoice(a, choice, from, UniqueKey(a, ClassPrefix + (KindOf(choice) == "skill" ? "skills" : "tools")));
-            foreach (var id in Safe(LevelRow(c.Id, null, CreationLevel)?.Features)) AddFeature(a, id, c.Name, 0);
-            if (a.Subclass != null)
-                foreach (var id in Safe(LevelRow(c.Id, a.Subclass.Id, CreationLevel)?.Features)) AddFeature(a, id, SubclassLabel(a.Subclass), 0);
+            for (int level = 1; level <= a.Level; level++)
+            {
+                foreach (var id in Safe(LevelRow(c.Id, null, level)?.Features)) AddFeature(a, id, c.Name, 0, level);
+                if (a.Subclass != null)
+                    foreach (var id in Safe(LevelRow(c.Id, a.Subclass.Id, level)?.Features)) AddFeature(a, id, SubclassLabel(a.Subclass), 0, level);
+            }
         }
 
-        void AddFeature(Analysis a, string featureId, string source, int depth)
+        void AddFeature(Analysis a, string featureId, string source, int depth, int level)
         {
             if (!(Data.Find(featureId) is ClassFeature f) || !a.FeatureIds.Add(f.Id)) return;
             a.Features.Add(new KeyValuePair<Definition, string>(f, source));
-            var from = new Origin { Step = BuilderStep.Class, Source = a.Class.Name, GrantSource = source, Owner = f.Id };
+            var from = new Origin { Step = level > 1 ? BuilderStep.Levels : BuilderStep.Class, Source = a.Class.Name, GrantSource = source, Owner = f.Id, Level = level };
             string key = ClassPrefix + Tail(f.Id), title = WithoutParenthesis(f.Name);
 
             AddExceptions(a, f.Id, from, key);
+            if (Exceptions.IsScoreIncrease(f.Id)) AddIncrease(a, from, key);
+            if (Exceptions.SkillChoices.TryGetValue(f.Id, out int skills))
+            {
+                var any = AddNode(a, from, key + "/skills", title, skills, depth, ProficienciesOf("skill").Select(p => EntryOf(p.Id)).ToList());
+                if (any != null) any.Noun = "skill";
+            }
             var s = f.FeatureSpecific;
             if (s == null) return;
+            if (Safe(s.Invocations).Count > 0) AddInvocations(a, s.Invocations, from, key, title);
             AddChoice(a, s.SubfeatureOptions, from, key, depth, title: title);
             AddChoice(a, s.ExpertiseOptions, from, UniqueKey(a, key), depth, Role.Expertise, title);
-            AddTextChoice(a, s.TerrainTypeOptions, from, key + "/terrain", depth, title);
+            string family = FamilyOf(f);
+            var terrain = AddTextChoice(a, s.TerrainTypeOptions, from, key + "/terrain", depth, title);
+            if (terrain != null) terrain.Family = family;
             var enemy = AddTextChoice(a, s.EnemyTypeOptions, from, key + "/enemy", depth, title);
-            if (enemy != null) AddFavoredEnemyDetails(a, enemy, from);
+            if (enemy == null) return;
+            enemy.Family = family;
+            AddFavoredEnemyDetails(a, enemy, from);
         }
+
+        /// <summary>Ability Score Improvement: two points, or a feat instead.</summary>
+        void AddIncrease(Analysis a, Origin from, string key)
+        {
+            var feats = Data.All<Feat>().Select(f =>
+            {
+                var e = EntryOf(f.Id);
+                e.NeedsScores = Safe(f.Prerequisites);
+                return e;
+            }).ToList();
+            var feat = AddNode(a, from, key + "/feat", "A feat instead", 1, 0, feats);
+            bool taken = false;
+            if (feat != null)
+            {
+                feat.Slot.Required = false;
+                feat.Slot.Kind = "feat";
+                feat.Noun = "feat";
+                if (a.Picks.TryGetValue(feat.Slot.Key, out var picks))
+                    foreach (var pick in picks.Where(p => Data.Find(p) is Feat && a.FeatureIds.Add(p)))
+                    {
+                        a.Features.Add(new KeyValuePair<Definition, string>(Data.Find(pick), "Feat, level " + from.Level));
+                        taken = true;
+                    }
+            }
+            if (taken) return;
+            var node = AddNode(a, from, key, "Raise your abilities", 2, 0, Data.Abilities.Select(x => new Entry
+            {
+                Key = x.Id, RefId = x.Id, Label = x.FullName, Bonus = new AbilityBonus { AbilityScore = x.Id, Bonus = 1 },
+            }).ToList());
+            if (node == null) return;
+            node.Increase = true;
+            node.Noun = "ability point";
+            node.Slot.AllowDuplicates = true;
+            node.Slot.Help = "Two points: +2 to one ability, or +1 to two. No higher than " + BuilderNumbers.ScoreCap + ".";
+        }
+
+        /// <summary>One slot for all invocations known at this level, so that they can be swapped.</summary>
+        void AddInvocations(Analysis a, List<string> all, Origin from, string key, string title)
+        {
+            int count = 0;
+            for (int level = from.Level; level <= a.Level; level++)
+            {
+                int known = LevelRow(a.Class.Id, null, level)?.ClassSpecific?.InvocationsKnown ?? 0;
+                if (known > count) from.Level = level;
+                count = known;
+            }
+            var node = AddNode(a, from, key, title, count, 0, all.Select(id => Data.Find(id) as ClassFeature).Where(f => f != null).Select(f =>
+            {
+                var e = EntryOf(f.Id);
+                e.Label = WithoutPrefix(e.Label, "Eldritch Invocation: ");
+                e.Needs = Safe(f.Prerequisites);
+                return e;
+            }).OrderBy(e => e.Label, StringComparer.Ordinal).ToList());
+            if (node == null) return;
+            node.Noun = "invocation";
+            node.Slot.Help = "At each new level you may also swap one you know for another.";
+            if (a.Picks.TryGetValue(key, out var picks))
+                foreach (var pick in picks) if (node.Entries.Any(e => e.Key == pick)) AddFeature(a, pick, from.GrantSource, 1, from.Level);
+        }
+
+        static string WithoutPrefix(string text, string prefix) => text != null && text.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? text.Substring(prefix.Length) : text;
 
         /// <summary>"Alternatively two races of humanoid", and "one language spoken by your favored enemies, if they speak one at all".</summary>
         void AddFavoredEnemyDetails(Analysis a, Node enemy, Origin from)
@@ -298,8 +394,8 @@ namespace Adventure.Characters
         void AddSpells(Analysis a, CharacterDraft d)
         {
             var c = a.Class;
-            if (!CastsAt(c, CreationLevel)) return;
-            var row = LevelRow(c.Id, null, CreationLevel).Spellcasting;
+            if (!CastsAt(c, a.Level)) return;
+            var row = LevelRow(c.Id, null, a.Level).Spellcasting;
             int maxLevel = MaxSpellLevel(row);
             var from = new Origin { Step = BuilderStep.Spells, Source = c.Name, GrantSource = c.Name };
             var list = SpellList(c.Id).ToList();
@@ -321,15 +417,26 @@ namespace Adventure.Characters
                 return n;
             }
 
-            Add("cantrips", "Cantrips", "cantrip", row.CantripsKnown ?? 0, list.Where(s => s.Level == 0));
+            Add("cantrips", "Cantrips", "cantrip", (row.CantripsKnown ?? 0) + a.FeatureIds.Count(f => f == Exceptions.BonusCantrip), list.Where(s => s.Level == 0));
             var leveled = list.Where(s => s.Level > 0 && s.Level <= maxLevel).ToList();
+            var special = LevelRow(c.Id, null, a.Level).ClassSpecific;
             if (known)
             {
-                Add("known", "Spells known", "spell", row.SpellsKnown.Value, leveled);
+                // Magical Secrets are part of the number in the table, the Lore bard's extra ones are not.
+                int secrets = a.FeatureIds.Count(f => f.StartsWith(Exceptions.MagicalSecrets, StringComparison.Ordinal)) * 2;
+                Add("known", "Spells known", "spell", row.SpellsKnown.Value - secrets, leveled);
+                var any = Data.Spells.Where(s => s.Level <= maxLevel).ToList();
+                Add("secrets", "Magical Secrets", "spell from any class", secrets, any);
+                if (a.FeatureIds.Contains(Exceptions.MoreSecrets)) Add("lore-secrets", "Additional Magical Secrets", "spell from any class", 2, any);
+                if (a.FeatureIds.Contains(Exceptions.PactOfTheTome)) Add("tome", "Book of Shadows", "cantrip from any class", 3, Data.Spells.Where(s => s.Level == 0));
+                if (a.FeatureIds.Contains(Exceptions.AncientSecrets)) Add("ancient-secrets", "Ancient Secrets", "ritual", 2, Data.Spells.Where(s => s.Level == 1 && s.Ritual));
+                foreach (var (level, arcana) in Arcana(special)) Add("arcanum-" + level, "Mystic Arcanum, level " + level, "level " + level + " spell", arcana, SpellList(c.Id).Where(s => s.Level == level));
                 return;
             }
 
             bool book = Exceptions.SpellbookSpells.TryGetValue(c.Id, out int inBook);
+            inBook += Exceptions.SpellbookPerLevel * (a.Level - 1);
+            int levelPart = c.Spellcasting.Level > 1 ? a.Level / 2 : a.Level; // the paladin counts half
             if (book)
             {
                 Add("book", "Spellbook", "spell for the spellbook", inBook, leveled);
@@ -338,21 +445,33 @@ namespace Adventure.Characters
             }
             var ability = Data.Find(c.Spellcasting.SpellcastingAbility) as Ability;
             int? score = ability == null ? null : TotalScore(d, a, ability.Id);
-            int count = Math.Max(1, Modifier(score) + CreationLevel);
+            int count = Math.Max(1, Modifier(score) + levelPart);
             // Clearing or re-rolling the score must not throw away what was prepared: keep it until there is a score again.
             if (score == null && d.Choices != null && d.Choices.TryGetValue(SpellsPrefix + "prepared", out var earlier) && earlier != null)
-                count = Math.Max(count, Math.Min(earlier.Count, Modifier(BuilderNumbers.ScoreCap) + CreationLevel));
+                count = Math.Max(count, Math.Min(earlier.Count, Modifier(BuilderNumbers.ScoreCap) + levelPart));
             var prepared = Add("prepared", "Prepared spells", "prepared spell", count, leveled, Role.Prepared);
+            if (a.FeatureIds.Contains(Exceptions.SpellMastery))
+                foreach (int level in new[] { 1, 2 }) Add("mastery-" + level, "Spell Mastery, level " + level, "level " + level + " spell to master", 1, leveled.Where(s => s.Level == level), Role.Prepared);
+            if (a.FeatureIds.Contains(Exceptions.SignatureSpell)) Add("signature", "Signature Spells", "signature spell", 2, leveled.Where(s => s.Level == 3), Role.Prepared);
             if (prepared == null) return;
             prepared.Slot.Help = (score == null && ability != null
-                    ? "Set " + ability.FullName + " first: you prepare " + ability.FullName + " modifier + level spells, at least one."
-                    : "Your " + (ability?.FullName ?? "ability") + " modifier + level, at least one. You can prepare others after a long rest.")
+                    ? "Set " + ability.FullName + " first: you prepare " + ability.FullName + " modifier + " + (c.Spellcasting.Level > 1 ? "half your " : "") + "level spells, at least one."
+                    : "Your " + (ability?.FullName ?? "ability") + " modifier + " + (c.Spellcasting.Level > 1 ? "half your " : "") + "level, at least one. You can prepare others after a long rest.")
                 + (book && leveled.Count == 0 ? " Fill the spellbook first." : "");
+        }
+
+        static IEnumerable<(int level, int count)> Arcana(ClassSpecific s)
+        {
+            if (s == null) yield break;
+            yield return (6, s.MysticArcanumLevel6 ?? 0);
+            yield return (7, s.MysticArcanumLevel7 ?? 0);
+            yield return (8, s.MysticArcanumLevel8 ?? 0);
+            yield return (9, s.MysticArcanumLevel9 ?? 0);
         }
 
         /// <summary>A subclass spell's prerequisite: a class level (level.cleric-1) or a feature the character has.</summary>
         bool IsReached(Analysis a, string id) => Data.Find(id) is ClassLevel l
-            ? l.Class == a.Class.Id && l.Level <= CreationLevel : a.FeatureIds.Contains(id);
+            ? l.Class == a.Class.Id && l.Level <= a.Level : a.FeatureIds.Contains(id);
 
         // ---------- Grants ----------
         static void Gain(Analysis a, string id, string source)
@@ -418,7 +537,7 @@ namespace Adventure.Characters
                 if (role != Role.Grant) continue;
                 foreach (var leaf in e.Leaves)
                     if (Data.Find(leaf.Id) is RacialTrait) AddTrait(a, leaf.Id, from.GrantSource, depth + 1);
-                    else if (Data.Find(leaf.Id) is ClassFeature) AddFeature(a, leaf.Id, from.GrantSource, depth + 1);
+                    else if (Data.Find(leaf.Id) is ClassFeature) AddFeature(a, leaf.Id, from.GrantSource, depth + 1, Math.Max(1, from.Level));
             }
             return node;
         }
@@ -442,7 +561,7 @@ namespace Adventure.Characters
             var node = new Node
             {
                 Role = role, GrantSource = from.GrantSource, Owner = from.Owner, Hidden = from.Hidden, Entries = entries,
-                Slot = new ChoiceSlot { Key = key, Step = from.Step, Source = from.Source, Title = title, Choose = choose, Depth = depth, Kind = KindOf(entries) },
+                Slot = new ChoiceSlot { Key = key, Step = from.Step, Source = from.Source, Title = title, Choose = choose, Depth = depth, Kind = KindOf(entries), Level = Math.Max(1, from.Level) },
             };
             // A picked proficiency that is not on the list may be one of the extra ones (see Check).
             if (role == Role.Grant && CanExtend(node) && a.Picks.TryGetValue(key, out var picks))
@@ -601,6 +720,11 @@ namespace Adventure.Characters
 
         void CheckGrant(Analysis a, Node n)
         {
+            if (n.Increase)
+            {
+                TakeIncreases(a, n);
+                return;
+            }
             int free = 0;
             foreach (var e in n.Entries)
             {
@@ -635,6 +759,28 @@ namespace Adventure.Characters
                     }
         }
 
+        /// <summary>Points into scores that are below the cap; the earlier improvements come first.</summary>
+        static void TakeIncreases(Analysis a, Node n)
+        {
+            n.Valid = new List<string>();
+            var before = a.Nodes.Where(o => o.Increase).TakeWhile(o => o != n).ToList();
+            int Room(string id)
+            {
+                // ScoreOf counts all picks, also those that do not hold: go back to the score without any improvement.
+                if (!(a.StartScore(id) is int start)) return n.Slot.Choose;
+                return BuilderNumbers.ScoreCap - start - before.Sum(o => o.Valid.Count(k => k == id));
+            }
+            var room = n.Entries.ToDictionary(e => e.Key, e => Room(e.Key));
+            n.Slot.Choose = Math.Min(n.Slot.Choose, room.Values.Sum(r => Math.Max(0, r)));
+            if (a.Picks.TryGetValue(n.Slot.Key, out var picks))
+                foreach (var key in picks)
+                    if (n.Valid.Count < n.Slot.Choose && room.TryGetValue(key, out int left) && left > 0)
+                    {
+                        n.Valid.Add(key);
+                        room[key]--;
+                    }
+        }
+
         /// <summary>The picks of a node that hold: on the list, not blocked, not double, within the limit (trimmed from the end).</summary>
         static void TakeValid(Analysis a, Node n, int extras = 0)
         {
@@ -659,6 +805,16 @@ namespace Adventure.Characters
         {
             foreach (var n in a.Nodes)
             {
+                if (n.Increase)
+                {
+                    foreach (var e in n.Entries)
+                    {
+                        int? score = a.ScoreOf(e.Key);
+                        e.Blocked = score >= BuilderNumbers.ScoreCap ? "Already " + BuilderNumbers.ScoreCap : null;
+                        e.Summary = score == null ? "No score yet" : "Now " + score + ", modifier " + Signed(Modifier(score));
+                    }
+                    continue;
+                }
                 int extras = 0;
                 if (n.Role == Role.Grant && n.Entries.Any(e => e.Extra))
                     extras = n.Slot.Choose - n.Entries.Count(e => !e.Extra && WhyBlocked(a, n, e) == null) - n.Picked.Count(e => e.Extra);
@@ -679,6 +835,16 @@ namespace Adventure.Characters
                         return "Needs proficiency with " + DisplayName(p).ToLowerInvariant();
                 return null;
             }
+            foreach (var need in Safe(e.Needs))
+            {
+                if (need.Level is int level && a.Level < level) return "Needs level " + level;
+                // The spells are checked after the class features, so look at their picks too.
+                if (need.Spell != null && !a.Has(need.Spell) && !a.Nodes.Any(o => o.Slot.Kind == "spell" && a.Picks.TryGetValue(o.Slot.Key, out var spells) && spells.Contains(need.Spell))) return "Needs " + NameOf(need.Spell);
+                if (need.Feature != null && !a.FeatureIds.Contains(need.Feature)) return "Needs " + NameOf(need.Feature);
+            }
+            foreach (var need in Safe(e.NeedsScores))
+                if (!(a.ScoreOf(need.AbilityScore) >= need.MinimumScore)) return "Needs " + FullAbilityName(need.AbilityScore) + " " + need.MinimumScore;
+            if (n.Family != null && a.Nodes.Any(o => o != n && o.Family == n.Family && o.Valid.Contains(e.Key))) return "Already chosen";
             foreach (var leaf in e.Leaves)
             {
                 if (n.Role == Role.Prepared)
@@ -752,6 +918,34 @@ namespace Adventure.Characters
             if (levelRows.Count == 0)
                 foreach (var l in Data.All<ClassLevel>()) levelRows[l.Class + "|" + l.Subclass + "|" + l.Level] = l;
             return levelRows.TryGetValue(classId + "|" + subclassId + "|" + level, out var row) ? row : null;
+        }
+
+        /// <summary>
+        /// Features that come again in a better version share a family: Bardic Inspiration (d6) … (d12), Action Surge (1 use)
+        /// and (2 uses), Wild Shape (CR 1/4 …).
+        /// </summary>
+        static string FamilyOf(Definition def)
+        {
+            if (!(def is ClassFeature f)) return def?.Id;
+            return f.Class + " " + VersionTail.Replace(f.Id, "");
+        }
+        static readonly System.Text.RegularExpressions.Regex VersionTail = new System.Text.RegularExpressions.Regex(
+            @"-(d\d+|\d+(-(use|uses|rest|die|dice|type|types|terrain-type|terrain-types|enemies))?|cr-.*)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+        Dictionary<string, string> firstVersions;
+        /// <summary>The first version of a feature: uses are counted under its id, whatever the version is now.</summary>
+        public string FirstVersion(string featureId)
+        {
+            if (firstVersions == null)
+            {
+                firstVersions = new Dictionary<string, string>();
+                foreach (var family in Data.All<ClassFeature>().GroupBy(FamilyOf))
+                {
+                    string first = family.OrderBy(f => f.Level).First().Id;
+                    foreach (var f in family) firstVersions[f.Id] = first;
+                }
+            }
+            return featureId != null && firstVersions.TryGetValue(featureId, out var id) ? id : featureId;
         }
 
         readonly Dictionary<string, List<Proficiency>> proficienciesByKind = new Dictionary<string, List<Proficiency>>();

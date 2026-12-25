@@ -14,6 +14,7 @@ namespace Adventure.Characters.UI
                 case BuilderStep.Abilities: return new AbilitiesSlide();
                 case BuilderStep.Background: return new BackgroundSlide();
                 case BuilderStep.Equipment: return new EquipmentSlide();
+                case BuilderStep.Levels: return new LevelsSlide();
                 case BuilderStep.Spells: return new SpellsSlide();
                 case BuilderStep.Bio: return new BioSlide();
                 case BuilderStep.Review: return new ReviewSlide();

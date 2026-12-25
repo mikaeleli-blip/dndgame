@@ -102,11 +102,14 @@ namespace Adventure.Characters
             File.Delete(path);
         }
 
+        /// <summary>A deep copy of the same character, to try changes on. Not written to disk.</summary>
+        public CharacterDraft Copy(CharacterDraft d) => JsonConvert.DeserializeObject<CharacterDraft>(JsonConvert.SerializeObject(d, Settings), Settings);
+
         /// <summary>A deep copy with a new id and " (copy)" after the name. Not written to disk: call Save for that.</summary>
         public CharacterDraft Duplicate(CharacterDraft d)
         {
             if (d == null) throw new ArgumentNullException(nameof(d));
-            var copy = JsonConvert.DeserializeObject<CharacterDraft>(JsonConvert.SerializeObject(d, Settings), Settings);
+            var copy = Copy(d);
             copy.Id = Guid.NewGuid().ToString("N");
             copy.Name = (d.Name ?? "") + " (copy)";
             copy.CreatedUtc = copy.UpdatedUtc = null;

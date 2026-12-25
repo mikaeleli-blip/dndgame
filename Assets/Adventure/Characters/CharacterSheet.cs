@@ -44,6 +44,8 @@ namespace Adventure.Characters
         public ClassSpecific LevelTable;
         /// <summary>The dragonborn's, or null.</summary>
         public BreathWeapon BreathWeapon;
+        /// <summary>Weapon attacks are critical from this number on the die.</summary>
+        public int CriticalFrom = 20;
     }
 
     public sealed class AbilityLine
@@ -55,6 +57,10 @@ namespace Adventure.Characters
         /// <summary>Base + bonus, or null.</summary>
         public int? Score;
         public int Modifier, Save;
+        /// <summary>Points from Ability Score Improvements.</summary>
+        public int Raised;
+        /// <summary>Half the proficiency bonus on checks without a skill (Jack of All Trades, Remarkable Athlete).</summary>
+        public int CheckBonus;
         public bool SaveProficient;
     }
 
@@ -115,12 +121,19 @@ namespace Adventure.Characters
         public List<SpellLine> Spells = new List<SpellLine>();
         /// <summary>Wizard only: everything in the book.</summary>
         public List<SpellLine> Spellbook = new List<SpellLine>();
+        /// <summary>Cast without a slot: Mystic Arcanum, Spell Mastery, Signature Spells, rituals of a warlock's tome.</summary>
+        public List<SpellLine> Special = new List<SpellLine>();
     }
 
     public sealed class SpellLine
     {
         public string Id, Name;
         public int Level;
+        /// <summary>Castable this once without a slot: "short-rest" or "long-rest" brings it back. Null for slots.</summary>
+        public string OncePer;
+        /// <summary>For OncePer: the level it is cast at.</summary>
+        public int CastLevel;
+        public bool AtWill, RitualOnly;
         /// <summary>The ability it is cast with.</summary>
         public string AbilityId;
         /// <summary>"Life domain, always prepared", "High Elf, Intelligence" or null.</summary>

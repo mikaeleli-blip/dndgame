@@ -37,6 +37,8 @@ namespace Adventure.Characters.UI
             var label = LegendFrame.Text(text, all[0], x, y, width, height);
             for (int i = 1; i < all.Length; i++) label.AddToClassList(all[i]);
             if (size > 0) label.style.fontSize = size;
+            // Seen in Unity 6000.6: with an ellipsis a text never wraps.
+            if (classes.Contains("wrap")) label.style.textOverflow = TextOverflow.Clip;
             parent.Add(label);
             return label;
         }
