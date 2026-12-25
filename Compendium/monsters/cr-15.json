@@ -1,0 +1,946 @@
+[
+  {
+    "id": "monster.adult-bronze-dragon",
+    "name": "Adult Bronze Dragon",
+    "size": "Huge",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 212,
+    "hitDice": "17d12",
+    "hitPointsRoll": "17d12+102",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 25,
+      "dex": 10,
+      "con": 23,
+      "int": 16,
+      "wis": 15,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 11
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 9
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 22
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 15,
+    "proficiencyBonus": 5,
+    "xp": 13000,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      },
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+7",
+            "average": 18,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+7",
+            "average": 14,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 16 (2d8 + 7) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+7",
+            "average": 16,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 17,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nLightning Breath. The dragon exhales lightning in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 19 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.\nRepulsion Breath. The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 19 Strength saving throw. On a failed save, the creature is pushed 60 feet away from the dragon.",
+        "options": [
+          {
+            "name": "Lightning Breath",
+            "description": "The dragon exhales lightning in a 90-foot line that is 5 feet wide. Each creature in that line must make a DC 19 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 19,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "12d10",
+                  "average": 66,
+                  "typeId": "damage.lightning"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "line",
+              "size": 90,
+              "widthFt": 5
+            }
+          },
+          {
+            "name": "Repulsion Breath",
+            "description": "The dragon exhales repulsion energy in a 30-foot cone. Each creature in that area must succeed on a DC 19 Strength saving throw. On a failed save, the creature is pushed 60 feet away from the dragon.",
+            "save": {
+              "abilityId": "ability.str",
+              "dc": 19,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 20 Dexterity saving throw or take 14 (2d6 + 7) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 20,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+7",
+              "average": 14,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.adult-green-dragon",
+    "name": "Adult Green Dragon",
+    "size": "Huge",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 207,
+    "hitDice": "18d12",
+    "hitPointsRoll": "18d12+90",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 12,
+      "con": 21,
+      "int": 18,
+      "wis": 15,
+      "cha": 17
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.deception",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.insight",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.persuasion",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 22
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 15,
+    "proficiencyBonus": 5,
+    "xp": 13000,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      },
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage plus 7 (2d6) poison damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 11,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.poison"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +11 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 11,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+6",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 15 (2d8 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 11,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+6",
+            "average": 15,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 16 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 16,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Poison Breath",
+        "description": "The dragon exhales poisonous gas in a 60-foot cone. Each creature in that area must make a DC 18 Constitution saving throw, taking 56 (16d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 18,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "16d6",
+              "average": 56,
+              "typeId": "damage.poison"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 60
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 19 Dexterity saving throw or take 13 (2d6 + 6) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 19,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+6",
+              "average": 13,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.mummy-lord",
+    "name": "Mummy Lord",
+    "size": "Medium",
+    "type": "undead",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 97,
+    "hitDice": "13d8",
+    "hitPointsRoll": "13d8+39",
+    "speed": {
+      "walkFt": 20
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 10,
+      "con": 17,
+      "int": 11,
+      "wis": 18,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.int",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.history",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.religion",
+        "bonus": 5
+      }
+    ],
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.necrotic",
+          "damage.poison"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.paralyzed",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 14
+    },
+    "languages": "the languages it knew in life",
+    "challengeRating": 15,
+    "proficiencyBonus": 5,
+    "xp": 13000,
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The mummy lord has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Rejuvenation",
+        "description": "A destroyed mummy lord gains a new body in 24 hours if its heart is intact, regaining all its hit points and becoming active again. The new body appears within 5 feet of the mummy lord's heart."
+      },
+      {
+        "name": "Spellcasting",
+        "description": "The mummy lord is a 10th-level spellcaster. Its spellcasting ability is Wisdom (spell save DC 17, +9 to hit with spell attacks). The mummy lord has the following cleric spells prepared:\n\n- Cantrips (at will): sacred flame, thaumaturgy\n- 1st level (4 slots): command, guiding bolt, shield of faith\n- 2nd level (3 slots): hold person, silence, spiritual weapon\n- 3rd level (3 slots): animate dead, dispel magic\n- 4th level (3 slots): divination, guardian of faith\n- 5th level (2 slots): contagion, insect plague\n- 6th level (1 slot): harm"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The mummy can use its Dreadful Glare and makes one attack with its rotting fist.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Dreadful Glare",
+                "count": 1
+              },
+              {
+                "action": "Rotting Fist",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Rotting Fist",
+                "count": 1
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Rotting Fist",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 14 (3d6 + 4) bludgeoning damage plus 21 (6d6) necrotic damage. If the target is a creature, it must succeed on a DC 16 Constitution saving throw or be cursed with mummy rot. The cursed target can't regain hit points, and its hit point maximum decreases by 10 (3d6) for every 24 hours that elapse. If the curse reduces the target's hit point maximum to 0, the target dies, and its body turns to dust. The curse lasts until removed by the remove curse spell or other magic.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d6+4",
+            "average": 14,
+            "typeId": "damage.bludgeoning"
+          },
+          {
+            "dice": "6d6",
+            "average": 21,
+            "typeId": "damage.necrotic"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 16,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Dreadful Glare",
+        "description": "The mummy lord targets one creature it can see within 60 feet of it. If the target can see the mummy lord, it must succeed on a DC 16 Wisdom saving throw against this magic or become frightened until the end of the mummy's next turn. If the target fails the saving throw by 5 or more, it is also paralyzed for the same duration. A target that succeeds on the saving throw is immune to the Dreadful Glare of all mummies and mummy lords for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 16,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Attack",
+        "description": "The mummy lord makes one attack with its rotting fist or uses its Dreadful Glare."
+      },
+      {
+        "name": "Blinding Dust",
+        "description": "Blinding dust and sand swirls magically around the mummy lord. Each creature within 5 feet of the mummy lord must succeed on a DC 16 Constitution saving throw or be blinded until the end of the creature's next turn.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 16,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 5
+        }
+      },
+      {
+        "name": "Blasphemous Word",
+        "description": "The mummy lord utters a blasphemous word. Each non-undead creature within 10 feet of the mummy lord that can hear the magical utterance must succeed on a DC 16 Constitution saving throw or be stunned until the end of the mummy lord's next turn.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 16,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        },
+        "cost": 2
+      },
+      {
+        "name": "Channel Negative Energy",
+        "description": "The mummy lord magically unleashes negative energy. Creatures within 60 feet of the mummy lord, including ones behind barriers and around corners, can't regain hit points until the end of the mummy lord's next turn.",
+        "cost": 2
+      },
+      {
+        "name": "Whirlwind of Sand",
+        "description": "The mummy lord magically transforms into a whirlwind of sand, moves up to 60 feet, and reverts to its normal form. While in whirlwind form, the mummy lord is immune to all damage, and it can't be grappled, petrified, knocked prone, restrained, or stunned. Equipment worn or carried by the mummy lord remain in its possession.",
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3,
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "innate": false,
+        "abilityId": "ability.wis",
+        "saveDc": 17,
+        "attackBonus": 9,
+        "casterLevel": 10,
+        "spellcastingClass": "cleric",
+        "slots": {
+          "1": 4,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 2,
+          "6": 1
+        },
+        "spells": [
+          {
+            "spellId": "spell.sacred-flame",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.thaumaturgy",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.command",
+            "level": 1
+          },
+          {
+            "spellId": "spell.guiding-bolt",
+            "level": 1
+          },
+          {
+            "spellId": "spell.shield-of-faith",
+            "level": 1
+          },
+          {
+            "spellId": "spell.hold-person",
+            "level": 2
+          },
+          {
+            "spellId": "spell.silence",
+            "level": 2
+          },
+          {
+            "spellId": "spell.spiritual-weapon",
+            "level": 2
+          },
+          {
+            "spellId": "spell.animate-dead",
+            "level": 3
+          },
+          {
+            "spellId": "spell.dispel-magic",
+            "level": 3
+          },
+          {
+            "spellId": "spell.divination",
+            "level": 4
+          },
+          {
+            "spellId": "spell.guardian-of-faith",
+            "level": 4
+          },
+          {
+            "spellId": "spell.contagion",
+            "level": 5
+          },
+          {
+            "spellId": "spell.insect-plague",
+            "level": 5
+          },
+          {
+            "spellId": "spell.harm",
+            "level": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.purple-worm",
+    "name": "Purple Worm",
+    "size": "Gargantuan",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 247,
+    "hitDice": "15d20",
+    "hitPointsRoll": "15d20+90",
+    "speed": {
+      "walkFt": 50,
+      "burrowFt": 30
+    },
+    "abilityScores": {
+      "str": 28,
+      "dex": 7,
+      "con": 22,
+      "int": 1,
+      "wis": 8,
+      "cha": 4
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 11
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "tremorsenseFt": 60,
+      "passivePerception": 9
+    },
+    "languages": "—",
+    "challengeRating": 15,
+    "proficiencyBonus": 5,
+    "xp": 13000,
+    "traits": [
+      {
+        "name": "Tunneler",
+        "description": "The worm can burrow through solid rock at half its burrow speed and leaves a 10-foot-diameter tunnel in its wake."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The worm makes two attacks: one with its bite and one with its stinger.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Tail Stinger",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 22 (3d8 + 9) piercing damage. If the target is a Large or smaller creature, it must succeed on a DC 19 Dexterity saving throw or be swallowed by the worm. A swallowed creature is blinded and restrained, it has total cover against attacks and other effects outside the worm, and it takes 21 (6d6) acid damage at the start of each of the worm's turns.\nIf the worm takes 30 damage or more on a single turn from a creature inside it, the worm must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the worm. If the worm dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 20 feet of movement, exiting prone.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+9",
+            "average": 22,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 19,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Tail Stinger",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 19 (3d6 + 9) piercing damage, and the target must make a DC 19 Constitution saving throw, taking 42 (12d6) poison damage on a failed save, or half as much damage on a successful one.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "3d6+9",
+            "average": 19,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 19,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "12d6",
+              "average": 42,
+              "typeId": "damage.poison"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

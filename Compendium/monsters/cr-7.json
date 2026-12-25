@@ -1,0 +1,867 @@
+[
+  {
+    "id": "monster.giant-ape",
+    "name": "Giant Ape",
+    "size": "Huge",
+    "type": "beast",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      }
+    ],
+    "hitPoints": 157,
+    "hitDice": "15d12",
+    "hitPointsRoll": "15d12+60",
+    "speed": {
+      "walkFt": 40,
+      "climbFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 14,
+      "con": 18,
+      "int": 7,
+      "wis": 12,
+      "cha": 7
+    },
+    "skills": [
+      {
+        "skillId": "skill.athletics",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "passivePerception": 14
+    },
+    "languages": "—",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The ape makes two fist attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Fist",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Fist",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d10+6",
+            "average": 22,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +9 to hit, range 50/100 ft., one target. Hit: 30 (7d6 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 9,
+          "rangeFt": {
+            "normal": 50,
+            "long": 100
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "7d6+6",
+            "average": 30,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.oni",
+    "name": "Oni",
+    "size": "Large",
+    "type": "giant",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 16,
+        "type": "armor",
+        "armorIds": [
+          "gear.chain-mail"
+        ]
+      }
+    ],
+    "hitPoints": 110,
+    "hitDice": "13d10",
+    "hitPointsRoll": "13d10+39",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 30
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 11,
+      "con": 16,
+      "int": 14,
+      "wis": 12,
+      "cha": 15
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 3
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.deception",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 14
+    },
+    "languages": "Common, Giant",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "traits": [
+      {
+        "name": "Innate Spellcasting",
+        "description": "The oni's innate spellcasting ability is Charisma (spell save DC 13). The oni can innately cast the following spells, requiring no material components:\n\nAt will: darkness, invisibility\n1/day each: charm person, cone of cold, gaseous form, sleep"
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The oni's weapon attacks are magical."
+      },
+      {
+        "name": "Regeneration",
+        "description": "The oni regains 10 hit points at the start of its turn if it has at least 1 hit point."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The oni makes two attacks, either with its claws or its glaive.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Glaive",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Claw",
+        "forms": [
+          "oni"
+        ],
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+4",
+            "average": 8,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Glaive",
+        "description": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) slashing damage, or 9 (1d10 + 4) slashing damage in Small or Medium form.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.slashing"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "1d10+4",
+            "average": 9,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Change Shape",
+        "description": "The oni magically polymorphs into a Small or Medium humanoid, into a Large giant, or back into its true form. Other than its size, its statistics are the same in each form. The only equipment that is transformed is its glaive, which shrinks so that it can be wielded in humanoid form. If the oni dies, it reverts to its true form, and its glaive reverts to its normal size."
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 13,
+        "spells": [
+          {
+            "spellId": "spell.darkness",
+            "level": 2,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.invisibility",
+            "level": 2,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.charm-person",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.cone-of-cold",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.gaseous-form",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.sleep",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.shield-guardian",
+    "name": "Shield Guardian",
+    "size": "Large",
+    "type": "construct",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 142,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+60",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 8,
+      "con": 18,
+      "int": 7,
+      "wis": 10,
+      "cha": 3
+    },
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.paralyzed",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "blindsightFt": 10,
+      "darkvisionFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "understands commands given in any language but can't speak",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "traits": [
+      {
+        "name": "Bound",
+        "description": "The shield guardian is magically bound to an amulet. As long as the guardian and its amulet are on the same plane of existence, the amulet's wearer can telepathically call the guardian to travel to it, and the guardian knows the distance and direction to the amulet. If the guardian is within 60 feet of the amulet's wearer, half of any damage the wearer takes (rounded up) is transferred to the guardian."
+      },
+      {
+        "name": "Regeneration",
+        "description": "The shield guardian regains 10 hit points at the start of its turn if it has at least 1 hit. point."
+      },
+      {
+        "name": "Spell Storing",
+        "description": "A spellcaster who wears the shield guardian's amulet can cause the guardian to store one spell of 4th level or lower. To do so, the wearer must cast the spell on the guardian. The spell has no effect but is stored within the guardian. When commanded to do so by the wearer or when a situation arises that was predefined by the spellcaster, the guardian casts the stored spell with any parameters set by the original caster, requiring no components. When the spell is cast or a new spell is stored, any previously stored spell is lost."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The guardian makes two fist attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Fist",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Fist",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Shield",
+        "description": "When a creature makes an attack against the wearer of the guardian's amulet, the guardian grants a +2 bonus to the wearer's AC if the guardian is within 5 feet of the wearer."
+      }
+    ]
+  },
+  {
+    "id": "monster.stone-giant",
+    "name": "Stone Giant",
+    "size": "Huge",
+    "type": "giant",
+    "alignment": "neutral",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 126,
+    "hitDice": "11d12",
+    "hitPointsRoll": "11d12+55",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 15,
+      "con": 20,
+      "int": 10,
+      "wis": 12,
+      "cha": 9
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.athletics",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 14
+    },
+    "languages": "Giant",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "traits": [
+      {
+        "name": "Stone Camouflage",
+        "description": "The giant has advantage on Dexterity (Stealth) checks made to hide in rocky terrain."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The giant makes two greatclub attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Greatclub",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Greatclub",
+        "description": "Melee Weapon Attack: +9 to hit, reach 15 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+6",
+            "average": 19,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +9 to hit, range 60/240 ft., one target. Hit: 28 (4d10 + 6) bludgeoning damage. If the target is a creature, it must succeed on a DC 17 Strength saving throw or be knocked prone.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 9,
+          "rangeFt": {
+            "normal": 60,
+            "long": 240
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d10+6",
+            "average": 28,
+            "typeId": "damage.bludgeoning"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 17,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Rock Catching",
+        "description": "If a rock or similar object is hurled at the giant, the giant can, with a successful DC 10 Dexterity saving throw, catch the missile and take no bludgeoning damage from it."
+      }
+    ]
+  },
+  {
+    "id": "monster.young-black-dragon",
+    "name": "Young Black Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 127,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+45",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "swimFt": 40
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 14,
+      "con": 17,
+      "int": 12,
+      "wis": 11,
+      "cha": 15
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 3
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.acid"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 16
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The dragon can breathe air and water."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage plus 4 (1d8) acid damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "1d8",
+            "average": 4,
+            "typeId": "damage.acid"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Acid Breath",
+        "description": "The dragon exhales acid in a 30-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 49 (11d8) acid damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 14,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "11d8",
+              "average": 49,
+              "typeId": "damage.acid"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "line",
+          "size": 30,
+          "widthFt": 5
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-copper-dragon",
+    "name": "Young Copper Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "chaotic good",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 119,
+    "hitDice": "14d10",
+    "hitPointsRoll": "14d10+42",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "climbFt": 40
+    },
+    "abilityScores": {
+      "str": 19,
+      "dex": 12,
+      "con": 17,
+      "int": 16,
+      "wis": 13,
+      "cha": 15
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.deception",
+        "bonus": 5
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.acid"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 17
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 7,
+    "proficiencyBonus": 3,
+    "xp": 2900,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 15 (2d10 + 4) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 7,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+4",
+            "average": 11,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nAcid Breath. The dragon exhales acid in a 40-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 40 (9d8) acid damage on a failed save, or half as much damage on a successful one.\nSlowing Breath. The dragon exhales gas in a 30-foot cone. Each creature in that area must succeed on a DC 14 Constitution saving throw. On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, but not both. These effects last for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.",
+        "options": [
+          {
+            "name": "Acid Breath",
+            "description": "The dragon exhales acid in a 40-foot line that is 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 40 (9d8) acid damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.dex",
+              "dc": 14,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "9d8",
+                  "average": 40,
+                  "typeId": "damage.acid"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "line",
+              "size": 40,
+              "widthFt": 5
+            }
+          },
+          {
+            "name": "Slowing Breath",
+            "description": "The dragon exhales gas in a 30-foot cone. Each creature in that area must succeed on a DC 14 Constitution saving throw. On a failed save, the creature can't use reactions, its speed is halved, and it can't make more than one attack on its turn. In addition, the creature can use either an action or a bonus action on its turn, but not both. These effects last for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself with a successful save.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 14,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  }
+]

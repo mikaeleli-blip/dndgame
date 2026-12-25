@@ -1,0 +1,459 @@
+[
+  {
+    "id": "monster.archmage",
+    "name": "Archmage",
+    "size": "Medium",
+    "type": "humanoid",
+    "subtype": "any race",
+    "alignment": "any alignment",
+    "armorClass": [
+      {
+        "value": 12,
+        "type": "dex"
+      },
+      {
+        "value": 15,
+        "type": "spell",
+        "note": "with mage armor"
+      }
+    ],
+    "hitPoints": 99,
+    "hitDice": "18d8",
+    "hitPointsRoll": "18d8+18",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 10,
+      "dex": 14,
+      "con": 12,
+      "int": 20,
+      "wis": 15,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.int",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 13
+      },
+      {
+        "skillId": "skill.history",
+        "bonus": 13
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [],
+        "fromSpells": true
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks (from stoneskin)"
+      }
+    ],
+    "senses": {
+      "passivePerception": 12
+    },
+    "languages": "any six languages",
+    "challengeRating": 12,
+    "proficiencyBonus": 4,
+    "xp": 8400,
+    "description": [
+      "Archmages are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts. Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom. Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption. ",
+      "An archmage typically has one or more apprentice mages, and an archmage’s abode has numerous magical wards and guardians to discourage interlopers."
+    ],
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The archmage has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Spellcasting",
+        "description": "The archmage is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). The archmage can cast disguise self and invisibility at will and has the following wizard spells prepared:\n\n- Cantrips (at will): fire bolt, light, mage hand, prestidigitation, shocking grasp\n- 1st level (4 slots): detect magic, identify, mage armor*, magic missile\n- 2nd level (3 slots): detect thoughts, mirror image, misty step\n- 3rd level (3 slots): counterspell, fly, lightning bolt\n- 4th level (3 slots): banishment, fire shield, stoneskin*\n- 5th level (3 slots): cone of cold, scrying, wall of force\n- 6th level (1 slot): globe of invulnerability\n- 7th level (1 slot): teleport\n- 8th level (1 slot): mind blank*\n- 9th level (1 slot): time stop\n* The archmage casts these spells on itself before combat."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Dagger",
+        "description": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage.",
+        "attack": {
+          "kind": "melee-or-ranged-weapon",
+          "bonus": 6,
+          "reachFt": 5,
+          "rangeFt": {
+            "normal": 20,
+            "long": 60
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d4+2",
+            "average": 4,
+            "typeId": "damage.piercing"
+          }
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "innate": false,
+        "abilityId": "ability.int",
+        "saveDc": 17,
+        "attackBonus": 9,
+        "casterLevel": 18,
+        "spellcastingClass": "wizard",
+        "slots": {
+          "1": 4,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 3,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "spells": [
+          {
+            "spellId": "spell.disguise-self",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.invisibility",
+            "level": 2,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.fire-bolt",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.light",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.mage-hand",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.prestidigitation",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.shocking-grasp",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1
+          },
+          {
+            "spellId": "spell.identify",
+            "level": 1
+          },
+          {
+            "spellId": "spell.mage-armor",
+            "level": 1
+          },
+          {
+            "spellId": "spell.magic-missile",
+            "level": 1
+          },
+          {
+            "spellId": "spell.detect-thoughts",
+            "level": 2
+          },
+          {
+            "spellId": "spell.mirror-image",
+            "level": 2
+          },
+          {
+            "spellId": "spell.misty-step",
+            "level": 2
+          },
+          {
+            "spellId": "spell.counterspell",
+            "level": 3
+          },
+          {
+            "spellId": "spell.fly",
+            "level": 3
+          },
+          {
+            "spellId": "spell.lightning-bolt",
+            "level": 3
+          },
+          {
+            "spellId": "spell.banishment",
+            "level": 4
+          },
+          {
+            "spellId": "spell.fire-shield",
+            "level": 4
+          },
+          {
+            "spellId": "spell.stoneskin",
+            "level": 4
+          },
+          {
+            "spellId": "spell.cone-of-cold",
+            "level": 5
+          },
+          {
+            "spellId": "spell.scrying",
+            "level": 5
+          },
+          {
+            "spellId": "spell.wall-of-force",
+            "level": 5
+          },
+          {
+            "spellId": "spell.globe-of-invulnerability",
+            "level": 6
+          },
+          {
+            "spellId": "spell.teleport",
+            "level": 7
+          },
+          {
+            "spellId": "spell.mind-blank",
+            "level": 8
+          },
+          {
+            "spellId": "spell.time-stop",
+            "level": 9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.erinyes",
+    "name": "Erinyes",
+    "size": "Medium",
+    "type": "fiend",
+    "subtype": "devil",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "armor",
+        "armorIds": [
+          "gear.plate-armor"
+        ]
+      }
+    ],
+    "hitPoints": 153,
+    "hitDice": "18d8",
+    "hitPointsRoll": "18d8+72",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 60
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 16,
+      "con": 18,
+      "int": 14,
+      "wis": 14,
+      "cha": 18
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't silvered"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 12
+    },
+    "languages": "Infernal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 12,
+    "proficiencyBonus": 4,
+    "xp": 8400,
+    "traits": [
+      {
+        "name": "Hellish Weapons",
+        "description": "The erinyes's weapon attacks are magical and deal an extra 13 (3d8) poison damage on a hit (included in the attacks)."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The erinyes has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The erinyes makes three attacks.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Longsword",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "action": "Longbow",
+                "count": 3
+              }
+            ],
+            [
+              {
+                "action": "Longsword",
+                "count": 2
+              },
+              {
+                "action": "Longbow",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "action": "Longsword",
+                "count": 1
+              },
+              {
+                "action": "Longbow",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Longsword",
+        "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands, plus 13 (3d8) poison damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+4",
+            "average": 8,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "3d8",
+            "average": 13,
+            "typeId": "damage.poison"
+          }
+        ],
+        "alternativeDamage": [
+          {
+            "dice": "1d10+4",
+            "average": 9,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "3d8",
+            "average": 13,
+            "typeId": "damage.poison"
+          }
+        ]
+      },
+      {
+        "name": "Longbow",
+        "description": "Ranged Weapon Attack: +7 to hit, range 150/600 ft., one target. Hit: 7 (1d8 + 3) piercing damage plus 13 (3d8) poison damage, and the target must succeed on a DC 14 Constitution saving throw or be poisoned. The poison lasts until it is removed by the lesser restoration spell or similar magic.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 7,
+          "rangeFt": {
+            "normal": 150,
+            "long": 600
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+3",
+            "average": 7,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "3d8",
+            "average": 13,
+            "typeId": "damage.poison"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Parry",
+        "description": "The erinyes adds 4 to its AC against one melee attack that would hit it. To do so, the erinyes must see the attacker and be wielding a melee weapon."
+      }
+    ]
+  }
+]

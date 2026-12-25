@@ -1,0 +1,1049 @@
+[
+  {
+    "id": "monster.adult-blue-dragon",
+    "name": "Adult Blue Dragon",
+    "size": "Huge",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 225,
+    "hitDice": "18d12",
+    "hitPointsRoll": "18d12+108",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "burrowFt": 30
+    },
+    "abilityScores": {
+      "str": 25,
+      "dex": 10,
+      "con": 23,
+      "int": 16,
+      "wis": 15,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 11
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 9
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 22
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 16,
+    "proficiencyBonus": 5,
+    "xp": 15000,
+    "traits": [
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 18 (2d10 + 7) piercing damage plus 5 (1d10) lightning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+7",
+            "average": 18,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "1d10",
+            "average": 5,
+            "typeId": "damage.lightning"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 14 (2d6 + 7) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+7",
+            "average": 14,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +12 to hit, reach 15 ft., one target. Hit: 16 (2d8 + 7) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+7",
+            "average": 16,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 ft. of the dragon and aware of it must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 17,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Lightning Breath",
+        "description": "The dragon exhales lightning in a 90-foot line that is 5 ft. wide. Each creature in that line must make a DC 19 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 19,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "12d10",
+              "average": 66,
+              "typeId": "damage.lightning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "line",
+          "size": 90,
+          "widthFt": 5
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 20 Dexterity saving throw or take 14 (2d6 + 7) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 20,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+7",
+              "average": 14,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.adult-silver-dragon",
+    "name": "Adult Silver Dragon",
+    "size": "Huge",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 243,
+    "hitDice": "18d12",
+    "hitPointsRoll": "18d12+126",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80
+    },
+    "abilityScores": {
+      "str": 27,
+      "dex": 10,
+      "con": 25,
+      "int": 16,
+      "wis": 13,
+      "cha": 21
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 12
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 10
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.history",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 5
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 60,
+      "darkvisionFt": 120,
+      "passivePerception": 21
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 16,
+    "proficiencyBonus": 5,
+    "xp": 15000,
+    "traits": [
+      {
+        "name": "Legendary Resistance",
+        "description": "If the dragon fails a saving throw, it can choose to succeed instead.",
+        "usage": {
+          "type": "per-day",
+          "times": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Frightful Presence",
+                "count": 1
+              },
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Bite",
+                "count": 1
+              },
+              {
+                "action": "Claw",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 19 (2d10 + 8) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+8",
+            "average": 19,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+8",
+            "average": 15,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +13 to hit, reach 15 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 15,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+8",
+            "average": 17,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Frightful Presence",
+        "description": "Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 18 Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature's saving throw is successful or the effect ends for it, the creature is immune to the dragon's Frightful Presence for the next 24 hours.",
+        "save": {
+          "abilityId": "ability.wis",
+          "dc": 18,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 120
+        }
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nCold Breath. The dragon exhales an icy blast in a 60-foot cone. Each creature in that area must make a DC 20 Constitution saving throw, taking 58 (13d8) cold damage on a failed save, or half as much damage on a successful one.\nParalyzing Breath. The dragon exhales paralyzing gas in a 60-foot cone. Each creature in that area must succeed on a DC 20 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "options": [
+          {
+            "name": "Cold Breath",
+            "description": "The dragon exhales an icy blast in a 60-foot cone. Each creature in that area must make a DC 20 Constitution saving throw, taking 58 (13d8) cold damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 20,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "13d8",
+                  "average": 58,
+                  "typeId": "damage.cold"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 60
+            }
+          },
+          {
+            "name": "Paralyzing Breath",
+            "description": "The dragon exhales paralyzing gas in a 60-foot cone. Each creature in that area must succeed on a DC 20 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 20,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 60
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Detect",
+        "description": "The dragon makes a Wisdom (Perception) check."
+      },
+      {
+        "name": "Tail Attack",
+        "description": "The dragon makes a tail attack."
+      },
+      {
+        "name": "Wing Attack",
+        "description": "The dragon beats its wings. Each creature within 10 ft. of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone. The dragon can then fly up to half its flying speed.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 22,
+          "onSuccess": "none",
+          "damage": [
+            {
+              "dice": "2d6+8",
+              "average": 15,
+              "typeId": "damage.bludgeoning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 10
+        },
+        "cost": 2
+      }
+    ],
+    "legendaryActionsPerRound": 3
+  },
+  {
+    "id": "monster.iron-golem",
+    "name": "Iron Golem",
+    "size": "Large",
+    "type": "construct",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 20,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 210,
+    "hitDice": "20d10",
+    "hitPointsRoll": "20d10+100",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 24,
+      "dex": 9,
+      "con": 20,
+      "int": 3,
+      "wis": 11,
+      "cha": 1
+    },
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison",
+          "damage.psychic"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't adamantine"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 10
+    },
+    "languages": "understands the languages of its creator but can't speak",
+    "challengeRating": 16,
+    "proficiencyBonus": 5,
+    "xp": 15000,
+    "traits": [
+      {
+        "name": "Fire Absorption",
+        "description": "Whenever the golem is subjected to fire damage, it takes no damage and instead regains a number of hit points equal to the fire damage dealt."
+      },
+      {
+        "name": "Immutable Form",
+        "description": "The golem is immune to any spell or effect that would alter its form."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The golem has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The golem's weapon attacks are magical."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The golem makes two melee attacks.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Slam",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Sword",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Slam",
+                "count": 1
+              },
+              {
+                "action": "Sword",
+                "count": 1
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Slam",
+        "description": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 20 (3d8 + 7) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+7",
+            "average": 20,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Sword",
+        "description": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 23 (3d10 + 7) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d10+7",
+            "average": 23,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Poison Breath",
+        "description": "The golem exhales poisonous gas in a 15-foot cone. Each creature in that area must make a DC 19 Constitution saving throw, taking 45 (10d8) poison damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 19,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "10d8",
+              "average": 45,
+              "typeId": "damage.poison"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "cone",
+          "size": 15
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.marilith",
+    "name": "Marilith",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "demon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 189,
+    "hitDice": "18d10",
+    "hitPointsRoll": "18d10+90",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 20,
+      "con": 20,
+      "int": 18,
+      "wis": 16,
+      "cha": 20
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.str",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 10
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold",
+          "damage.fire",
+          "damage.lightning"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 13
+    },
+    "languages": "Abyssal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 16,
+    "proficiencyBonus": 5,
+    "xp": 15000,
+    "traits": [
+      {
+        "name": "Magic Resistance",
+        "description": "The marilith has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The marilith's weapon attacks are magical."
+      },
+      {
+        "name": "Reactive",
+        "description": "The marilith can take one reaction on every turn in combat."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The marilith can make seven attacks: six with its longswords and one with its tail.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Longsword",
+              "count": 6
+            },
+            {
+              "action": "Tail",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Longsword",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one creature. Hit: 15 (2d10 + 4) bludgeoning damage. If the target is Medium or smaller, it is grappled (escape DC 19). Until this grapple ends, the target is restrained, the marilith can automatically hit the target with its tail, and the marilith can't make tail attacks against other targets.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one creature"
+        },
+        "damage": [
+          {
+            "dice": "2d10+4",
+            "average": 15,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Teleport",
+        "description": "The marilith magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see."
+      }
+    ],
+    "reactions": [
+      {
+        "name": "Parry",
+        "description": "The marilith adds 5 to its AC against one melee attack that would hit it. To do so, the marilith must see the attacker and be wielding a melee weapon."
+      }
+    ]
+  },
+  {
+    "id": "monster.planetar",
+    "name": "Planetar",
+    "size": "Large",
+    "type": "celestial",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 200,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+112",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 120
+    },
+    "abilityScores": {
+      "str": 24,
+      "dex": 20,
+      "con": 24,
+      "int": 19,
+      "wis": 22,
+      "cha": 25
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 12
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 11
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 12
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 11
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.radiant"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 21
+    },
+    "languages": "all, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 16,
+    "proficiencyBonus": 5,
+    "xp": 15000,
+    "traits": [
+      {
+        "name": "Angelic Weapons",
+        "description": "The planetar's weapon attacks are magical. When the planetar hits with any weapon, the weapon deals an extra 5d8 radiant damage (included in the attack)."
+      },
+      {
+        "name": "Divine Awareness",
+        "description": "The planetar knows if it hears a lie."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The planetar's spellcasting ability is Charisma (spell save DC 20). The planetar can innately cast the following spells, requiring no material components:\nAt will: detect evil and good, invisibility (self only)\n3/day each: blade barrier, dispel evil and good, flame strike, raise dead\n1/day each: commune, control weather, insect plague"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The planetar has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The planetar makes two melee attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Greatsword",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Greatsword",
+        "description": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target. Hit: 21 (4d6 + 7) slashing damage plus 22 (5d8) radiant damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d6+7",
+            "average": 21,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "5d8",
+            "average": 22,
+            "typeId": "damage.radiant"
+          }
+        ]
+      },
+      {
+        "name": "Healing Touch",
+        "description": "The planetar touches another creature. The target magically regains 30 (6d8 + 3) hit points and is freed from any curse, disease, poison, blindness, or deafness.",
+        "usage": {
+          "type": "per-day",
+          "times": 4
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 20,
+        "spells": [
+          {
+            "spellId": "spell.detect-evil-and-good",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.invisibility",
+            "level": 2,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.blade-barrier",
+            "level": 6,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.dispel-evil-and-good",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.flame-strike",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.raise-dead",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.commune",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.control-weather",
+            "level": 8,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.insect-plague",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "monster.bone-devil",
+    "name": "Bone Devil",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "devil",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 19,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 142,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+60",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 40
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 16,
+      "con": 18,
+      "int": 13,
+      "wis": 14,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.int",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.deception",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.insight",
+        "bonus": 6
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't silvered"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 12
+    },
+    "languages": "Infernal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "traits": [
+      {
+        "name": "Devil's Sight",
+        "description": "Magical darkness doesn't impede the devil's darkvision."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The devil makes three attacks: two with its claws and one with its sting.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Claw",
+              "count": 2
+            },
+            {
+              "action": "Sting",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 8 (1d8 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+4",
+            "average": 8,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Sting",
+        "description": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 13 (2d8 + 4) piercing damage plus 17 (5d6) poison damage, and the target must succeed on a DC 14 Constitution saving throw or become poisoned for 1 minute. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "average": 13,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "5d6",
+            "average": 17,
+            "typeId": "damage.poison"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 14,
+          "onSuccess": "none"
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.clay-golem",
+    "name": "Clay Golem",
+    "size": "Large",
+    "type": "construct",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 133,
+    "hitDice": "14d10",
+    "hitPointsRoll": "14d10+56",
+    "speed": {
+      "walkFt": 20
+    },
+    "abilityScores": {
+      "str": 20,
+      "dex": 9,
+      "con": 18,
+      "int": 3,
+      "wis": 8,
+      "cha": 1
+    },
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.acid",
+          "damage.poison",
+          "damage.psychic"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't adamantine"
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.exhaustion",
+      "condition.frightened",
+      "condition.paralyzed",
+      "condition.petrified",
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "passivePerception": 9
+    },
+    "languages": "understands the languages of its creator but can't speak",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "traits": [
+      {
+        "name": "Acid Absorption",
+        "description": "Whenever the golem is subjected to acid damage, it takes no damage and instead regains a number of hit points equal to the acid damage dealt."
+      },
+      {
+        "name": "Berserk",
+        "description": "Whenever the golem starts its turn with 60 hit points or fewer, roll a d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points."
+      },
+      {
+        "name": "Immutable Form",
+        "description": "The golem is immune to any spell or effect that would alter its form."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The golem has advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The golem's weapon attacks are magical."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The golem makes two slam attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Slam",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Slam",
+        "description": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 15 Constitution saving throw or have its hit point maximum reduced by an amount equal to the damage taken. The target dies if this attack reduces its hit point maximum to 0. The reduction lasts until removed by the greater restoration spell or other magic.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 8,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "average": 16,
+            "typeId": "damage.bludgeoning"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 15,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Haste",
+        "description": "Until the end of its next turn, the golem magically gains a +2 bonus to its AC, has advantage on Dexterity saving throws, and can use its slam attack as a bonus action.",
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.cloud-giant",
+    "name": "Cloud Giant",
+    "size": "Huge",
+    "type": "giant",
+    "alignment": "neutral good (50%) or neutral evil (50%)",
+    "armorClass": [
+      {
+        "value": 14,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 200,
+    "hitDice": "16d12",
+    "hitPointsRoll": "16d12+96",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 27,
+      "dex": 10,
+      "con": 22,
+      "int": 12,
+      "wis": 16,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.con",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.insight",
+        "bonus": 7
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 7
+      }
+    ],
+    "senses": {
+      "passivePerception": 17
+    },
+    "languages": "Common, Giant",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "traits": [
+      {
+        "name": "Keen Smell",
+        "description": "The giant has advantage on Wisdom (Perception) checks that rely on smell."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The giant's innate spellcasting ability is Charisma. It can innately cast the following spells, requiring no material components:\n\nAt will: detect magic, fog cloud, light\n3/day each: feather fall, fly, misty step, telekinesis\n1/day each: control weather, gaseous form"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The giant makes two morningstar attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Morningstar",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Morningstar",
+        "description": "Melee Weapon Attack: +12 to hit, reach 10 ft., one target. Hit: 21 (3d8 + 8) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 12,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d8+8",
+            "average": 21,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +12 to hit, range 60/240 ft., one target. Hit: 30 (4d10 + 8) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 12,
+          "rangeFt": {
+            "normal": 60,
+            "long": 240
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d10+8",
+            "average": 30,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "spells": [
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.fog-cloud",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.light",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.feather-fall",
+            "level": 1,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.fly",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.misty-step",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.telekinesis",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.control-weather",
+            "level": 8,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.gaseous-form",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.fire-giant",
+    "name": "Fire Giant",
+    "size": "Huge",
+    "type": "giant",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "armor",
+        "armorIds": [
+          "gear.plate-armor"
+        ]
+      }
+    ],
+    "hitPoints": 162,
+    "hitDice": "13d12",
+    "hitPointsRoll": "13d12+78",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 25,
+      "dex": 9,
+      "con": 23,
+      "int": 10,
+      "wis": 14,
+      "cha": 13
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 3
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 5
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.athletics",
+        "bonus": 11
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 6
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "passivePerception": 16
+    },
+    "languages": "Giant",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The giant makes two greatsword attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Greatsword",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Greatsword",
+        "description": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 28 (6d6 + 7) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 11,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "6d6+7",
+            "average": 28,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +11 to hit, range 60/240 ft., one target. Hit: 29 (4d10 + 7) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 11,
+          "rangeFt": {
+            "normal": 60,
+            "long": 240
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d10+7",
+            "average": 29,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.glabrezu",
+    "name": "Glabrezu",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "demon",
+    "alignment": "chaotic evil",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 157,
+    "hitDice": "15d10",
+    "hitPointsRoll": "15d10+75",
+    "speed": {
+      "walkFt": 40
+    },
+    "abilityScores": {
+      "str": 20,
+      "dex": 15,
+      "con": 21,
+      "int": 19,
+      "wis": 17,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.str",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold",
+          "damage.fire",
+          "damage.lightning"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 13
+    },
+    "languages": "Abyssal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "traits": [
+      {
+        "name": "Innate Spellcasting",
+        "description": "The glabrezu's spellcasting ability is Intelligence (spell save DC 16). The glabrezu can innately cast the following spells, requiring no material components:\nAt will: darkness, detect magic, dispel magic\n1/day each: confusion, fly, power word stun"
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The glabrezu has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The glabrezu makes four attacks: two with its pincers and two with its fists. Alternatively, it makes two attacks with its pincers and casts one spell.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Pincer",
+                "count": 2
+              },
+              {
+                "action": "Fist",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Pincer",
+                "count": 2
+              },
+              {
+                "action": "Innate Spellcasting",
+                "count": 1,
+                "castSpell": true
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Pincer",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 15). The glabrezu has two pincers, each of which can grapple only one target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "average": 16,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Fist",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d4+2",
+            "average": 7,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.int",
+        "saveDc": 16,
+        "spells": [
+          {
+            "spellId": "spell.darkness",
+            "level": 2,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.dispel-magic",
+            "level": 3,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.confusion",
+            "level": 4,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.fly",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.power-word-stun",
+            "level": 8,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.treant",
+    "name": "Treant",
+    "size": "Huge",
+    "type": "plant",
+    "alignment": "chaotic good",
+    "armorClass": [
+      {
+        "value": 16,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 138,
+    "hitDice": "12d12",
+    "hitPointsRoll": "12d12+60",
+    "speed": {
+      "walkFt": 30
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 8,
+      "con": 21,
+      "int": 12,
+      "wis": 16,
+      "cha": 12
+    },
+    "damageVulnerabilities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing"
+        ]
+      }
+    ],
+    "senses": {
+      "passivePerception": 13
+    },
+    "languages": "Common, Druidic, Elvish, Sylvan",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "traits": [
+      {
+        "name": "False Appearance",
+        "description": "While the treant remains motionless, it is indistinguishable from a normal tree."
+      },
+      {
+        "name": "Siege Monster",
+        "description": "The treant deals double damage to objects and structures."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The treant makes two slam attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Slam",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Slam",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 16 (3d6 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d6+6",
+            "average": 16,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Rock",
+        "description": "Ranged Weapon Attack: +10 to hit, range 60/180 ft., one target. Hit: 28 (4d10 + 6) bludgeoning damage.",
+        "attack": {
+          "kind": "ranged-weapon",
+          "bonus": 10,
+          "rangeFt": {
+            "normal": 60,
+            "long": 180
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d10+6",
+            "average": 28,
+            "typeId": "damage.bludgeoning"
+          }
+        ]
+      },
+      {
+        "name": "Animate Trees",
+        "description": "The treant magically animates one or two trees it can see within 60 feet of it. These trees have the same statistics as a treant, except they have Intelligence and Charisma scores of 1, they can't speak, and they have only the Slam action option. An animated tree acts as an ally of the treant. The tree remains animate for 1 day or until it dies; until the treant dies or is more than 120 feet from the tree; or until the treant takes a bonus action to turn it back into an inanimate tree. The tree then takes root if possible.",
+        "usage": {
+          "type": "per-day",
+          "times": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-blue-dragon",
+    "name": "Young Blue Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 152,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+64",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80,
+      "burrowFt": 20
+    },
+    "abilityScores": {
+      "str": 21,
+      "dex": 10,
+      "con": 19,
+      "int": 14,
+      "wis": 13,
+      "cha": 17
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 8
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 5
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 9
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 19
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) piercing damage plus 5 (1d10) lightning damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+5",
+            "average": 16,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "1d10",
+            "average": 5,
+            "typeId": "damage.lightning"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+5",
+            "average": 12,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Lightning Breath",
+        "description": "The dragon exhales lightning in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 16 Dexterity saving throw, taking 55 (10d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 16,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "10d10",
+              "average": 55,
+              "typeId": "damage.lightning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "line",
+          "size": 60,
+          "widthFt": 5
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "monster.young-silver-dragon",
+    "name": "Young Silver Dragon",
+    "size": "Large",
+    "type": "dragon",
+    "alignment": "lawful good",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 168,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+80",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 80
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 10,
+      "con": 21,
+      "int": 14,
+      "wis": 11,
+      "cha": 19
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 8
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.history",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 4
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      }
+    ],
+    "senses": {
+      "blindsightFt": 30,
+      "darkvisionFt": 120,
+      "passivePerception": 18
+    },
+    "languages": "Common, Draconic",
+    "challengeRating": 9,
+    "proficiencyBonus": 4,
+    "xp": 5000,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The dragon makes three attacks: one with its bite and two with its claws.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 17 (2d10 + 6) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+6",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Breath Weapons",
+        "description": "The dragon uses one of the following breath weapons.\nCold Breath. The dragon exhales an icy blast in a 30-foot cone. Each creature in that area must make a DC 17 Constitution saving throw, taking 54 (12d8) cold damage on a failed save, or half as much damage on a successful one.\nParalyzing Breath. The dragon exhales paralyzing gas in a 30-foot cone. Each creature in that area must succeed on a DC 17 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+        "options": [
+          {
+            "name": "Cold Breath",
+            "description": "The dragon exhales an icy blast in a 30-foot cone. Each creature in that area must make a DC 17 Constitution saving throw, taking 54 (12d8) cold damage on a failed save, or half as much damage on a successful one.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 17,
+              "onSuccess": "half",
+              "damage": [
+                {
+                  "dice": "12d8",
+                  "average": 54,
+                  "typeId": "damage.cold"
+                }
+              ]
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          },
+          {
+            "name": "Paralyzing Breath",
+            "description": "The dragon exhales paralyzing gas in a 30-foot cone. Each creature in that area must succeed on a DC 17 Constitution saving throw or be paralyzed for 1 minute. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+            "save": {
+              "abilityId": "ability.con",
+              "dc": 17,
+              "onSuccess": "none"
+            },
+            "areaOfEffect": {
+              "type": "cone",
+              "size": 30
+            }
+          }
+        ],
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      }
+    ]
+  }
+]

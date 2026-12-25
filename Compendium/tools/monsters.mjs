@@ -1,8 +1,8 @@
 // SRD 5.1 monsters as stat block data next to their text. See ../SOURCES.md.
 import assert from 'node:assert/strict'
 
-// Challenge ratings up to this one are built. Raise it to add the rest of the bestiary.
-const MAX_CR = 1
+// Challenge ratings up to this one are built: 30 is the whole SRD bestiary.
+const MAX_CR = 30
 
 const fractions = { 0.125: '1/8', 0.25: '1/4', 0.5: '1/2' }
 const crText = cr => fractions[cr] ?? String(cr)
@@ -22,8 +22,37 @@ const corrections = {
   'flying-sword': {
     conditionImmunities: ['blinded', 'charmed', 'deafened', 'frightened', 'paralyzed', 'petrified', 'poisoned']
   },
+  'ochre-jelly': { conditionImmunities: ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'prone'] },
+  'rug-of-smothering': {
+    conditionImmunities: ['blinded', 'charmed', 'deafened', 'frightened', 'paralyzed', 'petrified', 'poisoned']
+  },
+  // (conditionalParts: see the multiattack corrections below)
+  'shambling-mound': { conditionImmunities: ['blinded', 'deafened', 'exhaustion'], conditionalParts: ['Engulf'] },
+  // "One with its bite and two with its claws": the action is Claw; the transcript's multiattack says Claws.
+  'dragon-turtle': { multiattackNames: { Claws: 'Claw' } },
+  // "If it has a shortsword drawn, it can also make a shortsword attack": one, where the transcript has two.
+  veteran: {
+    multiattack: { attacks: [{ action: 'Longsword', count: 2 }, { action: 'Shortsword', count: 1 }] },
+    conditionalParts: ['Shortsword']
+  },
+  // A part that depends on something ("if it has a shortsword drawn", "if that attack hits", "if both attacks hit"):
+  // the multiattack offers the sets with and without it.
+  'half-red-dragon-veteran': { conditionalParts: ['Shortsword'] },
+  grick: { conditionalParts: ['Beak'] },
+  // "In hybrid form, it can attack like a bear or a humanoid": two claws or two greataxes. The transcript adds a mix.
+  'werebear-hybrid': { multiattack: { options: [[{ action: 'Claw', count: 2 }], [{ action: 'Greataxe', count: 2 }]] } },
+  // "Two attacks, either with its claws or its glaive": two of one kind. The transcript adds a mix.
+  oni: { multiattack: { options: [[{ action: 'Glaive', count: 2 }], [{ action: 'Claw', count: 2 }]] } },
+  // "It can use Hurl Flame in place of any melee attack": one or several is not clear, so the text decides.
+  'horned-devil': { multiattack: 'text' },
+  // SRD 5.1 names it "Multiattack (Vampire Form Only)"; the transcript drops the form.
+  'vampire-vampire': { forms: { Multiattack: ['vampire'] } },
+  // Dancing Lights is a cantrip. The transcript lists it at level 1; spell levels come from the compendium's spells.
+  drider: { spellLevels: { 'dancing-lights': 0 } },
   // Armor Class 15 (natural armor, shield). The transcript splits it into 13 natural and 15 with a shield.
   lizardfolk: { armorClass: [{ value: 15, type: 'natural', armorIds: ['gear.shield'] }] },
+  // Armor Class 17 (natural armor, shield). The transcript splits it into 15 natural and 17 with a shield.
+  azer: { armorClass: [{ value: 17, type: 'natural', armorIds: ['gear.shield'] }] },
   // Swarm of Insects: the variants share its condition immunities, grappled among them.
   'swarm-of-spiders': {
     conditionImmunities: ['charmed', 'frightened', 'grappled', 'paralyzed', 'petrified', 'prone', 'restrained', 'stunned']
@@ -45,15 +74,33 @@ const corrections = {
 }
 
 // Text fixes: [before, after] in a trait or action, typos of the SRD or the transcript.
+const vampireText = [['in sun light or', 'in sunlight or'], ["the vampire's bit attack", "the vampire's bite attack"]]
 const edits = {
   acolyte: [['has following cleric spells', 'has the following cleric spells']],
+  // SRD 5.1 prints "13 (4d6)"; the average of 4d6 is 14, as for the other 4d6 rolls.
+  assassin: [['an extra 13 (4d6) damage', 'an extra 14 (4d6) damage']],
   'brass-dragon-wyrmling': [['in an 20-foot line', 'in a 20-foot line']],
   'copper-dragon-wyrmling': [['in an 20-foot line', 'in a 20-foot line']],
+  'young-copper-dragon': [['in an 40-foot line', 'in a 40-foot line']],
+  'adult-brass-dragon': [['in an 60-foot line', 'in a 60-foot line']],
+  'adult-copper-dragon': [['in an 60-foot line', 'in a 60-foot line']],
+  'ancient-brass-dragon': [['in an 90-foot line', 'in a 90-foot line']],
+  'ancient-copper-dragon': [['in an 90-foot line', 'in a 90-foot line']],
   dryad: [['must be large or bigger', 'must be Large or bigger']],
   'giant-rat-diseased': [['Hit: 3 (1d4 + 2)', 'Hit: 4 (1d4 + 2)']], // the average of 1d4 + 2, as for the Giant Rat
   harpy: [['the harpy, the must move', 'the harpy, it must move']],
   imp: [['must make on a DC 11', 'must make a DC 11']],
-  'rust-monster': [['its takes a permanent', 'it takes a permanent']]
+  // The transcript runs the lamia's spell list into one line.
+  lamia: [['requiring no material components. At will: disguise self (any humanoid form), major image 3/day each: charm ' +
+    'person, mirror image, scrying, suggestion 1/day: geas', 'requiring no material components:\nAt will: disguise self ' +
+    '(any humanoid form), major image\n3/day each: charm person, mirror image, scrying, suggestion\n1/day: geas']],
+  // SRD 5.1: +17 to hit (Strength +10, proficiency +7), as the damage bonus shows. The transcript has +7.
+  kraken: [['Melee Weapon Attack: +7 to hit, reach 5 ft.', 'Melee Weapon Attack: +17 to hit, reach 5 ft.'],
+    ['Melee Weapon Attack: +7 to hit, reach 30 ft.', 'Melee Weapon Attack: +17 to hit, reach 30 ft.']],
+  'rust-monster': [['its takes a permanent', 'it takes a permanent']],
+  'vampire-vampire': vampireText,
+  'vampire-bat': vampireText,
+  'vampire-mist': vampireText.slice(0, 1)
 }
 
 // The transcript writes "nonmagical weapons"; SRD 5.1 has "nonmagical attacks".
@@ -122,13 +169,27 @@ function hit(text, ctx) {
   const or = rest.match(/^(?: in melee)?,? or /)
   if (or) {
     const second = damageList(rest.slice(or[0].length), ctx)
-    if (second.list.length) return { damage: list, alternativeDamage: second.list, rest: second.rest }
+    if (second.list.length) {
+      // "..., or 13 (2d8 + 4) piercing damage if used with two hands to make a melee attack, plus 3 (1d6) fire damage":
+      // the added damage goes with either roll.
+      const plus = second.rest.match(/^ if used with two hands(?: to make a melee attack)?, plus /)
+      const added = plus && damageList(second.rest.slice(plus[0].length), ctx)
+      if (added?.list.length) {
+        return { damage: [...list, ...added.list], alternativeDamage: [...second.list, ...added.list], rest: added.rest }
+      }
+      return { damage: list, alternativeDamage: second.list, rest: second.rest }
+    }
   }
   return { damage: list, rest }
 }
 
+// The creature's own saving throw ("the worm must succeed on a DC 21 Constitution saving throw ... or regurgitate",
+// "the giant can, with a successful DC 10 Dexterity saving throw, catch the missile") is not one its targets make.
+const sentenceAt = (text, index) => text.slice(text.lastIndexOf('. ', index) + 1, (text.indexOf('. ', index) + 1 || text.length + 1) - 1)
+const ownSave = sentence => /\bregurgitate\b|\bcan, with a successful DC\b/.test(sentence)
+
 function save(text, ctx) {
-  const found = [...text.matchAll(SAVE)]
+  const found = [...text.matchAll(SAVE)].filter(m => !ownSave(sentenceAt(text, m.index)))
   if (new Set(found.map(m => m[1] + m[2])).size !== 1) {
     if (found.length) ctx.textOnly.push(ctx + ': more than one save')
     return undefined
@@ -138,6 +199,8 @@ function save(text, ctx) {
   const after = text.slice(m.index + m[0].length)
   const failed = after.match(/^(?: against [^,.]+)?, taking /)
   const or = after.match(/^ or take /)
+  // "... saving throw. On a failure, a target takes 13 (2d8 + 4) bludgeoning damage."
+  const onFailure = after.match(/^\. On a fail(?:ure|ed save), (?:a|the) (?:creature|target) takes /)
   if (failed) {
     const { list, rest } = damageList(after.slice(failed[0].length), ctx)
     assert(list.length && rest.startsWith(' on a failed save'), ctx + ': save damage')
@@ -147,9 +210,13 @@ function save(text, ctx) {
       row.onSuccess = 'other'
       ctx.textOnly.push(ctx + ': save success described in the text')
     }
-  } else if (or) {
-    const { list } = damageList(after.slice(or[0].length), ctx)
+  } else if (or || onFailure) {
+    const { list } = damageList(after.slice((or ?? onFailure)[0].length), ctx)
     if (list.length) row.damage = list
+    // "On a successful save, the target takes half the bludgeoning damage and isn't stunned."
+    if (list.length && /\bOn a successful save, the (?:creature|target) takes (?:only )?half the (?:[a-z]+ )?damage\b/.test(after)) {
+      row.onSuccess = 'half'
+    }
   }
   return row
 }
@@ -157,10 +224,14 @@ function save(text, ctx) {
 function area(text) {
   const t = text.replace(/(?:bright|dim) light in an? \d+-foot radius/g, '')
   const found = [
-    ...[...t.matchAll(/(\d+)-foot line that is (\d+) feet wide/g)].map(m => ({ type: 'line', size: +m[1], widthFt: +m[2] })),
+    ...[...t.matchAll(/(\d+)-foot line that is (\d+) (?:feet|ft\.) wide/g)].map(m => ({ type: 'line', size: +m[1], widthFt: +m[2] })),
+    // "a line of lightning that is 20 ft. long and 5 ft. wide"
+    ...[...t.matchAll(/\ba line of [a-z]+ that is (\d+) (?:feet|ft\.) long and (\d+) (?:feet|ft\.) wide/g)]
+      .map(m => ({ type: 'line', size: +m[1], widthFt: +m[2] })),
     ...[...t.matchAll(/(\d+)-foot cone/g)].map(m => ({ type: 'cone', size: +m[1] })),
     ...[...t.matchAll(/(\d+)-foot[- ]radius/g)].map(m => ({ type: 'sphere', size: +m[1] })),
-    ...[...t.matchAll(/\b(?:Each|Every) [^.]*?\bwithin (\d+) (?:ft\.|feet) of (?:it|the [a-z]+)\b/g)]
+    // "Each creature within 10 ft. of the dragon", "... it explodes, and each creature within 30 feet of it"
+    ...[...t.matchAll(/\b(?:Each|Every|and each) [^.]*?\bwithin (\d+) (?:ft\.|feet) of (?:it|the [a-z]+)\b/g)]
       .map(m => ({ type: 'sphere', size: +m[1] }))
   ]
   return new Set(found.map(a => JSON.stringify(a))).size === 1 ? found[0] : undefined
@@ -177,11 +248,25 @@ function usage(u, ctx) {
   throw Error(ctx + ': usage ' + u.type)
 }
 
+// "Claw (Oni Form Only)", "Bite (Bat or Vampire Form Only)": the plain name and the forms, lower case, as written.
+const FORM_ONLY = /^(.+) \(((?:\w+ or )*\w+) Form Only\)$/
+function formOnly(name) {
+  const m = name.match(FORM_ONLY)
+  return m ? { name: m[1], forms: m[2].toLowerCase().split(' or ') } : { name }
+}
+
 function multiattack(a, ctx) {
   const part = p => {
     const count = Number(p.count)
-    assert(ctx.actionNames.includes(p.action_name), ctx + ': multiattack names ' + p.action_name)
-    return Number.isInteger(count) ? { action: ctx.rename?.[p.action_name] ?? p.action_name, count } : undefined
+    const name = ctx.multiattackNames?.[p.action_name] ?? formOnly(p.action_name).name
+    let row
+    if (ctx.actionNames.includes(name)) row = { action: ctx.rename?.[name] ?? name, count }
+    else {
+      // "Two attacks with its pincers and casts one spell": the part names the spellcasting trait.
+      assert(ctx.castingNames.includes(name) && /\bcasts? (?:one|a) spell\b/.test(a.desc), ctx + ': multiattack names ' + name)
+      row = { action: name, count, castSpell: true }
+    }
+    return Number.isInteger(count) ? row : undefined
   }
   if (a.multiattack_type === 'actions') {
     const attacks = a.actions.map(part)
@@ -192,6 +277,21 @@ function multiattack(a, ctx) {
   } else return undefined
   ctx.textOnly.push(ctx + ': multiattack with a rolled number of attacks')
   return undefined
+}
+
+// Each set once (the transcript repeats the merrow's harpoon as a melee and a ranged option), and for each optional part
+// the set without it too.
+function optionalParts(ma, names, ctx) {
+  const sets = ma.options ?? [ma.attacks]
+  for (const name of names) assert(sets.flat().some(p => p.action === name), ctx + ': optional multiattack part ' + name)
+  const out = []
+  for (const set of sets) {
+    out.push(set)
+    const without = set.filter(p => !names.includes(p.action))
+    if (names.length && without.length < set.length) out.push(without)
+  }
+  const unique = out.filter((set, i) => out.findIndex(s => JSON.stringify(s) === JSON.stringify(set)) === i)
+  return unique.length === 1 ? { attacks: unique[0] } : { options: unique }
 }
 
 // Compare a structured field with what the transcript recorded. Damage the text gives as ongoing or conditional
@@ -216,7 +316,7 @@ function sameSave(dc, row, ctx) {
 // One trait, action, reaction or option. Structured fields only where the text is unambiguous.
 function ability(a, ctx) {
   const cost = a.name.match(/ \(Costs (\d+) Actions\)$/)
-  const row = { name: cost ? a.name.slice(0, cost.index) : a.name, description: a.desc }
+  const row = { name: cost ? a.name.slice(0, cost.index) : a.name, forms: a.forms, description: a.desc }
   if (a.spellcasting) return row
   const text = a.desc
   const attack = text.match(ATTACK)
@@ -258,7 +358,9 @@ function ability(a, ctx) {
     if (!attack) {
       row.areaOfEffect = area(text)
       const extra = text.match(EXTRA)
-      if (extra && (!extra[3] || ctx.refs.has('damage.' + extra[3]))) row.damage = [damageRow(extra[1], extra[2], extra[3], ctx)]
+      // "An extra 13 (3d8) poison damage on a hit (included in the attacks)": the attacks already carry it.
+      if (extra && /\(included in the attacks?\)/.test(text)) ctx.textOnly.push(ctx + ': extra damage included in the attacks')
+      else if (extra && (!extra[3] || ctx.refs.has('damage.' + extra[3]))) row.damage = [damageRow(extra[1], extra[2], extra[3], ctx)]
     }
     sameSave(a.dc, row.save, ctx)
   }
@@ -291,9 +393,9 @@ function spellcasting(a, ctx) {
     const index = sp.url.split('/').pop()
     const spell = ctx.spells.get('spell.' + index)
     assert(spell, ctx + ': no spell ' + index)
-    assert.equal(spell.level, sp.level, ctx + ': level of ' + index)
+    assert.equal(spell.level, ctx.spellLevels?.[index] ?? sp.level, ctx + ': level of ' + index)
     assert(text.toLowerCase().includes(spell.name.toLowerCase()), ctx + ': text names ' + spell.name)
-    const row = { spellId: spell.id, level: sp.level }
+    const row = { spellId: spell.id, level: spell.level }
     if (sp.usage?.type === 'at will') row.atWill = true
     else if (sp.usage) row.usage = usage(sp.usage, ctx)
     else if (sp.level === 0 && /Cantrips \(at will\)/.test(text)) row.atWill = true
@@ -316,7 +418,8 @@ function armorClass(list, ctx) {
       row.armorIds = a.armor.map(g => 'gear.' + g.index).sort((x, y) => (x === 'gear.shield') - (y === 'gear.shield'))
       for (const id of row.armorIds) assert(ctx.refs.has(id), ctx + ': no gear ' + id)
     }
-    const note = a.desc ?? (a.spell && 'with ' + a.spell.name.toLowerCase()) ?? a.condition?.name
+    // "11 while prone" (the ankheg)
+    const note = a.desc ?? (a.spell && 'with ' + a.spell.name.toLowerCase()) ?? (a.condition && 'while ' + a.condition.name.toLowerCase())
     if (note) row.note = note
     return row
   })
@@ -329,6 +432,11 @@ function damageModifiers(list, ctx) {
     const text = modifierText(raw)
     if (ctx.refs.has('damage.' + text)) {
       plain.push('damage.' + text)
+      continue
+    }
+    // The archmage's "damage from spells": any type, when a spell deals it.
+    if (text === 'damage from spells') {
+      rows.push({ typeIds: [], fromSpells: true })
       continue
     }
     const m = text.match(/^([a-z, ]+?) (from .+)$/)
@@ -355,9 +463,32 @@ function monster(m, refs) {
   const key = m.index
   const fix = corrections[key] ?? {}
   const textOnly = refs.textOnly
-  const ctx0 = { refs, spells: refs.spells, textOnly, differs: refs.differs, rename: fix.rename, actionNames: (m.actions ?? []).map(a => a.name) }
+  const ctx0 = {
+    refs, spells: refs.spells, textOnly, differs: refs.differs, rename: fix.rename,
+    multiattackNames: fix.multiattackNames, spellLevels: fix.spellLevels,
+    actionNames: (m.actions ?? []).map(a => formOnly(a.name).name),
+    castingNames: (m.special_abilities ?? []).filter(a => a.spellcasting).map(a => a.name)
+  }
+  // Forms an ability is limited to, from its name or from the multiattack that names it ("Unarmed Strike
+  // (Vampire Form Only)"). The ability keeps the plain name; multiattacks refer to it by that name.
+  const lists = { trait: m.special_abilities, action: m.actions, reaction: m.reactions, 'legendary action': m.legendary_actions }
+  const forms = Object.fromEntries(Object.keys(lists).map(label => [label, new Map()]))
+  const addForms = (label, name) => {
+    const f = formOnly(name)
+    if (!f.forms) return
+    const known = forms[label].get(f.name)
+    assert(!known || known.join() === f.forms.join(), key + ': forms of ' + f.name)
+    forms[label].set(f.name, f.forms)
+  }
+  for (const [label, list] of Object.entries(lists)) for (const a of list ?? []) addForms(label, a.name)
+  for (const [name, list] of Object.entries(fix.forms ?? {})) forms.action.set(name, list)
+  for (const a of m.actions ?? []) {
+    for (const p of [...a.actions ?? [], ...(a.action_options?.from.options ?? []).flatMap(o => o.items ?? [o])]) {
+      addForms('action', p.action_name)
+    }
+  }
   const pending = [...(edits[key] ?? [])]
-  const fixText = a => {
+  const fixText = (a, label) => {
     let desc = a.desc
     for (const edit of edits[key] ?? []) {
       if (desc.includes(edit[0])) {
@@ -365,15 +496,38 @@ function monster(m, refs) {
         if (pending.includes(edit)) pending.splice(pending.indexOf(edit), 1)
       }
     }
-    return { ...a, name: fix.rename?.[a.name] ?? a.name, desc: punctuate(desc, Boolean(a.spellcasting)) }
+    const name = formOnly(fix.rename?.[a.name] ?? a.name).name
+    // The transcript starts a few texts with a space (the druid's Quarterstaff).
+    return { ...a, name, forms: label && forms[label].get(name), desc: punctuate(desc.trimStart(), Boolean(a.spellcasting)) }
   }
-  const abilities = (list, label) => nonEmpty((list ?? []).map(a => ability(fixText(a),
+  const abilities = (list, label) => nonEmpty((list ?? []).map(a => ability(fixText(a, label),
     Object.assign(Object.create(ctx0), { toString: () => key + ' ' + label + ' ' + a.name }))))
   const traits = abilities(m.special_abilities, 'trait')
   const actions = abilities(m.actions, 'action')
   const reactions = abilities(m.reactions, 'reaction')
   const legendaryActions = abilities(m.legendary_actions, 'legendary action')
   assert.equal(pending.length, 0, 'Stale text fix for ' + key)
+  const multi = actions?.find(a => a.multiattack)
+  if (fix.multiattack === 'text') {
+    multi.multiattack = undefined
+    textOnly.push(key + ' action Multiattack: unclear which attacks it replaces')
+  } else if (fix.multiattack) {
+    assert.notDeepEqual(multi.multiattack, fix.multiattack, 'Stale multiattack fix for ' + key)
+    multi.multiattack = fix.multiattack
+  }
+  if (multi?.multiattack) {
+    // A part the creature may skip ("can use its Frightful Presence", "uses Horror Nimbus if it can") or that depends on
+    // something (fix.conditionalParts): the options are the sets with and without it.
+    const optional = [...multi.description.matchAll(
+      /\bcan use its ([A-Z][a-z]+(?: [A-Z][a-z]+)*)(?:\.| and )|\buses ([A-Z][a-z]+(?: [A-Z][a-z]+)*) if it can\b|\bif it can, uses its ([A-Z][a-z]+(?: [A-Z][a-z]+)*)\./g)]
+      .map(m => m[1] ?? m[2] ?? m[3])
+    multi.multiattack = optionalParts(multi.multiattack, [...optional, ...fix.conditionalParts ?? []], key)
+  }
+  for (const [label, map] of Object.entries(forms)) {
+    const named = new Set((label === 'trait' ? traits : label === 'action' ? actions : label === 'reaction' ? reactions : legendaryActions)
+      ?.map(a => a.name))
+    for (const name of map.keys()) assert(named.has(name), key + ': forms for a missing ' + label + ' ' + name)
+  }
 
   const casting = (m.special_abilities ?? []).filter(a => a.spellcasting).map(a =>
     spellcasting(fixText(a), Object.assign(Object.create(ctx0), { toString: () => key + ' ' + a.name })))
@@ -472,6 +626,7 @@ function speedText(s) {
 
 function modifiersText(list, names) {
   return list.map(d => {
+    if (d.fromSpells) return 'damage from spells' + (d.note ? ' ' + d.note : '')
     const types = d.typeIds.map(id => names.get(id).toLowerCase())
     if (!d.note) return types.join(', ')
     return (types.length > 2 ? types.slice(0, -1).join(', ') + ', and ' + types.at(-1) : types.join(' and ')) + ' ' + d.note
@@ -486,7 +641,8 @@ function abilityText(a, m, refs) {
   const out = lines.map((line, i) => {
     if (i === 0) {
       line = line.replace(/^((?:Melee or Ranged|Melee|Ranged) (?:Weapon|Spell) Attack:)(.*?) Hit:/, '*$1*$2 *Hit:*')
-      return '***' + a.name + usageText(a.usage) + (a.cost ? ' (Costs ' + a.cost + ' Actions)' : '') + '.*** ' + line
+      const forms = a.forms ? ' (' + a.forms.map(capital).join(' or ') + ' Form Only)' : ''
+      return '***' + a.name + forms + usageText(a.usage) + (a.cost ? ' (Costs ' + a.cost + ' Actions)' : '') + '.*** ' + line
     }
     const option = line.match(/^([^.]+)\. /)
     if (option && options.has(option[1])) return '*' + option[1] + '.* ' + line.slice(option[0].length)
@@ -537,6 +693,9 @@ function card(m, source, refs) {
     ['Legendary Actions', m.legendaryActions]]) {
     if (!list) continue
     if (label) parts.push('**' + label + '**')
+    // The SRD's standard legendary actions rule, shortened (the transcript leaves it out).
+    if (list === m.legendaryActions) parts.push('*' + m.legendaryActionsPerRound + ' legendary actions per round, one at a time at ' +
+      "the end of another creature's turn. Spent legendary actions return at the start of its turn.*")
     parts.push(...list.map(a => abilityText(a, m, refs)))
   }
   return parts.join('\n\n')
@@ -597,9 +756,11 @@ export function build({ read, write, doc, load }) {
     '- `armorClass` keeps the stat block\'s values in order. The first is the usual AC. `armorIds` names the gear worn. `note` holds other text, such as "with barkskin". `speed`, `senses`, reach and range are in feet. A creature that cannot walk has `walkFt` 0.',
     '- An attack has `kind`, `bonus`, `reachFt` or `rangeFt`, `targets` as written and `damage` on a hit. `alternativeDamage` is the other roll the text offers: two hands, melee instead of range, an enlarged duergar, a swarm at half its hit points.',
     '- `save` gives the ability, the DC and what a success does. Its `damage` depends on the save: the poison of a sting after the hit, a breath weapon, a death burst. Damage outside `save` happens without one. Extra damage with no `typeId` takes the type of the attack it adds to.',
-    '- `usage` covers recharge (`rechargeOn` 5 means Recharge 5–6), uses per day and uses per rest. `multiattack` names the actions it makes, or alternative sets in `options`. A breath weapon choice lists each breath in `options` and shares the recharge.',
+    '- `usage` covers recharge (`rechargeOn` 5 means Recharge 5–6), uses per day and uses per rest. `multiattack` names the actions it makes, or alternative sets in `options`. A part the creature may skip or that depends on something (Frightful Presence, "if that attack hits") is in one set and left out of another. A part with `castSpell` casts a spell from the spellcasting trait it names. A breath weapon choice lists each breath in `options` and shares the recharge.',
+    '- `forms` limits an ability to some of a shapechanger\'s forms: `["bat", "vampire"]` for "Bite (Bat or Vampire Form Only)". The name stays plain. Lycanthropes and the vampire also have one entry per form.',
+    '- `legendaryActions` come with `legendaryActionsPerRound` (3). `cost` is how many of them an option uses. A damage modifier with `fromSpells` covers damage from spells of any type (the archmage).',
     '- `spellcasting` repeats the Spellcasting and Innate Spellcasting traits with spell ids, slots, at-will spells and uses per day.',
     '- A field is present only where the text is unambiguous. Ongoing damage, hit point loss, ability drain, grapples, escape DCs and conditions stay in the text. The `description` of each trait and action remains the authority.',
-    '- The build covers challenge ratings up to `MAX_CR` in [the monster tool](../tools/monsters.mjs). Raise it to add more.', '')
+    '- The build covers every SRD 5.1 monster (`MAX_CR` 30 in [the monster tool](../tools/monsters.mjs)), which also lists the corrections to the transcription.', '')
   doc('monsters/README.md', index.join('\n'))
 }

@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "monster.behir",
+    "name": "Behir",
+    "size": "Huge",
+    "type": "monstrosity",
+    "alignment": "neutral evil",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 168,
+    "hitDice": "16d12",
+    "hitPointsRoll": "16d12+64",
+    "speed": {
+      "walkFt": 50,
+      "climbFt": 40
+    },
+    "abilityScores": {
+      "str": 23,
+      "dex": 16,
+      "con": 18,
+      "int": 7,
+      "wis": 14,
+      "cha": 12
+    },
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 6
+      },
+      {
+        "skillId": "skill.stealth",
+        "bonus": 7
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning"
+        ]
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 90,
+      "passivePerception": 16
+    },
+    "languages": "Draconic",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The behir makes two attacks: one with its bite and one to constrict.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Bite",
+              "count": 1
+            },
+            {
+              "action": "Constrict",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "3d10+6",
+            "average": 22,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Constrict",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one Large or smaller creature. Hit: 17 (2d10 + 6) bludgeoning damage plus 17 (2d10 + 6) slashing damage. The target is grappled (escape DC 16) if the behir isn't already constricting a creature, and the target is restrained until this grapple ends.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one Large or smaller creature"
+        },
+        "damage": [
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.bludgeoning"
+          },
+          {
+            "dice": "2d10+6",
+            "average": 17,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Lightning Breath",
+        "description": "The behir exhales a line of lightning that is 20 ft. long and 5 ft. wide. Each creature in that line must make a DC 16 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one.",
+        "save": {
+          "abilityId": "ability.dex",
+          "dc": 16,
+          "onSuccess": "half",
+          "damage": [
+            {
+              "dice": "12d10",
+              "average": 66,
+              "typeId": "damage.lightning"
+            }
+          ]
+        },
+        "areaOfEffect": {
+          "type": "line",
+          "size": 20,
+          "widthFt": 5
+        },
+        "usage": {
+          "type": "recharge",
+          "rechargeOn": 5
+        }
+      },
+      {
+        "name": "Swallow",
+        "description": "The behir makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the behir, and it takes 21 (6d6) acid damage at the start of each of the behir's turns. A behir can have only one creature swallowed at a time.\nIf the behir takes 30 damage or more on a single turn from the swallowed creature, the behir must succeed on a DC 14 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 ft. of the behir. If the behir dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 ft. of movement, exiting prone."
+      }
+    ]
+  },
+  {
+    "id": "monster.djinni",
+    "name": "Djinni",
+    "size": "Large",
+    "type": "elemental",
+    "alignment": "chaotic good",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 161,
+    "hitDice": "14d10",
+    "hitPointsRoll": "14d10+84",
+    "speed": {
+      "walkFt": 30,
+      "flyFt": 90
+    },
+    "abilityScores": {
+      "str": 21,
+      "dex": 15,
+      "con": 22,
+      "int": 15,
+      "wis": 16,
+      "cha": 20
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 9
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.lightning",
+          "damage.thunder"
+        ]
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 13
+    },
+    "languages": "Auran",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Elemental Demise",
+        "description": "If the djinni dies, its body disintegrates into a warm breeze, leaving behind only equipment the djinni was wearing or carrying."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The djinni's innate spellcasting ability is Charisma (spell save DC 17, +9 to hit with spell attacks). It can innately cast the following spells, requiring no material components:\n\nAt will: detect evil and good, detect magic, thunderwave\n3/day each: create food and water (can create wine instead of water), tongues, wind walk\n1/day each: conjure elemental (air elemental only), creation, gaseous form, invisibility, major image, plane shift"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The djinni makes three scimitar attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Scimitar",
+              "count": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "Scimitar",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 12 (2d6 + 5) slashing damage plus 3 (1d6) lightning or thunder damage (djinni's choice).",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+5",
+            "average": 12,
+            "typeId": "damage.slashing"
+          }
+        ]
+      },
+      {
+        "name": "Create Whirlwind",
+        "description": "A 5-foot-radius, 30-foot-tall cylinder of swirling air magically forms on a point the djinni can see within 120 feet of it. The whirlwind lasts as long as the djinni maintains concentration (as if concentrating on a spell). Any creature but the djinni that enters the whirlwind must succeed on a DC 18 Strength saving throw or be restrained by it. The djinni can move the whirlwind up to 60 feet as an action, and creatures restrained by the whirlwind move with it. The whirlwind ends if the djinni loses sight of it.\nA creature can use its action to free a creature restrained by the whirlwind, including itself, by succeeding on a DC 18 Strength check. If the check succeeds, the creature is no longer restrained and moves to the nearest space outside the whirlwind.",
+        "save": {
+          "abilityId": "ability.str",
+          "dc": 18,
+          "onSuccess": "none"
+        },
+        "areaOfEffect": {
+          "type": "sphere",
+          "size": 5
+        }
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 17,
+        "attackBonus": 9,
+        "spells": [
+          {
+            "spellId": "spell.detect-evil-and-good",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.thunderwave",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.create-food-and-water",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.tongues",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.wind-walk",
+            "level": 6,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.conjure-elemental",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.creation",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.gaseous-form",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.invisibility",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.major-image",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.plane-shift",
+            "level": 7,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.efreeti",
+    "name": "Efreeti",
+    "size": "Large",
+    "type": "elemental",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 200,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+112",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 60
+    },
+    "abilityScores": {
+      "str": 22,
+      "dex": 12,
+      "con": 24,
+      "int": 16,
+      "wis": 15,
+      "cha": 16
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.int",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 6
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 12
+    },
+    "languages": "Ignan",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Elemental Demise",
+        "description": "If the efreeti dies, its body disintegrates in a flash of fire and puff of smoke, leaving behind only equipment the djinni was wearing or carrying."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "description": "The efreeti's innate spell casting ability is Charisma (spell save DC 15, +7 to hit with spell attacks). It can innately cast the following spells, requiring no material components:\n\nAt will: detect magic\n3/day: enlarge/reduce, tongues\n1/day each: conjure elemental (fire elemental only), gaseous form, invisibility, major image, plane shift, wall of fire"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The efreeti makes two scimitar attacks or uses its Hurl Flame twice.",
+        "multiattack": {
+          "options": [
+            [
+              {
+                "action": "Scimitar",
+                "count": 2
+              }
+            ],
+            [
+              {
+                "action": "Hurl Flame",
+                "count": 2
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Scimitar",
+        "description": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 13 (2d6 + 6) slashing damage plus 7 (2d6) fire damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d6+6",
+            "average": 13,
+            "typeId": "damage.slashing"
+          },
+          {
+            "dice": "2d6",
+            "average": 7,
+            "typeId": "damage.fire"
+          }
+        ]
+      },
+      {
+        "name": "Hurl Flame",
+        "description": "Ranged Spell Attack: +7 to hit, range 120 ft., one target. Hit: 17 (5d6) fire damage.",
+        "attack": {
+          "kind": "ranged-spell",
+          "bonus": 7,
+          "rangeFt": {
+            "normal": 120,
+            "long": 120
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "average": 17,
+            "typeId": "damage.fire"
+          }
+        ]
+      }
+    ],
+    "spellcasting": [
+      {
+        "name": "Innate Spellcasting",
+        "innate": true,
+        "abilityId": "ability.cha",
+        "saveDc": 15,
+        "attackBonus": 7,
+        "spells": [
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.enlarge-reduce",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.tongues",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 3
+            }
+          },
+          {
+            "spellId": "spell.conjure-elemental",
+            "level": 5,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.gaseous-form",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.invisibility",
+            "level": 2,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.major-image",
+            "level": 3,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.plane-shift",
+            "level": 7,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          },
+          {
+            "spellId": "spell.wall-of-fire",
+            "level": 4,
+            "usage": {
+              "type": "per-day",
+              "times": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.gynosphinx",
+    "name": "Gynosphinx",
+    "size": "Large",
+    "type": "monstrosity",
+    "alignment": "lawful neutral",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 136,
+    "hitDice": "16d10",
+    "hitPointsRoll": "16d10+48",
+    "speed": {
+      "walkFt": 40,
+      "flyFt": 60
+    },
+    "abilityScores": {
+      "str": 18,
+      "dex": 15,
+      "con": 16,
+      "int": 18,
+      "wis": 18,
+      "cha": 18
+    },
+    "skills": [
+      {
+        "skillId": "skill.arcana",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.history",
+        "bonus": 12
+      },
+      {
+        "skillId": "skill.perception",
+        "bonus": 8
+      },
+      {
+        "skillId": "skill.religion",
+        "bonus": 8
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.psychic"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.charmed",
+      "condition.frightened"
+    ],
+    "senses": {
+      "truesightFt": 120,
+      "passivePerception": 18
+    },
+    "languages": "Common, Sphinx",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Inscrutable",
+        "description": "The sphinx is immune to any effect that would sense its emotions or read its thoughts, as well as any divination spell that it refuses. Wisdom (Insight) checks made to ascertain the sphinx's intentions or sincerity have disadvantage."
+      },
+      {
+        "name": "Magic Weapons",
+        "description": "The sphinx's weapon attacks are magical."
+      },
+      {
+        "name": "Spellcasting",
+        "description": "The sphinx is a 9th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 16, +8 to hit with spell attacks). It requires no material components to cast its spells. The sphinx has the following wizard spells prepared:\n\n- Cantrips (at will): mage hand, minor illusion, prestidigitation\n- 1st level (4 slots): detect magic, identify, shield\n- 2nd level (3 slots): darkness, locate object, suggestion\n- 3rd level (3 slots): dispel magic, remove curse, tongues\n- 4th level (3 slots): banishment, greater invisibility\n- 5th level (1 slot): legend lore"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The sphinx makes two claw attacks.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Claw",
+              "count": 2
+            }
+          ]
+        }
+      },
+      {
+        "name": "Claw",
+        "description": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 9,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+4",
+            "average": 13,
+            "typeId": "damage.slashing"
+          }
+        ]
+      }
+    ],
+    "legendaryActions": [
+      {
+        "name": "Claw Attack",
+        "description": "The sphinx makes one claw attack."
+      },
+      {
+        "name": "Teleport",
+        "description": "The sphinx magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see.",
+        "cost": 2
+      },
+      {
+        "name": "Cast a Spell",
+        "description": "The sphinx casts a spell from its list of prepared spells, using a spell slot as normal.",
+        "cost": 3
+      }
+    ],
+    "legendaryActionsPerRound": 3,
+    "spellcasting": [
+      {
+        "name": "Spellcasting",
+        "innate": false,
+        "abilityId": "ability.int",
+        "saveDc": 16,
+        "attackBonus": 8,
+        "casterLevel": 9,
+        "spellcastingClass": "wizard",
+        "slots": {
+          "1": 4,
+          "2": 3,
+          "3": 3,
+          "4": 3,
+          "5": 1
+        },
+        "spells": [
+          {
+            "spellId": "spell.mage-hand",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.minor-illusion",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.prestidigitation",
+            "level": 0,
+            "atWill": true
+          },
+          {
+            "spellId": "spell.detect-magic",
+            "level": 1
+          },
+          {
+            "spellId": "spell.identify",
+            "level": 1
+          },
+          {
+            "spellId": "spell.shield",
+            "level": 1
+          },
+          {
+            "spellId": "spell.darkness",
+            "level": 2
+          },
+          {
+            "spellId": "spell.locate-object",
+            "level": 2
+          },
+          {
+            "spellId": "spell.suggestion",
+            "level": 2
+          },
+          {
+            "spellId": "spell.dispel-magic",
+            "level": 3
+          },
+          {
+            "spellId": "spell.remove-curse",
+            "level": 3
+          },
+          {
+            "spellId": "spell.tongues",
+            "level": 3
+          },
+          {
+            "spellId": "spell.banishment",
+            "level": 4
+          },
+          {
+            "spellId": "spell.greater-invisibility",
+            "level": 4
+          },
+          {
+            "spellId": "spell.legend-lore",
+            "level": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.horned-devil",
+    "name": "Horned Devil",
+    "size": "Large",
+    "type": "fiend",
+    "subtype": "devil",
+    "alignment": "lawful evil",
+    "armorClass": [
+      {
+        "value": 18,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 178,
+    "hitDice": "17d10",
+    "hitPointsRoll": "17d10+85",
+    "speed": {
+      "walkFt": 20,
+      "flyFt": 60
+    },
+    "abilityScores": {
+      "str": 22,
+      "dex": 17,
+      "con": 21,
+      "int": 12,
+      "wis": 16,
+      "cha": 17
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.str",
+        "bonus": 10
+      },
+      {
+        "abilityId": "ability.dex",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 7
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 7
+      }
+    ],
+    "damageResistances": [
+      {
+        "typeIds": [
+          "damage.cold"
+        ]
+      },
+      {
+        "typeIds": [
+          "damage.bludgeoning",
+          "damage.piercing",
+          "damage.slashing"
+        ],
+        "note": "from nonmagical attacks that aren't silvered"
+      }
+    ],
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.fire",
+          "damage.poison"
+        ]
+      }
+    ],
+    "conditionImmunities": [
+      "condition.poisoned"
+    ],
+    "senses": {
+      "darkvisionFt": 120,
+      "passivePerception": 13
+    },
+    "languages": "Infernal, telepathy 120 ft.",
+    "telepathyFt": 120,
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Devil's Sight",
+        "description": "Magical darkness doesn't impede the devil's darkvision."
+      },
+      {
+        "name": "Magic Resistance",
+        "description": "The devil has advantage on saving throws against spells and other magical effects."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The devil makes three melee attacks: two with its fork and one with its tail. It can use Hurl Flame in place of any melee attack."
+      },
+      {
+        "name": "Fork",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 15 (2d8 + 6) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "2d8+6",
+            "average": 15,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Tail",
+        "description": "Melee Weapon Attack: +10 to hit, reach 10 ft., one target. Hit: 10 (1d8 + 6) piercing damage. If the target is a creature other than an undead or a construct, it must succeed on a DC 17 Constitution saving throw or lose 10 (3d6) hit points at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 10 (3d6). Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 10,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "1d8+6",
+            "average": 10,
+            "typeId": "damage.piercing"
+          }
+        ],
+        "save": {
+          "abilityId": "ability.con",
+          "dc": 17,
+          "onSuccess": "none"
+        }
+      },
+      {
+        "name": "Hurl Flame",
+        "description": "Ranged Spell Attack: +7 to hit, range 150 ft., one target. Hit: 14 (4d6) fire damage. If the target is a flammable object that isn't being worn or carried, it also catches fire.",
+        "attack": {
+          "kind": "ranged-spell",
+          "bonus": 7,
+          "rangeFt": {
+            "normal": 150,
+            "long": 150
+          },
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d6",
+            "average": 14,
+            "typeId": "damage.fire"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monster.remorhaz",
+    "name": "Remorhaz",
+    "size": "Huge",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 17,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 195,
+    "hitDice": "17d12",
+    "hitPointsRoll": "17d12+85",
+    "speed": {
+      "walkFt": 30,
+      "burrowFt": 20
+    },
+    "abilityScores": {
+      "str": 24,
+      "dex": 13,
+      "con": 21,
+      "int": 4,
+      "wis": 10,
+      "cha": 5
+    },
+    "damageImmunities": [
+      {
+        "typeIds": [
+          "damage.cold",
+          "damage.fire"
+        ]
+      }
+    ],
+    "senses": {
+      "darkvisionFt": 60,
+      "tremorsenseFt": 60,
+      "passivePerception": 10
+    },
+    "languages": "—",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Heated Body",
+        "description": "A creature that touches the remorhaz or hits it with a melee attack while within 5 feet of it takes 10 (3d6) fire damage."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "description": "Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 40 (6d10 + 7) piercing damage plus 10 (3d6) fire damage. If the target is a creature, it is grappled (escape DC 17). Until this grapple ends, the target is restrained, and the remorhaz can't bite another target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 11,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "6d10+7",
+            "average": 40,
+            "typeId": "damage.piercing"
+          },
+          {
+            "dice": "3d6",
+            "average": 10,
+            "typeId": "damage.fire"
+          }
+        ]
+      },
+      {
+        "name": "Swallow",
+        "description": "The remorhaz makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, that creature takes the bite's damage and is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the remorhaz, and it takes 21 (6d6) acid damage at the start of each of the remorhaz's turns.\nIf the remorhaz takes 30 damage or more on a single turn from a creature inside it, the remorhaz must succeed on a DC 15 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the remorhaz. If the remorhaz dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone."
+      }
+    ]
+  },
+  {
+    "id": "monster.roc",
+    "name": "Roc",
+    "size": "Gargantuan",
+    "type": "monstrosity",
+    "alignment": "unaligned",
+    "armorClass": [
+      {
+        "value": 15,
+        "type": "natural"
+      }
+    ],
+    "hitPoints": 248,
+    "hitDice": "16d20",
+    "hitPointsRoll": "16d20+80",
+    "speed": {
+      "walkFt": 20,
+      "flyFt": 120
+    },
+    "abilityScores": {
+      "str": 28,
+      "dex": 10,
+      "con": 20,
+      "int": 3,
+      "wis": 10,
+      "cha": 9
+    },
+    "savingThrows": [
+      {
+        "abilityId": "ability.dex",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.con",
+        "bonus": 9
+      },
+      {
+        "abilityId": "ability.wis",
+        "bonus": 4
+      },
+      {
+        "abilityId": "ability.cha",
+        "bonus": 3
+      }
+    ],
+    "skills": [
+      {
+        "skillId": "skill.perception",
+        "bonus": 4
+      }
+    ],
+    "senses": {
+      "passivePerception": 14
+    },
+    "languages": "—",
+    "challengeRating": 11,
+    "proficiencyBonus": 4,
+    "xp": 7200,
+    "traits": [
+      {
+        "name": "Keen Sight",
+        "description": "The roc has advantage on Wisdom (Perception) checks that rely on sight."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "description": "The roc makes two attacks: one with its beak and one with its talons.",
+        "multiattack": {
+          "attacks": [
+            {
+              "action": "Beak",
+              "count": 1
+            },
+            {
+              "action": "Talons",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Beak",
+        "description": "Melee Weapon Attack: +13 to hit, reach 10 ft., one target. Hit: 27 (4d8 + 9) piercing damage.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 10,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d8+9",
+            "average": 27,
+            "typeId": "damage.piercing"
+          }
+        ]
+      },
+      {
+        "name": "Talons",
+        "description": "Melee Weapon Attack: +13 to hit, reach 5 ft., one target. Hit: 23 (4d6 + 9) slashing damage, and the target is grappled (escape DC 19). Until this grapple ends, the target is restrained, and the roc can't use its talons on another target.",
+        "attack": {
+          "kind": "melee-weapon",
+          "bonus": 13,
+          "reachFt": 5,
+          "targets": "one target"
+        },
+        "damage": [
+          {
+            "dice": "4d6+9",
+            "average": 23,
+            "typeId": "damage.slashing"
+          }
+        ]
+      }
+    ]
+  }
+]
