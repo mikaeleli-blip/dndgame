@@ -440,7 +440,8 @@ namespace Adventure.Characters.UI
 
         void RefreshStrip()
         {
-            Show(strip, current != BuilderStep.Review); // the ring there shows the same numbers
+            Show(strip, current != BuilderStep.Review); // the ring there shows the same numbers, and the name
+            Show(title, current != BuilderStep.Review);
             CharacterSheet sheet = null;
             if (!Ui.Try(() => sheet = rules.Compute(draft), out var error))
             {
