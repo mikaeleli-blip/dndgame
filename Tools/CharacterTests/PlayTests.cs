@@ -383,28 +383,34 @@ static partial class Program
                 Complete(d, random);
                 var s = new CharacterSession(rules, d, sides => random.Next(1, sides + 1));
                 string who = race.Name + " " + cls.Name;
-                var things = new List<Func<RollCard>> { () => s.Initiative(), () => s.HitPointCard(3), s.RestCard, s.DeathSave, s.StopConcentrating, s.SpendHitDie, s.LongRest };
-                foreach (var a in s.Sheet.Abilities) { things.Add(() => s.Check(a)); things.Add(() => s.Save(a, true)); }
-                foreach (var a in s.Sheet.Skills) things.Add(() => s.Skill(a, false));
-                foreach (var a in s.Sheet.Attacks) things.Add(() => s.Attack(a));
-                foreach (var f in s.Sheet.Features.Where(f => s.CanUse(f.RefId))) things.Add(() => s.Use(f));
-                var spells = s.Sheet.RacialSpells.ToList();
-                if (s.Sheet.Spellcasting != null) spells.AddRange(s.Sheet.Spellcasting.Cantrips.Concat(s.Sheet.Spellcasting.Spells));
-                foreach (var x in spells) { Check(x.AbilityId != null || x.Level == 0, who + ": " + x.Name + " has an ability"); things.Add(() => s.Cast(x)); }
-                for (int i = 0; i < 250; i++)
-                {
-                    var card = things[random.Next(things.Count)]();
-                    for (int depth = 0; card != null && depth < 6; depth++)
-                    {
-                        Check(!string.IsNullOrEmpty(card.Title) && card.Notes.All(n => !string.IsNullOrWhiteSpace(n)) && card.Actions.Select(a => a.Label).Distinct().Count() == card.Actions.Count, who + ": card " + card.Title);
-                        if (card.Actions.Count == 0) break;
-                        card = card.Actions[random.Next(card.Actions.Count)].Run(random.Next(0, 9));
-                    }
-                    var p = s.Play;
-                    Check(s.HitPoints >= 0 && s.HitPoints <= s.MaxHitPoints && p.TemporaryHitPoints >= 0 && s.HitDiceLeft >= 0 && s.HitDiceLeft <= 1
-                        && (s.SlotsLeft(1) >= 0 && s.SlotsLeft(1) <= s.Slots(1)) && s.Sheet.Features.All(f => s.UsesLeft(f.RefId) >= 0 && s.UsesLeft(f.RefId) <= (s.Uses(f.RefId) ?? 0))
-                        && (!p.Dead || s.Down) && (!p.Stable || s.Down) && !(p.Dead && p.Stable) && p.DeathFailures <= 3 && p.DeathSuccesses < 3, who + ": state");
-                }
+                PlayAll(s, random, who, 250);
             }
+    }
+
+    /// <summary>Press random things on the sheet, and the buttons that come, and check that the state stays possible.</summary>
+    static void PlayAll(CharacterSession s, Random random, string who, int presses)
+    {
+        var things = new List<Func<RollCard>> { () => s.Initiative(), () => s.HitPointCard(3), s.RestCard, s.DeathSave, s.StopConcentrating, s.SpendHitDie, s.LongRest };
+        foreach (var a in s.Sheet.Abilities) { things.Add(() => s.Check(a)); things.Add(() => s.Save(a, true)); }
+        foreach (var a in s.Sheet.Skills) things.Add(() => s.Skill(a, false));
+        foreach (var a in s.Sheet.Attacks) things.Add(() => s.Attack(a));
+        foreach (var f in s.Sheet.Features.Where(f => s.CanUse(f.RefId))) things.Add(() => s.Use(f));
+        var spells = s.Sheet.RacialSpells.ToList();
+        if (s.Sheet.Spellcasting != null) spells.AddRange(s.Sheet.Spellcasting.Cantrips.Concat(s.Sheet.Spellcasting.Spells).Concat(s.Sheet.Spellcasting.Special));
+        foreach (var x in spells) { Check(x.AbilityId != null || x.Level == 0, who + ": " + x.Name + " has an ability"); things.Add(() => s.Cast(x)); }
+        for (int i = 0; i < presses; i++)
+        {
+            var card = things[random.Next(things.Count)]();
+            for (int depth = 0; card != null && depth < 6; depth++)
+            {
+                Check(!string.IsNullOrEmpty(card.Title) && card.Notes.All(n => !string.IsNullOrWhiteSpace(n)) && card.Actions.Select(a => a.Label).Distinct().Count() == card.Actions.Count, who + ": card " + card.Title);
+                if (card.Actions.Count == 0) break;
+                card = card.Actions[random.Next(card.Actions.Count)].Run(random.Next(0, 9));
+            }
+            var p = s.Play;
+            Check(s.HitPoints >= 0 && s.HitPoints <= s.MaxHitPoints && p.TemporaryHitPoints >= 0 && s.HitDiceLeft >= 0 && s.HitDiceLeft <= s.Sheet.Level
+                && Enumerable.Range(1, 9).All(l => s.SlotsLeft(l) >= 0 && s.SlotsLeft(l) <= s.Slots(l)) && s.Sheet.Features.All(f => s.UsesLeft(f.RefId) >= 0 && (s.Unlimited(f.RefId) || s.UsesLeft(f.RefId) <= (s.Uses(f.RefId) ?? 0)))
+                && (!p.Dead || s.Down) && (!p.Stable || s.Down) && !(p.Dead && p.Stable) && p.DeathFailures <= 3 && p.DeathSuccesses < 3, who + ": state");
+        }
     }
 }

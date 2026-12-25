@@ -49,6 +49,11 @@ static partial class Program
         Run("play: spells", PlaySpells);
         Run("play: features", PlayFeatures);
         Run("play: everything on the sheet", PlayEverything);
+        Run("levels: fighter", LevelFighter);
+        Run("levels: casters", LevelCasters);
+        Run("levels: others", LevelOthers);
+        Run("levels: choices", LevelChoices);
+        Run("levels: every class to 20", LevelEverything);
         Run("store", Store);
         Run("fuzz", Fuzz);
         Run("speed", Speed);

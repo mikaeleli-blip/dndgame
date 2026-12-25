@@ -36,7 +36,7 @@ namespace Adventure.Characters
             Open(BuilderStep.Race);
 
             // Class
-            if (d.Level != CreationLevel) Add(BuilderStep.Class, "Only level " + CreationLevel + " characters are supported (this one is level " + d.Level + ")");
+            if (d.Level != LevelOf(d)) Add(BuilderStep.Class, "Level " + d.Level + " does not exist: it must be from 1 to " + MaxLevel);
             if (a.Class == null)
             {
                 if (d.ClassId == null) Add(BuilderStep.Class, "Choose a class");
@@ -44,12 +44,13 @@ namespace Adventure.Characters
             }
             else if (a.Subclass == null)
             {
-                var options = SubclassesAtLevel1(a.Class.Id);
-                if (d.SubclassId != null) Unknown(BuilderStep.Class, "subclass", d.SubclassId);
+                var options = Subclasses(a.Class.Id, a.Level);
+                var step = SubclassLevel(a.Class.Id) > 1 ? BuilderStep.Levels : BuilderStep.Class;
+                if (d.SubclassId != null) Unknown(step, "subclass", d.SubclassId);
                 else if (options.Count > 0)
                 {
                     string flavor = string.IsNullOrEmpty(options[0].SubclassFlavor) ? "subclass" : options[0].SubclassFlavor.ToLowerInvariant();
-                    Add(BuilderStep.Class, "Choose " + ("aeiou".IndexOf(flavor[0]) >= 0 ? "an " : "a ") + flavor + " (" + a.Class.Name + ")");
+                    Add(step, "Choose " + ("aeiou".IndexOf(flavor[0]) >= 0 ? "an " : "a ") + flavor + " (" + a.Class.Name + ")");
                 }
             }
             Open(BuilderStep.Class);
@@ -73,6 +74,7 @@ namespace Adventure.Characters
                 if (left < 0 && a.Class != null) Add(BuilderStep.Equipment, "Return some gear: it costs " + Money(-left) + " too much");
             }
 
+            Open(BuilderStep.Levels);
             Open(BuilderStep.Spells);
 
             if (string.IsNullOrWhiteSpace(d.Name)) Add(BuilderStep.Bio, "Enter a name");

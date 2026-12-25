@@ -17,7 +17,7 @@ namespace Adventure.Characters
                 Race = a.Subrace == null ? a.Race?.Name : a.Subrace.Name.Contains(a.Race.Name) ? a.Subrace.Name : a.Subrace.Name + " (" + a.Race.Name + ")",
                 Class = a.Class?.Name, Subclass = a.Subclass?.Name, Background = a.Background?.Name,
                 Alignment = (Data.Find(d.AlignmentId) as Alignment)?.Name, Size = a.Race?.Size,
-                Level = CreationLevel, ProficiencyBonus = D20.ProficiencyBonus(CreationLevel),
+                Level = a.Level, ProficiencyBonus = D20.ProficiencyBonus(a.Level),
                 Speed = a.Race?.Speed ?? 0, HitDie = a.Class?.HitDie ?? 0,
             };
 
@@ -27,12 +27,23 @@ namespace Adventure.Characters
                 var line = new AbilityLine
                 {
                     Id = x.Id, Name = x.Name, FullName = x.FullName, Base = BaseScore(d, x.Id), RacialBonus = RacialBonus(a, x.Id),
-                    Score = score, Modifier = Modifier(score), SaveProficient = HasSave(a, x.Id),
+                    Raised = Raised(a, x.Id), Score = score, Modifier = Modifier(score), SaveProficient = HasSave(a, x.Id),
                 };
                 line.Save = line.Modifier + (line.SaveProficient ? s.ProficiencyBonus : 0);
                 s.Abilities.Add(line);
             }
             int Mod(string ability) => s.Abilities.Find(x => x.Id == ability)?.Modifier ?? 0;
+
+            bool Has(string feature) => a.FeatureIds.Contains(feature);
+            // Jack of All Trades rounds down and counts for every check; Remarkable Athlete rounds up, for Strength, Dexterity and Constitution.
+            int Half(string ability) => Has(Exceptions.RemarkableAthlete) && (ability == "ability.str" || ability == "ability.dex" || ability == "ability.con") ? (s.ProficiencyBonus + 1) / 2
+                : Has(Exceptions.JackOfAllTrades) ? s.ProficiencyBonus / 2 : 0;
+            int aura = Has(Exceptions.AuraOfProtection) ? Math.Max(1, Mod("ability.cha")) : 0;
+            foreach (var line in s.Abilities)
+            {
+                line.CheckBonus = Half(line.Id);
+                line.Save += aura;
+            }
 
             foreach (var skill in Data.Skills.OrderBy(x => x.Name, StringComparer.Ordinal))
             {
@@ -40,22 +51,31 @@ namespace Adventure.Characters
                 var line = new SkillLine { Id = skill.Id, Name = skill.Name, AbilityName = FullAbilityName(skill.AbilityScore) };
                 line.Proficient = a.Gained.Any(Covers);
                 line.Expertise = line.Proficient && a.Expertise.Any(Covers);
-                line.Modifier = Mod(skill.AbilityScore) + (line.Expertise ? 2 : line.Proficient ? 1 : 0) * s.ProficiencyBonus;
+                line.Modifier = Mod(skill.AbilityScore) + (line.Expertise ? 2 * s.ProficiencyBonus : line.Proficient ? s.ProficiencyBonus : Half(skill.AbilityScore));
                 s.Skills.Add(line);
             }
 
-            s.Initiative = Mod("ability.dex");
+            s.Initiative = Mod("ability.dex") + Half("ability.dex");
             s.PassivePerception = D20.Passive(s.Skills.Find(x => x.Id == "skill.perception")?.Modifier ?? Mod("ability.wis"));
             if (a.Class != null)
-                s.HitPoints = Math.Max(1, a.Class.HitDie + Mod("ability.con")
-                    + CreationLevel * a.FeatureIds.Sum(f => Exceptions.HitPointsPerLevel.TryGetValue(f, out int hp) ? hp : 0));
+            {
+                int con = Mod("ability.con"), perLevel = a.FeatureIds.Sum(f => Exceptions.HitPointsPerLevel.TryGetValue(f, out int hp) ? hp : 0);
+                s.HitPoints = Math.Max(1, a.Class.HitDie + con + perLevel);
+                for (int level = 2; level <= a.Level; level++)
+                    s.HitPoints += Math.Max(1, (d.HitPointRolls != null && d.HitPointRolls.TryGetValue(level, out int roll) ? roll : FixedHitPoints(a.Class.HitDie)) + con) + perLevel;
+            }
 
             s.FeatureIds.UnionWith(a.FeatureIds);
-            s.LevelTable = a.Class == null ? null : LevelRow(a.Class.Id, null, CreationLevel)?.ClassSpecific;
+            s.LevelTable = a.Class == null ? null : LevelRow(a.Class.Id, null, a.Level)?.ClassSpecific;
             s.BreathWeapon = a.Features.Select(f => f.Key).OfType<RacialTrait>().Select(t => t.TraitSpecific?.BreathWeapon).FirstOrDefault(b => b != null);
             FillProficiencies(a, s);
             FillItems(d, a, s);
             FillArmor(a, s, Mod);
+            // Both need the armor to be settled: the monk wears none, the barbarian no heavy armor.
+            var wornGear = s.Items.Where(x => x.Worn).Select(x => Data.Find(x.Id) as Gear).ToList();
+            if (wornGear.Count == 0) s.Speed += s.LevelTable?.UnarmoredMovement ?? 0;
+            if (Has(Exceptions.FastMovement) && wornGear.All(g => g?.ArmorCategory != "Heavy")) s.Speed += 10;
+            s.CriticalFrom = Has(Exceptions.SuperiorCritical) ? 18 : Has(Exceptions.ImprovedCritical) ? 19 : 20;
             FillAttacks(a, s, Mod);
             FillSpells(a, s, Mod);
             FillFeatures(a, s, Mod);
@@ -73,11 +93,24 @@ namespace Adventure.Characters
         static int RacialBonus(Analysis a, string id) => a.Bonuses.Concat(PickedBonuses(a)).Where(b => b.AbilityScore == id).Sum(b => b.Bonus);
 
         /// <summary>From the picks as they are, because spell counts need them before Check has run.</summary>
-        static IEnumerable<AbilityBonus> PickedBonuses(Analysis a) => a.Nodes.Where(n => n.Slot.Kind == "ability" && a.Picks.ContainsKey(n.Slot.Key))
+        static IEnumerable<AbilityBonus> PickedBonuses(Analysis a) => a.Nodes.Where(n => n.Slot.Kind == "ability" && !n.Increase && a.Picks.ContainsKey(n.Slot.Key))
             .SelectMany(n => n.Entries.Where(e => e.Bonus != null && a.Picks[n.Slot.Key].Contains(e.Key)).Select(e => e.Bonus));
 
-        static int? TotalScore(CharacterDraft d, Analysis a, string id) => BaseScore(d, id) is int v
+        /// <summary>Base and racial bonus.</summary>
+        static int? StartScore(CharacterDraft d, Analysis a, string id) => BaseScore(d, id) is int v
             ? (int)Math.Max(1, Math.Min(BuilderNumbers.ScoreCap, (long)v + RacialBonus(a, id))) : (int?)null;
+
+        /// <summary>Points from Ability Score Improvements, from the picks as they are.</summary>
+        static int Raised(Analysis a, string id) => a.Nodes.Where(n => n.Increase && a.Picks.ContainsKey(n.Slot.Key)).Sum(n => a.Picks[n.Slot.Key].Count(k => k == id));
+
+        static int? TotalScore(CharacterDraft d, Analysis a, string id)
+        {
+            if (!(StartScore(d, a, id) is int score)) return null;
+            score = Math.Min(BuilderNumbers.ScoreCap, score + Raised(a, id));
+            foreach (var gift in Exceptions.ScoreGifts)
+                if (a.FeatureIds.Contains(gift.Key) && gift.Value.abilities.Contains(id)) score = Math.Min(gift.Value.cap, score + gift.Value.points);
+            return score;
+        }
 
         static int Modifier(int? score) => score is int s ? D20.AbilityModifier(s) : 0;
 
@@ -219,7 +252,7 @@ namespace Adventure.Characters
             bool small = a.Race?.Size == "Small";
             // Martial arts work without armor and shield only.
             var martialArts = a.FeatureIds.Contains(Exceptions.MartialArts) && !s.Items.Any(i => i.Worn)
-                ? LevelRow(a.Class.Id, null, CreationLevel)?.ClassSpecific?.MartialArts : null;
+                ? LevelRow(a.Class.Id, null, a.Level)?.ClassSpecific?.MartialArts : null;
             var heavy = new List<string>();
 
             foreach (var item in s.Items)
@@ -286,26 +319,42 @@ namespace Adventure.Characters
         void FillSpells(Analysis a, CharacterSheet s, Func<string, int> mod)
         {
             foreach (var kv in a.RacialSpells)
-                s.RacialSpells.Add(Line(kv.Key, Join(", ", a.Fixed[kv.Key], FullAbilityName(kv.Value.TraitSpecific.SpellcastingAbility)), kv.Value.TraitSpecific.SpellcastingAbility));
+            {
+                var trait = kv.Value.TraitSpecific;
+                var given = trait.Spells.Find(x => x.Spell == kv.Key);
+                bool once = Data.Find(kv.Key) is Spell racial && !racial.IsCantrip;
+                string source = a.Fixed.TryGetValue(kv.Key, out var from) ? from : a.Race?.Name;
+                var line = Line(kv.Key, Join(", ", source, FullAbilityName(trait.SpellcastingAbility), once ? given?.Usage : null), trait.SpellcastingAbility);
+                if (once) { line.OncePer = "long-rest"; line.CastLevel = Math.Max(line.Level, given?.CastLevel ?? 0); }
+                s.RacialSpells.Add(line);
+            }
             foreach (var n in a.Nodes)
                 if (n.Slot.Kind == "spell" && n.Slot.Step == BuilderStep.Race)
                     foreach (var leaf in n.Picked.SelectMany(e => e.Leaves))
                         s.RacialSpells.Add(Line(leaf.Id, Join(", ", n.GrantSource, FullAbilityName((Data.Find(n.Owner) as RacialTrait)?.TraitSpecific?.SpellcastingAbility)),
                             (Data.Find(n.Owner) as RacialTrait)?.TraitSpecific?.SpellcastingAbility));
 
-            if (!CastsAt(a.Class, CreationLevel)) return;
+            if (!CastsAt(a.Class, a.Level)) return;
             string ability = a.Class.Spellcasting.SpellcastingAbility;
             int attack = s.ProficiencyBonus + mod(ability);
             var block = s.Spellcasting = new SpellcastingBlock
             {
                 AbilityName = FullAbilityName(ability), AttackBonus = attack, SaveDc = 8 + attack, PactMagic = a.FeatureIds.Contains(Exceptions.PactMagic),
             };
-            var row = LevelRow(a.Class.Id, null, CreationLevel).Spellcasting;
+            var row = LevelRow(a.Class.Id, null, a.Level).Spellcasting;
             for (int l = 1; l <= 9; l++) block.Slots[l] = row.Slots(l);
             IEnumerable<SpellLine> Picked(string key) => a.Picks.TryGetValue(SpellsPrefix + key, out var p) ? p.Select(id => Line(id, null, ability)).Where(x => x != null) : Enumerable.Empty<SpellLine>();
             block.Cantrips.AddRange(Picked("cantrips"));
             foreach (var id in a.AlwaysPrepared) block.Spells.Add(Line(id, SubclassLabel(a.Subclass) + ", always prepared", ability));
             block.Spells.AddRange(Picked("known"));
+            block.Spells.AddRange(Picked("secrets").Concat(Picked("lore-secrets")).Where(x => x.Level > 0));
+            block.Cantrips.AddRange(Picked("secrets").Concat(Picked("lore-secrets")).Concat(Picked("tome")).Where(x => x.Level == 0));
+            foreach (var x in Picked("ancient-secrets")) { x.Note = "Rituals from the Book of Shadows"; x.RitualOnly = true; block.Special.Add(x); }
+            foreach (var (level, _) in Arcana(s.LevelTable))
+                foreach (var x in Picked("arcanum-" + level)) { x.Note = "Mystic Arcanum, once per long rest"; x.OncePer = "long-rest"; x.CastLevel = level; block.Special.Add(x); }
+            foreach (int level in new[] { 1, 2 })
+                foreach (var x in Picked("mastery-" + level)) { x.Note = "Spell Mastery, at will"; x.AtWill = true; block.Special.Add(x); }
+            foreach (var x in Picked("signature")) { x.Note = "Signature Spells, once per rest without a slot"; x.OncePer = "short-rest"; x.CastLevel = 3; block.Special.Add(x); }
             block.Spells.AddRange(Picked("prepared"));
             block.Spellbook.AddRange(Picked("book"));
         }
@@ -314,11 +363,15 @@ namespace Adventure.Characters
         void FillFeatures(Analysis a, CharacterSheet s, Func<string, int> mod)
         {
             var ancestry = a.Features.Select(f => f.Key).OfType<RacialTrait>().FirstOrDefault(t => t.TraitSpecific?.DamageType != null)?.TraitSpecific;
+            // Of a feature that came again in a better version, only the last; and no rows that only point elsewhere.
+            var latest = a.Features.GroupBy(f => FamilyOf(f.Key)).ToDictionary(g => g.Key, g => g.Last().Key);
             foreach (var kv in a.Features)
             {
                 var def = kv.Key;
+                string family = FamilyOf(def);
+                if (latest[family] != def || def is ClassFeature && (Exceptions.IsScoreIncrease(def.Id) || Exceptions.IsPlaceholder(def.Id) && (a.Subclass != null || a.Level > 1))) continue;
                 // A chosen option (Fighting Style: Defense) stands in for the feature it belongs to.
-                if (a.Features.Any(o => o.Key != def && ParentOf(o.Key) == def.Id)) continue;
+                if (a.Features.Any(o => o.Key != def && ParentOf(o.Key) is string parent && FamilyOf(Data.Find(parent)) == family)) continue;
                 var line = new FeatureLine { Name = def.Name, Source = kv.Value, RefId = def.Id };
                 line.Description.AddRange(Describe(def.Id));
                 if (def.Id == Exceptions.DamageResistance && ancestry != null)
@@ -326,10 +379,10 @@ namespace Adventure.Characters
                 if (def.Id == Exceptions.BreathWeapon && ancestry?.BreathWeapon is BreathWeapon b)
                 {
                     var damage = Safe(b.Damage).FirstOrDefault();
-                    line.Description.Add("Yours: " + Area(b.AreaOfEffect) + ", " + damage?.DiceAt(CreationLevel) + " " + NameOf(damage?.DamageType)?.ToLowerInvariant()
+                    line.Description.Add("Yours: " + Area(b.AreaOfEffect) + ", " + damage?.DiceAt(a.Level) + " " + NameOf(damage?.DamageType)?.ToLowerInvariant()
                         + ", " + FullAbilityName(b.Dc?.DcType) + " save DC " + (8 + mod(b.Dc?.SourceAbility) + s.ProficiencyBonus) + ".");
                 }
-                var chosen = a.Nodes.Where(n => n.Owner == def.Id).SelectMany(n => n.Picked).Where(e => e.Nested.Count == 0 || e.Leaves.Count > 0)
+                var chosen = a.Nodes.Where(n => n.Owner != null && FamilyOf(Data.Find(n.Owner)) == family).SelectMany(n => n.Picked).Where(e => e.Nested.Count == 0 || e.Leaves.Count > 0)
                     .SelectMany(e => e.Nested.Count > 0 ? e.Leaves.Select(l => DisplayName(Data.Find(l.Id))) : new[] { e.Label }).ToList();
                 if (chosen.Count > 0) line.Description.Add("Chosen: " + string.Join(", ", chosen) + ".");
                 s.Features.Add(line);

@@ -47,7 +47,10 @@ namespace Adventure.Characters
 
         public bool TwoDice => Advantage != Disadvantage && Second.HasValue;
         public int Kept => !TwoDice ? First : Advantage ? Math.Max(First, Second.Value) : Math.Min(First, Second.Value);
-        public int Total => Kept + Modifier;
+        /// <summary>The die counts as at least this (Reliable Talent). 0 = no such rule.</summary>
+        public int Floor;
+        public bool Raised => Kept < Floor;
+        public int Total => Math.Max(Kept, Floor) + Modifier;
     }
 
     /// <summary>Damage or healing dice. On a critical hit the dice are doubled, not the bonus.</summary>

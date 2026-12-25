@@ -25,7 +25,41 @@ namespace Adventure.Characters
             public static readonly Dictionary<string, string[]> Proficiencies = new Dictionary<string, string[]>
             {
                 ["feature.bonus-proficiency"] = new[] { "proficiency.heavy-armor" }, // Life domain
+                ["feature.slippery-mind"] = new[] { "proficiency.saving-throw-wis" },
+                ["feature.diamond-soul"] = new[]
+                {
+                    "proficiency.saving-throw-str", "proficiency.saving-throw-dex", "proficiency.saving-throw-con",
+                    "proficiency.saving-throw-int", "proficiency.saving-throw-wis", "proficiency.saving-throw-cha",
+                },
             };
+
+            /// <summary>Features that let the player choose this many skills.</summary>
+            public static readonly Dictionary<string, int> SkillChoices = new Dictionary<string, int> { ["feature.bonus-proficiencies"] = 3 }; // Lore
+
+            /// <summary>Points added to abilities, up to a higher cap.</summary>
+            public static readonly Dictionary<string, (string[] abilities, int points, int cap)> ScoreGifts = new Dictionary<string, (string[], int, int)>
+            {
+                ["feature.primal-champion"] = (new[] { "ability.str", "ability.con" }, 4, 24),
+            };
+
+            public static bool IsScoreIncrease(string featureId) => featureId.IndexOf("ability-score-improvement", StringComparison.Ordinal) >= 0;
+
+            /// <summary>Rows of the class table that only say "a feature of your subclass".</summary>
+            public static bool IsPlaceholder(string featureId) => SubclassRows.Contains(featureId) || Improvement.IsMatch(featureId);
+            static readonly System.Text.RegularExpressions.Regex Improvement = new System.Text.RegularExpressions.Regex(@"-improvement-\d+$", System.Text.RegularExpressions.RegexOptions.Compiled);
+            static readonly HashSet<string> SubclassRows = new HashSet<string>
+            {
+                "feature.primal-path", "feature.bard-college", "feature.divine-domain", "feature.druid-circle", "feature.martial-archetype",
+                "feature.monastic-tradition", "feature.sacred-oath", "feature.ranger-archetype", "feature.roguish-archetype",
+                "feature.sorcerous-origin", "feature.otherworldly-patron", "feature.arcane-tradition",
+            };
+
+            public const string BonusCantrip = "feature.bonus-cantrip", MagicalSecrets = "feature.magical-secrets-", MoreSecrets = "feature.additional-magical-secrets",
+                PactOfTheTome = "feature.pact-of-the-tome", AncientSecrets = "feature.eldritch-invocation-book-of-ancient-secrets",
+                SpellMastery = "feature.spell-mastery", SignatureSpell = "feature.signature-spell";
+            public const string JackOfAllTrades = "feature.jack-of-all-trades", RemarkableAthlete = "feature.remarkable-athlete",
+                FastMovement = "feature.fast-movement", AuraOfProtection = "feature.aura-of-protection",
+                ImprovedCritical = "feature.improved-critical", SuperiorCritical = "feature.superior-critical";
 
             /// <summary>Extra hit points per level.</summary>
             public static readonly Dictionary<string, int> HitPointsPerLevel = new Dictionary<string, int>
@@ -51,6 +85,8 @@ namespace Adventure.Characters
 
             /// <summary>Classes that prepare from a spellbook → level 1 spells in the book at class level 1.</summary>
             public static readonly Dictionary<string, int> SpellbookSpells = new Dictionary<string, int> { ["class.wizard"] = 6 };
+            /// <summary>Spells a wizard adds to the book at each later level.</summary>
+            public const int SpellbookPerLevel = 2;
 
             /// <summary>For classes with an armor restriction ("Druids will not wear metal armor"): armor that is not metal.</summary>
             public static readonly HashSet<string> NonMetalArmor = new HashSet<string>
