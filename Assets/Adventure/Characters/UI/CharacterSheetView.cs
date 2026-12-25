@@ -31,6 +31,7 @@ namespace Adventure.Characters.UI
         readonly List<VisualElement> medals = new List<VisualElement>();
         readonly VisualElement scene, ring, light;
         readonly Button storyButton;
+        Tween turning;
         bool storyShown, entered;
 
         public CharacterSheetView(CharacterRules rules, CharacterDraft draft)
@@ -107,20 +108,26 @@ namespace Adventure.Characters.UI
             return label;
         }
 
-        /// <summary>The same, made smaller when the text is too long for the width.</summary>
+        /// <summary>
+        /// The same, made smaller when the text is too long for the width. Our own widths set the size; best-fit corrects it
+        /// downwards should Unity measure the text wider, and after that it gets an ellipsis. Both also look at the height,
+        /// so the box is always at least one line of the font high, around the same middle.
+        /// </summary>
         static Label Fitted(string text, string classes, byte[] font, float max, float min, float x, float y, float width, float height)
         {
+            float size = LegendText.Fit(font, text, width, max, min), line = Mathf.Ceil(size * LegendText.LineHeight(font)) + 2;
+            foreach (var part in (text ?? "").Split('\n').Skip(1)) line += Mathf.Ceil(size * LegendText.LineHeight(font));
+            if (line > height) { y -= (line - height) / 2; height = line; }
             var label = Text(text, classes, x, y, width, height);
             Fit(label, font, width, max, min);
+            if (size > min) label.style.unityTextAutoSize = new TextAutoSize(TextAutoSizeMode.BestFit, min, size);
             return label;
         }
 
-        /// <summary>Our own estimate sets the size; best-fit corrects it downwards if Unity measures the text wider.</summary>
         static void Fit(Label label, byte[] font, float width, float max, float min)
         {
-            float size = LegendText.Fit(font, label.text, width, max, min);
-            label.style.fontSize = size;
-            label.style.unityTextAutoSize = new TextAutoSize(TextAutoSizeMode.BestFit, Mathf.Min(min, size), size);
+            label.style.fontSize = LegendText.Fit(font, label.text, width, max, min);
+            label.style.overflow = Overflow.Hidden; // the ellipsis needs it
             label.style.textOverflow = TextOverflow.Ellipsis;
         }
 
@@ -216,7 +223,7 @@ namespace Adventure.Characters.UI
             medal.Add(art.Picture(0, 0, size, size, look.ClassArt(big ? "prime" : "round")));
             string name = a.FullName ?? a.Name;
             medal.Add(Text(name, "medal__name", c - 90, c - (big ? 68 : 50), 180, big ? 24 : 20));
-            medal.Add(Text(a.Score.HasValue ? Ui.Signed(a.Modifier) : None, "medal__modifier", c - 90, c - (big ? 56 : 44), 180, big ? 100 : 80));
+            medal.Add(Text(a.Score.HasValue ? Ui.Signed(a.Modifier) : None, "medal__modifier", c - 90, c - (big ? 76 : 52), 180, big ? 140 : 96));
             medal.Add(Text(a.Score?.ToString() ?? None, "medal__score", c - 90, c + (big ? 31 : 20), 180, 24));
             var save = Box(a.SaveProficient ? "save save--on" : "save", c - 58, c + (big ? 64 : 46), 116, 42);
             art.Set(save, a.SaveProficient ? "plaque_on" : "plaque");
@@ -293,7 +300,7 @@ namespace Adventure.Characters.UI
             gem.Add(Fitted(max > 0 ? now.ToString() : None, "gem__number", LegendText.Black, 120, 40, 72, 26, 108, 176));
             string die = "Hit die " + (sheet.HitDie > 0 ? sheet.Level + "d" + sheet.HitDie : None);
             root.Add(Tip(gem, "Hit points", now + " of " + max + " left. " + die));
-            root.Add(Text("Hit points", "lower__title", 290, 895, 170, 42));
+            root.Add(Text("Hit points", "lower__title", 290, 891, 170, 50));
             root.Add(Text(now + " of " + max + " left", "lower__line", 290, 933, 170, 24));
             root.Add(Text(die, "lower__line", 290, 957, 170, 24));
 
@@ -315,7 +322,7 @@ namespace Adventure.Characters.UI
             gem.Add(Fitted(sheet.ArmorClass.ToString(), "gem__number", LegendText.Black, 128, 40, 45, 18, 140, 176));
             var lines = ArmorLines();
             root.Add(Tip(gem, "Armor Class " + sheet.ArmorClass, string.Join(" ", lines), () => sheet.Warnings));
-            root.Add(Text("Armor Class", "lower__title lower--right", 1464, 895, 170, 42));
+            root.Add(Text("Armor Class", "lower__title lower--right", 1464, 891, 170, 50));
             for (int i = 0; i < lines.Count && i < 5; i++) root.Add(Fitted(lines[i], "lower__line lower--right", LegendText.Body, 19, 15, 1454, 933 + i * 24, 180, 24));
         }
 
@@ -370,17 +377,18 @@ namespace Adventure.Characters.UI
 
         void TurnPage()
         {
+            if (turning != null && turning.Running) return;
             tips.Hide();
             storyShown = !storyShown;
             storyButton.text = storyShown ? "\u2039 Numbers" : "Story";
             if (storyShown && story.childCount == 0) Part(story, Story, 58, 130);
             VisualElement from = storyShown ? numbers : story, to = storyShown ? story : numbers;
-            Tween.Run(from, 0.12f, t => from.style.opacity = 1 - t, () =>
+            turning = Tween.Run(from, 0.12f, t => from.style.opacity = 1 - t, () =>
             {
                 from.style.display = DisplayStyle.None;
                 from.style.opacity = 1;
                 to.style.display = DisplayStyle.Flex;
-                Motion.Enter(to, 0.25f, 0, 10);
+                turning = Motion.Enter(to, 0.25f, 0, 10);
             });
         }
     }

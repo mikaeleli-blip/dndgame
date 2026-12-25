@@ -76,7 +76,8 @@ namespace Adventure.Characters.UI
             pickingMode = PickingMode.Ignore;
             this.StretchToParentSize();
             scroll = Ui.Scroll("glass__scroll");
-            scroll.style.maxHeight = LongestText;
+            // As high as the text, up to a limit; a scroll view does not take the height of its content by itself.
+            body.RegisterCallback<GeometryChangedEvent>(_ => scroll.style.height = Mathf.Min(body.layout.height, LongestText));
             scroll.Add(body);
             bubble.Add(title);
             bubble.Add(summary);
@@ -84,7 +85,7 @@ namespace Adventure.Characters.UI
             bubble.Add(hint);
             bubble.style.display = DisplayStyle.None;
             bubble.pickingMode = PickingMode.Ignore;
-            bubble.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            bubble.RegisterCallback<GeometryChangedEvent>(e => { if (e.target == bubble) Place(); });
             Add(bubble);
             opening = schedule.Execute(Open);
             opening.Pause();
@@ -195,18 +196,30 @@ namespace Adventure.Characters.UI
             bubble.style.top = at.y;
         }
 
-        /// <summary>Above the anchor, else below, else beside it; always inside the bounds as far as it fits.</summary>
+        const float WingLeft = 500, WingRight = 1436;
+
+        /// <summary>Over the scene for the wings; elsewhere above the anchor, else below, else beside it; always inside the bounds as far as it fits.</summary>
         static Vector2 Beside(Rect anchor, Vector2 size, Rect bounds)
         {
             float left = bounds.xMin + Margin, top = bounds.yMin + Margin;
             float right = bounds.xMax - Margin - size.x, bottom = bounds.yMax - Margin - size.y;
             float x = anchor.center.x - size.x / 2, y = anchor.yMin - Gap - size.y;
-            if (y < top) y = anchor.yMax + Gap;
-            if (y > bottom)
+            // Over the scene for the two wings, so that it does not cover the list the pointer is going through.
+            bool leftWing = anchor.center.x < WingLeft, rightWing = anchor.center.x > WingRight;
+            if (anchor.yMax < 800 && anchor.yMin > 70 && (leftWing || rightWing))
             {
-                x = anchor.xMax + Gap;
-                if (x > right) x = anchor.xMin - Gap - size.x;
-                y = anchor.center.y - size.y / 2;
+                x = leftWing ? WingLeft : WingRight - size.x;
+                y = anchor.yMin - 20;
+            }
+            else
+            {
+                if (y < top) y = anchor.yMax + Gap;
+                if (y > bottom)
+                {
+                    x = anchor.xMax + Gap;
+                    if (x > right) x = anchor.xMin - Gap - size.x;
+                    y = anchor.center.y - size.y / 2;
+                }
             }
             return new Vector2(Mathf.Max(left, Mathf.Min(x, right)), Mathf.Max(top, Mathf.Min(y, bottom)));
         }

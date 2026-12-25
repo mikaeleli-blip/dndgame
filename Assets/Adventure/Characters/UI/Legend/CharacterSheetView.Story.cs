@@ -39,7 +39,7 @@ namespace Adventure.Characters.UI
         static void Page(VisualElement root, IEnumerable<(string title, string text)> parts, float x)
         {
             var area = Ui.Scroll("wing-scroll");
-            Place(area, x - 10, 78, 444, 700);
+            Place(area, x - 10, 78, 444, 710);
             foreach (var (title, text) in parts)
             {
                 var heading = Heading(title, 0, 0, 412);

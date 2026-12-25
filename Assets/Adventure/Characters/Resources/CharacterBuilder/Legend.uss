@@ -1,6 +1,6 @@
 /* The character sheet, "The Legend": stained glass, brass and parchment. All sizes are units of a 1920x1080 sheet; places
    and sizes that depend on the character are set in CharacterSheetView. Every rule starts with .legend, so nothing here
-   touches the builder. */
+   touches the builder; the class names must not be ones that Builder.uss styles, since those rules apply here too. */
 
 .legend {
     --ink: rgb(42, 35, 88);
@@ -18,13 +18,13 @@
 
 /* Heading ink per class, at least 7:1 on the parchment. */
 .legend--barbarian { --ink: rgb(116, 32, 26); }
-.legend--bard { --ink: rgb(107, 24, 72); }
-.legend--cleric { --ink: rgb(98, 58, 10); }
-.legend--druid { --ink: rgb(31, 74, 42); }
+.legend--bard { --ink: rgb(110, 21, 72); }
+.legend--cleric { --ink: rgb(92, 61, 8); }
+.legend--druid { --ink: rgb(29, 74, 40); }
 .legend--fighter { --ink: rgb(43, 65, 82); }
-.legend--monk { --ink: rgb(122, 48, 16); }
-.legend--paladin { --ink: rgb(30, 58, 110); }
-.legend--ranger { --ink: rgb(45, 70, 30); }
+.legend--monk { --ink: rgb(112, 45, 8); }
+.legend--paladin { --ink: rgb(18, 58, 107); }
+.legend--ranger { --ink: rgb(22, 66, 61); }
 .legend--rogue { --ink: rgb(74, 35, 80); }
 .legend--sorcerer { --ink: rgb(125, 18, 48); }
 .legend--warlock { --ink: rgb(67, 24, 122); }
@@ -40,7 +40,7 @@
 .legend .error { color: var(--red); white-space: normal; -unity-text-align: upper-left; }
 
 .legend .heading { flex-direction: row; align-items: center; }
-.legend .heading__text { font-size: 46px; height: 64px; flex-shrink: 0; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .heading__text { font-size: 46px; height: 70px; flex-shrink: 0; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .heading__rule { flex-grow: 1; height: 2px; margin: 8px 0 0 16px; background-color: rgb(63, 51, 87); opacity: 0.35; }
 
 /* Everything with a tip. */
@@ -107,7 +107,7 @@
 .legend .words .unity-label { margin-right: 4px; }
 .legend .words__name { -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 
-.legend .chip__icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
+.legend .round-chip__icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
 
 .legend .casting { flex-direction: row; align-items: center; }
 .legend .casting__number { flex-direction: row; align-items: center; height: 60px; margin-right: 22px; flex-shrink: 0; }
@@ -116,8 +116,8 @@
 .legend .casting__slots { flex-direction: row; align-items: center; height: 60px; flex-shrink: 0; }
 .legend .casting__slot { width: 36px; height: 46px; margin-right: 4px; flex-shrink: 0; }
 
-.legend .attack__damage { font-size: 17.5px; }
-.legend .attack__note { color: var(--teal); }
+.legend .strike__damage { font-size: 17.5px; }
+.legend .strike__note { color: var(--teal); }
 
 .legend .totals { flex-direction: row; align-items: center; height: 46px; margin-left: 6px; flex-shrink: 0; }
 .legend .totals__number { font-size: 28px; margin: 2px 0 0 8px; }
@@ -138,7 +138,7 @@
 .legend .facts { flex-direction: row; justify-content: center; }
 .legend .fact { align-items: center; margin: 0 20px; flex-shrink: 0; }
 .legend .fact .unity-label { -unity-text-align: middle-center; }
-.legend .fact__value { font-size: 38px; height: 40px; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .fact__value { font-size: 38px; height: 58px; margin: -9px 0; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .fact__name { font-size: 17px; height: 20px; margin-top: -3px; color: rgb(214, 230, 226); }
 .legend .gem { border-radius: 126px; }
 .legend .gem:hover, .legend.keyboard-focus .gem:focus { background-color: rgba(255, 208, 122, 0.16); }
@@ -160,6 +160,7 @@
     border-color: rgb(185, 120, 42);
     border-radius: 8px;
 }
+.legend .glass__scroll { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
 .legend .glass--pinned { border-color: rgb(255, 211, 107); }
 .legend .glass .unity-label { white-space: normal; -unity-text-align: upper-left; }
 .legend .glass .glass__title { font-size: 25px; margin-bottom: 2px; color: rgb(255, 224, 143); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }

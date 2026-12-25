@@ -236,17 +236,27 @@ namespace Adventure.Characters.UI
             float chip = Mathf.Min(46, h - 2);
             var box = Box("spell", x, y, 206, h);
             box.Add(Chip(s.Id, "spell", 0, (h - chip) / 2 - (h > 48 ? 2.5f : 0), chip));
-            box.Add(Fitted(s.Name, "ink", LegendText.Heading, h > 48 ? 23 : 21, 15, chip + 8, h > 48 ? -3 : 0, 150, h));
+            box.Add(Fitted(TwoLined(s.Name, 150), "ink", LegendText.Heading, LegendText.Width(LegendText.Heading, s.Name, 17) > 150 ? 17 : h > 48 ? 23 : 21, 15, chip + 8, h > 48 ? -3 : 0, 150, h));
             return box;
+        }
+
+        /// <summary>A name that would get too small on one line is broken in the middle.</summary>
+        static string TwoLined(string name, float width)
+        {
+            if (LegendText.Width(LegendText.Heading, name, 17) <= width) return name;
+            int best = -1;
+            for (int i = 0; i < name.Length; i++)
+                if (name[i] == ' ' && (best < 0 || Mathf.Abs(name.Length / 2f - i) < Mathf.Abs(name.Length / 2f - best))) best = i;
+            return best < 0 ? name : name.Substring(0, best) + "\n" + name.Substring(best + 1);
         }
 
         /// <summary>A round piece of class glass with a white icon on it.</summary>
         VisualElement Chip(string id, string kind, float x, float y, float size)
         {
-            var chip = Box("chip", x, y, size, size);
+            var chip = Box("round-chip", x, y, size, size);
             float edge = size * 5 / 46;
             chip.Add(art.Picture(-edge, -edge, size + 2 * edge, size + 2 * edge, look.ClassArt("chip")));
-            chip.Add(Place(art.Icon(id, kind, "chip__icon"), size * 0.195f, size * 0.195f, size * 0.61f, size * 0.61f));
+            chip.Add(Place(art.Icon(id, kind, "round-chip__icon"), size * 0.195f, size * 0.195f, size * 0.61f, size * 0.61f));
             return chip;
         }
 
@@ -274,7 +284,7 @@ namespace Adventure.Characters.UI
         VisualElement AttackBox(AttackLine a, float y, float h, bool design)
         {
             var item = ItemOf(a);
-            var box = Box("attack", 6, y, RightWidth + 4, h);
+            var box = Box("strike", 6, y, RightWidth + 4, h);
             float x = 4, number = design ? h > 50 ? 50 : 36 : Mathf.Min(62, h * 0.8f), column = design ? 72 : number * 1.44f;
             if (!design)
             {
@@ -286,13 +296,13 @@ namespace Adventure.Characters.UI
             box.Add(Fitted(Ui.Signed(a.AttackBonus), "red", LegendText.Black, number, 20, x, 0, column, h));
             x += column;
             float width = RightWidth + 4 - x;
-            string details = Details(a), title = Natural(a.Name);
+            string details = Details(a, width), title = Natural(a.Name);
             if (h < 50) // one line: name and damage
             {
                 float name = Mathf.Min(23, h * 0.6f), nameWidth = Mathf.Ceil(LegendText.Width(LegendText.Heading, title, name)) + 4;
                 box.Add(Text(title, "ink", x, 0, nameWidth, h));
                 box[box.childCount - 1].style.fontSize = name;
-                box.Add(Fitted(a.Damage, "attack__damage", LegendText.Body, 17.5f, 15, x + nameWidth + 5, 1, width - nameWidth - 5, h));
+                box.Add(Fitted(a.Damage, "strike__damage", LegendText.Body, 17.5f, 15, x + nameWidth + 5, 1, width - nameWidth - 5, h));
             }
             else
             {
@@ -300,15 +310,15 @@ namespace Adventure.Characters.UI
                 bool third = !design && h >= 72 && details != a.Damage;
                 float name = design ? 23 : Mathf.Clamp(h * 0.31f, 21, 28), middle = h / 2 - (third ? 11 : 0);
                 box.Add(Fitted(title, "ink", LegendText.Heading, name, 17, x, middle - name * 0.42f - 21, width, 40));
-                box.Add(Fitted(third ? a.Damage : details, "attack__damage", LegendText.Body, third ? 19 : 17.5f, 15, x, middle - 1, width, 24));
-                if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "attack__note", LegendText.Body, 17, 15, x, middle + 20, width, 24));
+                box.Add(Fitted(third ? a.Damage : details, "strike__damage", LegendText.Body, third ? 19 : 17.5f, 15, x, middle - 1, width, 24));
+                if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "strike__note", LegendText.Body, 17, 15, x, middle + 20, width, 24));
             }
             string note = Join("\n", a.Damage, a.Note, a.Proficient ? null : "Not proficient: no proficiency bonus");
             return Tip(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)));
         }
 
-        /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and the short notes. Long ones are in the tip.</summary>
-        static string Details(AttackLine a)
+        /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and as many short notes as fit. All are in the tip.</summary>
+        static string Details(AttackLine a, float width)
         {
             string text = a.Damage;
             if (!a.Proficient) text += ", not proficient";
@@ -316,7 +326,8 @@ namespace Adventure.Characters.UI
             {
                 string note = full.StartsWith("No ammunition", StringComparison.Ordinal) ? "No ammunition" : full;
                 if (note.Length > 30) continue;
-                text += note.EndsWith(" two-handed", StringComparison.Ordinal) ? ", or " + note : ", " + char.ToLowerInvariant(note[0]) + note.Substring(1);
+                string more = text + (note.EndsWith(" two-handed", StringComparison.Ordinal) ? ", or " + note : ", " + char.ToLowerInvariant(note[0]) + note.Substring(1));
+                if (LegendText.Width(LegendText.Body, more, 16) <= width) text = more;
             }
             return text;
         }

@@ -106,7 +106,8 @@ namespace Adventure.Characters.UI
                 var f = sheet.Features[i];
                 var box = Box("small", 6 + i / rows * 212, i % rows * row, 210, row);
                 box.Add(art.Icon(f.RefId, Kind(f.RefId, "feature"), "small__icon"));
-                var label = Ignored(Ui.Text(f.Name, "small__name"));
+                int dash = f.Name.IndexOf(" - ", System.StringComparison.Ordinal); // "Dragon Ancestor: Blue - Lightning Damage"
+                var label = Ignored(Ui.Text(dash > 0 ? f.Name.Substring(0, dash) : f.Name, "small__name"));
                 Fit(label, LegendText.Body, 176, Mathf.Min(18.5f, size + 1), 15);
                 box.Add(label);
                 grid.Add(Tip(box, f.Name, f.Source, () => f.Description));

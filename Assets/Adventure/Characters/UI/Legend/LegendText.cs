@@ -48,11 +48,19 @@ namespace Adventure.Characters.UI
             78, 96, 105, 77, 105, 94, 66, 100, 107, 52, 57, 99, 53, 161, 106, 99, 104, 104, 70, 77, 68, 104, 89, 140, 92, 89, 85, 59, 61, 59, 96,
         };
 
+        /// <summary>Of the font size; the Grenze cuts have tall lines.</summary>
+        public static float LineHeight(byte[] font) => font == Body || font == Bold ? 1.2f : 1.48f;
+
+        /// <summary>The widest line of the text.</summary>
         public static float Width(byte[] font, string text, float size)
         {
-            int sum = 0;
-            foreach (char c in text ?? "") sum += c >= ' ' && c <= '~' ? font[c - ' '] : 120; // others: as wide as a wide letter
-            return sum * size / 200f;
+            int sum = 0, widest = 0;
+            foreach (char c in text ?? "")
+            {
+                sum = c == '\n' ? 0 : sum + (c >= ' ' && c <= '~' ? font[c - ' '] : 120); // others: as wide as a wide letter
+                widest = Mathf.Max(widest, sum);
+            }
+            return widest * size / 200f;
         }
 
         /// <summary>The largest size, up to max, at which the text fits; never under min.</summary>
