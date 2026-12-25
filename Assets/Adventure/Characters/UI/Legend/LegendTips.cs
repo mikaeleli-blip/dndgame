@@ -76,6 +76,7 @@ namespace Adventure.Characters.UI
         readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("", "glass__hint");
         readonly ScrollView scroll;
         readonly IVisualElementScheduledItem opening, fitting;
+        int fits;
         VisualElement anchor, wantedAnchor, watched;
         TipText wanted;
         Tween fade;
@@ -94,7 +95,12 @@ namespace Adventure.Characters.UI
             // As high as the text, up to a limit; a scroll view does not take the height of its content by itself.
             body.style.flexShrink = 0;
             body.RegisterCallback<GeometryChangedEvent>(_ => Fit());
-            fitting = schedule.Execute(Fit);
+            fitting = schedule.Execute(() =>
+            {
+                Fit();
+                Place(); // right after a page was built its elements may not have their places yet
+                if (++fits < 4) fitting.ExecuteLater(60);
+            });
             fitting.Pause();
             scroll.Add(body);
             bubble.Add(title);
@@ -157,6 +163,7 @@ namespace Adventure.Characters.UI
         public void Hide()
         {
             opening.Pause();
+            fitting.Pause();
             fade?.Stop();
             Pinned = false;
             anchor = wantedAnchor = null;
@@ -199,6 +206,7 @@ namespace Adventure.Characters.UI
             scroll.style.display = body.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             scroll.style.height = StyleKeyword.Null;
             scroll.scrollOffset = Vector2.zero;
+            fits = 0;
             fitting.ExecuteLater(20);
             bubble.EnableInClassList("glass--pinned", Pinned);
             SetPicking(bubble, Pinned ? PickingMode.Position : PickingMode.Ignore);

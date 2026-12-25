@@ -454,7 +454,7 @@
 .legend .level-coin--on, .legend .level-coin--on:hover { border-color: rgb(255, 224, 143); background-color: rgb(247, 205, 106); }
 .legend .level-coin--on .level-coin__number { color: rgb(42, 31, 75); }
 .legend .level-points { flex-direction: row; align-items: center; height: 74px; margin-bottom: 6px; flex-shrink: 0; }
-.legend .level-points .kit-tabs { margin: 0 0 0 40px; }
+.legend .level-points .kit-tabs { margin: 0 0 0 40px; flex-wrap: nowrap; }
 .legend .level-gain { margin-bottom: 4px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
 .legend .st-count--low { background-color: rgba(255, 217, 138, 0.16); border-radius: 12px; }
 .legend .st-slot__count { font-size: 21px; color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
