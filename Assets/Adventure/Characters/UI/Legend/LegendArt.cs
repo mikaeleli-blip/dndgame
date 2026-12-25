@@ -35,6 +35,9 @@ namespace Adventure.Characters.UI
             view.RegisterCallback<DetachFromPanelEvent>(e => { if (e.target == view) Release(); });
         }
 
+        /// <summary>Whether there is such a picture.</summary>
+        public static bool Has(string name) => Resources.Load<Texture2D>(Folder + name) != null;
+
         /// <summary>An element that shows a picture and never takes the pointer.</summary>
         public VisualElement Picture(float x, float y, float width, float height, string name, string fallback = null)
         {

@@ -220,7 +220,7 @@ namespace Adventure.Characters.UI
         }
 
         /// <summary>Anchors left of WingLeft and right of WingRight get their tip on the other side of that line, over the picture.</summary>
-        public float WingLeft = 500, WingRight = 1436;
+        public float WingLeft = 500, WingRight = 1436, WingBottom = 800;
 
         /// <summary>Over the scene for the wings; elsewhere above the anchor, else below, else beside it; always inside the bounds as far as it fits.</summary>
         Vector2 Beside(Rect anchor, Vector2 size, Rect bounds)
@@ -230,7 +230,7 @@ namespace Adventure.Characters.UI
             float x = anchor.center.x - size.x / 2, y = anchor.yMin - Gap - size.y;
             // Over the scene for the two wings, so that it does not cover the list the pointer is going through.
             bool leftWing = anchor.center.x < WingLeft, rightWing = anchor.center.x > WingRight;
-            if (anchor.yMax < 800 && anchor.yMin > 70 && (leftWing || rightWing))
+            if (anchor.yMax < WingBottom && anchor.yMin > 70 && (leftWing || rightWing))
             {
                 x = leftWing ? WingLeft : WingRight - size.x;
                 y = anchor.yMin - 20;

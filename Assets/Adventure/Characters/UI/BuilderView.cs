@@ -126,7 +126,7 @@ namespace Adventure.Characters.UI
         /// <summary>Esc: close a tip that was kept open. False when there was none.</summary>
         public bool CloseOverlay()
         {
-            if (!frame.Tips.Pinned) return false;
+            if (!frame.Tips.Pinned) return slides.TryGetValue(current, out var slide) && slide is ILegendLayout layout && layout.CloseOverlay();
             frame.Tips.Hide();
             return true;
         }
@@ -283,6 +283,15 @@ namespace Adventure.Characters.UI
             frame.SetParchment(wide);
             float left = wide ? 672 : 1462, width = wide ? 1200 : 414;
             LegendFrame.Place(page, left, 78, width + 28, 814);
+            var layout = slide as ILegendLayout;
+            if (layout != null)
+            {
+                frame.SetParchment(layout.Parchment);
+                var at = layout.Page;
+                width = Mathf.Max(0, at.width - 34);
+                LegendFrame.Place(page, at.x, at.y, at.width, at.height);
+            }
+            Show(page, width > 0);
 
             if (!Ui.Try(() => FillSlide(slide, legend, width), out var error))
             {

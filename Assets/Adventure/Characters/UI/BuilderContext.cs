@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Adventure.Characters.UI
@@ -34,6 +35,18 @@ namespace Adventure.Characters.UI
         /// <summary>True: the parchment starts at x 620 (lists). False: at x 1200, with the glass as the main thing.</summary>
         bool Wide { get; }
         void BuildStage(VisualElement stage, BuilderContext context);
+    }
+
+    public enum LegendParchment { Side, Wide, Low }
+
+    /// <summary>For an ILegendSlide that needs other places than the usual two.</summary>
+    public interface ILegendLayout
+    {
+        LegendParchment Parchment { get; }
+        /// <summary>The scrolling part, in sheet units; Kit.Width is 34 less. Without a width there is none: everything is on the stage.</summary>
+        Rect Page { get; }
+        /// <summary>Esc: close what is open over the slide. False when there was nothing.</summary>
+        bool CloseOverlay();
     }
 
     /// <summary>One slide. Build is called again after every Changed; keep view state (search text, open tab) in fields.</summary>

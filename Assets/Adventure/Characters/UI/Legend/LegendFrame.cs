@@ -9,14 +9,14 @@ namespace Adventure.Characters.UI
     /// </summary>
     public sealed class LegendFrame
     {
-        const float ParchmentHeight = 928, NarrowX = 1136, WideX = 560, SillY = 902, SillHeight = 44;
+        const float ParchmentHeight = 928, LowHeight = 960, NarrowX = 1136, WideX = 560, SillY = 902, SillHeight = 44;
 
         public readonly LegendStage Stage;
         public readonly LegendTips Tips;
 
-        readonly VisualElement narrow, wide, narrowSide, wideSide;
+        readonly VisualElement narrow, wide, low, narrowSide, wideSide, lowSide;
         readonly Action sides;
-        bool isWide;
+        LegendParchment shown;
 
         public LegendFrame(LegendArt art, bool parchment = true)
         {
@@ -28,8 +28,9 @@ namespace Adventure.Characters.UI
             float room = 0;
             void Sides()
             {
-                LegendStage.Show(narrowSide, isWide ? 0 : room);
-                LegendStage.Show(wideSide, isWide ? room : 0);
+                LegendStage.Show(narrowSide, shown == LegendParchment.Side ? room : 0);
+                LegendStage.Show(wideSide, shown == LegendParchment.Wide ? room : 0);
+                LegendStage.Show(lowSide, shown == LegendParchment.Low ? room : 0);
             }
             if (parchment)
             {
@@ -37,6 +38,8 @@ namespace Adventure.Characters.UI
                 wide = art.Picture(WideX, 0, LegendStage.Width - WideX, ParchmentHeight, "parchment_wide");
                 narrowSide = LegendStage.Mirror(art.Picture(LegendStage.Width - 1, 0, LegendStage.Width - NarrowX, ParchmentHeight, "parchment"), true);
                 wideSide = LegendStage.Mirror(art.Picture(LegendStage.Width - 1, 0, LegendStage.Width - WideX, ParchmentHeight, "parchment_wide"), true);
+                low = art.Picture(WideX, 0, LegendStage.Width - WideX, LowHeight, "parchment_low"); // begins at y 336
+                lowSide = LegendStage.Mirror(art.Picture(LegendStage.Width - 1, 0, LegendStage.Width - WideX, LowHeight, "parchment_low"), true);
             }
             Stage = new LegendStage((side, below) =>
             {
@@ -52,7 +55,7 @@ namespace Adventure.Characters.UI
                 if (parchment) Sides();
             });
             Tips = new LegendTips(Stage) { WingLeft = -10000 };
-            foreach (var e in new[] { left, right, floor, art.Picture(0, 0, LegendStage.Width, LegendStage.Height, "builder_bg"), narrowSide, wideSide, narrow, wide, sill })
+            foreach (var e in new[] { left, right, floor, art.Picture(0, 0, LegendStage.Width, LegendStage.Height, "builder_bg"), narrowSide, wideSide, lowSide, narrow, wide, low, sill })
                 if (e != null) Stage.Canvas.Add(e);
             if (parchment)
             {
@@ -61,13 +64,18 @@ namespace Adventure.Characters.UI
             }
         }
 
-        public void SetParchment(bool toWide)
+        public void SetParchment(bool toWide) => SetParchment(toWide ? LegendParchment.Wide : LegendParchment.Side);
+
+        public void SetParchment(LegendParchment to)
         {
-            isWide = toWide;
-            narrow.style.display = toWide ? DisplayStyle.None : DisplayStyle.Flex;
-            wide.style.display = toWide ? DisplayStyle.Flex : DisplayStyle.None;
+            shown = to;
+            LegendStage.Show(narrow, to == LegendParchment.Side ? 1 : 0);
+            LegendStage.Show(wide, to == LegendParchment.Wide ? 1 : 0);
+            LegendStage.Show(low, to == LegendParchment.Low ? 1 : 0);
             // Tips of what is on the parchment open on the glass, so that they do not cover the choices.
-            Tips.WingRight = toWide ? 640 : 1440;
+            Tips.WingRight = to != LegendParchment.Side ? 640 : 1440;
+            Tips.WingLeft = -10000;
+            Tips.WingBottom = 800;
             sides?.Invoke();
         }
 

@@ -56,6 +56,9 @@ namespace Adventure.Characters.UI
         /// <summary>Redraw this slide after a change of view state only (nothing to save).</summary>
         protected void Refresh() => Context.Redraw();
 
+        /// <summary>The element that gets the focus after the next build, instead of the one that has it now.</summary>
+        protected void FocusNext(string name) => focusName = name;
+
         /// <summary>Open another slide from a button in this one.</summary>
         protected void GoTo(BuilderStep step)
         {
