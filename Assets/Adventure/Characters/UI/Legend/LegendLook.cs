@@ -31,6 +31,9 @@ namespace Adventure.Characters.UI
             race = Name(raceId) ?? DefaultRace;
         }
 
+        /// <summary>For the builder: neutral teal while there is no class yet.</summary>
+        public static LegendLook Building(CharacterDraft d) => new LegendLook(d.ClassId ?? "class.none", d.RaceId);
+
         /// <summary>"race.half-elf" → "half_elf".</summary>
         static string Name(string id) => string.IsNullOrEmpty(id) ? null : id.Substring(id.IndexOf('.') + 1).Replace('-', '_');
 

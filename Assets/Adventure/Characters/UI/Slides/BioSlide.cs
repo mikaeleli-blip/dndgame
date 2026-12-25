@@ -27,7 +27,6 @@ namespace Adventure.Characters.UI
                 string id = alignment.Id;
                 var chip = SlideUi.Chip(chips, "s:alignment:" + id, alignment.Name, d.AlignmentId == id, () =>
                 {
-                    Show(id);
                     d.AlignmentId = d.AlignmentId == id ? null : id;
                     Context.Changed();
                 });

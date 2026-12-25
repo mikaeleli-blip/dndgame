@@ -18,41 +18,43 @@ namespace Adventure.Characters.UI
         protected CharacterRules Rules => Context.Rules;
         protected CharacterDraft Draft => Context.Draft;
         protected Compendium Data => Context.Rules.Data;
+        protected LegendKit Kit => Context.Kit;
 
         public void Build(VisualElement root, BuilderContext context)
         {
-            Context = context;
+            Use(context);
             content = new VisualElement();
             content.AddToClassList("slide-root");
             if (SlideUi.Styles != null) content.styleSheets.Add(SlideUi.Styles);
-            content.RegisterCallback<FocusInEvent>(e =>
-            {
-                string name = (e.target as VisualElement)?.name;
-                focusName = name != null && name.StartsWith("s:", StringComparison.Ordinal) ? name : null;
-            });
-            content.RegisterCallback<FocusOutEvent>(e =>
-            {
-                // Focus moved to the screen around the slide (Next, the slide list): nothing to restore on the next visit.
-                // During a rebuild there is no related target, and the name is kept.
-                if (e.relatedTarget is VisualElement next && !(e.currentTarget as VisualElement).Contains(next)) focusName = null;
-            });
+            WatchFocus(content);
+            WatchFocus(context.Stage);
             root.Add(content);
             Fill(content);
             RestoreFocus();
         }
 
+        protected void Use(BuilderContext context) => Context = context;
+
+        void WatchFocus(VisualElement part)
+        {
+            part.RegisterCallback<FocusInEvent>(e =>
+            {
+                string name = (e.target as VisualElement)?.name;
+                focusName = name != null && name.StartsWith("s:", StringComparison.Ordinal) ? name : null;
+            });
+            part.RegisterCallback<FocusOutEvent>(e =>
+            {
+                // Focus moved to the screen around the slide (Next, the step gems): nothing to restore on the next visit.
+                // During a rebuild there is no related target, and the name is kept.
+                if (e.relatedTarget is VisualElement next && !part.Contains(next)) focusName = null;
+            });
+        }
+
+        /// <summary>The slide's content on the parchment.</summary>
         protected abstract void Fill(VisualElement root);
 
         /// <summary>Redraw this slide after a change of view state only (nothing to save).</summary>
-        protected void Refresh()
-        {
-            if (content == null) return;
-            content.Clear();
-            Fill(content);
-            RestoreFocus();
-        }
-
-        protected void Show(string id) => Context.ShowDetail?.Invoke(id);
+        protected void Refresh() => Context.Redraw();
 
         /// <summary>Open another slide from a button in this one.</summary>
         protected void GoTo(BuilderStep step)
@@ -68,12 +70,13 @@ namespace Adventure.Characters.UI
         {
             string wanted = focusName;
             var current = content;
+            var stage = Context.Stage;
             if (wanted == null) return;
             current.schedule.Execute(() =>
             {
                 if (current != content || current.panel == null) return;
                 if (current.focusController?.focusedElement is VisualElement focused && focused.panel != null) return;
-                current.Q(wanted)?.Focus();
+                (current.Q(wanted) ?? stage.Q(wanted))?.Focus();
             });
         }
     }

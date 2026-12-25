@@ -19,7 +19,6 @@ namespace Adventure.Characters.UI
                 if (string.IsNullOrEmpty(body)) body = SlideUi.Names(Data, background.StartingProficiencies);
                 var card = SlideUi.Card(cards, "s:background:" + id, background.Name, body, Draft.BackgroundId == id, null, () =>
                 {
-                    Show(id);
                     if (Draft.BackgroundId == id) return;
                     Rules.SetBackground(Draft, id);
                     Context.Changed();

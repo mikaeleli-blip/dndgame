@@ -7,12 +7,13 @@ using UnityEngine.UIElements;
 namespace Adventure.Characters.UI
 {
     /// <summary>
-    /// The frame around the slides: header, slide list on the left, the current slide, live numbers and rules text on
-    /// the right, Back and Next below. It also does all the saving.
+    /// The character builder in stained glass: the current slide on glass and parchment, the step gems, live numbers, Back
+    /// and Next below. It also does all the saving. The picture around it is LegendFrame.
     /// </summary>
     public sealed class BuilderView : VisualElement
     {
         const long TypingPause = 400; // ms without typing before a text change is written
+        const float FirstGem = 330, LastGem = 1500, NextRight = 1872;
 
         /// <summary>Back to the list (everything is saved, or the player chose to leave anyway).</summary>
         public Action Left;
@@ -30,18 +31,31 @@ namespace Adventure.Characters.UI
         IReadOnlyList<BuilderStep> steps;
         IReadOnlyList<BuilderIssue> issues = Array.Empty<BuilderIssue>();
         BuilderStep current;
-        string detailId;
+        LegendLook look;
 
-        bool onDisk, dirty, building;
+        bool onDisk, dirty, building, toTop;
         string saveError, rulesError;
         int typed;
 
-        readonly Label title, status, saved, slideTitle, slideIntro, footerNote;
-        readonly VisualElement prompt, stepList, content, summary;
-        readonly ScrollView slideScroll, detailScroll;
-        readonly Button back, next;
-        readonly List<(BuilderStep step, Button button, Label name, Label mark)> stepButtons =
-            new List<(BuilderStep, Button, Label, Label)>();
+        readonly LegendFrame frame;
+        readonly LegendArt art;
+        /// <summary>The slide's part on the glass, and the scrolling one on the parchment.</summary>
+        readonly VisualElement glass = LegendStage.Layer(), content;
+        readonly ScrollView page;
+        readonly Label title, saved, missing;
+        readonly Button back, next, again;
+        readonly VisualElement prompt, gemRow = LegendStage.Layer(), strip = Ui.Box("strip");
+        readonly List<Label> numbers = new List<Label>();
+        readonly List<Gem> gems = new List<Gem>();
+
+        sealed class Gem
+        {
+            public BuilderStep Step;
+            public Button Button;
+            public VisualElement Done, Now, Todo;
+            public Label Name, Count;
+            public readonly TipText Tip = new TipText { Choice = true };
+        }
 
         /// <param name="saved">False for a brand-new character: its file is written at the first change.</param>
         public BuilderView(CharacterRules rules, CharacterStore store, CharacterDraft draft, bool saved)
@@ -52,69 +66,69 @@ namespace Adventure.Characters.UI
             onDisk = saved;
             context = new BuilderContext
             {
-                Rules = rules, Draft = draft, Changed = OnChanged, SaveQuietly = OnTyped,
-                ShowDetail = ShowDetail, GoTo = GoTo, Finish = Finish,
+                Rules = rules, Draft = draft, Changed = OnChanged, SaveQuietly = OnTyped, GoTo = GoTo, Finish = Finish,
+                Redraw = () => { if (!building) RefreshSlide(); }, ToTop = () => toTop = true,
             };
 
-            AddToClassList("page");
+            this.StretchToParentSize();
+            AddToClassList("legend");
+            Motion.Track(this);
+            KeyboardFocus.Track(this);
+            art = new LegendArt(this);
+            frame = new LegendFrame(art);
+            Add(frame.Stage);
+            var canvas = frame.Stage.Canvas;
 
-            var header = Ui.Box("header");
-            header.Add(Ui.Button("Characters", Leave, "btn--quiet"));
-            title = Ui.Text("", "h1", "header__title");
-            status = Ui.Tag("");
-            this.saved = Ui.Text("", "muted", "header__saved");
-            header.Add(title);
-            header.Add(status);
-            header.Add(Ui.Box("spacer"));
-            header.Add(this.saved);
-            header.Add(Ui.Button("Close    F7", () => CloseScreen?.Invoke(), "btn--quiet"));
-            Add(header);
+            canvas.Add(glass);
+            page = Ui.Scroll("wing-scroll", "page-scroll");
+            page.style.position = Position.Absolute;
+            content = new VisualElement();
+            page.Add(content);
+            canvas.Add(page);
 
-            prompt = Ui.Box("prompt");
+            canvas.Add(LegendFrame.Place(LegendKit.Plaque(art, "\u2039 Characters", "plaque", Leave), 40, 22, 164, 42));
+            canvas.Add(LegendFrame.Place(LegendKit.Plaque(art, "Close", "plaque", () => CloseScreen?.Invoke()), 1754, 22, 116, 42));
+            title = LegendFrame.Text("", "frame-title", 220, 22, 420, 42);
+            canvas.Add(title);
+            this.saved = LegendFrame.Text("", "frame-saved", 1300, 22, 440, 42);
+            canvas.Add(this.saved);
+            again = LegendFrame.Place(LegendKit.Plaque(art, "Try again", "plaque", () => { Flush(); RefreshAround(); }), 1626, 22, 116, 42);
+            canvas.Add(again);
+
+            var bottom = frame.Stage.Bottom;
+            strip.pickingMode = PickingMode.Ignore;
+            LegendFrame.Place(strip, FirstGem, 955, LastGem - FirstGem, 34);
+            bottom.Add(strip);
+            bottom.Add(gemRow);
+            back = LegendKit.Plaque(art, "", "plaque", () => Move(-1));
+            next = LegendKit.Plaque(art, "", "plaque plaque--next", () => Move(1));
+            bottom.Add(back);
+            bottom.Add(next);
+            missing = LegendFrame.Text("", "frame-missing", 1130, 1057, NextRight - 1130 - 4, 21);
+            bottom.Add(missing);
+            canvas.Add(bottom);
+
+            prompt = LegendFrame.Place(Ui.Box("glass", "prompt-glass"), 610, 380, 700, 0);
+            prompt.style.height = StyleKeyword.Null;
             prompt.style.display = DisplayStyle.None;
-            Add(prompt);
-
-            var body = Ui.Box("builder");
-            Add(body);
-            var stepScroll = Ui.Scroll("builder__steps");
-            stepList = stepScroll.contentContainer;
-            body.Add(stepScroll);
-
-            var centre = Ui.Box("builder__centre");
-            slideTitle = Ui.H1("");
-            slideIntro = Ui.Text("", "body", "builder__intro");
-            slideScroll = Ui.Scroll("builder__slide");
-            content = Ui.Box("builder__content");
-            slideScroll.Add(content);
-            centre.Add(slideTitle);
-            centre.Add(slideIntro);
-            centre.Add(slideScroll);
-            body.Add(centre);
-
-            var side = Ui.Box("builder__side");
-            summary = Ui.Box("summary");
-            detailScroll = Ui.Scroll("detail");
-            side.Add(summary);
-            side.Add(detailScroll);
-            body.Add(side);
-
-            var footer = Ui.Box("footer");
-            back = Ui.Button("Back", () => Move(-1), "footer__button");
-            footerNote = Ui.Text("", "body", "footer__note");
-            next = Ui.Button("Next", () => Move(1), "btn--primary", "footer__button");
-            footer.Add(back);
-            footer.Add(footerNote);
-            footer.Add(next);
-            Add(footer);
+            canvas.Add(prompt);
+            canvas.Add(frame.Tips);
 
             steps = rules.Steps(draft);
             if (steps.Count == 0) throw new InvalidOperationException("There are no slides for this character.");
             current = draft.Complete || !steps.Contains(draft.Step) ? steps[0] : draft.Step;
             foreach (var step in steps)
                 if (draft.Complete || step <= current) visited.Add(step);
-            ShowDetail(null);
             BuildSlide();
             RefreshAround();
+        }
+
+        /// <summary>Esc: close a tip that was kept open. False when there was none.</summary>
+        public bool CloseOverlay()
+        {
+            if (!frame.Tips.Pinned) return false;
+            frame.Tips.Hide();
+            return true;
         }
 
         // ---------- What the slides call ----------
@@ -166,11 +180,12 @@ namespace Adventure.Characters.UI
             // Remember the slide of a draft; looking through a finished character is not a change.
             if (onDisk && !draft.Complete) dirty = true;
             Flush();
-            ShowDetail(null);
-            slideScroll.scrollOffset = Vector2.zero;
+            page.scrollOffset = Vector2.zero;
             BuildSlide();
             KeepScroll(Vector2.zero);
             RefreshAround();
+            Motion.Enter(glass, 0.3f, 0, 0);
+            Motion.Enter(content, 0.3f, 0, 10);
         }
 
         void Move(int by)
@@ -201,27 +216,6 @@ namespace Adventure.Characters.UI
             }
         }
 
-        void ShowDetail(string id)
-        {
-            if (id == detailId && detailScroll.childCount > 0) return;
-            detailId = id;
-            detailScroll.Clear();
-            detailScroll.scrollOffset = Vector2.zero;
-            if (string.IsNullOrEmpty(id))
-            {
-                detailScroll.Add(Ui.Muted("Choose something to read its rules here."));
-                return;
-            }
-            if (!Ui.Try(() =>
-                {
-                    detailScroll.Add(Ui.H2(rules.Data.Find(id)?.Name ?? id));
-                    var text = rules.Describe(id);
-                    Ui.Paragraphs(detailScroll, text);
-                    if (text.Count == 0) detailScroll.Add(Ui.Muted("No description."));
-                }, out var error))
-                detailScroll.Add(Ui.Text(error, "body", "bad"));
-        }
-
         // ---------- Saving ----------
         /// <summary>Write what has not been written yet. False when that failed (the header says why).</summary>
         public bool Flush() => !dirty || Write();
@@ -249,48 +243,98 @@ namespace Adventure.Characters.UI
                 return;
             }
             prompt.Clear();
-            prompt.Add(Ui.Text("Your latest changes are not saved: " + saveError, "body", "bad", "prompt__text"));
-            prompt.Add(Ui.Button("Try again", Leave, "btn--primary"));
-            prompt.Add(Ui.Button("Leave without saving", () => Left?.Invoke()));
+            prompt.Add(Ui.Text("Your latest changes are not saved", "glass__title"));
+            prompt.Add(Ui.Text(saveError, "glass__text"));
+            var buttons = Ui.Box("prompt-glass__buttons");
+            void Choice(string text, string classes, Action click)
+            {
+                var b = LegendKit.Plaque(art, text, classes, click);
+                b.style.width = LegendKit.PlaqueWidth(text);
+                b.style.height = 42;
+                b.AddToClassList("kit-tab");
+                buttons.Add(b);
+            }
+            Choice("Try again", "plaque plaque--gold", Leave);
+            Choice("Leave without saving", "plaque", () => Left?.Invoke());
+            Choice("Stay here", "plaque", () => prompt.style.display = DisplayStyle.None);
+            prompt.Add(buttons);
             prompt.style.display = DisplayStyle.Flex;
         }
 
         // ---------- Current slide ----------
         void RefreshSlide()
         {
-            var offset = slideScroll.scrollOffset;
+            var offset = toTop ? Vector2.zero : page.scrollOffset;
+            toTop = false;
             Ui.Rebuild(content, BuildSlide);
             KeepScroll(offset);
         }
 
         void BuildSlide()
         {
-            content.Clear();
+            toTop = false;
+            frame.Tips.Hide(); // its element is about to go
+            SetLook();
             building = true;
-            if (!Ui.Try(() =>
-                {
-                    if (!slides.TryGetValue(current, out var slide)) slides[current] = slide = SlideFactory.Create(current);
-                    slideTitle.text = slide.Title;
-                    slideIntro.text = slide.Intro ?? "";
-                    slideIntro.style.display = string.IsNullOrEmpty(slide.Intro) ? DisplayStyle.None : DisplayStyle.Flex;
-                    slide.Build(content, context);
-                }, out var error))
+            if (!slides.TryGetValue(current, out var slide)) slides[current] = slide = SlideFactory.Create(current);
+            var legend = slide as ILegendSlide;
+            // Slides that are not made for this frame yet get the wide parchment and readable colours (.old-slide).
+            bool wide = legend == null || legend.Wide;
+            frame.SetParchment(wide);
+            float left = wide ? 672 : 1462, width = wide ? 1200 : 414;
+            LegendFrame.Place(page, left, 78, width + 28, 814);
+
+            if (!Ui.Try(() => FillSlide(slide, legend, width), out var error))
             {
-                content.Clear();
-                slideTitle.text = NameOf(current);
-                slideIntro.style.display = DisplayStyle.None;
-                content.Add(Ui.ErrorCard("This page could not be shown", error));
+                var box = Start(legend, width);
+                context.Kit.Heading(box, "This page could not be shown");
+                context.Kit.Text(box, error, "error");
+                context.Kit.Note(box, "The full error is in the console.");
             }
             building = false;
+        }
+
+        void FillSlide(IBuilderSlide slide, ILegendSlide legend, float width)
+        {
+            var box = Start(legend, width);
+            if (legend != null) legend.BuildStage(context.Stage, context);
+            else LegendSlide.TitleOnGlass(context, slide.Title, slide.Intro);
+            slide.Build(box, context);
+        }
+
+        /// <summary>
+        /// Empty the slide and give it a new kit. The pictures belong to the box on the parchment, those on the glass too:
+        /// both parts come and go together.
+        /// </summary>
+        VisualElement Start(ILegendSlide legend, float width)
+        {
+            content.Clear();
+            glass.Clear();
+            var box = Ui.Box("page-content");
+            if (legend == null) box.AddToClassList("old-slide");
+            box.style.width = width;
+            context.Stage = LegendStage.Layer();
+            context.Kit = new LegendKit(rules, new LegendArt(box), frame.Tips, look, width);
+            content.Add(box);
+            glass.Add(context.Stage);
+            return box;
+        }
+
+        void SetLook()
+        {
+            var now = LegendLook.Building(draft);
+            if (look != null && look.UssClass != now.UssClass) RemoveFromClassList(look.UssClass);
+            look = now;
+            AddToClassList(look.UssClass);
         }
 
         /// <summary>The scroll range is only known after the new layout, so set the position once more next frame.</summary>
         void KeepScroll(Vector2 offset)
         {
             var step = current;
-            slideScroll.schedule.Execute(() =>
+            page.schedule.Execute(() =>
             {
-                if (current == step) slideScroll.scrollOffset = offset;
+                if (current == step) page.scrollOffset = offset;
             });
         }
 
@@ -315,100 +359,127 @@ namespace Adventure.Characters.UI
             RefreshSteps();
             RefreshIssues();
             RefreshHeader();
-            RefreshStepList();
-            RefreshSummary();
+            RefreshGems();
+            RefreshStrip();
             RefreshFooter();
         }
 
         void RefreshHeader()
         {
-            title.text = string.IsNullOrWhiteSpace(draft.Name) ? "New character" : draft.Name;
-            status.text = draft.Complete ? "Complete" : "Draft";
-            saved.text = saveError != null ? "Not saved: " + saveError
-                : dirty ? "Saving"
-                : onDisk ? "Saved" : "Nothing to save yet";
-            saved.EnableInClassList("bad", saveError != null);
+            title.text = (string.IsNullOrWhiteSpace(draft.Name) ? "New character" : draft.Name) + (draft.Complete ? "" : "  \u00b7  draft");
+            bool failed = saveError != null;
+            saved.text = failed ? "Not saved: " + saveError : dirty ? "Saving" : onDisk ? "Saved" : "Nothing to save yet";
+            saved.style.width = failed ? 314 : 440;
+            saved.EnableInClassList("frame-saved--bad", failed);
+            again.style.display = failed ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        void RefreshStepList()
+        void RefreshGems()
         {
-            if (!stepButtons.Select(b => b.step).SequenceEqual(steps))
+            if (!gems.Select(g => g.Step).SequenceEqual(steps)) MakeGems();
+            foreach (var gem in gems)
             {
-                stepButtons.Clear();
-                Ui.Rebuild(stepList, () =>
+                bool last = gem.Step == BuilderStep.Review, here = gem.Step == current, seen = visited.Contains(gem.Step);
+                var open = last ? issues : issues.Where(i => i.Step == gem.Step).ToList();
+                // What is missing counts once the slide was seen; before that the gem is just dark.
+                bool count = open.Count > 0 && (seen || here) && !last, done = open.Count == 0 && (seen || last) && rulesError == null;
+                Show(gem.Now, here);
+                Show(gem.Done, !here && done);
+                Show(gem.Todo, !here && !done);
+                gem.Count.text = open.Count.ToString();
+                Show(gem.Count, count);
+                gem.Button.EnableInClassList("step-gem--now", here);
+                float room = (LastGem - FirstGem) / steps.Count - 48;
+                gem.Name.style.fontSize = here ? LegendText.Fit(LegendText.Heading, gem.Name.text, room, 25, 18) : LegendText.Fit(LegendText.Line, gem.Name.text, room, 20, 16);
+                gem.Button.EnableInClassList("step-gem--done", !here && done);
+                gem.Tip.Title = NameOf(gem.Step);
+                gem.Tip.Summary = open.Count > 0 ? open.Count + (last ? " still to do before you can finish" : " still to choose") : last ? "Ready to finish" : seen ? "Done" : "Nothing required here";
+                gem.Tip.Text = () => open.Select(i => i.Message);
+            }
+        }
+
+        static void Show(VisualElement e, bool on) => e.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+
+        void MakeGems()
+        {
+            gems.Clear();
+            Ui.Rebuild(gemRow, () =>
+            {
+                float pitch = (LastGem - FirstGem) / steps.Count, x = FirstGem;
+                foreach (var step in steps)
                 {
-                    foreach (var step in steps)
-                    {
-                        var target = step;
-                        var button = Ui.Press(() => GoTo(target), "step");
-                        var name = Ui.Text((stepButtons.Count + 1) + "   " + NameOf(step), "step__name");
-                        var mark = Ui.Text("", "step__mark");
-                        button.Add(name);
-                        button.Add(mark);
-                        stepList.Add(button);
-                        stepButtons.Add((step, button, name, mark));
-                    }
-                });
-            }
-            foreach (var (step, button, _, mark) in stepButtons)
-            {
-                bool last = step == BuilderStep.Review;
-                int missing = last ? issues.Count : issues.Count(i => i.Step == step);
-                bool seen = visited.Contains(step);
-                button.EnableInClassList("step--current", step == current);
-                mark.text = missing > 0 ? missing + (last ? " to do" : " missing") : last ? "Ready" : seen ? "Done" : "";
-                mark.EnableInClassList("good", missing == 0);
-                mark.EnableInClassList("bad", missing > 0 && seen && !last);
-            }
+                    var gem = new Gem { Step = step };
+                    gem.Button = LegendFrame.Place(new Button(() => GoTo(gem.Step)), x, 1000, pitch - 4, 52);
+                    gem.Button.RemoveFromClassList(Button.ussClassName);
+                    gem.Button.AddToClassList("kit-press");
+                    gem.Button.AddToClassList("step-gem");
+                    gem.Button.Add(gem.Todo = art.Picture(2, 10, 30, 38, "step_todo"));
+                    gem.Button.Add(gem.Done = art.Picture(2, 10, 30, 38, "step_done"));
+                    gem.Button.Add(gem.Now = art.Picture(0, 4, 36, 46, "step_now"));
+                    gem.Button.Add(gem.Name = LegendFrame.Text(NameOf(step), "step-gem__name", 40, 10, pitch - 46, 34));
+                    gem.Button.Add(gem.Count = LegendFrame.Text("", "step-gem__count", 20, 2, 22, 22));
+                    gem.Button.AddManipulator(new LegendTip(frame.Tips, gem.Tip));
+                    gemRow.Add(gem.Button);
+                    gems.Add(gem);
+                    x += pitch;
+                }
+            });
         }
 
-        void RefreshSummary()
+        static readonly string[] StripNames = { "HP", "AC", "Speed" };
+
+        void RefreshStrip()
         {
-            summary.Clear();
             CharacterSheet sheet = null;
             if (!Ui.Try(() => sheet = rules.Compute(draft), out var error))
             {
-                summary.Add(Ui.Text(error, "body", "bad"));
+                strip.Clear();
+                numbers.Clear();
+                strip.Add(Ui.Text(error, "strip__name"));
                 return;
             }
-            var numbers = Ui.Box("summary__line");
-            bool hasClass = !string.IsNullOrEmpty(draft.ClassId), hasRace = !string.IsNullOrEmpty(draft.RaceId);
-            numbers.Add(Number("Hit points", hasClass ? sheet.HitPoints.ToString() : "\u2014"));
-            numbers.Add(Number("Armor Class", sheet.ArmorClass.ToString()));
-            numbers.Add(Number("Speed", hasRace ? sheet.Speed + " ft" : "\u2014"));
-            summary.Add(numbers);
-            var abilities = Ui.Box("summary__line");
-            foreach (var a in sheet.Abilities)
+            const string none = "\u2014";
+            var values = new List<(string name, string value)>
             {
-                var box = Number(a.Name, a.Score?.ToString() ?? "\u2014");
-                box.Add(Ui.Text(a.Score.HasValue ? Ui.Signed(a.Modifier) : "", "muted", "summary__modifier"));
-                abilities.Add(box);
+                (StripNames[0], string.IsNullOrEmpty(draft.ClassId) ? none : sheet.HitPoints.ToString()),
+                (StripNames[1], sheet.ArmorClass.ToString()),
+                (StripNames[2], string.IsNullOrEmpty(draft.RaceId) ? none : sheet.Speed + " ft"),
+            };
+            foreach (var a in sheet.Abilities) values.Add((a.Name, a.Score.HasValue ? Ui.Signed(a.Modifier) : none));
+            if (numbers.Count != values.Count)
+            {
+                strip.Clear();
+                numbers.Clear();
+                foreach (var (name, _) in values)
+                {
+                    strip.Add(Ui.Text(name, "strip__name"));
+                    var number = Ui.Text("", "strip__value");
+                    strip.Add(number);
+                    numbers.Add(number);
+                }
+                foreach (var e in strip.Children()) e.pickingMode = PickingMode.Ignore;
+                numbers[2].AddToClassList("strip__value--end");
             }
-            summary.Add(abilities);
-        }
-
-        static VisualElement Number(string name, string value)
-        {
-            var box = Ui.Box("summary__box");
-            box.Add(Ui.Text(name, "summary__name"));
-            box.Add(Ui.Text(value, "summary__value"));
-            return box;
+            for (int i = 0; i < values.Count; i++) numbers[i].text = values[i].value;
         }
 
         void RefreshFooter()
         {
             int index = IndexOf(current);
             bool last = index == steps.Count - 1;
-            back.SetEnabled(index > 0);
-            next.text = last ? "Finish" : "Next: " + NameOf(steps[index + 1]);
+            Show(back, index > 0);
+            if (index > 0) back.text = "\u2039 " + NameOf(steps[index - 1]);
+            LegendFrame.Place(back, 40, 1008, LegendKit.PlaqueWidth(back.text), 42);
+            next.text = last ? "Finish" : "Next: " + NameOf(steps[index + 1]) + " \u203a";
             next.SetEnabled(!last || (issues.Count == 0 && rulesError == null));
+            float width = LegendKit.PlaqueWidth(next.text, true);
+            LegendFrame.Place(next, NextRight - width, 999, width, 56);
 
             var here = last ? issues : issues.Where(i => i.Step == current).ToList();
-            footerNote.EnableInClassList("bad", rulesError != null);
-            footerNote.text = rulesError != null ? "The rules could not be checked: " + rulesError
-                : here.Count == 0 ? (last ? "Everything is chosen." : "")
-                : (last ? "Before you can finish: " : "Still to do here: ") + string.Join("; ", here.Take(2).Select(i => Trim(i.Message))) +
-                  (here.Count > 2 ? "; and " + (here.Count - 2) + " more" : "");
+            missing.EnableInClassList("frame-missing--open", rulesError != null || here.Count > 0);
+            missing.text = rulesError != null ? "The rules could not be checked: " + rulesError
+                : here.Count == 0 ? (last ? "Everything is chosen" : "Nothing missing here")
+                : "Missing: " + Trim(here[0].Message) + (here.Count > 1 ? " and " + (here.Count - 1) + " more" : "");
         }
 
         static string Trim(string message) => (message ?? "").TrimEnd('.', ' ');

@@ -68,7 +68,7 @@ namespace Adventure.Characters.UI
             {
                 string id = item.Equipment;
                 string label = SlideUi.Name(Data, id) + (item.Quantity > 1 ? " × " + item.Quantity : "");
-                var link = SlideUi.Button(row, "s:given:" + source + ":" + id, label, () => Show(id), "btn", "btn--quiet", "btn--small", "slide-link");
+                var link = SlideUi.Button(row, "s:given:" + source + ":" + id, label, null, "btn", "btn--quiet", "btn--small", "slide-link");
                 SlideUi.Detail(link, id, Context);
             }
             if (gold != null) SlideUi.Text(row, gold.ToString(), "body");
@@ -125,6 +125,7 @@ namespace Adventure.Characters.UI
             sealed class Row
             {
                 public Gear Gear;
+                public readonly TipText Tip = new TipText { Choice = true };
                 public Label Name, Summary, Price, Count;
                 public Button Less, More;
             }
@@ -223,8 +224,7 @@ namespace Adventure.Characters.UI
                 row.Less = SlideUi.Button(element, null, "−", () => Change(row, -1), "btn", "btn--small", "slide-step");
                 row.Count = SlideUi.Text(element, "", "slide-count");
                 row.More = SlideUi.Button(element, null, "+", () => Change(row, 1), "btn", "btn--small", "slide-step");
-                element.RegisterCallback<PointerEnterEvent>(_ => Detail(row));
-                element.RegisterCallback<FocusInEvent>(_ => Detail(row));
+                element.AddManipulator(new LegendTip(context.Kit.Tips, row.Tip));
                 return element;
             }
 
@@ -234,6 +234,9 @@ namespace Adventure.Characters.UI
                 var gear = index >= 0 && index < shown.Count ? shown[index] : null;
                 row.Gear = gear;
                 if (gear == null) return;
+                row.Tip.Title = gear.Name;
+                row.Tip.Summary = context.Rules.Summary(gear.Id);
+                row.Tip.Text = () => context.Rules.Describe(gear.Id);
                 context.Draft.Purchases.TryGetValue(gear.Id, out int count);
                 row.Name.text = gear.Name + (gear.BundleSize > 1 ? " (" + gear.BundleSize + ")" : "");
                 row.Summary.text = context.Rules.Summary(gear.Id) ?? "";
@@ -249,11 +252,6 @@ namespace Adventure.Characters.UI
             void Change(Row row, int change)
             {
                 if (row.Gear != null) Buy(context, row.Gear.Id, change);
-            }
-
-            void Detail(Row row)
-            {
-                if (row.Gear != null) context.ShowDetail?.Invoke(row.Gear.Id);
             }
         }
     }

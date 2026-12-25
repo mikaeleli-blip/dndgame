@@ -1,23 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Adventure.Characters.UI
 {
     /// <summary>
-    /// Draws any ChoiceSlot: chips or cards for a few options, a searchable grouped list for many. One object per slide:
-    /// it remembers the search text and scroll position of each slot.
+    /// Draws any ChoiceSlot with the kit: plates for short names, rows for options with a line of rules, and a searchable
+    /// list for many. One object per slide: it remembers the search text and scroll position of each slot.
     /// </summary>
     internal sealed class ChoiceControl
     {
-        const int MaxShort = 14, LongLabel = 44;
+        const int MaxShort = 14;
+        const float Indent = 16, ListHeight = 400, WideListHeight = 560;
 
-        sealed class View { public string Search = ""; public float Scroll; }
-        sealed class Row { public VisualElement Element; public ChoiceOption Option; }
-        sealed class Group { public VisualElement Header; public readonly List<Row> Rows = new List<Row>(); }
+        static readonly HashSet<string> PlateKinds = new HashSet<string> { "skill", "tool", "language", "ability", "text" };
 
-        readonly Dictionary<string, View> views = new Dictionary<string, View>();
+        readonly Dictionary<string, LegendKit.ListState> lists = new Dictionary<string, LegendKit.ListState>();
 
         public void Build(VisualElement parent, IReadOnlyList<ChoiceSlot> slots, BuilderContext context)
         {
@@ -27,174 +27,107 @@ namespace Adventure.Characters.UI
 
         void Add(VisualElement parent, ChoiceSlot slot, BuilderContext context)
         {
-            var box = SlideUi.Box(parent, "slide-slot");
+            var kit = context.Kit;
+            float width = kit.Width;
+            var box = kit.Box(parent, "kit-slot");
             if (slot.Depth > 0)
             {
-                box.AddToClassList("slide-slot--child");
-                box.style.marginLeft = 24 * slot.Depth;
+                box.AddToClassList("kit-slot--child");
+                box.style.marginLeft = Indent * (slot.Depth - 1);
+                width -= Indent * slot.Depth;
             }
 
-            var head = SlideUi.Box(box, "slide-heading");
-            SlideUi.Text(head, slot.Title, "h2", "slide-shrink");
-            if (!slot.Required) SlideUi.Text(head, "optional", "tag");
-            if (!string.IsNullOrEmpty(slot.Source)) SlideUi.Text(head, slot.Source, "muted");
-            SlideUi.Box(head, "slide-grow");
-            if (slot.Choose > 0)
-                SlideUi.Text(head, slot.Selected.Count + " of " + slot.Choose + " chosen", slot.Done ? "good" : "muted");
-            if (!string.IsNullOrEmpty(slot.Help)) SlideUi.Text(box, slot.Help, "body", "muted");
-
+            kit.Heading(box, slot.Title, slot.Choose > 0 ? LegendKit.Count(slot) : null, slot.Done || !slot.Required, slot.Required ? null : "optional", width);
+            if (!string.IsNullOrEmpty(slot.Help)) kit.Text(box, slot.Help);
             if (slot.Options.Count == 0)
             {
-                SlideUi.Text(box, "There is nothing to choose from here.", "muted");
+                kit.Note(box, "There is nothing to choose from here.");
                 return;
             }
-            if (slot.Choose > 1 && slot.Done)
-                SlideUi.Text(box, "To change a pick, take one away first.", "muted", "slide-small");
 
-            if (slot.Options.Count > MaxShort) AddLong(box, slot, context);
-            else AddShort(box, slot, context);
-        }
-
-        // ---------- A few options ----------
-        static void AddShort(VisualElement box, ChoiceSlot slot, BuilderContext context)
-        {
-            bool counted = Counted(slot);
-            bool rows = counted || slot.Options.Any(o => (o.Label?.Length ?? 0) > LongLabel);
-            bool cards = !rows && slot.Options.Any(o => !string.IsNullOrEmpty(o.Summary) || o.Blocked != null);
-            var groups = Grouped(slot);
-            foreach (var group in groups)
+            // The same summary under every option says nothing about the options.
+            bool summaries = slot.Options.Count == 1 || slot.Options.Select(o => o.Summary ?? "").Distinct().Count() > 1;
+            bool counted = slot.AllowDuplicates && slot.Choose > 1, skills = slot.Kind == "skill";
+            bool plates = !counted && (skills || slot.Options.Count <= MaxShort) && (PlateKinds.Contains(slot.Kind ?? "") || !summaries);
+            if (plates)
             {
-                if (groups.Count > 1 && !string.IsNullOrEmpty(group.Key)) SlideUi.Text(box, group.Key, "muted", "slide-group");
-                var list = SlideUi.Box(box, rows ? "slide-rows" : cards ? "slide-cards" : "slide-chips");
-                foreach (var option in group)
-                {
-                    if (rows) AddRow(list, slot, option, counted, context);
-                    else
+                var columns = kit.Columns(box, width, 200, 3, out float each);
+                plates = slot.Options.All(o => LegendKit.FitsPlate(Label(slot, o), each, skills));
+                if (plates) AddPlates(columns, slot, skills, each, context);
+                else columns.RemoveFromHierarchy();
+            }
+            if (!plates)
+            {
+                if (slot.Options.Count > MaxShort) AddList(box, slot, summaries, counted, width, context);
+                else
+                    foreach (var group in Grouped(slot))
                     {
-                        int count = Count(slot, option);
-                        string name = ButtonName(slot, option);
-                        Action click = () => Click(slot, option, context);
-                        var button = cards
-                            ? SlideUi.Card(list, name, option.Label, option.Summary, count > 0, option.Blocked, click)
-                            : SlideUi.Chip(list, name, option.Label, count > 0, click);
-                        MarkFull(button, slot, option, count);
-                        SlideUi.Detail(button, option.RefId, context);
+                        if (group.Key != "" && Grouped(slot).Count > 1) kit.Text(box, group.Key, "kit-list__group");
+                        var rows = kit.Columns(box, width, 380, 2, out float row);
+                        foreach (var option in group) AddRow(rows, slot, option, summaries, counted, row, context);
                     }
-                }
             }
+            // Always the same line, so nothing moves at the last pick.
+            if (slot.Choose > 1) kit.Note(box, counted ? "Choose " + slot.Choose + ". The same one may be taken more than once."
+                : "Choose " + slot.Choose + ". Click a choice again to take it away.");
         }
 
-        // ---------- Many options ----------
-        void AddLong(VisualElement box, ChoiceSlot slot, BuilderContext context)
+        static void AddPlates(VisualElement parent, ChoiceSlot slot, bool skills, float width, BuilderContext context)
         {
-            if (!views.TryGetValue(slot.Key, out var view)) views.Add(slot.Key, view = new View());
-
-            // Always there, so the list does not jump under the mouse at the first pick.
+            foreach (var option in slot.Options)
             {
-                var chosen = SlideUi.Box(box, "slide-chosen");
-                SlideUi.Text(chosen, "Chosen", "muted", "slide-links-title");
-                if (slot.Selected.Count == 0) SlideUi.Text(chosen, "None yet", "muted");
-                foreach (var pick in slot.Selected.GroupBy(k => k))
-                {
-                    string key = pick.Key;
-                    var option = slot.Options.FirstOrDefault(o => o.Key == key);
-                    string label = (option?.Label ?? SlideUi.Name(context.Rules.Data, key)) + (pick.Count() > 1 ? " × " + pick.Count() : "");
-                    SlideUi.Text(chosen, label, "body", "slide-chosen-name");
-                    SlideUi.Button(chosen, "s:drop:" + slot.Key + ":" + key, "Remove", () =>
-                    {
-                        if (context.Rules.Remove(context.Draft, slot.Key, key)) context.Changed();
-                    }, "btn", "btn--quiet", "btn--small", "slide-link");
-                }
+                bool on = Count(slot, option) > 0;
+                var plate = context.Kit.Plate(parent, ButtonName(slot, option), Label(slot, option), width, on, () => Click(slot, option, context),
+                    skills && !string.IsNullOrEmpty(option.Summary) && option.Summary.Length < 14 ? option.Summary.Substring(0, 3) : null, option.Blocked?.Replace("Already proficient from", "Already from"), option.RefId);
+                MarkFull(plate, slot, option, on);
             }
-
-            var groups = new List<Group>();
-            Label none = null;
-            void Filter()
-            {
-                bool any = false;
-                foreach (var group in groups)
-                {
-                    bool visible = false;
-                    foreach (var row in group.Rows)
-                    {
-                        bool match = SlideUi.Matches(view.Search, row.Option.Label, row.Option.Summary, row.Option.Group);
-                        row.Element.style.display = match ? DisplayStyle.Flex : DisplayStyle.None;
-                        visible |= match;
-                    }
-                    if (group.Header != null) group.Header.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-                    any |= visible;
-                }
-                none.style.display = any ? DisplayStyle.None : DisplayStyle.Flex;
-            }
-
-            box.Add(SlideUi.Search("Search", view.Search, text => { view.Search = text; Filter(); }));
-            var scroll = new ScrollView(ScrollViewMode.Vertical);
-            scroll.AddToClassList("slide-list");
-            SlideUi.KeepScroll(scroll, view.Scroll, y => view.Scroll = y);
-            SlideUi.ScrollToFocus(scroll);
-            box.Add(scroll);
-
-            bool counted = Counted(slot);
-            foreach (var options in Grouped(slot))
-            {
-                var group = new Group();
-                if (!string.IsNullOrEmpty(options.Key)) group.Header = SlideUi.Text(scroll, options.Key, "slide-group", "slide-group--list");
-                foreach (var option in options)
-                    group.Rows.Add(new Row { Option = option, Element = AddRow(scroll, slot, option, counted, context) });
-                groups.Add(group);
-            }
-            none = SlideUi.Text(scroll, "Nothing matches the search.", "muted", "slide-none");
-            Filter();
         }
 
-        // ---------- One full-width option ----------
-        static VisualElement AddRow(VisualElement parent, ChoiceSlot slot, ChoiceOption option, bool counted, BuilderContext context)
+        void AddList(VisualElement box, ChoiceSlot slot, bool summaries, bool counted, float width, BuilderContext context)
+        {
+            var kit = context.Kit;
+            if (!lists.TryGetValue(slot.Key, out var state)) lists.Add(slot.Key, state = new LegendKit.ListState());
+
+            // Always there, with room for a full choice, so the list does not move under the pointer.
+            var chosen = kit.Box(box, "kit-chosen");
+            chosen.style.minHeight = 36 * Mathf.Ceil(Mathf.Min(slot.Choose, slot.Options.Count) / Mathf.Max(1, Mathf.Floor(width / 200)));
+            if (slot.Selected.Count == 0) kit.Note(chosen, "None chosen yet");
+            foreach (var pick in slot.Selected.GroupBy(k => k))
+            {
+                string key = pick.Key;
+                var option = slot.Options.FirstOrDefault(o => o.Key == key);
+                var chip = kit.Press(chosen, "s:drop:" + slot.Key + ":" + key, () =>
+                {
+                    if (context.Rules.Remove(context.Draft, slot.Key, key)) context.Changed();
+                }, "kit-pick");
+                kit.Text(chip, (option == null ? SlideUi.Name(context.Rules.Data, key) : Label(slot, option)) + (pick.Count() > 1 ? " × " + pick.Count() : ""), "kit-pick__name");
+                kit.Text(chip, "×", "kit-pick__drop");
+                kit.Tip(chip, "Take it away", null, null, true);
+            }
+
+            kit.List(box, slot.Key, state, width, width > 700 ? WideListHeight : ListHeight,
+                Grouped(slot).Select(g => (g.Key, (IEnumerable<ChoiceOption>)g)),
+                (parent, option, each) => AddRow(parent, slot, option, summaries, counted, each, context),
+                option => new[] { option.Label, option.Summary, option.Group });
+        }
+
+        static VisualElement AddRow(VisualElement parent, ChoiceSlot slot, ChoiceOption option, bool summaries, bool counted, float width, BuilderContext context)
         {
             int count = Count(slot, option);
-            if (!counted)
-            {
-                var row = SlideUi.Button(parent, ButtonName(slot, option), "", () => Click(slot, option, context), "card", "slide-row");
-                row.EnableInClassList("card--selected", count > 0);
-                row.EnableInClassList("card--blocked", option.Blocked != null);
-                SlideUi.Mark(row, count > 0);
-                RowText(row, option);
-                MarkFull(row, slot, option, count);
-                SlideUi.Detail(row, option.RefId, context);
-                return row;
-            }
-
-            var line = SlideUi.Box(parent, "card", "slide-row");
-            line.EnableInClassList("card--selected", count > 0);
-            line.EnableInClassList("card--blocked", option.Blocked != null);
-            SlideUi.Mark(line, count > 0);
-            RowText(line, option);
-            var less = SlideUi.Button(line, ButtonName(slot, option) + "−", "−", () =>
-            {
-                if (context.Rules.Remove(context.Draft, slot.Key, option.Key)) context.Changed();
-            }, "btn", "btn--small", "slide-step");
-            SlideUi.Text(line, count.ToString(), "slide-count");
-            var more = SlideUi.Button(line, ButtonName(slot, option), "+", () =>
-            {
-                if (context.Rules.Pick(context.Draft, slot.Key, option.Key)) context.Changed();
-            }, "btn", "btn--small", "slide-step");
-            less.SetEnabled(count > 0);
-            more.SetEnabled(option.Blocked == null && slot.Selected.Count < slot.Choose);
-            SlideUi.Detail(line, option.RefId, context);
-            return line;
-        }
-
-        static void RowText(VisualElement row, ChoiceOption option)
-        {
-            bool wide = (option.Label?.Length ?? 0) > LongLabel;
-            SlideUi.Text(row, option.Label, "slide-row-title", wide ? "slide-row-title--wide" : "slide-row-title--column");
-            if (!string.IsNullOrEmpty(option.Summary)) SlideUi.Text(row, option.Summary, "muted", "slide-small", "slide-row-summary");
-            if (option.Blocked != null) SlideUi.Text(row, option.Blocked, "bad", "slide-small", "slide-row-summary");
+            string icon = option.RefId == null || slot.Kind == "language" ? "" : option.RefId;
+            var row = context.Kit.Row(parent, ButtonName(slot, option), icon, Label(slot, option), summaries ? option.Summary : null, width, count > 0,
+                counted ? (Action)null : () => Click(slot, option, context), option.Blocked, option.RefId);
+            if (counted)
+                context.Kit.Stepper(row, ButtonName(slot, option), count.ToString(),
+                    count == 0 ? (Action)null : () => { if (context.Rules.Remove(context.Draft, slot.Key, option.Key)) context.Changed(); },
+                    option.Blocked != null || slot.Selected.Count >= slot.Choose ? (Action)null : () => { if (context.Rules.Pick(context.Draft, slot.Key, option.Key)) context.Changed(); });
+            else MarkFull(row, slot, option, count > 0);
+            return row;
         }
 
         // ---------- Rules ----------
         static void Click(ChoiceSlot slot, ChoiceOption option, BuilderContext context)
         {
-            if (!string.IsNullOrEmpty(option.RefId)) context.ShowDetail?.Invoke(option.RefId);
             bool picked = Count(slot, option) > 0;
             // A blocked option stays focusable so its reason and text can be read; only an existing pick can be undone.
             if (option.Blocked != null && !picked) return;
@@ -204,13 +137,19 @@ namespace Adventure.Characters.UI
             if (changed) context.Changed();
         }
 
-        static bool Counted(ChoiceSlot slot) => slot.AllowDuplicates && slot.Choose > 1;
+        /// <summary>"Fighting Style: Archery" under the heading "Fighting Style" is just "Archery".</summary>
+        static string Label(ChoiceSlot slot, ChoiceOption option)
+        {
+            string label = option.Label ?? "", prefix = slot.Title + ": ";
+            return label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? label.Substring(prefix.Length) : label;
+        }
+
         static int Count(ChoiceSlot slot, ChoiceOption option) => slot.Selected.Count(k => k == option.Key);
         static string ButtonName(ChoiceSlot slot, ChoiceOption option) => "s:slot:" + slot.Key + ":" + option.Key;
         static List<IGrouping<string, ChoiceOption>> Grouped(ChoiceSlot slot) => slot.Options.GroupBy(o => o.Group ?? "").ToList();
 
         /// <summary>In a full slot the other options cannot be added: dim them. A choose-1 slot swaps, so it never looks full.</summary>
-        static void MarkFull(VisualElement element, ChoiceSlot slot, ChoiceOption option, int count) =>
-            element.EnableInClassList("slide-full", count == 0 && option.Blocked == null && slot.Choose > 1 && slot.Done);
+        static void MarkFull(VisualElement element, ChoiceSlot slot, ChoiceOption option, bool picked) =>
+            element.EnableInClassList("kit-full", !picked && option.Blocked == null && slot.Choose > 1 && slot.Done);
     }
 }

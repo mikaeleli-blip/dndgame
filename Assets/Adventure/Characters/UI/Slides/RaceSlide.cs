@@ -18,7 +18,6 @@ namespace Adventure.Characters.UI
                 string id = race.Id;
                 var card = SlideUi.Card(cards, "s:race:" + id, race.Name, Summary(race), Draft.RaceId == id, null, () =>
                 {
-                    Show(id);
                     if (Draft.RaceId == id) return;
                     Rules.SetRace(Draft, id);
                     Context.Changed();
@@ -44,7 +43,6 @@ namespace Adventure.Characters.UI
                     if (string.IsNullOrEmpty(body)) body = Bonuses(subrace.AbilityBonuses);
                     var card = SlideUi.Card(row, "s:subrace:" + id, subrace.Name, body, Draft.SubraceId == id, null, () =>
                     {
-                        Show(id);
                         if (Draft.SubraceId == id) return;
                         Rules.SetSubrace(Draft, id);
                         Context.Changed();

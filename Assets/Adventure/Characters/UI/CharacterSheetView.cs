@@ -49,7 +49,7 @@ namespace Adventure.Characters.UI
             art = new LegendArt(this);
             scene = Moving(art.Picture(580, 24, 760, 760, look.ClassArt("scene")));
             scene.AddToClassList("scene"); // the picture is square: the style makes it round, the ring covers the edge
-            stage = new LegendStage(art, scene);
+            stage = LegendStage.Sheet(art, scene);
             tips = new LegendTips(stage);
             var canvas = stage.Canvas;
 

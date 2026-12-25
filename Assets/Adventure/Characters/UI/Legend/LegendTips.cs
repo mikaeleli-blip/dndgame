@@ -10,6 +10,8 @@ namespace Adventure.Characters.UI
     {
         public string Title, Summary;
         public Func<IEnumerable<string>> Text;
+        /// <summary>On something to choose the left click chooses, so there the right button keeps the tip open.</summary>
+        public bool Choice;
     }
 
     /// <summary>
@@ -25,8 +27,9 @@ namespace Adventure.Characters.UI
 
         protected override void RegisterCallbacksOnTarget()
         {
-            target.focusable = true;
-            target.AddToClassList("hot");
+            target.focusable |= !text.Choice;
+            if (!text.Choice) target.AddToClassList("hot");
+            target.RegisterCallback<PointerDownEvent>(OnDown);
             target.RegisterCallback<PointerEnterEvent>(OnEnter);
             target.RegisterCallback<PointerLeaveEvent>(OnLeave);
             target.RegisterCallback<FocusInEvent>(OnFocusIn);
@@ -37,6 +40,7 @@ namespace Adventure.Characters.UI
 
         protected override void UnregisterCallbacksFromTarget()
         {
+            target.UnregisterCallback<PointerDownEvent>(OnDown);
             target.UnregisterCallback<PointerEnterEvent>(OnEnter);
             target.UnregisterCallback<PointerLeaveEvent>(OnLeave);
             target.UnregisterCallback<FocusInEvent>(OnFocusIn);
@@ -49,8 +53,14 @@ namespace Adventure.Characters.UI
         void OnLeave(PointerLeaveEvent e) => tips.Release(target);
         void OnFocusIn(FocusInEvent e) { if (KeyboardFocus.Active) tips.Request(target, text); }
         void OnFocusOut(FocusOutEvent e) => tips.Release(target);
-        void OnClick(ClickEvent e) => tips.Pin(target, text);
-        void OnSubmit(NavigationSubmitEvent e) { tips.Pin(target, text); e.StopPropagation(); }
+        void OnDown(PointerDownEvent e) { if (text.Choice && e.button == 1) tips.Pin(target, text); }
+        void OnClick(ClickEvent e) { if (!text.Choice) tips.Pin(target, text); }
+        void OnSubmit(NavigationSubmitEvent e)
+        {
+            if (text.Choice) return;
+            tips.Pin(target, text);
+            e.StopPropagation();
+        }
     }
 
     /// <summary>The layer the tips are drawn in: the last child of the canvas, so they scale with the sheet.</summary>
@@ -61,7 +71,7 @@ namespace Adventure.Characters.UI
 
         readonly LegendStage stage;
         readonly VisualElement bubble = Ui.Box("glass"), body = new VisualElement();
-        readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("Click to keep open and scroll", "glass__hint");
+        readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("", "glass__hint");
         readonly ScrollView scroll;
         readonly IVisualElementScheduledItem opening, fitting;
         VisualElement anchor, wantedAnchor, watched;
@@ -163,6 +173,7 @@ namespace Adventure.Characters.UI
             if (wantedAnchor?.panel == null || wanted == null) { Hide(); return; }
             bool same = anchor == wantedAnchor;
             anchor = wantedAnchor;
+            hint.text = wanted.Choice ? "Right-click to keep open and scroll" : "Click to keep open and scroll";
             title.text = wanted.Title ?? "";
             summary.text = wanted.Summary ?? "";
             summary.style.display = string.IsNullOrEmpty(wanted.Summary) ? DisplayStyle.None : DisplayStyle.Flex;
@@ -208,10 +219,11 @@ namespace Adventure.Characters.UI
             bubble.style.top = at.y;
         }
 
-        const float WingLeft = 500, WingRight = 1436;
+        /// <summary>Anchors left of WingLeft and right of WingRight get their tip on the other side of that line, over the picture.</summary>
+        public float WingLeft = 500, WingRight = 1436;
 
         /// <summary>Over the scene for the wings; elsewhere above the anchor, else below, else beside it; always inside the bounds as far as it fits.</summary>
-        static Vector2 Beside(Rect anchor, Vector2 size, Rect bounds)
+        Vector2 Beside(Rect anchor, Vector2 size, Rect bounds)
         {
             float left = bounds.xMin + Margin, top = bounds.yMin + Margin;
             float right = bounds.xMax - Margin - size.x, bottom = bounds.yMax - Margin - size.y;

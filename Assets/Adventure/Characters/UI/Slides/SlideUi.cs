@@ -135,15 +135,10 @@ namespace Adventure.Characters.UI
             return row;
         }
 
-        /// <summary>Hovering or focusing shows the entry in the detail panel.</summary>
-        public static void Detail(VisualElement element, string refId, BuilderContext context)
-        {
-            if (string.IsNullOrEmpty(refId)) return;
-            element.RegisterCallback<PointerEnterEvent>(_ => context.ShowDetail?.Invoke(refId));
-            element.RegisterCallback<FocusInEvent>(_ => context.ShowDetail?.Invoke(refId));
-        }
+        /// <summary>Hovering or focusing shows the entry's rules in a tip.</summary>
+        public static void Detail(VisualElement element, string refId, BuilderContext context) => context.Kit.Tip(element, refId, true);
 
-        /// <summary>A labelled row of small buttons that open entries in the detail panel. Nothing when the list is empty.</summary>
+        /// <summary>A labelled row of small buttons that show the rules of entries. Nothing when the list is empty.</summary>
         public static void Links(VisualElement parent, string title, IEnumerable<string> ids, BuilderContext context)
         {
             var list = ids?.Where(id => id != null).Distinct().ToList();
@@ -152,9 +147,9 @@ namespace Adventure.Characters.UI
             Text(row, title, "muted", "slide-links-title");
             foreach (string id in list)
             {
-                var link = Button(row, "s:link:" + title + ":" + id, Name(context.Rules.Data, id),
-                    () => context.ShowDetail?.Invoke(id), "btn", "btn--quiet", "btn--small", "slide-link");
-                Detail(link, id, context);
+                var link = Button(row, "s:link:" + title + ":" + id, Name(context.Rules.Data, id), null,
+                    "btn", "btn--quiet", "btn--small", "slide-link");
+                context.Kit.Tip(link, id);
             }
         }
 
@@ -197,22 +192,21 @@ namespace Adventure.Characters.UI
         // ---------- Scrolling ----------
         /// <summary>
         /// Remember a list's scroll position across rebuilds. A new ScrollView has no size yet, so the old position is
-        /// put back after its first layout, and nothing is stored before that.
+        /// put back when it has one, and nothing is stored before that. It looks every frame rather than wait for a
+        /// GeometryChangedEvent: that one does not come for a list that is hidden, or laid out just as before.
         /// </summary>
         public static void KeepScroll(ScrollView view, float start, Action<float> store)
         {
             bool restored = start <= 0;
-            bool waiting = false;
             view.verticalScroller.valueChanged += v => { if (restored) store(v); };
             if (restored) return;
-            view.contentContainer.RegisterCallback<GeometryChangedEvent>(_ =>
+            int laidOut = 0;
+            view.schedule.Execute(() =>
             {
-                if (restored || waiting || !HasSize(view.contentContainer) || !HasSize(view.contentViewport)) return;
-                waiting = true;
+                if (restored || !HasSize(view.contentContainer) || !HasSize(view.contentViewport)) return;
                 view.scrollOffset = new Vector2(0, start);
-                // The scroller's own range is updated by the same event, maybe after this callback: set it once more.
-                view.schedule.Execute(() => { view.scrollOffset = new Vector2(0, start); restored = true; });
-            });
+                restored = ++laidOut >= 2; // the scroller's own range may be a frame behind
+            }).Every(1).Until(() => restored);
         }
 
         /// <summary>Tabbing to a row outside the view scrolls to it; a click never moves the list under the pointer.</summary>

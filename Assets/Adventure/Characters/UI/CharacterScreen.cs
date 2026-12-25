@@ -252,7 +252,7 @@ namespace Adventure.Characters.UI
         // ---------- Views ----------
         void Back()
         {
-            if (view is BuilderView builder) builder.Leave();
+            if (view is BuilderView builder) { if (!builder.CloseOverlay()) builder.Leave(); }
             else if (view is CharacterSheetView sheet) { if (!sheet.CloseOverlay()) ShowList(); }
             else if (!(view is CharacterListView list && list.CancelDelete())) Close();
         }
