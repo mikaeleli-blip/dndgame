@@ -63,6 +63,9 @@ namespace Adventure.Characters.UI
             Context.GoTo?.Invoke(step);
         }
 
+        /// <summary>Give the focus to this element after the next rebuild, instead of what has it now.</summary>
+        protected void FocusNext(string name) => focusName = name;
+
         protected void AddSlots(VisualElement parent, BuilderStep step) => choices.Build(parent, Rules.Slots(Draft, step), Context);
 
         /// <summary>The clicked button is gone after a rebuild: give its replacement the focus, so the keyboard keeps its place.</summary>

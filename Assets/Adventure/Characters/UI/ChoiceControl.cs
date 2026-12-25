@@ -126,7 +126,7 @@ namespace Adventure.Characters.UI
         }
 
         // ---------- Rules ----------
-        static void Click(ChoiceSlot slot, ChoiceOption option, BuilderContext context)
+        internal static void Click(ChoiceSlot slot, ChoiceOption option, BuilderContext context)
         {
             bool picked = Count(slot, option) > 0;
             // A blocked option stays focusable so its reason and text can be read; only an existing pick can be undone.

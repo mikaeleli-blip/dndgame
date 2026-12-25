@@ -43,7 +43,7 @@ namespace Adventure.Characters.UI
         readonly VisualElement glass = LegendStage.Layer(), content;
         readonly ScrollView page;
         readonly Label title, saved, missing;
-        readonly Button back, next, again;
+        readonly Button back, next, finish, again;
         readonly VisualElement prompt, gemRow = LegendStage.Layer(), strip = Ui.Box("strip");
         readonly List<Label> numbers = new List<Label>();
         readonly List<Gem> gems = new List<Gem>();
@@ -104,6 +104,9 @@ namespace Adventure.Characters.UI
             next = LegendKit.Plaque(art, "", "plaque plaque--next", () => Move(1));
             bottom.Add(back);
             bottom.Add(next);
+            finish = LegendFrame.Place(LegendKit.Plaque(art, "Finish character", "plaque plaque--text plaque--finish", Finish), 1548, 978, 330, 84);
+            art.Set(finish, "finish");
+            bottom.Add(finish);
             missing = LegendFrame.Text("", "frame-missing", 1130, 1057, NextRight - 1130 - 4, 21);
             bottom.Add(missing);
             canvas.Add(bottom);
@@ -126,7 +129,7 @@ namespace Adventure.Characters.UI
         /// <summary>Esc: close a tip that was kept open. False when there was none.</summary>
         public bool CloseOverlay()
         {
-            if (!frame.Tips.Pinned) return false;
+            if (!frame.Tips.Pinned) return slides.TryGetValue(current, out var slide) && slide is IStageSlide stage && stage.CloseOverlay();
             frame.Tips.Hide();
             return true;
         }
@@ -280,12 +283,19 @@ namespace Adventure.Characters.UI
             var legend = slide as ILegendSlide;
             // Slides that are not made for this frame yet get the wide parchment and readable colours (.old-slide).
             bool wide = legend == null || legend.Wide;
-            frame.SetParchment(wide);
+            var onStage = slide as IStageSlide;
+            var paper = onStage?.Paper(context) ?? (wide ? LegendPaper.Wide : LegendPaper.Narrow);
+            frame.SetParchment(paper == LegendPaper.Wide, paper != LegendPaper.None);
+            if (onStage != null) (frame.Tips.WingLeft, frame.Tips.WingRight) = onStage.TipSides;
+            saved.EnableInClassList("frame-saved--glass", paper == LegendPaper.None);
+            Show(page, onStage == null);
             float left = wide ? 672 : 1462, width = wide ? 1200 : 414;
             LegendFrame.Place(page, left, 78, width + 28, 814);
 
             if (!Ui.Try(() => FillSlide(slide, legend, width), out var error))
             {
+                frame.SetParchment(wide);
+                Show(page, true);
                 var box = Start(legend, width);
                 context.Kit.Heading(box, "This page could not be shown");
                 context.Kit.Text(box, error, "error");
@@ -430,6 +440,7 @@ namespace Adventure.Characters.UI
 
         void RefreshStrip()
         {
+            Show(strip, current != BuilderStep.Review); // the ring there shows the same numbers
             CharacterSheet sheet = null;
             if (!Ui.Try(() => sheet = rules.Compute(draft), out var error))
             {
@@ -470,8 +481,10 @@ namespace Adventure.Characters.UI
             Show(back, index > 0);
             if (index > 0) back.text = "\u2039 " + NameOf(steps[index - 1]);
             LegendFrame.Place(back, 40, 1008, LegendKit.PlaqueWidth(back.text), 42);
-            next.text = last ? "Finish" : "Next: " + NameOf(steps[index + 1]) + " \u203a";
-            next.SetEnabled(!last || (issues.Count == 0 && rulesError == null));
+            Show(next, !last);
+            Show(finish, last);
+            finish.SetEnabled(issues.Count == 0 && rulesError == null);
+            if (!last) next.text = "Next: " + NameOf(steps[index + 1]) + " \u203a";
             float width = LegendKit.PlaqueWidth(next.text, true);
             LegendFrame.Place(next, NextRight - width, 999, width, 56);
 
@@ -479,6 +492,7 @@ namespace Adventure.Characters.UI
             missing.EnableInClassList("frame-missing--open", rulesError != null || here.Count > 0);
             missing.text = rulesError != null ? "The rules could not be checked: " + rulesError
                 : here.Count == 0 ? (last ? "Everything is chosen" : "Nothing missing here")
+                : last ? (here.Count == 1 ? "One thing is missing. See the list above." : here.Count + " things are missing. See the list above.")
                 : "Missing: " + Trim(here[0].Message) + (here.Count > 1 ? " and " + (here.Count - 1) + " more" : "");
         }
 

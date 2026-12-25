@@ -36,6 +36,22 @@ namespace Adventure.Characters.UI
         void BuildStage(VisualElement stage, BuilderContext context);
     }
 
+    public enum LegendPaper { None, Narrow, Wide }
+
+    /// <summary>
+    /// A slide that places everything on the stage itself, the text on the parchment too: the frame's scrolling page is
+    /// hidden, and Build's root is only there to keep its pictures loaded.
+    /// </summary>
+    public interface IStageSlide : ILegendSlide
+    {
+        /// <summary>The parchment behind the stage; it may depend on the draft. None: the slide brings its own.</summary>
+        LegendPaper Paper(BuilderContext context);
+        /// <summary>Tips of what is left of 'left' or right of 'right' open on the other side of that line.</summary>
+        (float left, float right) TipSides { get; }
+        /// <summary>Esc: close what lies over the slide. False when there was nothing.</summary>
+        bool CloseOverlay();
+    }
+
     /// <summary>One slide. Build is called again after every Changed; keep view state (search text, open tab) in fields.</summary>
     public interface IBuilderSlide
     {

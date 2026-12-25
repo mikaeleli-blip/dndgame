@@ -16,7 +16,7 @@ namespace Adventure.Characters.UI
 
         readonly VisualElement narrow, wide, narrowSide, wideSide;
         readonly Action sides;
-        bool isWide;
+        bool isWide, isShown = true;
 
         public LegendFrame(LegendArt art, bool parchment = true)
         {
@@ -28,8 +28,8 @@ namespace Adventure.Characters.UI
             float room = 0;
             void Sides()
             {
-                LegendStage.Show(narrowSide, isWide ? 0 : room);
-                LegendStage.Show(wideSide, isWide ? room : 0);
+                LegendStage.Show(narrowSide, isShown && !isWide ? room : 0);
+                LegendStage.Show(wideSide, isShown && isWide ? room : 0);
             }
             if (parchment)
             {
@@ -61,12 +61,15 @@ namespace Adventure.Characters.UI
             }
         }
 
-        public void SetParchment(bool toWide)
+        /// <summary>shown: false for a slide that brings its own.</summary>
+        public void SetParchment(bool toWide, bool shown = true)
         {
             isWide = toWide;
-            narrow.style.display = toWide ? DisplayStyle.None : DisplayStyle.Flex;
-            wide.style.display = toWide ? DisplayStyle.Flex : DisplayStyle.None;
+            isShown = shown;
+            narrow.style.display = shown && !toWide ? DisplayStyle.Flex : DisplayStyle.None;
+            wide.style.display = shown && toWide ? DisplayStyle.Flex : DisplayStyle.None;
             // Tips of what is on the parchment open on the glass, so that they do not cover the choices.
+            Tips.WingLeft = -10000;
             Tips.WingRight = toWide ? 640 : 1440;
             sides?.Invoke();
         }
