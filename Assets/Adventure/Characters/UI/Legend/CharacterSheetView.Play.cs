@@ -306,29 +306,31 @@ namespace Adventure.Characters.UI
         void ShowStatus()
         {
             status.Clear();
-            void Chip(string text, string tip, Func<RollCard> click, string hint = "Click to end it")
+            void Chip(string text, string tip, Func<RollCard> click, string hint = "Click to end it", string icon = null)
             {
                 var chip = Ui.Box("plaque", "plaque--gold", "status__chip");
-                chip.style.width = LegendKit.PlaqueWidth(text);
+                chip.style.width = LegendKit.PlaqueWidth(text) + (icon == null ? 0 : 24);
                 chip.style.height = 42;
-                new LegendArt(chip).Set(chip, "plaque_on"); // of its own, so that it goes with the chip
+                var chipArt = new LegendArt(chip); // of its own, so that it goes with the chip
+                chipArt.Set(chip, "plaque_on");
+                if (icon != null) chip.Add(chipArt.Icon(icon, "feature", "status__icon"));
                 chip.Add(Ignored(Ui.Text(text, "plaque__text")));
                 status.Add(Act(chip, text, tip, null, hint, _ => click()));
             }
             if (session.Play.Raging)
             {
                 var rage = sheet.Features.Find(f => f.RefId == "feature.rage");
-                if (rage != null) Chip("Raging", "Advantage on Strength checks and saves, more damage, half damage from weapons", () => session.Use(rage));
+                if (rage != null) Chip("Raging", "Advantage on Strength checks and saves, more damage, half damage from weapons", () => session.Use(rage), icon: "feature.rage");
             }
             if (session.Play.Concentration != null)
-                Chip("Concentrating: " + session.ConcentrationName, "Damage calls for a Constitution save", session.StopConcentrating);
+                Chip("Concentrating: " + session.ConcentrationName, "Damage calls for a Constitution save", session.StopConcentrating, icon: session.Play.Concentration);
             if (session.Play.MayPrepare && session.CanPrepare) Chip("Prepare spells", "After a long rest you can choose other prepared spells", () => { PrepareSpells?.Invoke(); return null; }, "Click to choose them");
             foreach (var id in session.Play.Conditions)
-                Chip(rules.Data.Find(id)?.Name ?? id, "Changes your rolls by itself", () => session.ConditionCard(id), "Click to see what it does");
-            if (session.Down && !session.Play.Conditions.Contains("condition.unconscious")) Chip("Unconscious", "At 0 hit points", () => session.ConditionCard("condition.unconscious"), "Click to see what it does");
-            if (session.Play.Exhaustion > 0) Chip("Exhaustion " + session.Play.Exhaustion, "A long rest takes one level away", () => session.ConditionCard("condition.exhaustion"), "Click to see what it does");
+                Chip(rules.Data.Find(id)?.Name ?? id, "Changes your rolls by itself", () => session.ConditionCard(id), "Click to see what it does", id);
+            if (session.Down && !session.Play.Conditions.Contains("condition.unconscious")) Chip("Unconscious", "At 0 hit points", () => session.ConditionCard("condition.unconscious"), "Click to see what it does", "condition.unconscious");
+            if (session.Play.Exhaustion > 0) Chip("Exhaustion " + session.Play.Exhaustion, "A long rest takes one level away", () => session.ConditionCard("condition.exhaustion"), "Click to see what it does", "condition.exhaustion");
             foreach (var id in session.Play.Potions ?? new List<string>())
-                Chip(rules.Item(id)?.Name ?? id, "Still working", () => session.PotionCard(id), "Click to see what it does");
+                Chip(rules.Item(id)?.Name ?? id, "Still working", () => session.PotionCard(id), "Click to see what it does", rules.IconOf(id));
         }
     }
 }

@@ -119,8 +119,8 @@ namespace Adventure.Characters.UI
         /// <summary>For recycled rows: they change their picture often, so it is set directly. Only for small shared pictures.</summary>
         public static void Show(VisualElement e, string name, string fallback)
         {
-            var texture = Resources.Load<Texture2D>("CharacterBuilder/Art/" + name);
-            if (texture == null) texture = Resources.Load<Texture2D>("CharacterBuilder/Art/" + fallback);
+            var texture = LegendArt.Find(name);
+            if (texture == null) texture = LegendArt.Find(fallback);
             if (texture != null) e.style.backgroundImage = new StyleBackground(texture);
         }
 
