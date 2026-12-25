@@ -212,8 +212,8 @@ namespace Adventure.Characters.UI
                 RefreshAround();
                 return;
             }
-            bool wasComplete = draft.Complete;
-            draft.Complete = true;
+            bool wasComplete = draft.Complete, wasStarted = draft.Started;
+            draft.Complete = draft.Started = true;
             dirty = true;
             finishing = true;
             bool written = Write();
@@ -222,6 +222,7 @@ namespace Adventure.Characters.UI
             else
             {
                 draft.Complete = wasComplete;
+                draft.Started = wasStarted;
                 RefreshAround();
             }
         }

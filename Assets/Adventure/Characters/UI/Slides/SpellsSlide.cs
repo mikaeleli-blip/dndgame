@@ -42,7 +42,7 @@ namespace Adventure.Characters.UI
             {
                 Kit.Text(StageUi.Box(glass, "st-box", LeftX, 190, LeftWidth, 80), caster == null ? "Choose a class first: it decides whether you cast spells, and which."
                     : "The " + caster.Name.ToLowerInvariant() + " has no spells to choose at level " + sheet.Level + ".");
-                ToStep(glass, caster == null ? "Go to class" : "Change class", BuilderStep.Class, LeftX, 270);
+                ToStep(glass, caster == null || Rules.ClassFixed(Draft) ? "Go to class" : "Change class", BuilderStep.Class, LeftX, 270);
                 return;
             }
 

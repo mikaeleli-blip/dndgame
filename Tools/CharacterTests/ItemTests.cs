@@ -199,6 +199,56 @@ static partial class Program
         Equal(s.Has("gear.torch"), 1, "a damaged file still works");
     }
 
+    /// <summary>Class, background and starting gear of a finished character are fixed; the rest can be edited.</summary>
+    static void FinishedStays()
+    {
+        var d = Knight();
+        d.Started = true;
+        var gear = rules.Compute(d).Items.Select(i => i.Id + i.Quantity).ToList();
+        long copper = rules.Compute(d).Copper;
+        void Same(string what)
+        {
+            var now = rules.Compute(d);
+            Check(now.Items.Select(i => i.Id + i.Quantity).SequenceEqual(gear) && now.Copper == copper && d.ClassId == "class.fighter", what + " changes no gear");
+        }
+        Check(!rules.Steps(d).Contains(BuilderStep.Equipment), "no Equipment page");
+        rules.SetClass(d, "class.wizard"); Same("class");
+        rules.SetClass(d, null); Same("no class");
+        rules.SetBackground(d, null); Same("background");
+        rules.SetEquipmentMode(d, EquipmentMode.Gold); Same("gold");
+        Check(!rules.Buy(d, "gear.torch", 1), "no shop");
+        foreach (var slot in rules.Slots(d, BuilderStep.Equipment))
+            foreach (var option in slot.Options) { rules.Pick(d, slot.Key, option.Key); rules.Remove(d, slot.Key, option.Key); Same(slot.Key); }
+        rules.SetRace(d, "race.half-orc");
+        Equal(d.RaceId, "race.half-orc", "race can change");
+        rules.SetLevel(d, 3);
+        rules.SetSubclass(d, "subclass.champion");
+        Equal((d.Level, d.SubclassId), (3, "subclass.champion"), "levels go on");
+        Same("race and level");
+        Equal(rules.Validate(d).Count(i => i.Step == BuilderStep.Equipment), 0, "nothing missing");
+
+        // A choice that is gone (homebrew removed) can be made again.
+        var first = rules.Slots(d, BuilderStep.Equipment)[0];
+        d.Choices.Remove(first.Key);
+        Check(rules.Steps(d).Contains(BuilderStep.Equipment), "the page is back");
+        Check(rules.Pick(d, first.Key, first.Options.First(o => o.Blocked == null).Key), "and the choice can be made");
+        d.ClassId = "class.gone";
+        rules.SetClass(d, "class.fighter");
+        Equal(d.ClassId, "class.fighter", "a lost class can be replaced");
+
+        // Files from before.
+        string folder = Path.Combine(Path.GetTempPath(), "started-" + Guid.NewGuid().ToString("N"));
+        var store = new CharacterStore(folder);
+        d = Knight();
+        store.Save(d);
+        Check(!d.Started && store.List().Single().Started, "an older finished character counts as finished");
+        Check(store.Duplicate(store.List().Single()).Started, "a copy too");
+        d.Complete = false;
+        store.Save(d);
+        Check(!store.List().Single().Started, "a draft does not");
+        Directory.Delete(folder, true);
+    }
+
     /// <summary>Everything there is, with every button on its card.</summary>
     static void ItemEverything()
     {

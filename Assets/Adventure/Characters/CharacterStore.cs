@@ -148,6 +148,7 @@ namespace Adventure.Characters
                 var d = json.ToObject<CharacterDraft>(JsonSerializer.Create(Settings));
                 string name = Path.GetFileNameWithoutExtension(path);
                 if (!IsSafeId(d.Id) || !string.Equals(d.Id, name, StringComparison.OrdinalIgnoreCase)) { problem = "the id inside does not match the file name"; return null; }
+                d.Started |= d.Complete; // files from before there was Started
                 if (!Enum.IsDefined(typeof(BuilderStep), d.Step)) d.Step = BuilderStep.Race;
                 if (!Enum.IsDefined(typeof(AbilityMethod), d.AbilityMethod) || !Enum.IsDefined(typeof(EquipmentMode), d.EquipmentMode)) { problem = "unknown ability method or equipment mode"; return null; }
                 return d;

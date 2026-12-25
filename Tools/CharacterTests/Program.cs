@@ -53,6 +53,7 @@ static partial class Program
         Run("items: using", ItemUsing);
         Run("items: money and weight", ItemMoney);
         Run("items: everything", ItemEverything);
+        Run("finished characters", FinishedStays);
         Run("levels: fighter", LevelFighter);
         Run("levels: casters", LevelCasters);
         Run("levels: others", LevelOthers);
