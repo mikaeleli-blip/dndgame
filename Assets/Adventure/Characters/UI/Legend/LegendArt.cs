@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -27,6 +28,7 @@ namespace Adventure.Characters.UI
         {
             Users.Clear();
             Unused.Clear();
+            icons = null;
         }
 
         public LegendArt(VisualElement view)
@@ -36,7 +38,30 @@ namespace Adventure.Characters.UI
         }
 
         /// <summary>Whether there is such a picture.</summary>
-        public static bool Has(string name) => Resources.Load<Texture2D>(Folder + name) != null;
+        public static bool Has(string name) => Find(name) != null;
+
+        /// <summary>
+        /// "Icons/spell.fireball" gives the picture that the list in Icons/map.txt names for this entry; other names are files.
+        /// The list and the pictures are made by Tools/Icons.
+        /// </summary>
+        public static Texture2D Find(string name)
+        {
+            if (name == null) return null;
+            if (!name.StartsWith(IconFolder, StringComparison.Ordinal)) return Resources.Load<Texture2D>(Folder + name);
+            if (icons == null)
+            {
+                icons = new Dictionary<string, string>();
+                var list = Resources.Load<TextAsset>(Folder + IconFolder + "map");
+                foreach (var line in (list == null ? "" : list.text).Split('\n'))
+                {
+                    int space = line.IndexOf(' ');
+                    if (space > 0) icons[line.Substring(0, space)] = line.Substring(space + 1).Trim();
+                }
+            }
+            return icons.TryGetValue(name.Substring(IconFolder.Length), out var picture) ? Resources.Load<Texture2D>(Folder + IconFolder + picture) : null;
+        }
+        const string IconFolder = "Icons/";
+        static Dictionary<string, string> icons;
 
         /// <summary>An element that shows a picture and never takes the pointer.</summary>
         public VisualElement Picture(float x, float y, float width, float height, string name, string fallback = null)
@@ -79,8 +104,8 @@ namespace Adventure.Characters.UI
 
         void Show((VisualElement element, string name, string fallback, bool keep) entry)
         {
-            var texture = Resources.Load<Texture2D>(Folder + entry.name);
-            if (texture == null && entry.fallback != null) texture = Resources.Load<Texture2D>(Folder + entry.fallback);
+            var texture = Find(entry.name);
+            if (texture == null) texture = Find(entry.fallback);
             if (texture == null) return;
             entry.element.style.backgroundImage = new StyleBackground(texture);
             if (entry.keep) return; // icons are small and shared by everything

@@ -66,7 +66,7 @@ namespace Adventure.Characters
             if (bases.Count == 0) return item;
             item.Base = (Gear)Data.Find(of ?? bases[0]);
             // "Weapon, +1" → "Longsword +1"; "Flame Tongue" → "Flame Tongue (longsword)".
-            var plus = Regex.Match(m.Name, @", (\+\d)$");
+            var plus = Plus.Match(m.Name);
             if (plus.Success) item.Name = Natural(item.Base.Name) + " " + plus.Groups[1].Value;
             else if (bases.Count > 1) item.Name = m.Name + " (" + Natural(item.Base.Name).ToLowerInvariant() + ")";
             return item;
@@ -122,29 +122,14 @@ namespace Adventure.Characters
         /// <summary>One of StockOrder.</summary>
         public string KindOfItem(string id) => Item(id)?.Kind ?? (Data.Find(id) is MagicItem m ? KindOf(m) : "adventuring-gear");
 
-        /// <summary>The compendium id whose picture shows it; magic items have none of their own.</summary>
+        /// <summary>The compendium id whose picture shows it. "Longsword +1" looks like a longsword; named magic items have their own.</summary>
         public string IconOf(string id)
         {
             var item = Item(id);
-            if (item?.Magic == null && Data.Find(id) is MagicItem open) item = new ItemInfo { Magic = open, Kind = KindOf(open), Base = Data.Find(BasesOf(open).FirstOrDefault()) as Gear };
-            if (item?.Magic == null) return id;
-            if (item.Base != null && item.Magic.Category != "staff") return item.Base.Id;
-            string name = item.Magic.Id;
-            foreach (var (word, gear) in Pictures) if (name.Contains(word)) return "gear." + gear;
-            return "gear." + (item.Magic.Category == "potion" ? "antitoxin-vial" : "crystal");
+            if (item?.Magic == null) return id; // gear, or a magic item that is not said precisely enough: its own id
+            return item.Base != null && Plus.IsMatch(item.Magic.Name) ? item.Base.Id : item.Magic.Id;
         }
-
-        static readonly (string word, string gear)[] Pictures =
-        {
-            ("scroll", "case-map-or-scroll"), ("wand", "wand"), ("staff", "staff"), ("rod", "rod"), ("ring-", "signet-ring"), ("oil", "oil-flask"), ("potion", "antitoxin-vial"), ("philter", "vial"),
-            ("cloak", "robes"), ("cape", "robes"), ("robe", "robes"), ("mantle", "robes"), ("wings", "robes"), ("boots", "clothes-travelers"), ("slippers", "clothes-travelers"), ("gloves", "clothes-fine"), ("gauntlets", "clothes-fine"),
-            ("belt", "clothes-fine"), ("bracers", "clothes-fine"), ("hat", "clothes-costume"), ("helm", "clothes-costume"), ("headband", "clothes-costume"), ("circlet", "clothes-costume"),
-            ("amulet", "amulet"), ("necklace", "amulet"), ("medallion", "amulet"), ("periapt", "amulet"), ("scarab", "amulet"), ("talisman", "amulet"), ("brooch", "amulet"), ("bag", "pouch"), ("haversack", "backpack"),
-            ("manual", "book"), ("tome", "book"), ("deck", "playing-card-set"), ("horn", "horn"), ("pipes", "pan-flute"), ("orb", "orb"), ("ball", "orb"), ("lantern", "lantern-hooded"), ("rope", "rope-silk-50-feet"),
-            ("bottle", "bottle-glass"), ("flask", "flask-or-tankard"), ("decanter", "jug-or-pitcher"), ("candle", "candle"), ("mirror", "mirror-steel"), ("goggles", "magnifying-glass"), ("eyes", "magnifying-glass"),
-            ("figurine", "totem"), ("dust", "little-bag-of-sand"), ("chime", "bell"), ("censer", "censer"), ("ointment", "healers-kit"), ("glue", "vial"), ("solvent", "vial"), ("shackles", "manacles"), ("quiver", "quiver"),
-            ("horseshoes", "totem"), ("fan", "clothes-fine"), ("beans", "pouch"),
-        };
+        static readonly Regex Plus = new Regex(@", (\+\d)$", RegexOptions.Compiled);
 
         // ---------- Price and weight ----------
         /// <summary>How many come for the price: 20 arrows, 1 sword.</summary>

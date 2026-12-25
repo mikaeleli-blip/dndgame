@@ -1,335 +1,63 @@
-ICONS (art/Icons/*.png)
-Icons by game-icons.net contributors, licensed CC BY 3.0
-https://game-icons.net   https://creativecommons.org/licenses/by/3.0/
-Changes made: recoloured to white, rendered at 64x64, some reused for several entries (see Icons/map.json).
-Taken from the npm package @iconify-json/game-icons.
+ICONS (Art/Icons)
+From https://game-icons.net, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) unless marked CC0.
+Changes made: white on a transparent background, drawn at 96x96; one icon can stand for several entries (Icons/map.txt).
+Written by Tools/Icons/build.py. For the credits page of the game: "Icons by Carl Olsen, Caro Asercion, Cathelineau, DarkZaitzev, Delapouite, Faithtoken, Felbrigg, Kier Heyl, Lorc, Lucas, Pierre Leducq, Sbed, SeregaCthtuf, Skoll, Starseeker, Willdabeast, Zajkonur, Zeromancer, game-icons.net, CC BY 3.0".
 
-NOT RESOLVED: the individual author of each icon. The package names only "GameIcons" and does not say who drew what.
-CC BY 3.0 asks for the author's name, so look each icon below up on game-icons.net and add its author before a public release.
+Lorc, http://lorcblog.blogspot.com (417)
+anchor, angel-outfit, angel-wings, ankh, anvil, archery-target, armor-vest, arrow-cluster, arrows-shield, aura, awareness, axe-swing, back-pain, backstab, backup, bandage-roll, barbed-arrow, barbed-spear, barefoot, bat-blade, bat-wing, battered-axe, battle-axe, beams-aura, beast-eye, beer-stein, bestial-fangs, big-wave, bird-claw, black-hole-bolas, bloody-stash, bloody-sword, body-swapping, book-aura, book-cover, bookmarklet, bottle-vapors, bottled-bolt, bowie-knife, bowman, brain, brain-freeze, brain-stem, brainstorm, breastplate, broadhead-arrow, broadsword, broken-heart, broken-skull, bubbling-bowl, bubbling-flask, bugle-call, bull-horns, burning-meteor, burning-passion, butterfly, caged-ball, campfire, candle-flame, candle-holder, candle-light, cash, castle, cat, cauldron, celebration-fire, chained-heart, charm, checked-shield, circle-cage, claw-hammer, clockwork, cloud-ring, clover, coffin, compass, concentric-crescents, conversation, crab, crossed-axes, crossed-chains, crossed-swords, crown, crystal-ball, crystal-eye, crystal-growth, crystal-shine, crystal-wand, cubeforce, cursed-star, curvy-knife, cut-diamond, cycle, daemon-skull, daisy, dead-wood, deadly-strike, death-note, death-zone, decapitation, dervish-swords, divided-spiral, dodging, domino-mask, doorway, double-face-mask, double-ringed-orb, dove, dragon-breath, dragon-head, dragon-spiral, drama-masks, drink-me, dripping-blade, droplets, duality-mask, dust-cloud, earth-spit, eclipse, elderberry, emerald, empty-hourglass, energy-shield, enlightenment, envelope, evil-book, evil-hand, expanded-rays, extraction-orb, eyeball, fairy, fairy-wand, fanged-skull, fast-arrow, feather, feathered-wing, fire-bottle, fire-bowl, fire-dash, fire-punch, fire-ray, fire-ring, fire-shield, fire-silhouette, fire-wave, fishing-net, fizzing-flask, flame-tunnel, flaming-arrow, flat-hammer, floating-crystal, fluffy-cloud, fluffy-wing, footprint, fountain, frankenstein-creature, frozen-orb, galleon, gavel, gear-hammer, gears, gem-pendant, gems, ghost, glowing-hands, grab, grapple, grease-trap, guarded-tower, guitar, halberd, half-heart, hand, hanging-spider, harpoon-trident, haunting, hazard-sign, heart-bottle, heart-drop, heart-inside, heart-organ, heart-tower, heat-haze, heavy-lightning, hidden, high-shot, holy-grail, hood, horned-helm, horned-skull, horse-head, hourglass, hunting-horn, hydra, ice-spear, icicles-fence, imp-laugh, impact-point, imprisoned, incense, inner-self, interstellar-path, juggler, knapsack, lamellar, lantern, lantern-flame, laurels, layered-armor, leather-boot, leather-vest, life-in-the-balance, life-tap, lightning-arc, lightning-branches, lightning-shield, lightning-storm, lightning-trio, linked-rings, lion, lips, locked-chest, lotus, lotus-flower, lyre, mace-head, magic-gate, magic-lamp, magic-palm, magic-portal, magic-shield, magic-swirl, magnet, magnifying-glass, mail-shirt, mailed-fist, manacles, maze, meat, medal, meditation, metal-bar, mining, minions, mirror-mirror, missile-swarm, moon, mountains, mountaintop, mouse, muscle-up, music-spell, nails, oak, octopus, open-book, orb-direction, orbital, overdrive, owl, padlock, papers, parrot-head, paw-front, paw-heart, paw-print, pentagram-rose, perfume-bottle, pine-tree, plain-dagger, pocket-bow, pointy-hat, pointy-sword, poison-bottle, poison-gas, portal, potion-ball, powder, prayer, psychic-waves, puppet, quake-stomp, queen-crown, quick-slash, quill, quill-ink, radar-sweep, rainbow-star, ram, raven, rear-aura, recycle, return-arrow, ringed-planet, ringing-bell, robe, robot-golem, rock, rosa-shield, round-bottom-flask, run, rune-stone, saber-slash, saphir, scale-mail, scales, scarab-beetle, screaming, scroll-unfurled, self-love, semi-closed-eye, serrated-slash, sewing-needle, shadow-follower, shattered-glass, shield-bounces, shield-echoes, shield-reflect, shining-sword, shouting, silence, sing, six-eyes, skeleton-inside, skull-mask, skull-ring, sleepy, smitten, smoking-orb, snail, snake-totem, snatch, snow-bottle, snowflake-1, snowing, snowman, sonic-boom, sonic-shout, spade, spears, spectre, spider-web, spiked-armor, spiked-halo, spiked-mace, spinning-blades, spinning-sword, sprint, sprout, spyglass, square-bottle, stag-head, standing-potion, star-cycle, stitched-wound, stone-block, stone-crafting, stone-spear, stone-throne, stone-tower, stoned-skull, stopwatch, strong, sun, sun-radiations, sunbeams, sunrise, surrounded-eye, surrounded-shield, swan, swap-bag, sword-clash, sword-hilt, sword-smithing, sword-spin, sword-wound, swords-emblem, target-arrows, telepathy, teleport, templar-heart, terror, third-eye, three-leaves, thrown-spear, thunder-blade, tied-scroll, tombstone, totem-head, treasure-map, tree-branch, trident, triple-lock, two-feathers, two-shadows, unlocking, vibrating-ball, visored-helm, voodoo-doll, wave-strike, wax-seal, werewolf, whip, whirlwind, wildfires, wind-slap, windy-stripes, wing-cloak, winged-leg, winged-shield, winged-sword, wingfoot, wizard-staff, wolf-head, wolf-howl, wolf-trap, wood-axe
 
-Icons used (323):
-abacus
-abdominal-armor
-acid
-acid-blob
-acid-tube
-acrobatic
-ample-dress
-angel-outfit
-angry-eyes
-animal-hide
-anvil
-armor-vest
-aura
-backpack
-backstab
-bagpipes
-bandage-roll
-barbed-arrow
-barbed-spear
-barrel
-basket
-battle-axe
-beams-aura
-beer-stein
-berries-bowl
-bo
-book-cover
-book-pile
-bookmarklet
-bow-arrow
-bowie-knife
-brain
-breastplate
-broadhead-arrow
-broadsword
-bullseye
-burning-embers
-caltrops
-campfire
-camping-tent
-candle-flame
-candle-light
-candles
-cape
+Delapouite, http://delapouite.com (314)
+abacus, abdominal-armor, achilles-heel, all-seeing-eye, ample-dress, angry-eyes, animal-hide, ant, armor-downgrade, armor-upgrade, backpack, bad-breath, bagpipes, ballerina-shoes, barbarian, barrel, basket, beehive, berries-bowl, biceps, bird-scepter, blindfold, bo, bolt-spell-cast, bone-mace, book-pile, bottled-shadow, bouncing-spring, bow-arrow, bracer, brain-dump, brain-leak, brasero, bread, broken-wall, cactus, caduceus, cage, caltrops, camel, camping-tent, candles, canoe, cape, carnival-mask, cavalry, cave-entrance, cellar-barrels, champions, chest, chest-armor, church, circle-forest, convince, cooking-pot, cornucopia, crafting, crescent-staff, crowbar, cryo-chamber, cube, dart, deer-track, desert, devil-mask, diamond-ring, discussion, djinn, dolmen, dragon-orb, dragon-shield, drakkar, dream-catcher, drum, duration, dwarf-face, eagle-head, elephant, emerald-necklace, empty-metal-bucket-handle, encirclement, enrage, expand, extra-vision, eye-of-horus, face-to-face, fairy-wings, falling-star, family-house, fast-forward-button, fire-gem, fire-spell-cast, firewall, fishing-pole, flail, flanged-mace, flint-spark, floating-platforms, floating-tentacles, flute, fly, fog, forest, fork-knife-spoon, frozen-ring, fur-boot, galley, giant, glaive, glass-ball, gloves, goblin-head, golem-head, grain-bundle, graveyard, gravitation, greek-temple, griffin-symbol, hand-bandage, hand-of-god, hand-saw, handcuffed, handheld-fan, harp, hatchet, headband-knot, healing, healing-shield, health-potion, heart-armor, heart-battery, heart-necklace, heart-shield, heart-wings, heaven-gate, hell-crosses, heptagram, herbs-bundle, high-grass, high-kick, high-punch, hiking, hobbit-dwelling, hole, holy-water, honey-jar, hook, horseshoe, hot-meal, human-ear, human-target, hunter-eyes, ice-golem, ice-spell-cast, iceberg, igloo, inspiration, invisible, invisible-face, jester-hat, jewel-crown, jug, jump-across, jumping-rope, knocked-out-stars, labrador-head, ladder, lasso, leather-armor, light-backpack, light-helm, lighthouse, locked-box, lockpicks, magic-broom, magic-potion, manta-ray, marbles, meal, melting-metal, metal-golem-head, mighty-force, mimic-chest, multiple-targets, muscular-torso, necklace-display, night-sleep, night-vision, oak-leaf, oasis, oil-can, old-lantern, old-wagon, orc-head, oyster-pearl, padlock-open, pagoda, painted-pottery, palette, palm-tree, pan-flute, paper-boat, pencil, pirate-cannon, pouring-pot, powder-bag, power-ring, prayer-beads, praying-mantis, primitive-torch, prism, quiver, rabbit, remedy, resize, ring, ring-box, robin-hood-hat, rock-golem, rolled-cloth, rolling-dices, rope-coil, saddle, scroll-quill, secret-book, secret-door, sewing-string, shaking-hands, shambling-zombie, shamrock, sharp-axe, sheep, shield-bash, shield-impact, shoulder-armor, sickle, sitting-dog, skeletal-hand, skills, skis, skull-staff, sleeping-bag, sleeveless-jacket, slime, slingshot, slippers, snake-tongue, sniffing-dog, soap, sparkles, spear-feather, spell-book, spiked-dragon-head, spiked-shield, spiky-wing, split-arrows, stable, stamper, star-altar, star-gate, star-medal, star-struck, stars-stack, steampunk-goggles, stone-bust, stone-pile, stone-wall, straight-pipe, strong-man, stump-regrowth, sun-cloud, sun-priest, sun-spear, swamp, swimfins, sword-altar, sword-brandish, swords-power, templar-shield, think, thor-hammer, tiara, tiger-head, tired-eye, tongue, toolbox, torch, totem, tree-door, tree-roots, tribal-shield, trowel, two-handed-sword, vampire-cape, vampire-dracula, war-axe, war-pick, warhammer, warlock-eye, warlock-hood, waterskin, wave-surfer, weight-lifting-up, well, wheelbarrow, whistle, winged-scepter, winter-gloves, wisdom, wizard-face, woman-elf-face, wood-club, yarn, yin-yang
+
+Skoll (19)
+big-diamond-ring, bracers, breaking-chain, bullseye, diamonds, donkey, evil-eyes, gladius, goat, hearing-disabled, mounted-knight, open-palm, pentacle, raise-zombie, sight-disabled, skeleton, spiked-bat, talk, topaz
+
+Sbed, http://opengameart.org/content/95-game-icons (12)
+acid, acid-tube, death-skull, doubled, falling, fire, poison, poison-cloud, regeneration, spikes, vial, water-drop
+
+DarkZaitzev, http://darkzaitzev.deviantart.com (9)
+acrobatic, chameleon-glyph, hooded-assassin, ninja-head, ninja-heroic-stance, robber-hand, running-ninja, severed-hand, smoke-bomb
+
+Caro Asercion (9)
+birch-trees, boar, heraldic-sun, mason-jar, mountain-climbing, round-potion, spinning-wheel, tarot-02-the-high-priestess, windchimes
+
+Willdabeast, http://wjbstories.blogspot.com (5)
+black-book, chain-lightning, chain-mail, orb-wand, round-shield
+
+Cathelineau (4)
+chariot, holy-oak, tree-face, witch-face
+
+Lucas (3)
+cloak, necklace, shirt
+
+Carl Olsen, https://twitter.com/unstoppableCarl (2)
+crossbow, flame
+
+Kier Heyl (2)
+dwarf-helmet, elf-helmet
+
+Faithtoken, http://fungustoken.deviantart.com (1)
 card-random
-carnival-mask
-cash
-cauldron
-cellar-barrels
-chain-mail
-charm
-checked-shield
-chest
-chest-armor
-claw-hammer
-clockwork
-clover
-compass
-concentric-crescents
-conversation
-cooking-pot
-crescent-staff
-crossbow
-crossed-axes
-crossed-chains
-crossed-swords
-crowbar
-crystal-ball
-crystal-growth
-crystal-wand
-cursed-star
-curvy-knife
-cut-diamond
-daemon-skull
-dart
-death-zone
-dervish-swords
-dodging
-domino-mask
-dragon-breath
-dragon-head
-dragon-shield
-drama-masks
-droplets
-drum
-duality-mask
-elderberry
-empty-metal-bucket-handle
-enrage
-evil-book
-eyeball
-fairy
-fairy-wand
-fairy-wings
-fanged-skull
-feather
-feathered-wing
-fire
-fire-bottle
-fire-bowl
-fire-ray
-fire-shield
-fire-silhouette
-fire-spell-cast
-fishing-net
-fishing-pole
-fizzing-flask
-flail
-flame
-flaming-arrow
-flanged-mace
-flat-hammer
-flint-spark
-flute
-fog
-forest
-fork-knife-spoon
-gavel
-gear-hammer
-gears
-gem-pendant
-gladius
-glaive
-glowing-hands
-grapple
-grease-trap
-greek-temple
-guitar
-halberd
-half-heart
-hand
-hand-bandage
-hand-saw
-harp
-hatchet
-healing
-health-increase
-heart-battery
-heart-tower
-heart-wings
-heraldic-sun
-herbs-bundle
-high-kick
-high-shot
-holy-oak
-holy-water
-hood
-hook
-horned-skull
-horse-head
-hourglass
-human-target
-hunter-eyes
-hunting-horn
-ice-bolt
-ice-spear
-imp-laugh
-incense
-invisible
-invisible-face
-jester-hat
-jug
-juggler
-jump-across
-knapsack
-ladder
-lamellar
-lantern
-lantern-flame
-layered-armor
-leather-armor
-leather-boot
-leather-vest
-lightning-arc
-lightning-branches
-lightning-trio
-lion
-locked-box
-lockpicks
-lyre
-magic-lamp
-magic-palm
-magic-shield
-magic-swirl
-magnifying-glass
-mail-shirt
-manacles
-marbles
-meal
-meat
-meditation
-mining
-mirror-mirror
-missile-swarm
-moon
-mountain-climbing
-mountains
-muscle-up
-music-spell
-nails
-night-sleep
-ninja-heroic-stance
-oak-leaf
-old-lantern
-owl
-padlock
-painted-pottery
-palette
-pan-flute
-papers
-parrot-head
-paw-heart
-pencil
-perfume-bottle
-plain-dagger
-pocket-bow
-pointy-sword
-poison
-poison-bottle
-poison-cloud
-poison-gas
-potion-ball
-powder-bag
-prayer
-prayer-beads
-public-speaker
-quill
-quill-ink
-quiver
-rainbow-star
-ram
-ring
-ringing-bell
-robber-hand
-robe
-rolled-cloth
-rolling-dices
-rope-coil
-round-bottom-flask
-round-shield
-run
-scale-mail
-scales
-scroll-quill
-scroll-unfurled
-secret-book
-semi-closed-eye
-sewing-needle
-shaking-hands
-sharp-axe
-shield-bash
-shining-sword
-shirt
-shoulder-armor
-shouting
-sickle
-skeletal-hand
-skills
-sleeping-bag
-sleeveless-jacket
-slingshot
-snowflake-1
-soap
-sonic-boom
-spade
-sparkles
-spear-feather
-spears
-spell-book
-spiked-bat
-spiked-dragon-head
-spiked-mace
-spikes
-spinning-wheel
-sprout
-spyglass
-square-bottle
-stamper
-star-medal
-star-swirl
-stone-block
-stone-pile
-stone-spear
-straight-pipe
-sun
-sun-radiations
-surrounded-eye
-surrounded-shield
-swap-bag
-sword-brandish
-sword-smithing
-swords-power
-talk
-targeting
-think
-third-eye
-thorny-vine
-tied-scroll
-tongue
-torch
-totem-head
-treasure-map
-trident
-trowel
-two-handed-sword
-vial
-violin
-war-axe
-war-pick
-warhammer
-warlock-eye
-waterskin
-wax-seal
-whip
-whistle
-winged-scepter
-winged-shield
-wingfoot
-wizard-staff
-wolf-trap
-wood-axe
-wood-club
-yarn
 
-EVERYTHING ELSE in art/ made by these scripts (glass, parchment, ring, wreaths, buttons) is original work generated by art_src/shared.
+Felbrigg, http://blackdogofdoom.blogspot.co.uk (1)
+dodge
+
+Zeromancer (1)
+heart-plus
+
+Starseeker (1)
+potion-of-madness
+
+SeregaCthtuf (1)
+pouch-with-beads
+
+Pierre Leducq (1)
+small-fishing-sailboat
+
+Zajkonur (1)
+violin
+
+OUR OWN ICONS (51), drawn for this game by Tools/Icons/own.py; no credit needed
+own-ability-score-improvement, own-acid-arrow, own-acid-splash, own-belt-of-giant-strength, own-blink, own-boots-of-speed, own-burning-hands, own-command, own-contagion, own-deck-of-many-things, own-deflect-missiles, own-delayed-blast-fireball, own-detect-magic, own-disintegrate, own-dispel-magic, own-dragon-scale-mail, own-eldritch-blast, own-elusive, own-entangle, own-find-the-path, own-fireball, own-flame-blade, own-flame-tongue, own-flaming-sphere, own-forbiddance, own-frost-brand, own-guiding-bolt, own-hammer-of-thunderbolts, own-healing-word, own-horn-of-valhalla, own-hunters-mark, own-ice-storm, own-magic-jar, own-magic-missile, own-magic-weapon, own-mass-cure-wounds, own-mass-healing-word, own-mass-suggestion, own-mind-blank, own-mislead, own-power-word-kill, own-power-word-stun, own-ray-of-frost, own-ring-of-invisibility, own-scorching-ray, own-spike-growth, own-spirit-guardians, own-vorpal-sword, own-wall-of-thorns, own-wand-of-fireballs, own-water-breathing
+
+EVERYTHING ELSE in Art (glass, parchment, ring, wreaths, buttons) is original work made for this game.
