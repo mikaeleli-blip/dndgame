@@ -36,7 +36,7 @@ namespace Adventure.Characters
         }
 
         // ---------- State ----------
-        public int MaxHitPoints => Sheet.HitPoints;
+        public int MaxHitPoints => Play.Exhaustion >= 4 && Sheet.HitPoints > 0 ? Math.Max(1, Sheet.HitPoints / 2) : Sheet.HitPoints;
         public int HitPoints => MaxHitPoints - Play.HitPointsLost;
         public int HitDiceLeft => Sheet.Level - Play.HitDiceSpent;
         public bool Down => MaxHitPoints > 0 && HitPoints == 0;
@@ -53,6 +53,9 @@ namespace Adventure.Characters
             var p = Play;
             if (p.SlotsSpent == null) p.SlotsSpent = new Dictionary<int, int>();
             if (p.UsesSpent == null) p.UsesSpent = new Dictionary<string, int>();
+            if (p.Conditions == null) p.Conditions = new List<string>();
+            p.Conditions = p.Conditions.Where(c => c != Exhausted && data.Find(c) is Condition).Distinct().ToList();
+            p.Exhaustion = Clamp(p.Exhaustion, 6);
             p.HitPointsLost = Clamp(p.HitPointsLost, MaxHitPoints);
             p.TemporaryHitPoints = Math.Max(0, p.TemporaryHitPoints);
             p.HitDiceSpent = Clamp(p.HitDiceSpent, Sheet.Level);
@@ -65,6 +68,8 @@ namespace Adventure.Characters
             p.DeathSuccesses = Clamp(p.DeathSuccesses, 3);
             p.DeathFailures = Clamp(p.DeathFailures, 3);
             if (!Sheet.FeatureIds.Contains(Ids.Rage)) p.Raging = false;
+            if (!p.Raging) p.Frenzied = false;
+            if (!CanPrepare) p.MayPrepare = false;
             if (!(data.Find(p.Concentration) is Spell)) p.Concentration = null;
         }
 
@@ -86,7 +91,7 @@ namespace Adventure.Characters
                 Stays = true,
                 Run = _ =>
                 {
-                    bool gear = before.Inventory != Play.Inventory;
+                    bool gear = before.Inventory != Play.Inventory || before.Potions != Play.Potions;
                     draft.Play = before;
                     if (gear) Sheet = rules.Compute(draft);
                     Changed?.Invoke();
@@ -133,6 +138,9 @@ namespace Adventure.Characters
                     card.Actions.Add(new CardAction { Label = "Stabilized", Run = _ => Do(() => { Stabilize(); return HitPointCard(); }) });
                 }
             }
+            if (Sheet.Resistances.Count > 0) card.Notes.Add("Resistant, half damage: " + string.Join(", ", Sheet.Resistances) + ".");
+            if (Sheet.Immunities.Count > 0) card.Notes.Add("Immune, no damage: " + string.Join(", ", Sheet.Immunities) + ".");
+            if (Suffers("petrified")) card.Notes.Add("Petrified: half damage of every kind.");
             if (Play.Raging) card.Notes.Add("Raging: use Half damage for bludgeoning, piercing and slashing.");
             card.Amount = Math.Max(1, amount);
             card.Actions.Add(new CardAction { Label = "Damage", Main = !Down, Run = n => Damage(n) });
@@ -176,9 +184,9 @@ namespace Adventure.Characters
                 }
                 card.Bad = true;
                 if (Play.Concentration != null) card.Notes.Add("Concentration on " + ConcentrationName + " ends.");
-                if (Play.Raging) card.Notes.Add("The rage ends.");
+                if (Play.Raging) card.Notes.Add("The rage ends." + EndRage());
                 Play.Concentration = null;
-                Play.Raging = false;
+                if (!Play.Conditions.Contains(Prone)) Play.Conditions.Add(Prone);
                 if (rest - before >= MaxHitPoints)
                 {
                     Play.Dead = true;
@@ -254,8 +262,9 @@ namespace Adventure.Characters
             return Do(() =>
             {
                 var roll = Throw("death save", 0);
+                Hinder(roll, Rolls.Save, null);
                 var card = new RollCard { Title = "Death save", D20 = roll };
-                switch (D20.Resolve(RollKind.DeathSave, 0, 10, false, false, roll.First).Outcome)
+                switch (D20.Resolve(RollKind.DeathSave, 0, 10, false, false, roll.Kept).Outcome)
                 {
                     case RollOutcome.RegainHitPoint:
                         Regain(1);
@@ -318,9 +327,12 @@ namespace Adventure.Characters
                 foreach (var id in Play.UsesSpent.Keys.Where(id => RechargeOf(id) == "short-rest").ToList()) Play.UsesSpent.Remove(id);
                 if (Sheet.Spellcasting?.PactMagic == true) Play.SlotsSpent.Clear();
                 if (Sheet.FeatureIds.Contains(Ids.SorcerousRestoration) && Play.UsesSpent.TryGetValue(Ids.FontOfMagic, out int points)) Play.UsesSpent[Ids.FontOfMagic] = Math.Max(0, points - 4);
-                Play.Raging = false;
+                string tired = EndRage();
                 EndConcentration(1);
-                return RestedCard("Short rest");
+                EndPotions(1);
+                var card = RestedCard("Short rest");
+                if (tired.Length > 0) card.Notes.Add(tired.Trim());
+                return card;
             });
         }
 
@@ -357,10 +369,21 @@ namespace Adventure.Characters
             return Do(() =>
             {
                 int dice = Math.Max(0, Play.HitDiceSpent - Math.Max(1, Sheet.Level / 2));
-                string keep = Play.Concentration;
-                draft.Play = new CharacterPlay { HitDiceSpent = dice, Concentration = keep, Inventory = Play.Inventory };
+                EndRage();
+                EndPotions(8);
+                var old = Play;
+                draft.Play = new CharacterPlay
+                {
+                    HitDiceSpent = dice, Concentration = old.Concentration, Inventory = old.Inventory, Potions = old.Potions, MayPrepare = CanPrepare,
+                    Conditions = old.Conditions.Where(c => c != Prone).ToList(), Exhaustion = Math.Max(0, old.Exhaustion - 1),
+                };
                 EndConcentration(8);
-                return new RollCard { Title = "Long rest", Headline = "Rested", Subtitle = HitPointLine() + ". Hit dice: " + HitDiceLeft + " of " + Sheet.Level };
+                var card = new RollCard { Title = "Long rest", Headline = "Rested", Subtitle = HitPointLine() + ". Hit dice: " + HitDiceLeft + " of " + Sheet.Level };
+                if (old.Exhaustion > 0) card.Notes.Add(Play.Exhaustion == 0 ? "No longer exhausted." : "Exhaustion is down to level " + Play.Exhaustion + ".");
+                card.Notes.AddRange(Recharge());
+                if (Play.MayPrepare) card.Notes.Add("You can choose other prepared spells now.");
+                if (Play.MayPrepare && PrepareSpells != null) card.Actions.Add(new CardAction { Label = "Prepare spells", Main = true, Run = _ => { PrepareSpells(); return null; } });
+                return card;
             });
         }
 
@@ -370,6 +393,12 @@ namespace Adventure.Characters
             var time = (data.Find(Play.Concentration) as Spell)?.DurationTime;
             if (time == null || time.Unit == "round" || time.Unit == "minute" && time.Amount <= hours * 60 || time.Unit == "hour" && time.Amount <= hours) Play.Concentration = null;
         }
+
+        // ---------- Prepared spells ----------
+        /// <summary>Opens the page for it; set by the sheet.</summary>
+        public Action PrepareSpells;
+        /// <summary>Clerics, druids, paladins and wizards choose their spells again after a long rest.</summary>
+        public bool CanPrepare => rules.Slots(draft, BuilderStep.Spells).Any(s => s.Key == "spells/prepared");
 
         // ---------- Slots by hand ----------
         /// <summary>For a click on a slot: used ones come back, others are spent.</summary>

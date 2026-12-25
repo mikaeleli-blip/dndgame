@@ -16,7 +16,7 @@ namespace Adventure.Characters
         public string Summary(string id)
         {
             if (id == null) return null;
-            if (!summaries.TryGetValue(id, out var text)) summaries[id] = text = MakeSummary(Data.Find(id));
+            if (!summaries.TryGetValue(id, out var text)) summaries[id] = text = Item(id)?.Magic != null ? MagicSummary(Item(id)) : MakeSummary(Data.Find(id));
             return text;
         }
 
@@ -48,7 +48,7 @@ namespace Adventure.Characters
                 case Proficiency p: return Summary(p.Reference);
                 case GearCategory c: return Safe(c.GearIds).Count + " items";
                 case Alignment a: return FirstSentence(new List<string> { a.Description });
-                case MagicItem m: return Join(" · ", IsPotion(m) ? "Heals " + m.HealingDice : null, m.Rarity, m.RequiresAttunement ? "requires attunement" : null);
+                case MagicItem m: return Join(" · ", m.Rarity, m.RequiresAttunement ? "requires attunement" : null);
                 case null: return null;
                 default: return FirstSentence(TextOf(def));
             }
@@ -89,6 +89,7 @@ namespace Adventure.Characters
         /// <summary>Full text paragraphs of any entry (plain text, markdown marks removed). Never null.</summary>
         public IReadOnlyList<string> Describe(string id)
         {
+            if (Item(id)?.Magic != null) return Plain(DescribeItem(Item(id)));
             var def = Data.Find(id);
             var text = new List<string>();
             void Add(string s) { if (!string.IsNullOrWhiteSpace(s)) text.Add(s); }

@@ -53,6 +53,13 @@ static partial class Program
         Run("items: using", ItemUsing);
         Run("items: money and weight", ItemMoney);
         Run("items: everything", ItemEverything);
+        Run("conditions", Conditions);
+        Run("exhaustion", Exhaustions);
+        Run("magic: worn", MagicWorn);
+        Run("magic: weapons", MagicWeapons);
+        Run("magic: charges and spells", MagicCharges);
+        Run("magic: potions, scrolls, books", MagicUsed);
+        Run("prepared spells", Preparing);
         Run("finished characters", FinishedStays);
         Run("levels: fighter", LevelFighter);
         Run("levels: casters", LevelCasters);
