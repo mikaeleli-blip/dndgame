@@ -33,13 +33,20 @@ namespace Adventure.Characters.UI
             e.focusable = true;
             e.AddToClassList("hot");
             e.AddManipulator(new LegendTip(tips, new TipText { Title = title, Summary = summary, Text = text, Choice = true, Hint = hint }));
+            // At the press or at the release: a quick tap of the key counts too.
+            bool shift = false, control = false;
+            e.RegisterCallback<PointerDownEvent>(p =>
+            {
+                shift = p.shiftKey || Held(KeyCode.LeftShift, KeyCode.RightShift);
+                control = p.ctrlKey || p.commandKey || Held(KeyCode.LeftControl, KeyCode.RightControl);
+            });
             e.RegisterCallback<ClickEvent>(c =>
             {
                 c.StopPropagation(); // the save stands on the ability
-                // Seen in Unity 6000.6 with the old input manager: the event itself never has the keys.
-                bool shift = c.shiftKey || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-                bool control = c.ctrlKey || c.commandKey || Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+                shift |= c.shiftKey || Held(KeyCode.LeftShift, KeyCode.RightShift);
+                control |= c.ctrlKey || c.commandKey || Held(KeyCode.LeftControl, KeyCode.RightControl);
                 Do(e, act, shift == control ? (bool?)null : shift);
+                shift = control = false;
             });
             e.RegisterCallback<NavigationSubmitEvent>(n =>
             {
@@ -48,6 +55,10 @@ namespace Adventure.Characters.UI
             });
             return e;
         }
+
+        /// <summary>Down now, or let go in this frame.</summary>
+        static bool Held(KeyCode left, KeyCode right) =>
+            Input.GetKey(left) || Input.GetKey(right) || Input.GetKeyDown(left) || Input.GetKeyDown(right) || Input.GetKeyUp(left) || Input.GetKeyUp(right);
 
         void Do(VisualElement from, Func<bool?, RollCard> act, bool? advantage)
         {
