@@ -36,7 +36,9 @@ namespace Adventure.Characters.UI
             e.RegisterCallback<ClickEvent>(c =>
             {
                 c.StopPropagation(); // the save stands on the ability
-                bool shift = c.shiftKey, control = c.ctrlKey || c.commandKey;
+                // Seen in Unity 6000.6 with the old input manager: the event itself never has the keys.
+                bool shift = c.shiftKey || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+                bool control = c.ctrlKey || c.commandKey || Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
                 Do(e, act, shift == control ? (bool?)null : shift);
             });
             e.RegisterCallback<NavigationSubmitEvent>(n =>
