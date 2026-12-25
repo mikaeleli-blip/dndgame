@@ -286,7 +286,7 @@ namespace Adventure.Characters.UI
             var onStage = slide as IStageSlide;
             var paper = onStage?.Paper(context) ?? (wide ? LegendPaper.Wide : LegendPaper.Narrow);
             frame.SetParchment(paper == LegendPaper.Wide, paper != LegendPaper.None);
-            if (onStage != null) (frame.Tips.WingLeft, frame.Tips.WingRight) = onStage.TipSides;
+            if (onStage != null) (frame.Tips.WingLeft, frame.Tips.WingRight) = onStage.TipSides(context);
             saved.EnableInClassList("frame-saved--glass", paper == LegendPaper.None);
             Show(page, onStage == null);
             float left = wide ? 672 : 1462, width = wide ? 1200 : 414;

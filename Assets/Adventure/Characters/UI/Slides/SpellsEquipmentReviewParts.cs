@@ -12,7 +12,7 @@ namespace Adventure.Characters.UI
     {
         public override string Intro => "";
         public virtual LegendPaper Paper(BuilderContext context) => LegendPaper.Narrow;
-        public abstract (float left, float right) TipSides { get; }
+        public abstract (float left, float right) TipSides(BuilderContext context);
         public virtual bool CloseOverlay() => false;
 
         protected sealed override void Fill(VisualElement root) { }
@@ -143,7 +143,7 @@ namespace Adventure.Characters.UI
                 label = StageUi.Text(Button, text, "st-plate__name", 29, 0, 10, 56);
             }
 
-            public static float Width(string text, bool selected) => Mathf.Ceil(LegendText.Width(LegendText.Heading, text, 21.5f)) + (selected ? 82 : 60);
+            public static float Width(string text, bool selected) => Mathf.Ceil(LegendText.Width(LegendText.Heading, text, 21.5f)) + (selected ? 85 : 63);
 
             /// <summary>Returns the x for the next one.</summary>
             public float Set(bool selected, float x, float y)

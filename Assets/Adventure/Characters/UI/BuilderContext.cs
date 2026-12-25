@@ -47,7 +47,7 @@ namespace Adventure.Characters.UI
         /// <summary>The parchment behind the stage; it may depend on the draft. None: the slide brings its own.</summary>
         LegendPaper Paper(BuilderContext context);
         /// <summary>Tips of what is left of 'left' or right of 'right' open on the other side of that line.</summary>
-        (float left, float right) TipSides { get; }
+        (float left, float right) TipSides(BuilderContext context);
         /// <summary>Esc: close what lies over the slide. False when there was nothing.</summary>
         bool CloseOverlay();
     }

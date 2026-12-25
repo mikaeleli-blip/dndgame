@@ -18,7 +18,7 @@ namespace Adventure.Characters.UI
         public override string Title => "Spells";
         public override LegendPaper Paper(BuilderContext context) => LegendPaper.None;
         // What is on the glass or the left page gets its tip over the right page.
-        public override (float left, float right) TipSides => (1112, 10000);
+        public override (float left, float right) TipSides(BuilderContext context) => (1112, 10000);
 
         string tab, tabsOf;
         SpellList list;
