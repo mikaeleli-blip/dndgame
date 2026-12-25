@@ -139,7 +139,7 @@ namespace Adventure.Characters.UI
                         Context.Changed();
                     }
                     else ChoiceControl.Click(slot, option, Context);
-                });
+                }, slot.Selected.Count == 0);
                 if (i > 0) StageUi.Text(box, "or", "st-or", x - fit.Pitch / 2 - 24, cy - 20, 48, 38, fit.Pitch < 130 ? 19 : tight ? 22 : 26);
             }
             if (same) StageUi.Text(box, slot.Title.StartsWith("(", StringComparison.Ordinal) ? "From " + slot.Source : A(slot.Title) + ", from " + slot.Source, "st-facts st-wrap st-center",
@@ -157,7 +157,7 @@ namespace Adventure.Characters.UI
             var first = slot.Options.FirstOrDefault(o => o.Key == slot.Selected.FirstOrDefault());
             Roundel(box, name, cx, cy, fit, slot.Selected.Count > 0, slot.Selected.Count > 0 && !slot.Done, icon,
                 picks.Count > 0 ? string.Join(", ", picks) : A(slot.Title),
-                slot.Done && first != null ? FactsOf(first) + "\nClick to change, from " + slot.Source : "Click to choose, from " + slot.Source, null, first, () => OpenPicker(slot.Key, cx, cy, name));
+                slot.Done && first != null ? FactsOf(first) + "\nClick to change, from " + slot.Source : "Click to choose, from " + slot.Source, null, first, () => OpenPicker(slot.Key, cx, cy, name), slot.Selected.Count == 0);
         }
 
         static string A(string title)
@@ -167,7 +167,7 @@ namespace Adventure.Characters.UI
             return ("AEIOU".IndexOf(char.ToUpperInvariant(title[0])) >= 0 ? "An " : "A ") + char.ToLowerInvariant(title[0]) + title.Substring(1);
         }
 
-        void Roundel(VisualElement box, string name, float x, float cy, Fit fit, bool on, bool open, string icon, string title, string facts, string blocked, ChoiceOption option, Action click)
+        void Roundel(VisualElement box, string name, float x, float cy, Fit fit, bool on, bool open, string icon, string title, string facts, string blocked, ChoiceOption option, Action click, bool waiting)
         {
             float size = 240 * fit.Scale, disc = 98 * fit.Scale, w = fit.NameWidth, small = fit.Pitch < 130 ? 16 : 17;
             float font = LegendText.Fit(LegendText.Heading, title, w - 4, fit.NameSize, fit.NameSize > 22 ? 20 : 17);
@@ -180,6 +180,7 @@ namespace Adventure.Characters.UI
             var b = LegendFrame.Place(Kit.Press(box, name, click, "st-roundel"), x - w / 2, cy - disc, w, height);
             b.EnableInClassList("st-roundel--on", on);
             b.EnableInClassList("st-roundel--blocked", blocked != null);
+            b.EnableInClassList("st-roundel--waiting", waiting && blocked == null); // nothing chosen here yet: lit, not spent
             float cx = w / 2;
             var glow = Kit.Art.Picture(cx - size * 0.55f, disc - size * 0.55f, size * 1.1f, size * 1.1f, "glow");
             glow.AddToClassList("st-roundel__glow");

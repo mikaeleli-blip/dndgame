@@ -23,11 +23,23 @@ namespace Adventure.Characters.UI
         public static VisualElement Box(params string[] classes) => With(new VisualElement(), classes);
         public static VisualElement Row(params VisualElement[] children) => Fill(Box("row"), children);
 
-        public static ScrollView Scroll(params string[] classes) => With(new ScrollView(ScrollViewMode.Vertical)
+        public static ScrollView Scroll(params string[] classes)
         {
-            horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-            mouseWheelScrollSize = WheelStep,
-        }, With("scroll", classes));
+            var scroll = With(new ScrollView(ScrollViewMode.Vertical)
+            {
+                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
+                mouseWheelScrollSize = WheelStep,
+            }, With("scroll", classes));
+            // Seen in Unity 6000.6: after a rebuild the bar can stay although everything fits.
+            scroll.schedule.Execute(() =>
+            {
+                float content = scroll.contentContainer.layout.height, room = scroll.contentViewport.layout.height;
+                if (!(content > 0) || !(room > 0)) return;
+                var wanted = content > room + 1 ? ScrollerVisibility.Auto : ScrollerVisibility.Hidden;
+                if (scroll.verticalScrollerVisibility != wanted) scroll.verticalScrollerVisibility = wanted;
+            }).Every(100);
+            return scroll;
+        }
 
         // ---------- Buttons ----------
         /// <summary>A .btn; add "btn--primary", "btn--quiet" or "btn--small".</summary>

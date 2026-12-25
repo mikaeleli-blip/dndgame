@@ -146,7 +146,8 @@ namespace Adventure.Characters.UI
             var focused = Ui.Focused(screen);
             if (Ui.IsInTextField(focused))
             {
-                if (escape) screen.Focus();
+                // Esc in the search field of a picker closes the picker at once.
+                if (escape && !(view is BuilderView b && b.CloseOverlay())) screen.Focus();
                 return;
             }
             if (f7) Close();

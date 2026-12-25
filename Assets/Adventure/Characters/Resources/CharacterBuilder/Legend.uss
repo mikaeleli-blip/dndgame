@@ -159,7 +159,7 @@
     position: absolute;
     width: 460px;
     padding: 14px 18px 12px 18px;
-    background-color: rgba(9, 27, 40, 0.96);
+    background-color: rgb(9, 27, 40);
     border-width: 2px;
     border-color: rgb(185, 120, 42);
     border-radius: 8px;

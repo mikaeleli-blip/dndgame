@@ -98,6 +98,9 @@
 
 .legend .st-roundel, .legend .st-roundel:hover, .legend.keyboard-focus .st-roundel:focus { background-color: rgba(0, 0, 0, 0); }
 .legend .st-roundel__glow { opacity: 0; -unity-background-image-tint-color: rgb(255, 214, 128); transition-property: opacity; transition-duration: 0.16s; }
+.legend .st-roundel--waiting .st-roundel__glow { opacity: 0.4; }
+.legend .st-roundel--waiting .st-roundel__icon { -unity-background-image-tint-color: rgb(255, 246, 220); }
+.legend .st-roundel--waiting .st-roundel__name { color: rgb(255, 240, 200); }
 .legend .st-roundel:hover .st-roundel__glow, .legend.keyboard-focus .st-roundel:focus .st-roundel__glow { opacity: 1; }
 .legend.reduced-motion .st-roundel__glow { transition-duration: 0s; }
 .legend .st-roundel__icon { -unity-background-image-tint-color: rgb(169, 188, 194); }
@@ -165,7 +168,7 @@
 .legend .lineage .st-line-text { white-space: nowrap; }
 .legend .medal .st-medal__name { color: rgb(255, 223, 156); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
 .legend .st-sill { flex-direction: row; align-items: center; justify-content: center; }
-.legend .st-sill__value { font-size: 25px; margin: 0 5px 0 17px; white-space: nowrap; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-sill__value { font-size: 25px; margin: 0 5px 5px 17px; white-space: nowrap; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
 .legend .st-sill__name { font-size: 18px; margin-right: 17px; white-space: nowrap; color: rgb(207, 224, 224); }
 
 .legend .st-issue { width: 616px; height: 42px; margin: 2px 0 4px 2px; -unity-slice-left: 48; -unity-slice-right: 48; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.5px; }

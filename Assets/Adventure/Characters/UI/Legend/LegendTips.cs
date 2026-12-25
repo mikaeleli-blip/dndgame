@@ -175,12 +175,21 @@ namespace Adventure.Characters.UI
             anchor = wantedAnchor;
             hint.text = wanted.Choice ? "Right-click to keep open and scroll" : "Click to keep open and scroll";
             title.text = wanted.Title ?? "";
-            summary.text = wanted.Summary ?? "";
-            summary.style.display = string.IsNullOrEmpty(wanted.Summary) ? DisplayStyle.None : DisplayStyle.Flex;
             body.Clear();
             var text = wanted.Text;
-            if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) body.Add(Ui.Text(p, "glass__text")); }, out var error))
-                body.Add(Ui.Text(error, "glass__text"));
+            string line = wanted.Summary;
+            var words = new List<string>();
+            if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) words.Add(p); }, out var error)) words.Add(error);
+            if (!string.IsNullOrEmpty(line))
+            {
+                // Some summaries are the beginning of the text: say it once.
+                words.RemoveAll(p => p == line);
+                string start = line.TrimEnd('\u2026', '.', ' ');
+                if (start.Length > 0 && words.Exists(p => p.StartsWith(start, StringComparison.Ordinal))) line = null;
+            }
+            foreach (var p in words) body.Add(Ui.Text(p, "glass__text"));
+            summary.text = line ?? "";
+            summary.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
             scroll.style.display = body.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             scroll.style.height = StyleKeyword.Null;
             scroll.scrollOffset = Vector2.zero;
