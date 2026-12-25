@@ -1,0 +1,396 @@
+/* "The Legend": stained glass, brass and parchment, for the character sheet, the builder and the character list. All sizes
+   are units of a 1920x1080 sheet; places and sizes that depend on the character are set in the views. Every rule starts with .legend, so nothing here
+   touches the builder; the class names must not be ones that Builder.uss styles, since those rules apply here too. */
+
+.legend {
+    --ink: rgb(42, 35, 88);
+    --body: rgb(42, 35, 71);
+    --red: rgb(163, 55, 47);
+    --teal: rgb(23, 96, 111);
+    --cream: rgb(255, 240, 200);
+    background-color: rgb(13, 36, 49);
+    overflow: hidden;
+    color: var(--body);
+    font-size: 18.5px;
+    -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-500");
+    -unity-font-style: normal;
+}
+
+/* Heading ink per class, at least 7:1 on the parchment. */
+.legend--barbarian { --ink: rgb(116, 32, 26); }
+.legend--bard { --ink: rgb(110, 21, 72); }
+.legend--cleric { --ink: rgb(92, 61, 8); }
+.legend--druid { --ink: rgb(29, 74, 40); }
+.legend--fighter { --ink: rgb(43, 65, 82); }
+.legend--monk { --ink: rgb(112, 45, 8); }
+.legend--paladin { --ink: rgb(18, 58, 107); }
+.legend--ranger { --ink: rgb(22, 66, 61); }
+.legend--rogue { --ink: rgb(74, 35, 80); }
+.legend--sorcerer { --ink: rgb(125, 18, 48); }
+.legend--warlock { --ink: rgb(67, 24, 122); }
+.legend--wizard { --ink: rgb(42, 35, 88); }
+.legend--none { --ink: rgb(19, 66, 84); }
+
+.legend .unity-label { color: var(--body); font-size: 18.5px; white-space: nowrap; -unity-text-align: middle-left; }
+
+/* ---------- Shared ---------- */
+
+.legend .cap { font-size: 16px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .ink { color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .red { color: var(--red); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .error { color: var(--red); white-space: normal; -unity-text-align: upper-left; }
+
+.legend .heading { flex-direction: row; align-items: center; }
+.legend .heading__text { font-size: 46px; height: 70px; flex-shrink: 0; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .heading__rule { flex-grow: 1; height: 2px; margin: 8px 0 0 16px; background-color: rgb(63, 51, 87); opacity: 0.35; }
+
+/* Everything with a tip. */
+.legend .hot { border-radius: 6px; transition-property: background-color; transition-duration: 0.12s; }
+.legend .hot:hover { background-color: rgba(214, 154, 60, 0.22); }
+.legend.keyboard-focus .hot:focus { background-color: rgba(214, 154, 60, 0.34); }
+.legend.reduced-motion .hot { transition-duration: 0s; }
+
+.legend .plaque {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 17px;
+    color: rgb(255, 243, 210);
+    -unity-text-align: middle-center;
+    -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700");
+    -unity-slice-left: 48;
+    -unity-slice-right: 48;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.5px;
+}
+.legend .plaque:hover { background-color: rgba(0, 0, 0, 0); -unity-text-outline: 0.6px rgb(255, 243, 210); }
+.legend.keyboard-focus .plaque:focus { background-color: rgba(0, 0, 0, 0); -unity-text-outline: 0.6px rgb(255, 208, 122); }
+.legend .plaque--gold { color: rgb(42, 31, 75); }
+.legend .plaque--gold:hover, .legend.keyboard-focus .plaque--gold:focus { -unity-text-outline: 0.5px rgb(42, 31, 75); }
+.legend .plaque:disabled { opacity: 0.45; }
+.legend .plaque--next { font-size: 21px; color: rgb(42, 31, 75); -unity-slice-left: 56; -unity-slice-right: 56; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .plaque--next:hover, .legend.keyboard-focus .plaque--next:focus { -unity-text-outline: 0.5px rgb(42, 31, 75); }
+.legend .plaque--notice { flex-direction: row; justify-content: center; align-items: center; }
+.legend .plaque__icon { width: 18px; height: 18px; margin-right: 6px; -unity-background-image-tint-color: rgb(140, 40, 34); }
+.legend .plaque__text { font-size: 17px; color: rgb(42, 31, 75); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+/* ---------- Ring ---------- */
+
+.legend .scene { border-radius: 380px; }
+.legend .ring-light { opacity: 0.5; -unity-background-image-tint-color: rgb(255, 236, 178); }
+.legend .medal:hover, .legend.keyboard-focus .medal:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .medal__glow { opacity: 0; -unity-background-image-tint-color: rgb(255, 214, 128); transition-property: opacity; transition-duration: 0.18s; }
+.legend .medal:hover .medal__glow, .legend.keyboard-focus .medal:focus .medal__glow { opacity: 1; }
+.legend.reduced-motion .medal__glow { transition-duration: 0s; }
+.legend .medal .unity-label { -unity-text-align: middle-center; }
+.legend .medal .medal__name { font-size: 15.5px; color: rgb(255, 223, 156); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .medal .medal__modifier { font-size: 62px; color: rgb(255, 243, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .medal .medal__score { font-size: 18px; color: rgb(207, 233, 234); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .medal--main .medal__name { font-size: 18px; }
+.legend .medal--main .medal__modifier { font-size: 92px; color: rgb(255, 224, 143); }
+.legend .medal--main .medal__score { font-size: 21px; }
+.legend .save { flex-direction: row; justify-content: center; align-items: center; padding-bottom: 1px; }
+.legend .medal .save__word { font-size: 16.5px; margin-right: 4px; color: rgb(240, 230, 202); }
+.legend .medal .save__value { font-size: 16.5px; color: rgb(240, 230, 202); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .save--on .save__word, .legend .save--on .save__value { color: rgb(42, 31, 75); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+/* ---------- Wings ---------- */
+
+.legend .wing-content { flex-shrink: 0; }
+.legend .skill { flex-direction: row; align-items: center; padding-left: 4px; }
+.legend .skill__value { width: 34px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .small { flex-direction: row; align-items: center; padding-left: 4px; }
+.legend .small__icon { width: 21px; height: 21px; margin-right: 8px; flex-shrink: 0; -unity-background-image-tint-color: rgb(47, 127, 143); }
+.legend .small__name { flex-shrink: 1; }
+.legend .small__worn { font-size: 15px; margin-left: 8px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .words { flex-direction: row; flex-wrap: wrap; align-content: flex-start; flex-shrink: 0; }
+.legend .words .unity-label { margin-right: 4px; }
+.legend .words__name { -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .round-chip__icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
+
+.legend .casting { flex-direction: row; align-items: center; }
+.legend .casting__number { flex-direction: row; align-items: center; height: 60px; margin-right: 22px; flex-shrink: 0; }
+.legend .casting__value { font-size: 62px; margin-right: 8px; }
+.legend .casting__name { font-size: 17px; }
+.legend .casting__slots { flex-direction: row; align-items: center; height: 60px; flex-shrink: 0; }
+.legend .casting__slot { width: 36px; height: 46px; margin-right: 4px; flex-shrink: 0; }
+
+.legend .strike__damage { font-size: 17.5px; }
+.legend .strike__note { color: var(--teal); }
+
+.legend .totals { flex-direction: row; align-items: center; height: 46px; margin-left: 6px; flex-shrink: 0; }
+.legend .totals__number { font-size: 28px; margin: 2px 0 0 8px; }
+.legend .totals__unit { font-size: 18px; margin: 5px 0 0 4px; }
+
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__tracker { background-color: rgba(63, 51, 87, 0.12); }
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgba(63, 51, 87, 0.55); }
+.legend .wing-scroll .unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--ink); }
+
+.legend .story__text { font-size: 19px; width: 412px; margin: 2px 0 18px 10px; white-space: normal; -unity-text-align: upper-left; }
+
+/* ---------- Below ---------- */
+
+.legend .name { font-size: 158px; color: var(--cream); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .lineage { flex-direction: row; justify-content: center; align-items: center; }
+.legend .lineage__text { font-size: 30px; color: rgb(255, 217, 138); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .lineage__gem { width: 9px; height: 9px; margin: 0 18px; rotate: 45deg; background-color: rgb(111, 208, 207); }
+.legend .facts { flex-direction: row; justify-content: center; }
+.legend .fact { align-items: center; margin: 0 20px; flex-shrink: 0; }
+.legend .fact .unity-label { -unity-text-align: middle-center; }
+.legend .fact__value { font-size: 38px; height: 58px; margin: -9px 0; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .fact__name { font-size: 17px; height: 20px; margin-top: -3px; color: rgb(214, 230, 226); }
+.legend .gem { border-radius: 126px; }
+.legend .gem:hover, .legend.keyboard-focus .gem:focus { background-color: rgba(255, 208, 122, 0.16); }
+.legend .gem__number { color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .hp-arc { --arc-width: 27; --arc-color: rgb(232, 67, 75); --arc-track-color: rgba(0, 0, 0, 0); }
+.legend .hp-arc--low { --arc-color: rgb(196, 42, 66); }
+.legend .lower__title { font-size: 32px; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .lower__line { font-size: 19px; color: rgb(214, 230, 226); }
+.legend .lower--right { -unity-text-align: middle-right; }
+
+/* ---------- Tips ---------- */
+
+.legend .glass {
+    position: absolute;
+    width: 460px;
+    padding: 14px 18px 12px 18px;
+    background-color: rgb(9, 27, 40);
+    border-width: 2px;
+    border-color: rgb(185, 120, 42);
+    border-radius: 8px;
+}
+.legend .glass__scroll { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.legend .glass--pinned { border-color: rgb(255, 211, 107); }
+.legend .glass .unity-label { white-space: normal; -unity-text-align: upper-left; }
+.legend .glass .glass__title { font-size: 25px; margin-bottom: 2px; color: rgb(255, 224, 143); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .glass .glass__summary { font-size: 17px; margin-bottom: 4px; color: rgb(143, 216, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .glass .glass__text { font-size: 17.5px; margin: 6px 8px 2px 0; color: rgb(249, 242, 218); }
+.legend .glass .glass__hint { font-size: 15px; margin-top: 8px; color: rgb(255, 217, 138); }
+
+/* ---------- The builder's frame ---------- */
+
+.legend .frame-floor { background-color: rgb(9, 26, 38); }
+.legend .frame-title { font-size: 19px; color: rgb(227, 236, 234); }
+.legend .frame-saved { font-size: 17px; color: var(--teal); -unity-text-align: middle-right; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .frame-saved--bad { color: var(--red); }
+.legend .frame-missing { font-size: 16px; color: rgb(159, 214, 207); -unity-text-align: middle-right; }
+.legend .frame-missing--open { color: rgb(255, 190, 170); }
+.legend .page-content { flex-shrink: 0; padding-bottom: 24px; }
+
+.legend .kicker { font-size: 34px; color: rgb(255, 217, 138); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .big-title { color: var(--cream); letter-spacing: -2px; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .glass-text { font-size: 20px; color: rgb(227, 236, 234); white-space: normal; -unity-text-align: upper-left; }
+
+.legend .strip { flex-direction: row; align-items: center; justify-content: center; }
+.legend .strip__name { font-size: 16px; margin-right: 6px; color: rgb(159, 196, 200); }
+.legend .strip__value { font-size: 18px; margin-right: 24px; color: var(--cream); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .strip__value--end { margin-right: 56px; }
+
+.legend .step-gem { border-radius: 8px; }
+.legend .step-gem:hover { background-color: rgba(255, 217, 138, 0.10); }
+.legend .step-gem__name { color: rgb(159, 184, 190); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .step-gem--done .step-gem__name { color: rgb(239, 227, 194); }
+.legend .step-gem--now .step-gem__name { color: rgb(255, 211, 107); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .step-gem__count { font-size: 15px; color: rgb(255, 243, 210); background-color: rgb(176, 42, 40); border-radius: 11px; -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .prompt-glass .glass__text { margin-bottom: 14px; }
+.legend .prompt-glass__buttons { flex-direction: row; }
+
+/* ---------- Kit: the pieces of the builder's slides (LegendKit) ---------- */
+
+.legend .kit-press {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-shrink: 0;
+}
+.legend .kit-press:hover { background-color: rgba(214, 154, 60, 0.18); }
+.legend.keyboard-focus .kit-press:focus { background-color: rgba(214, 154, 60, 0.34); }
+
+.legend .kit-text { white-space: normal; -unity-text-align: upper-left; }
+.legend .kit-text--gap { margin-top: 10px; }
+.legend .kit-note { font-size: 17px; margin: 4px 0 6px 0; color: var(--teal); white-space: normal; -unity-text-align: upper-left; }
+
+.legend .kit-heading { flex-direction: row; align-items: center; min-height: 52px; margin-top: 12px; margin-bottom: 4px; flex-shrink: 0; }
+.legend .kit-heading__text { color: var(--ink); white-space: nowrap; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .kit-heading__text--long { white-space: normal; flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
+.legend .kit-heading__rule { flex-grow: 1; height: 2px; margin: 8px 0 0 14px; background-color: rgb(63, 51, 87); opacity: 0.35; }
+.legend .kit-heading__tag { font-size: 16px; margin: 8px 0 0 12px; white-space: nowrap; color: var(--teal); }
+.legend .kit-heading__count { margin: 8px 0 0 14px; white-space: nowrap; flex-shrink: 0; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-heading__count--done { color: var(--teal); }
+.legend .kit-heading__count--open { color: var(--red); }
+
+.legend .kit-info { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; padding: 1px 0; }
+.legend .kit-info--long { flex-wrap: nowrap; }
+.legend .kit-info__label { margin-right: 7px; white-space: nowrap; flex-shrink: 0; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-info__word { margin-right: 5px; }
+.legend .kit-info__value { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
+
+.legend .kit-columns { flex-direction: row; flex-wrap: wrap; align-items: stretch; flex-shrink: 0; margin-right: -8px; }
+.legend .kit-columns > * { margin-right: 8px; margin-bottom: 8px; }
+
+.legend .kit-chip { flex-shrink: 0; margin-right: 12px; }
+.legend .kit-icon { -unity-background-image-tint-color: rgb(255, 243, 210); }
+
+/* Plates: a toggle for a short name. */
+.legend .plate {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: 58px;
+    padding: 0 27px 0 28px;
+    -unity-slice-left: 64;
+    -unity-slice-right: 64;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 0.5px;
+}
+.legend .plate:hover, .legend.keyboard-focus .plate:focus { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 226, 160); }
+.legend .plate--on:hover, .legend.keyboard-focus .plate--on:focus { -unity-background-image-tint-color: rgb(200, 210, 255); }
+.legend .plate__words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.legend .plate__name { color: var(--ink); height: 28px; white-space: nowrap; -unity-text-align: middle-left; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .plate__note { font-size: 16.5px; color: rgb(60, 53, 96); }
+.legend .plate__why { font-size: 15px; height: 18px; margin-top: -4px; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend .plate--on .plate__name { color: rgb(255, 243, 210); }
+.legend .plate--on .plate__note { color: rgb(255, 217, 138); }
+.legend .plate--blocked .plate__name, .legend .plate--blocked .plate__note { opacity: 0.55; }
+.legend .plate--on .plate__why { color: rgb(255, 190, 170); }
+.legend .kit-full { opacity: 0.62; }
+
+/* Rows: chip, name, summary, tick. */
+.legend .kit-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    min-height: 58px;
+    padding: 6px 10px 6px 8px;
+    border-width: 2px;
+    border-color: rgba(120, 92, 40, 0.35);
+    border-radius: 8px;
+    background-color: rgba(255, 250, 232, 0.45);
+}
+.legend .kit-row:hover { background-color: rgba(255, 226, 160, 0.65); }
+.legend.keyboard-focus .kit-row:focus { background-color: rgba(255, 226, 160, 0.65); border-color: rgb(185, 120, 42); }
+.legend .kit-row--on { border-color: rgb(185, 120, 42); background-color: rgba(255, 220, 140, 0.55); }
+.legend .kit-row__words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.legend .kit-row__name { font-size: 21px; color: var(--ink); margin: -3px 0 -4px 0; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .kit-row__summary { font-size: 17px; }
+.legend .kit-row__why { font-size: 16px; color: var(--red); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-row--blocked .kit-row__name, .legend .kit-row--blocked .kit-row__summary, .legend .kit-row--blocked .kit-chip { opacity: 0.55; }
+/* Only to read: no frame. */
+.legend .kit-row--plain { align-items: flex-start; padding: 4px 4px 6px 0; margin-bottom: 2px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+.legend .kit-row--plain:hover { background-color: rgba(214, 154, 60, 0.18); }
+
+.legend .kit-mark { width: 24px; height: 24px; margin-left: 10px; flex-shrink: 0; border-width: 2px; border-color: rgba(120, 92, 40, 0.5); border-radius: 12px; }
+.legend .kit-mark--on { border-color: rgb(120, 72, 16); background-color: rgb(247, 205, 106); }
+.legend .kit-mark__tick { position: absolute; left: 4px; top: 4px; width: 12px; height: 7px; display: none; border-left-width: 3px; border-bottom-width: 3px; border-color: rgb(42, 31, 75); rotate: -45deg; }
+.legend .kit-mark--on > .kit-mark__tick { display: flex; }
+.legend .kit-mark--corner { position: absolute; right: 10px; top: 10px; margin: 0; }
+
+.legend .kit-card {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 10px 14px 12px 14px;
+    border-width: 3px;
+    border-color: rgb(185, 150, 90);
+    border-radius: 10px;
+    background-color: rgb(246, 236, 206);
+}
+.legend .kit-card:hover, .legend.keyboard-focus .kit-card:focus { background-color: rgb(255, 243, 212); border-color: rgb(185, 120, 42); }
+.legend .kit-card--on { border-color: rgb(214, 154, 60); background-color: rgb(255, 238, 190); }
+.legend .kit-card--blocked { opacity: 0.6; }
+.legend .kit-card__name { color: var(--ink); margin-right: 34px; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+
+/* Choice slots and lists. */
+.legend .kit-slot { flex-shrink: 0; }
+.legend .kit-slot--child { padding-left: 13px; border-left-width: 3px; border-color: rgba(120, 92, 40, 0.45); }
+.legend .kit-list { flex-grow: 0; flex-shrink: 0; flex-basis: auto; margin: 6px 0; padding: 8px 2px 0 8px; border-width: 2px; border-color: rgba(120, 92, 40, 0.45); border-radius: 8px; background-color: rgba(120, 92, 40, 0.10); }
+.legend .kit-list__group { font-size: 21px; margin: 2px 0 4px 2px; color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .kit-chosen { flex-direction: row; flex-wrap: wrap; align-items: center; align-content: flex-start; flex-shrink: 0; }
+.legend .kit-pick { flex-direction: row; align-items: center; height: 30px; margin: 0 6px 6px 0; padding: 0 10px 0 12px; border-radius: 15px; background-color: rgb(58, 53, 160); }
+.legend .kit-pick:hover, .legend.keyboard-focus .kit-pick:focus { background-color: rgb(122, 85, 200); }
+.legend .kit-pick__name { font-size: 16.5px; white-space: nowrap; color: rgb(255, 243, 210); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-pick__drop { font-size: 18px; margin-left: 8px; color: rgb(255, 217, 138); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+
+.legend .kit-stepper { flex-direction: row; align-items: center; flex-shrink: 0; margin-left: 10px; }
+.legend .kit-stepper__value { width: 40px; font-size: 24px; white-space: nowrap; color: var(--ink); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .kit-step { width: 34px; height: 34px; font-size: 22px; color: rgb(255, 243, 210); border-width: 2px; border-color: rgb(185, 120, 42); border-radius: 17px; background-color: rgb(58, 53, 160); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-step:hover, .legend.keyboard-focus .kit-step:focus { background-color: rgb(122, 85, 200); }
+.legend .kit-step:disabled { opacity: 0.35; }
+
+.legend .kit-tabs { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin: 4px 0; }
+.legend .kit-tab { margin: 0 8px 6px 0; }
+
+.legend .kit-field-box { flex-shrink: 0; }
+.legend .kit-field-label { margin-top: 4px; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .kit-field { margin: 2px 0 6px 0; flex-shrink: 0; }
+.legend .kit-field .unity-base-text-field__input { min-height: 40px; padding: 5px 12px; font-size: 18.5px; color: var(--body); border-width: 2px; border-color: rgba(120, 92, 40, 0.6); border-radius: 8px; background-color: rgba(255, 252, 240, 0.8); --unity-cursor-color: rgb(42, 35, 71); --unity-selection-color: rgba(47, 127, 143, 0.4); }
+.legend .kit-field .unity-base-text-field__input:hover, .legend .kit-field:focus .unity-base-text-field__input { border-color: rgb(185, 120, 42); }
+.legend .kit-field .unity-text-element { font-size: 18.5px; color: var(--body); }
+.legend .kit-field.unity-base-text-field--placeholder .unity-text-element,
+.legend .kit-field .unity-base-text-field__input--placeholder .unity-text-element,
+.legend .kit-field .unity-text-element.unity-base-text-field--placeholder { color: rgb(110, 98, 110); }
+.legend .kit-field--area .unity-base-text-field__input { height: 100%; white-space: normal; -unity-text-align: upper-left; }
+.legend .kit-search { max-width: 420px; }
+
+/* ---------- Class slide ---------- */
+
+.legend .lancet:hover, .legend.keyboard-focus .lancet:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .lancet__name { font-size: 18px; color: rgb(239, 227, 194); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .lancet:hover .lancet__name, .legend.keyboard-focus .lancet:focus .lancet__name { color: rgb(255, 243, 210); -unity-text-outline: 0.5px rgb(255, 243, 210); }
+.legend .lancet--on .lancet__name { font-size: 20px; color: rgb(255, 211, 107); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .hit-die { flex-direction: row; align-items: center; height: 74px; margin-top: -4px; margin-bottom: 6px; flex-shrink: 0; }
+.legend .hit-die__number { font-size: 84px; height: 124px; margin: -25px 10px -25px 0; white-space: nowrap; color: var(--red); -unity-text-align: middle-left; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .hit-die__number--second { margin-left: 32px; }
+.legend .hit-die__text { white-space: nowrap; }
+
+/* ---------- Character list ---------- */
+
+.legend .cards { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; padding-bottom: 12px; }
+.legend .cards--empty { justify-content: center; padding-top: 130px; }
+.legend .character-card { margin: 0 22px 22px 0; border-width: 3px; border-color: rgb(201, 134, 44); border-radius: 12px; background-color: rgb(241, 228, 192); flex-shrink: 0; overflow: hidden; }
+.legend .character-card__picture { flex-shrink: 0; border-bottom-width: 3px; border-color: rgb(201, 134, 44); }
+.legend .character-card__picture:hover { -unity-background-image-tint-color: rgb(255, 240, 205); }
+.legend .character-card__draft { position: absolute; right: 10px; top: 10px; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 16px; color: rgb(42, 31, 75); background-color: rgb(247, 205, 106); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .character-card__name { height: 48px; margin: 4px 18px 0 18px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .character-card__line { margin: -4px 18px 0 18px; overflow: hidden; text-overflow: ellipsis; }
+.legend .character-card__date { font-size: 16px; height: 22px; margin: 2px 18px 0 18px; color: var(--teal); }
+.legend .character-card__question { height: 22px; margin: 2px 18px 0 18px; color: var(--red); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .character-card__actions { flex-direction: row; align-items: center; margin: 8px 14px 14px 14px; }
+.legend .character-card__button { margin-right: 4px; flex-shrink: 0; }
+.legend .plaque--text { color: var(--ink); background-image: none; }
+.legend .plaque--text:hover, .legend.keyboard-focus .plaque--text:focus { -unity-text-outline: 0.5px rgb(42, 31, 75); }
+.legend .plaque--danger { color: rgb(255, 243, 210); -unity-background-image-tint-color: rgb(214, 84, 72); }
+.legend .list-panel { width: 640px; padding: 22px 30px 28px 30px; border-width: 3px; border-color: rgb(201, 134, 44); border-radius: 12px; background-color: rgb(241, 228, 192); }
+.legend .list-panel__title { font-size: 38px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .list-panel__button { margin-top: 18px; }
+.legend .list-problem { margin-bottom: 12px; padding: 8px 16px; border-radius: 8px; font-size: 19px; color: rgb(255, 243, 210); background-color: rgb(140, 40, 34); white-space: normal; }
+.legend .list-note { flex-shrink: 0; margin: 4px 0 20px 0; padding: 12px 18px; border-radius: 8px; background-color: rgba(9, 27, 40, 0.8); }
+.legend .list-note__title { color: rgb(255, 217, 138); }
+.legend .list-note__line { font-size: 16px; color: rgb(214, 230, 226); white-space: normal; }
+.legend .list-scroll .unity-scroller--vertical .unity-base-slider__tracker { background-color: rgba(214, 230, 226, 0.14); }
+.legend .list-scroll .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgba(214, 230, 226, 0.5); }
+
+/* ---------- Slides not rebuilt yet: the old classes (Builder.uss, Slides.uss) in colours for parchment. Goes with the last one. ---------- */
+
+.legend .old-slide { --paper: rgb(42, 35, 71); --quiet: rgb(84, 74, 104); --tile: rgb(250, 242, 218); --highlight: rgb(196, 172, 120); --gold: rgb(222, 166, 72); --good: rgb(23, 96, 111); --bad: rgb(163, 55, 47); }
+.legend .old-slide .unity-label { white-space: normal; }
+.legend .old-slide .h2 { font-size: 28px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .old-slide .muted { font-size: 17px; color: var(--quiet); }
+.legend .old-slide .bad { color: var(--bad); }
+.legend .old-slide .good { color: var(--good); }
+.legend .old-slide .slide-card-title { font-size: 20px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .old-slide .btn--primary { color: rgb(42, 31, 75); }
+.legend .old-slide .btn--small { font-size: 16px; }
+.legend .old-slide .slide-input .unity-base-text-field__input, .legend .old-slide .slide-shop-list { background-color: rgb(255, 252, 240); }
+.legend .old-slide .slide-shop-name, .legend .old-slide .slide-shop-summary { white-space: nowrap; }
+.legend .old-slide .card--selected { background-color: rgb(255, 234, 178); }
+.legend .old-slide .slide-die-number { color: rgb(255, 243, 210); }

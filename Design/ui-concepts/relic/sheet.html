@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=relic.css>
+<style>
+.ab{text-align:center}.ab .m{font:500 50px/1 RT;text-shadow:0 3px 4px rgba(0,0,0,.9)}.ab .n{font:500 16px/1 RT;color:var(--ivory)}.ab .s{font:600 19px/1 RT;color:var(--gold)}
+.ab .sv{display:flex;justify-content:center;align-items:center;gap:3px;font-size:16px;color:var(--dim)}.on{color:#fff!important}
+.sk{display:flex;align-items:center;height:28px;font-size:19px;color:#cfc2a8}.sk b{font-weight:500;margin-left:auto;font-size:21px}.sk.p{color:#fff;font-weight:600}.sk.p b{color:var(--lit);font-weight:600}
+.sp{display:flex;align-items:center;height:39px;font-size:20px}.gr{display:flex;align-items:center;font-size:17px;height:34px;width:163px}
+</style><body><script src=icons.js></script><script>
+const A='assets/',D=[];const H=s=>D.push(s);
+const img=(n,x,y,w,o='')=>H(`<img src="${A}${n}.png" style="left:${x}px;top:${y}px;width:${w}px;${o}">`);
+const ic=(n,s,c='#e9c888',o='')=>`<svg viewBox="0 0 512 512" style="flex:none;width:${s}px;height:${s}px;color:${c};${o}">${ICONS[n]}</svg>`;
+const pip=(on,s=20)=>`<span style="flex:none;width:${s}px;height:${s}px;background:url(${A}pip_${on?'on':'off'}.png) center/100%"></span>`;
+const sock=(n,lit,s=46,g=.5)=>`<span style="flex:none;position:relative;width:${s}px;height:${s}px;background:url(${A}sock${lit?'_wizard':''}.png) center/118%;display:flex;align-items:center;justify-content:center">${ic(n,s*g,lit?'#fff3d2':'#d8b57a')}</span>`;
+img('bg_sheet',0,0,1920);img('glow_wizard',160,-430,1600,'opacity:.5');
+img('panel_wingl',27,40,480);img('panel_wingr',1413,40,480);img('panel_center',455,-10,1010);
+for(const y of[250,790])for(const x of[481,1439])img('hinge',x-35,y,71);
+img('shade',0,0,1920);
+// ---- centre
+const CX=960,CY=385;
+img('glow_wizard',CX-420,CY-420,840,'opacity:.55');
+img('aureole',CX-430,CY-285,860);
+img('hero_wizard',CX-222.5,CY-222.5,445);
+img('glow_wizard',CX-190,CY-240,380,'opacity:.7');img('emblem_wizard',CX-131,CY-139,262);
+img('race_elf',CX-57.5,-20,115);
+H(`<div class="a t sh" style="top:55px;font:600 84px/1 RT;color:transparent;background:linear-gradient(#fff0c4 30%,#e2b366 78%);-webkit-background-clip:text;text-shadow:none;filter:drop-shadow(0 3px 3px #000)">Ilvarin Dusk</div><div class="a t sh" style="top:137px;font-size:21px;color:#e6d8ba">High Elf Wizard, level 1&ensp;·&ensp;Acolyte&ensp;·&ensp;Neutral Good</div>`);
+const ab=(x,y,n,m,s,sv,p,pr)=>{const R=pr?73:64,b=pr?191:173;img(pr?'socket_wizard':'socket',x-b/2+0,y-b/2,b);
+ H(`<div class="a ab" style="left:${x-70}px;top:${y-R}px;width:140px"><div class="a n sh" style="left:0;right:0;top:${pr?33:28}px">${n}</div><div class="a m" style="left:0;right:0;top:${pr?48:43}px;${pr?'font-size:58px;color:#fff':''}">${m}</div><div class="a s" style="left:0;right:0;top:${pr?133:115}px">${s}</div><div class="a sv ${p?'on':''}" style="left:0;right:0;top:${pr?163:140}px">${pip(p,18)}Save ${sv}</div></div>`)};
+ab(CX-330,CY-150,'Strength','−1',8,'−1');ab(CX-345,CY+20,'Dexterity','+3',16,'+3');ab(CX-330,CY+190,'Constitution','+1',13,'+1');
+ab(CX+330,CY-150,'Intelligence','+3',16,'+5',1,1);ab(CX+345,CY+20,'Wisdom','+1',12,'+3',1);ab(CX+330,CY+190,'Charisma','+0',10,'+0');
+// hp + ac
+img('hp',CX-160,552,164);img('ac',CX-2,557,160);
+{const f=7/7,r=52.5,p=2*Math.PI*r,arc=(c,w,rr)=>`<circle cx=82 cy=82 r=${rr} fill=none stroke="${c}" stroke-width=${w} stroke-dasharray="${2*Math.PI*rr*f} 999" transform="rotate(-90 82 82)"/>`;
+H(`<svg class=a style="left:${CX-160}px;top:552px" width=164 height=164>${arc('#8f1a17',6,r)}${arc('#e2473a',3,r)}${arc('#ff9f8c',1,r+.6)}</svg>`)}
+H(`<div class="a c sh" style="left:${CX-160}px;top:607px;width:164px"><div style="font:600 38px/1 RT;color:#fff">7/7</div><div style="font-size:15px;line-height:15px;color:#ffe2d6">Hit points</div></div>
+<div class="a c sh" style="left:${CX-2}px;top:589px;width:160px"><div style="font:600 44px/1 RT;color:#fff">13</div><div style="font-size:15px;line-height:15px;color:#e8ecec">Armor class</div></div>
+<div class="a sh" style="right:${1920-CX+152}px;top:614px;text-align:right;color:var(--dim);font-size:17px">Hit die<br><b style="color:var(--ivory);font-weight:500;font-size:20px">1d6</b></div>
+<div class="a sh" style="left:${CX+154}px;top:614px;color:var(--dim);font-size:17px">Unarmored<br><b style="color:var(--ivory);font-weight:500;font-size:20px">10 + Dex 3</b></div>`);
+img('bar',CX-390,704,780);
+[['Initiative','+3'],['Speed','30 ft'],['Proficiency','+2'],['Passive Perception','13'],['Size','Medium']].forEach(([l,v],i)=>{const x=[-300,-170,-25,132,292][i];
+H(`<div class="a c" style="left:${CX+x-90}px;top:725px;width:180px"><div style="font:600 25px/1 RT;color:#fff">${v}</div><div style="font-size:15px;line-height:18px;color:var(--dim)">${l}</div></div>`)});
+H(`<div class=a style="left:560px;top:798px;width:800px;display:flex;gap:40px">
+<div style="display:flex;gap:14px;align-items:center;width:450px">${sock('bo',1,66,.52)}<div><div style="font-size:23px;font-weight:600">Quarterstaff</div><div style="font-size:17px;color:#d8c9ab">1d6−1 bludgeoning, 1d8−1 two-handed</div></div><div style="margin-left:auto;font:600 34px/1 RT;color:var(--gold)">+1<span style="font:400 16px RT;color:#d8c9ab"> to hit</span></div></div>
+<div style="display:flex;gap:12px;align-items:center;flex:1">${sock('punch',0,54,.5)}<div><div style="font-size:20px;font-weight:500">Unarmed strike</div><div style="font-size:16px;color:#d8c9ab">0 bludgeoning</div></div><div style="margin-left:auto;font:600 28px/1 RT;color:var(--gold)">+1<span style="font:400 16px RT;color:#d8c9ab"> to hit</span></div></div></div>`);
+H(`<div class=a style="left:572px;top:872px;width:776px;display:flex;align-items:center;gap:18px"><span style="flex:1;height:2px;background:linear-gradient(90deg,transparent,#a87c40)"></span><h2 style="font-size:28px">Features</h2><span style="flex:1;height:2px;background:linear-gradient(270deg,transparent,#a87c40)"></span></div>`);
+H(`<div class=a style="left:566px;top:908px;width:796px;display:grid;grid-template-columns:207px 171px 187px 231px;row-gap:3px">`+[['night-vision','Darkvision','Elf'],['charm','Fey Ancestry','Elf'],['night-sleep','Trance','Elf'],['semi-closed-eye','Keen Senses','Elf'],['pocket-bow','Elf Weapon Training','High Elf'],['spell-book','Spellcasting','Wizard'],['anticlockwise-rotation','Arcane Recovery','Wizard'],['church','Shelter of the Faithful','Acolyte']].map(f=>`<div style="display:flex;align-items:center;gap:8px;height:50px">${sock(f[0],f[2]=='Wizard',44)}<div style="line-height:17px"><div style="font-size:18px;font-weight:500">${f[1]}</div><div style="font-size:15px;color:var(--dim)">${f[2]}</div></div></div>`).join('')+`</div>`);
+// ---- left wing
+H(`<h2 class=a style="left:110px;top:122px;font-size:38px">Skills</h2>`);
+let y=178;[['Str',[['Athletics','−1']]],['Dex',[['Acrobatics','+3'],['Sleight of Hand','+3'],['Stealth','+3']]],['Int',[['Arcana','+5',1],['History','+3'],['Investigation','+5',1],['Nature','+3'],['Religion','+5',1]]],['Wis',[['Animal Handling','+1'],['Insight','+3',1],['Medicine','+1'],['Perception','+3',1],['Survival','+1']]],['Cha',[['Deception','+0'],['Intimidation','+0'],['Performance','+0'],['Persuasion','+0']]]].forEach(([g,r])=>{
+H(`<div class=a style="left:108px;top:${y+5}px;font:600 17px/1 RT;color:var(--gold)">${g}</div><div class=a style="left:146px;top:${y+3}px;width:1px;height:${r.length*29.5-6}px;background:rgba(214,166,92,.55)"></div>`);
+r.forEach(([n,v,p])=>{H(`<div class="a sk ${p?'p':''}" style="left:154px;top:${y}px;width:276px">${pip(p,22)}<span style="margin-left:5px">${n}</span><b>${v}</b></div>`);y+=29.5});y+=11});
+img('divider',107,y+2,326);
+H(`<div class=a style="left:110px;top:${y+40}px;width:320px"><h3>Languages</h3><div style="margin:5px 0 13px;font-size:17px;line-height:21px">Common, Elvish, Gnomish, Dwarvish, Giant</div><h3>Weapons</h3><div style="margin:5px 0;font-size:17px;line-height:21px">Longsword, shortsword, shortbow, longbow, dagger, dart, sling, quarterstaff, light crossbow</div></div>`);
+// ---- right wing
+const RX=1490;
+H(`<h2 class=a style="right:${1920-RX-322}px;top:122px;font-size:38px">Spells</h2>`);
+H(`<div class="a sh" style="left:${RX}px;top:180px;width:322px;display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font:600 34px/1 RT;color:#fff">13</div><div style="font-size:16px;color:var(--dim)">Save DC</div></div><div><div style="font:600 34px/1 RT;color:#fff">+5</div><div style="font-size:16px;color:var(--dim)">Spell attack</div></div>
+<div><div style="display:flex;height:34px;margin:0 -6px"><img src="${A}slot_on.png" style="position:static;width:40px;height:40px;margin-top:-4px"><img src="${A}slot_on.png" style="position:static;width:40px;height:40px;margin-top:-4px"></div><div style="font-size:16px;color:var(--dim)">Level 1 slots</div></div></div>`);
+let ry=250;const grp=(t,l,lit,note='')=>{H(`<div class=a style="left:${RX}px;top:${ry}px;width:322px;display:flex;align-items:center;gap:10px"><h3>${t}</h3><span style="flex:1;height:1px;background:rgba(214,166,92,.45)"></span></div>`);ry+=22;
+l.forEach(([i,n,s])=>{H(`<div class="a sp" style="left:${RX-4}px;top:${ry}px;width:326px;gap:9px;${lit?'':'color:#cdbfa4'}">${sock(i,lit,38,.52)}<span>${n}</span>${s?`<span style="margin-left:auto;font-size:15px;color:var(--dim)">${s}</span>`:''}</div>`);ry+=39});ry+=9};
+grp('Cantrips',[['acid','Acid Splash'],['magic-palm','Mage Hand'],['sparkles','Prestidigitation'],['drama-masks','Minor Illusion','High Elf']],1);
+grp('Prepared',[['burning-embers','Burning Hands'],['missile-swarm','Magic Missile'],['sound-waves','Thunderwave'],['bolt-shield','Shield']],1);
+grp('Also in the spellbook',[['hearts','Charm Person'],['cross-shield','Protection from Evil and Good']],0);
+img('divider',RX-3,ry-8,326);ry+=30;
+H(`<div class=a style="left:${RX}px;top:${ry}px;width:326px;display:flex;align-items:baseline"><h2 style="font-size:28px">Gear</h2><span style="margin-left:auto;font-size:18px;color:#f3d797;font-weight:600">15 gp</span><span style="margin-left:16px;font-size:17px;color:var(--dim)">24 lb</span></div><div class=a style="left:${RX}px;top:${ry+34}px;width:330px;display:flex;flex-wrap:wrap">`+[['white-book','Spellbook'],['bo','Quarterstaff'],['swap-bag','Pouch'],['pouch-with-beads','Component pouch'],['knapsack','Scholar’s Pack'],['gem-necklace','Amulet'],['shirt','Common clothes']].map(g=>`<div class=gr>${ic(g[0],22)}<span style="margin-left:8px">${g[1]}</span></div>`).join('')+`</div>`);
+// ---- nav
+img('btn',478-95,40,191);img('btn',1442-95,40,191);
+H(`<div class="a c sh" style="left:378px;top:63px;width:200px;font:500 20px/1 RT">Characters</div><div class="a c sh" style="left:1342px;top:63px;width:200px;font:500 20px/1 RT">Edit</div>`);
+document.body.innerHTML=D.join('');
+</script>

@@ -1,0 +1,106 @@
+using System.Collections.Generic;
+
+namespace Adventure.Characters
+{
+    /// <summary>
+    /// The numbers and lists derived from a draft (CharacterRules.Compute). Safe to compute for an unfinished draft:
+    /// what is not chosen yet is null, 0 or empty. Not saved.
+    /// </summary>
+    public sealed class CharacterSheet
+    {
+        public string Name, Race, Class, Subclass, Background, Alignment, Size;
+        public int Level, ProficiencyBonus;
+        /// <summary>Strength … Charisma, always six.</summary>
+        public List<AbilityLine> Abilities = new List<AbilityLine>();
+        /// <summary>All 18, alphabetical.</summary>
+        public List<SkillLine> Skills = new List<SkillLine>();
+        public int HitPoints, HitDie, ArmorClass, Initiative, Speed, PassivePerception;
+        /// <summary>"Chain mail 16 + shield 2 + Defense 1".</summary>
+        public string ArmorClassNote;
+        /// <summary>Things to know, e.g. "Not proficient with chain mail", "Disadvantage on Stealth", "Speed −10: Strength 15 needed".</summary>
+        public List<string> Warnings = new List<string>();
+        public List<AttackLine> Attacks = new List<AttackLine>();
+        public List<string> ArmorProficiencies = new List<string>();
+        public List<string> WeaponProficiencies = new List<string>();
+        public List<string> ToolProficiencies = new List<string>();
+        public List<string> Languages = new List<string>();
+        /// <summary>Racial traits, class and subclass features (the chosen options included), background feature.</summary>
+        public List<FeatureLine> Features = new List<FeatureLine>();
+        public List<ItemLine> Items = new List<ItemLine>();
+        /// <summary>Money left, in copper pieces.</summary>
+        public long Copper;
+        /// <summary>Null when the character cannot cast class spells.</summary>
+        public SpellcastingBlock Spellcasting;
+        /// <summary>Spells from race (high elf cantrip, thaumaturgy), with their own ability.</summary>
+        public List<SpellLine> RacialSpells = new List<SpellLine>();
+        /// <summary>Filled from the free text, or else from the background choices.</summary>
+        public string Personality, Ideals, Bonds, Flaws;
+    }
+
+    public sealed class AbilityLine
+    {
+        public string Id, Name, FullName;
+        /// <summary>Null = not assigned yet.</summary>
+        public int? Base;
+        public int RacialBonus;
+        /// <summary>Base + bonus, or null.</summary>
+        public int? Score;
+        public int Modifier, Save;
+        public bool SaveProficient;
+    }
+
+    public sealed class SkillLine
+    {
+        public string Id, Name, AbilityName;
+        public bool Proficient, Expertise;
+        public int Modifier;
+    }
+
+    public sealed class AttackLine
+    {
+        public string Name;
+        public int AttackBonus;
+        /// <summary>"1d8+3 slashing" ("1d10+3 two-handed" in Note).</summary>
+        public string Damage;
+        public string Note;
+        public bool Proficient;
+    }
+
+    public sealed class FeatureLine
+    {
+        public string Name, Source, RefId;
+        public List<string> Description = new List<string>();
+    }
+
+    public sealed class ItemLine
+    {
+        public string Id, Name;
+        public int Quantity;
+        /// <summary>Worn armor or shield counted in the Armor Class.</summary>
+        public bool Worn;
+        /// <summary>Total weight, or null when unknown.</summary>
+        public double? WeightLb;
+    }
+
+    public sealed class SpellcastingBlock
+    {
+        public string AbilityName;
+        public int SaveDc, AttackBonus;
+        /// <summary>Slots[1] = level 1 slots. Pact Magic slots for warlocks.</summary>
+        public int[] Slots = new int[10];
+        public bool PactMagic;
+        public List<SpellLine> Cantrips = new List<SpellLine>();
+        /// <summary>Known (bard, sorcerer, warlock) or prepared (cleric, druid, wizard) spells, domain spells included.</summary>
+        public List<SpellLine> Spells = new List<SpellLine>();
+        /// <summary>Wizard only: everything in the book.</summary>
+        public List<SpellLine> Spellbook = new List<SpellLine>();
+    }
+
+    public sealed class SpellLine
+    {
+        public string Id, Name;
+        public int Level;
+        /// <summary>"Life domain, always prepared", "High Elf, Intelligence" or null.</summary>
+        public string Note;
+    }
+}

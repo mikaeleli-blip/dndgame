@@ -1,0 +1,197 @@
+/* Legend styles for the slides Spells, Equipment and Review; see Legend.uss for the shared ones. */
+
+/* The class's own glass for what is chosen (over the white *_glass pictures), and the same colour pale for chosen rows. */
+.legend--barbarian { --glass: rgb(152, 42, 28); --pick: rgb(233, 205, 196); }
+.legend--bard { --glass: rgb(142, 36, 86); --pick: rgb(231, 204, 208); }
+.legend--cleric { --glass: rgb(140, 94, 20); --pick: rgb(230, 216, 194); }
+.legend--druid { --glass: rgb(40, 100, 50); --pick: rgb(210, 217, 200); }
+.legend--fighter { --glass: rgb(64, 90, 108); --pick: rgb(215, 215, 212); }
+.legend--monk { --glass: rgb(154, 74, 20); --pick: rgb(233, 212, 194); }
+.legend--paladin { --glass: rgb(32, 90, 162); --pick: rgb(209, 215, 223); }
+.legend--ranger { --glass: rgb(28, 106, 90); --pick: rgb(208, 218, 208); }
+.legend--rogue { --glass: rgb(84, 64, 118); --pick: rgb(219, 210, 214); }
+.legend--sorcerer { --glass: rgb(162, 32, 54); --pick: rgb(235, 203, 201); }
+.legend--warlock { --glass: rgb(88, 46, 158); --pick: rgb(220, 206, 222); }
+.legend--wizard { --glass: rgb(67, 61, 184); --pick: rgb(216, 209, 227); }
+.legend--none { --glass: rgb(24, 94, 118); --pick: rgb(207, 216, 214); }
+
+/* ---------- Shared by the three ---------- */
+
+.legend .st-wrap { white-space: normal; -unity-text-align: upper-left; }
+.legend .st-glass { -unity-background-image-tint-color: var(--glass); }
+.legend .st-card, .legend .st-card_on { -unity-slice-left: 48; -unity-slice-right: 48; -unity-slice-top: 48; -unity-slice-bottom: 48; -unity-slice-scale: 0.5px; }
+.legend .st-skill_on { -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.5px; }
+.legend .st-kicker { font-size: 28px; color: rgb(255, 217, 138); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-pale { color: rgb(211, 226, 226); }
+.legend .st-row { flex-direction: row; align-items: center; }
+.legend .st-grow { flex-shrink: 0; }
+.legend .st-line { background-color: rgb(63, 51, 87); opacity: 0.22; }
+
+.legend .st-plate:hover, .legend.keyboard-focus .st-plate:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .st-plate__name { font-size: 21.5px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-plate--on .st-plate__name { color: rgb(255, 243, 210); }
+.legend .st-plate:hover .st-plate__name, .legend.keyboard-focus .st-plate:focus .st-plate__name { -unity-text-outline: 0.6px rgb(201, 138, 36); }
+
+.legend .st-round, .legend .st-round:hover, .legend.keyboard-focus .st-round:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .st-round__off { display: none; }
+.legend .st-round:disabled { opacity: 1; }
+.legend .st-round:disabled .st-round__off { display: flex; }
+.legend .st-round:disabled .st-round__on { display: none; }
+.legend .st-round__sign { font-size: 30px; color: rgb(255, 243, 210); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-round:hover .st-round__sign, .legend.keyboard-focus .st-round:focus .st-round__sign { color: rgb(255, 211, 107); -unity-text-outline: 0.8px rgb(255, 211, 107); }
+.legend .st-round:disabled .st-round__sign, .legend .st-round:disabled:hover .st-round__sign { color: rgb(143, 164, 174); -unity-text-outline: 0px rgba(0, 0, 0, 0); }
+
+/* Lists that draw their own rows: nothing of the theme's looks. */
+.legend .st-list { background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.legend .st-list .unity-collection-view__item, .legend .st-list .unity-collection-view__item:hover { background-color: rgba(0, 0, 0, 0); padding: 0; margin: 0; border-width: 0; }
+.legend .wing-scroll.st-list .unity-scroller--vertical .unity-base-slider__tracker, .legend .st-scroll .unity-scroller--vertical .unity-base-slider__tracker { background-color: rgb(203, 187, 147); border-radius: 4px; }
+.legend .wing-scroll.st-list .unity-scroller--vertical .unity-base-slider__dragger, .legend .st-scroll .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgb(122, 90, 42); border-radius: 4px; }
+
+/* ---------- Spells ---------- */
+
+.legend .st-count:hover, .legend.keyboard-focus .st-count:focus { background-color: rgba(255, 217, 138, 0.10); border-radius: 14px; }
+.legend.keyboard-focus .st-count:focus .st-count__name, .legend .st-count:hover .st-count__name { color: rgb(255, 211, 107); }
+.legend .st-count--on:hover { background-color: rgba(0, 0, 0, 0); }
+.legend .st-count__number { font-size: 78px; color: rgb(255, 227, 154); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .st-count__of { font-size: 26px; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-count__name { font-size: 25px; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-count__text { font-size: 17px; color: rgb(207, 224, 224); }
+.legend .st-count--on .st-count__text { color: rgb(240, 236, 224); }
+.legend .st-count__done { font-size: 17px; color: rgb(169, 232, 220); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-count__open { font-size: 17px; color: rgb(255, 201, 160); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-cast__number { font-size: 46px; margin-right: 9px; white-space: nowrap; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .st-cast__name { margin-right: 24px; white-space: nowrap; color: rgb(211, 226, 226); }
+
+.legend .st-school { border-width: 3px; border-color: rgba(0, 0, 0, 0); border-radius: 19px; }
+.legend .st-school > * { margin: -3px 0 0 -3px; }
+.legend .st-school:hover, .legend.keyboard-focus .st-school:focus { background-color: rgba(0, 0, 0, 0); border-color: rgba(201, 138, 36, 0.6); }
+.legend .st-school--on, .legend .st-school--on:hover { border-color: rgb(222, 150, 30); }
+.legend .st-school--none { opacity: 0.4; }
+.legend .st-hint { font-size: 16px; color: rgb(74, 63, 96); }
+
+.legend .st-pick { border-radius: 8px; }
+.legend .st-pick--on { background-color: var(--pick); }
+.legend .st-pick:hover, .legend.keyboard-focus .st-pick:focus { background-color: rgba(222, 160, 60, 0.28); }
+.legend .st-pick__name { font-size: 22px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-pick__facts { font-size: 17px; }
+.legend .st-pick__state { font-size: 17px; color: rgb(93, 82, 112); }
+.legend .st-pick__state--on { color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-pick--blocked .st-pick__name, .legend .st-pick--blocked > .kit-icon { opacity: 0.55; }
+.legend .st-pick--blocked .st-pick__facts { color: rgb(163, 34, 44); }
+.legend .st-pick--always .st-pick__facts { color: var(--teal); }
+
+.legend .st-name { color: var(--ink); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-name--wrap { white-space: normal; -unity-text-align: upper-center; }
+.legend .st-empty { font-size: 18px; color: rgb(93, 82, 112); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-source { font-size: 16px; color: var(--teal); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-lens { border-radius: 60px; }
+.legend .st-ready { padding-left: 18px; }
+
+/* ---------- Equipment ---------- */
+
+.legend .st-ink { font-size: 17.5px; white-space: normal; -unity-text-align: upper-left; }
+.legend .st-quiet { margin: 6px 0 10px 0; }
+.legend .st-also { margin: 12px 0 20px 0; }
+.legend .st-warn { font-size: 17px; color: rgb(163, 34, 44); white-space: normal; -unity-text-align: upper-left; }
+.legend .st-center { -unity-text-align: upper-center; }
+.legend .st-or { font-size: 26px; color: rgb(255, 217, 138); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+
+.legend .st-roundel, .legend .st-roundel:hover, .legend.keyboard-focus .st-roundel:focus { background-color: rgba(0, 0, 0, 0); }
+.legend .st-roundel__glow { opacity: 0; -unity-background-image-tint-color: rgb(255, 214, 128); transition-property: opacity; transition-duration: 0.16s; }
+.legend .st-roundel--waiting .st-roundel__glow { opacity: 0.4; }
+.legend .st-roundel--waiting .st-roundel__icon { -unity-background-image-tint-color: rgb(255, 246, 220); }
+.legend .st-roundel--waiting .st-roundel__name { color: rgb(255, 240, 200); }
+.legend .st-roundel:hover .st-roundel__glow, .legend.keyboard-focus .st-roundel:focus .st-roundel__glow { opacity: 1; }
+.legend.reduced-motion .st-roundel__glow { transition-duration: 0s; }
+.legend .st-roundel__icon { -unity-background-image-tint-color: rgb(169, 188, 194); }
+.legend .st-roundel--on .st-roundel__icon, .legend .st-roundel:hover .st-roundel__icon { -unity-background-image-tint-color: rgb(255, 246, 220); }
+.legend .st-roundel__name { color: rgb(195, 210, 212); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-roundel--on .st-roundel__name { color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-roundel:hover .st-roundel__name, .legend.keyboard-focus .st-roundel:focus .st-roundel__name { color: rgb(255, 211, 107); }
+.legend .st-roundel--blocked .st-roundel__glass, .legend .st-roundel--blocked .st-roundel__icon, .legend .st-roundel--blocked .st-roundel__name { opacity: 0.55; }
+.legend .st-roundel--blocked:hover .st-roundel__glow { opacity: 0.3; }
+.legend .st-facts { font-size: 17px; color: rgb(211, 226, 226); }
+.legend .st-facts--open { color: rgb(255, 201, 160); }
+
+.legend .st-shelf { border-radius: 12px; }
+.legend .st-shelf__name { color: rgb(239, 227, 194); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+
+.legend .st-number { flex-direction: row; align-items: center; height: 76px; flex-shrink: 0; }
+.legend .st-number__value { font-size: 70px; height: 106px; margin-top: -4px; margin-right: 11px; min-width: 62px; white-space: nowrap; color: var(--red); -unity-text-align: middle-left; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .st-number__words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
+.legend .st-number__name { font-size: 24px; margin-bottom: -5px; white-space: nowrap; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-number--compact { height: 56px; }
+.legend .st-number--compact .st-number__value { font-size: 44px; height: 68px; min-width: 56px; }
+.legend .st-number--compact .st-number__name { font-size: 21px; }
+
+.legend .st-picker { -unity-slice-left: 48; -unity-slice-right: 48; -unity-slice-top: 48; -unity-slice-bottom: 48; -unity-slice-scale: 0.5px; }
+.legend .st-picker__help { font-size: 17px; color: rgb(211, 226, 226); }
+.legend .st-picker__row { height: 58px; flex-shrink: 0; border-radius: 8px; }
+.legend .st-picker__row:hover, .legend.keyboard-focus .st-picker__row:focus { background-color: rgb(29, 74, 98); }
+.legend .st-picker__row--on { background-color: rgba(255, 211, 107, 0.16); }
+.legend .st-picker__name { font-size: 21px; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-picker__facts { font-size: 17px; color: rgb(211, 226, 226); }
+.legend .st-picker__count { font-size: 24px; color: rgb(255, 240, 200); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-picker__row--blocked .st-picker__name, .legend .st-picker__row--blocked .kit-chip { opacity: 0.55; }
+.legend .st-dark-scroll .unity-scroller--vertical .unity-base-slider__tracker { background-color: rgba(214, 230, 226, 0.14); border-radius: 4px; }
+.legend .st-dark-scroll .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgba(214, 230, 226, 0.5); border-radius: 4px; }
+
+.legend .st-gold { color: rgb(255, 227, 154); letter-spacing: -2px; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .st-gold--bad { color: rgb(255, 170, 150); }
+.legend .st-basket__title { font-size: 34px; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-basket__sum { font-size: 18px; color: rgb(207, 224, 224); -unity-text-align: middle-right; }
+.legend .st-basket__row { height: 62px; flex-shrink: 0; border-top-width: 1px; border-color: rgba(74, 125, 144, 0.6); }
+.legend .st-basket__name { color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+
+.legend .st-shop__back { border-radius: 8px; background-color: var(--pick); }
+.legend .st-list__item:hover .st-shop__back { opacity: 0.85; }
+.legend .st-shop__facts { font-size: 17px; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+.legend .st-shop__problem { font-size: 17px; margin-left: 4px; flex-shrink: 0; color: rgb(163, 34, 44); }
+.legend .st-shop__weight { font-size: 18px; -unity-text-align: middle-right; }
+.legend .st-shop__price { font-size: 23px; color: var(--red); -unity-text-align: middle-right; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-shop__dear { font-size: 16px; color: rgb(163, 34, 44); -unity-text-align: middle-right; }
+.legend .st-shop__count { font-size: 26px; color: var(--ink); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+
+.legend .st-picker .kit-field .unity-base-text-field__input { background-color: rgb(251, 243, 220); }
+
+
+/* ---------- Review ---------- */
+
+.legend .plaque--finish { font-size: 31px; color: rgb(42, 31, 75); -unity-slice-left: 96; -unity-slice-right: 96; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.5px; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .plaque--finish:hover, .legend.keyboard-focus .plaque--finish:focus { -unity-text-outline: 0.7px rgb(42, 31, 75); -unity-background-image-tint-color: rgb(255, 238, 200); }
+.legend .plaque--finish:disabled { opacity: 1; -unity-text-outline: 0px rgba(0, 0, 0, 0); filter: grayscale(75%); -unity-background-image-tint-color: rgb(176, 176, 176); }
+
+.legend .st-title { font-size: 58px; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-900"); }
+.legend .st-under { font-size: 22px; color: rgb(255, 240, 200); -unity-text-align: middle-center; -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .name.st-name--none { color: rgb(255, 201, 160); }
+.legend .lineage .st-lineage-gem { width: 12px; height: 12px; margin: 0 15px; }
+.legend .lineage .st-line-text { white-space: nowrap; }
+.legend .medal .st-medal__name { color: rgb(255, 223, 156); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-600"); }
+.legend .st-sill { flex-direction: row; align-items: center; justify-content: center; }
+.legend .st-sill__value { font-size: 25px; margin: 0 5px 5px 17px; white-space: nowrap; color: rgb(255, 240, 200); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-sill__name { font-size: 18px; margin-right: 17px; white-space: nowrap; color: rgb(207, 224, 224); }
+
+.legend .st-issue { width: 616px; height: 42px; margin: 2px 0 4px 2px; -unity-slice-left: 48; -unity-slice-right: 48; -unity-slice-top: 0; -unity-slice-bottom: 0; -unity-slice-scale: 0.5px; }
+.legend .st-issue:hover, .legend.keyboard-focus .st-issue:focus { background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 214, 190); }
+.legend .st-issue__text { color: rgb(255, 255, 255); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-issue__step { font-size: 16px; color: rgb(255, 227, 192); -unity-text-align: middle-right; -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-issue:hover .st-issue__text, .legend.keyboard-focus .st-issue:focus .st-issue__text { -unity-text-outline: 0.5px rgb(255, 255, 255); }
+.legend .st-more { margin: 2px 0 4px 4px; }
+.legend .st-ready-line { flex-direction: row; align-items: center; min-height: 34px; margin: 0 0 4px 4px; flex-shrink: 0; }
+.legend .st-ready-line__tick { width: 30px; height: 30px; margin-right: 8px; flex-shrink: 0; }
+.legend .st-ready-line__icon { width: 20px; height: 20px; margin: 0 13px 0 5px; -unity-background-image-tint-color: rgb(163, 34, 44); }
+
+.legend .st-group { flex-direction: row; flex-shrink: 0; margin-left: 6px; width: 608px; padding: 7px 0 10px 0; border-top-width: 1px; border-color: rgba(63, 51, 87, 0.30); }
+.legend .st-group--first { border-top-width: 0; }
+.legend .st-group__gem { width: 31px; height: 40px; margin: 3px 13px 0 -2px; flex-shrink: 0; }
+.legend .st-group__body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; }
+.legend .st-group__head { flex-direction: row; justify-content: space-between; height: 32px; align-items: center; }
+.legend .st-group__name { font-size: 25px; height: 38px; white-space: nowrap; color: var(--ink); -unity-font-definition: resource("CharacterBuilder/Fonts/Grenze-800"); }
+.legend .st-edit { width: 44px; height: 32px; color: var(--teal); -unity-text-align: middle-right; }
+.legend .st-edit__line { position: absolute; right: 0; bottom: 2px; width: 29px; height: 2px; background-color: var(--teal); opacity: 0.4; }
+.legend .st-edit:hover, .legend.keyboard-focus .st-edit:focus { color: rgb(163, 34, 44); -unity-text-outline: 0px rgba(0, 0, 0, 0); }
+.legend .st-words { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+.legend .st-word { font-size: 17px; margin-right: 4px; white-space: nowrap; }
+.legend .st-word--pick { color: var(--teal); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+.legend .st-word--open { color: rgb(163, 34, 44); -unity-font-definition: resource("CharacterBuilder/Fonts/AlegreyaSans-700"); }
+

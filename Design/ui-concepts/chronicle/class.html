@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="fonts/fonts.css"><link rel=stylesheet href="common.css">
+<body><img src="tex/sea.jpg" style="left:0;top:0;width:1920px"><img src="tex/scrim.png" style="left:0;top:0;width:1920px;height:110px">
+<div id=root></div><script src="common.js"></script><script>
+go(()=>{let h='';
+// steps
+const st=[['Race','done'],['Class','now'],['Abilities'],['Background'],['Equipment'],['Spells'],['Bio'],['Review']];let x=60;
+st.forEach(([n,s],i)=>{cv.font='700 28px Goth';const w=cv.measureText(n).width;const c=s=='now'?'#ffe9ae':s=='done'?'#e9dcb8':'#c9c4ae';
+ h+=img(s=='now'?'step_on':s?'step_done':'step_off',s=='now'?x-5:x,s=='now'?25:30,s=='now'?40:30)+T(n,x+38,22,'goth',`font-size:28px;line-height:44px;color:${c}`);if(s=='now')h+=img('filler_gold',x+36,64,w+6);
+ const nx=x+38+w+70;if(i<7)h+=`<div class=dots style="left:${x+38+w+12}px;top:45px;width:46px;background:radial-gradient(circle,#c9b98a 1px,transparent 1.2px) 0 0/6px 2px"></div>`;x=nx});
+h+=T('Draft saved',1640,28,'gar it','font-size:20px;line-height:32px;color:#d9d2b8')+T('Close',1786,22,'goth','font-size:28px;line-height:44px;color:#e9dcb8')+T('×',1860,18,'goth','font-size:40px;line-height:48px;color:#e9bd4e');
+// volvelle
+const cx=500,cy=578,R=323;h+=img('vellum_class',990,56,930);h+=img('volvelle',cx-480,cy-480,960);
+const C=[['wizard','Wizard','d6'],['barbarian','Barbarian','d12'],['bard','Bard','d8'],['cleric','Cleric','d8'],['druid','Druid','d8'],['fighter','Fighter','d10'],['monk','Monk','d8'],['paladin','Paladin','d10'],['ranger','Ranger','d10'],['rogue','Rogue','d8'],['sorcerer','Sorcerer','d6'],['warlock','Warlock','d8']];
+C.forEach(([k,n,d],i)=>{if(!i)return;const a=i*Math.PI/6,X=cx+Math.cos(a)*R,Y=cy+Math.sin(a)*R;
+ h+=img('em_'+k,X-50,Y-74,100)+T(n,X-90,Y+22,'goth','width:180px;text-align:center;font-size:27px;line-height:30px;color:#fdf3d6;text-shadow:0 2px 3px #1a0d04')});
+h+=img('pick',cx+190,cy-180,390)+T('Wizard',cx+294,cy+34,'goth','width:200px;text-align:center;font-size:48px;line-height:56px;color:#fdf0c8');
+h+=T('Choose<br>your class',cx-160,cy-112,'goth ink','width:320px;text-align:center;font-size:58px;line-height:56px')+T('It decides how you fight,<br>what you are trained in<br>and whether you cast spells.',cx-150,cy+12,'gar ink it','width:300px;text-align:center;font-size:21px;line-height:27px');
+// the leaf
+const P=1100;h+=img('initial_class',P-14,108,290);
+h+=T('Wizard',P+300,112,'goth ink','font-size:136px;line-height:130px;letter-spacing:-2px')+T('A scholar of arcane magic',P+306,240,'goth red','font-size:32px;line-height:38px');
+[['d6','Hit die',0],['Int, Wis','Saving throws',104],['Int','Spells',290]].forEach(([v,l,dx])=>h+=T(v,P+306+dx,300,'num ink','font-size:42px;line-height:48px')+T(l,P+307+dx,349,'gar red b','font-size:18px;line-height:24px'));
+h+=T('You keep your magic in a spellbook. You know three cantrips, and the book opens with six level 1 spells, picked later on the Spells page.',P,424,'gar ink','width:716px;white-space:normal;font-size:23px;line-height:31px');
+h+=T('At first level',P,502,'goth red','font-size:29px;line-height:34px')+img('filler0',P+186,513,240);
+[['spell-book','Spellcasting','Two level 1 slots. Prepare spells from your book after a long rest.'],['star-swirl','Arcane Recovery','Once a day, a short rest gives back a spent spell slot.']].forEach(([i,n,t],k)=>h+=ic(i,P+2,546+k*62,46,'#1f3f86')+T(n,P+66,541+k*62,'gar ink b','font-size:23px;line-height:28px')+T(t,P+66,568+k*62,'gar ink','font-size:20px;line-height:26px'));
+h+=T('<b class=red>Weapons</b> daggers, darts, slings, quarterstaffs, light crossbows',P+2,676,'gar ink','font-size:20px;line-height:26px')+T('<b class=red>Armor</b> none',P+2,703,'gar ink','font-size:20px;line-height:26px');
+h+=img('versal_C',P-30,742,112)+T('hoose two skills',P+63,755,'goth ink','font-size:46px;line-height:54px')+T('2 of 2 chosen',P+500,765,'gar red b','width:216px;text-align:right;font-size:22px;line-height:36px');
+[['Arcana','Intelligence',1],['History','Intelligence',0],['Insight','Wisdom',0],['Investigation','Intelligence',1],['Medicine','Wisdom',0],['Religion','Intelligence',0]].forEach(([n,a,s],k)=>{const x=P+66+(k%3)*222,y=836+(k/3|0)*62;h+=img(s?'slot_full':'slot_empty',x,y,40)+T(n,x+50,y-7,'gar ink '+(s?'b':''),'font-size:24px;line-height:28px')+T(a,x+50,y+20,'gar ink it','font-size:18px;line-height:22px')});
+h+=img('plaque',P+430,962,300)+T('Next: Abilities',P+430,962,'goth','width:300px;text-align:center;font-size:32px;line-height:66px;color:#fdf0c8');
+h+=img('plaque_blue',40,988,150)+T('Back',40,988,'goth','width:150px;text-align:center;font-size:26px;line-height:52px;color:#fdf0c8');
+return h});
+</script>

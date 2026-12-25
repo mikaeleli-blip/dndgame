@@ -1,0 +1,61 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="fonts/fonts.css"><link rel=stylesheet href="common.css">
+<body><img src="tex/sea.jpg" style="left:0;top:0;width:1920px">
+<div id=tabs></div>
+<img src="tex/vellum_sheet.png" style="left:-20px;top:-16px">
+<div id=root></div>
+<script src="common.js"></script><script>
+const D={ab:[
+['Strength',8,'−1','−1',0,[['Athletics','−1',0]],78],
+['Dexterity',16,'+3','+3',0,[['Acrobatics','+3',0],['Sleight of Hand','+3',0],['Stealth','+3',0]],90],
+['Constitution',13,'+1','+1',0,[],78],
+['Intelligence',16,'+3','+5',1,[['Arcana','+5',1],['History','+3',0],['Investigation','+5',1],['Nature','+3',0],['Religion','+5',1]],134],
+['Wisdom',12,'+1','+3',1,[['Animal Handling','+1',0],['Insight','+3',1],['Medicine','+1',0],['Perception','+3',1],['Survival','+1',0]],134],
+['Charisma',10,'+0','+0',0,[['Deception','+0',0],['Intimidation','+0',0],['Performance','+0',0],['Persuasion','+0',0]],108]]};
+go(()=>{let h='';
+// tabs live behind the page edge
+document.getElementById('tabs').innerHTML=[['scroll-quill','Roster','wizard'],['quill','Edit','vermilion'],['','Close','verdigris']].map(([i,t,c],k)=>`<div style="left:1826px;top:${430+k*96}px;width:78px;height:88px"><img src="tex/tab_${c}.png" width=78>${i?ic(i,17,15,34,'#fbeecb'):`<div class="t goth" style="left:0;top:4px;width:68px;text-align:center;font-size:40px;color:#fbeecb;line-height:46px">×</div>`}<div class="t gar" style="left:0;top:50px;width:68px;text-align:center;font-size:16px;font-weight:700;color:#fbeecb">${t}</div></div>`).join('');
+// initial + bar
+h+=img('bar',46,384,420)+img('topvine',388,38,850)+img('initial_sheet',60,56,330);
+// name
+h+=T('Ilvarin Dusk',414,100,'goth ink','font-size:146px;line-height:146px;letter-spacing:-2px');
+h+=T('High Elf Wizard <span class=ink>of the first level</span>',424,240,'goth red','font-size:39px;line-height:44px');
+h+=T('Acolyte, Neutral Good',1004,249,'gar ink it','font-size:24px;line-height:34px');
+// vitals line
+[['+3','Initiative',0],['30 ft','Speed',122],['+2','Proficiency',258],['13','Passive Perception',382],['1d6','Hit die',562],['Medium','Size',682]].forEach(([v,l,x],i)=>{
+ h+=T(v.replace(' ft','<small> ft</small>'),424+x,294,'num ink',`font-size:${v=='Medium'?37:50}px;line-height:${v=='Medium'?62:54}px`)+T(l,425+x,348,'gar red','font-size:18px;font-weight:700;line-height:22px')});
+// armour + hp
+h+=img('shield',1266,62,166)+T('13',1266,112,'num',"width:166px;text-align:center;font-size:76px;line-height:80px;color:#fdf0c8")+T('Armor Class',1249,268,'gar red','width:200px;text-align:center;font-size:20px;font-weight:700')+T('unarmored 10 + Dex 3',1239,293,'gar ink it','width:220px;text-align:center;font-size:18px');
+h+=img('ribbon',1546,288,170)+img('seal',1466,14,344);
+h+=T('7',1466,112,'num','width:344px;text-align:center;font-size:104px;line-height:104px;color:#fdeccb')+T('of 7 hit points',1466,208,'gar','width:344px;text-align:center;font-size:18px;line-height:20px;font-weight:700;color:#fdeccb');
+for(let i=0;i<7;i++){const a=(-90+(i-3)*17)*Math.PI/180,r=93.5;h+=img('stud',1638+Math.cos(a)*r-11,186+Math.sin(a)*r-11,22)}
+// abilities and their skills
+let y=404;D.ab.forEach(([n,s,m,sv,p,sk,H])=>{const k=n=='Intelligence',c=y+(H-10)/2;
+ h+=img(k?'roundel_key':'roundel',116-52,c-52,104)+T(m,64,c-(k?26:24),'num '+(k?'':'ink'),`width:104px;text-align:center;font-size:${k?46:40}px;line-height:${k?50:46}px;${k?'color:#fdf0c8':''}`);
+ h+=T(n,180,c-32,'goth ink',`font-size:29px;line-height:32px`);
+ h+=T(`Score ${s}<i class="gap"></i>${p?'<b class=mk></b>':''}<span class="${p?'b':''}">Save ${sv}</span>`,181,c+1,'gar ink','font-size:18px;line-height:24px');
+ const t=c-sk.length*12.5;sk.forEach(([a,v,q],i)=>{h+=T(`${q?'<b class=mk style="position:absolute;left:-19px;top:7px"></b>':''}${a}`,372,t+i*25,'gar ink '+(q?'b':''),'font-size:20px;line-height:25px')+`<div class=dots style="left:${372+q*0+W(a,q)}px;top:${t+i*25+17}px;width:${182-W(a,q)}px"></div>`+T(v,556,t+i*25,'gar ink r '+(q?'b':''),'width:36px;font-size:21px;line-height:25px')});
+ y+=H});
+// spells
+const X=652;
+h+=head('S','pells',X,402,'wizard')+img('versal_S',X-32,392,112);
+[['13','Save DC',250],['+5','Attack',350]].forEach(([v,l,x])=>h+=T(v,X+x,398,'num ink','font-size:40px;line-height:42px')+T(l,X+x,438,'gar red','font-size:17px;font-weight:700;line-height:20px'));
+h+=img('slot_full',X+448,398,42)+img('slot_full',X+494,398,42)+T('Level 1 slots',X+446,438,'gar red','font-size:17px;font-weight:700;line-height:20px');
+[['burning-embers','Burning Hands'],['missile-swarm','Magic Missile'],['sonic-shout','Thunderwave'],['magic-shield','Shield']].forEach(([i,n],k)=>h+=img('mini_'+i,X+66+k*126,500,112)+T(n,X+52+k*126,612,'gar ink b','width:140px;text-align:center;font-size:19px;line-height:24px'));
+h+=T('Prepared',X+66,474,'goth red','font-size:25px;line-height:26px')+img('filler0',X+184,481,240);
+h+=T('Cantrips',X,658,'goth red','font-size:25px;line-height:26px')+img('filler1',X+112,665,240);
+[['acid','Acid Splash'],['magic-swirl','Mage Hand'],['sparkles','Prestidigitation'],['invisible','Minor Illusion <i>(High Elf)</i>']].forEach(([i,n],k)=>{const x=X+(k%2)*270,yy=686+(k>>1)*26;h+=ic(i,x+2,yy+2,22,'#2a1a10')+T(n,x+36,yy,'gar ink','font-size:20px;line-height:26px')});
+h+=T('Also in the spellbook',X,762,'goth red','font-size:25px;line-height:26px')+T('Charm Person, Protection from Evil and Good',X,790,'gar ink','font-size:20px;line-height:26px');
+h+=head('A','ttacks',X,826,'vermilion')+img('versal_A',X-32,816,112);
+[['bo','Quarterstaff','1d6−1 bludgeoning','1d8−1 two-handed'],['fist','Unarmed strike','0 bludgeoning','']].forEach(([i,n,d,e],k)=>{const yy=892+k*52;h+=T('+1',X+58,yy-8,'num ink','font-size:36px;line-height:40px')+T(n,X+108,yy,'gar ink b','font-size:22px;line-height:32px')+T(d+(e?`, <i>${e}</i>`:''),X+262,yy+1,'gar ink','font-size:20px;line-height:32px')});
+// features
+const F=1262;
+h+=head('F','eatures',F,402,'vermilion')+img('versal_F',F-32,392,112);
+[['Darkvision','see in the dark to 60 ft'],['Fey Ancestry','hard to charm, immune to magic sleep'],['Trance','four hours replace a night’s sleep'],['Keen Senses','trained in Perception'],['Elf Weapon Training','longswords, shortswords and bows'],['Spellcasting','Intelligence, from a spellbook'],['Arcane Recovery','once a day, regain a spent slot'],['Shelter of the Faithful','temples of your faith give aid']].forEach(([n,g],k)=>h+=T(n,F,478+k*26,'gar ink b','font-size:19px;line-height:26px')+T(g,F+202,478+k*26,'gar ink it','font-size:19px;line-height:26px'));
+h+=head('G','ear',F,700,'wizard')+img('versal_G',F-32,690,112);
+h+=ic('two-coins',F+250,706,36,'#a3241a')+T('15 gp',F+294,700,'num ink','font-size:36px;line-height:42px')+T('24 lb carried',F+410,708,'gar ink it','font-size:21px;line-height:32px');
+[['Spellbook','3'],['Common clothes','3'],['Pouch','1'],['Quarterstaff','4'],['Component pouch','2'],['Scholar’s Pack','10'],['Amulet','1']].forEach(([n,w],k)=>{const x=F+66+(k>>2)*250,yy=764+(k%4)*26;h+=T(n,x,yy,'gar ink','font-size:20px;line-height:26px')+T(w+' lb',x+150,yy,'gar ink r','width:64px;font-size:19px;line-height:26px')});
+h+=T('Languages',F,892,'goth red','font-size:25px;line-height:26px')+T('Common, Elvish, Gnomish, Dwarvish, Giant',F+132,894,'gar ink','font-size:20px;line-height:26px');
+h+=T('Weapons',F,918,'goth red','font-size:25px;line-height:26px')+T('longsword, shortsword, shortbow, longbow, dagger, dart, sling, quarterstaff, light crossbow',F+132,920,'gar ink','width:416px;white-space:normal;font-size:20px;line-height:26px');
+h+=img('foot',640,984,1130)+img('snail',1744,984,72);
+return h});
+</script>

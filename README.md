@@ -33,6 +33,27 @@ var check = D20.Roll(RollKind.Check, modifier, 15, false, false,
 
 Run `dotnet run --project Tools/D20Tests` with the .NET 10 SDK to test the resolver without Unity. The [panel](Assets/Adventure/D20Panel.cs) installs on the map camera after scene load. To reuse the map without the roller, copy only the map folders as described below.
 
+## Make a character
+
+With the map running, click **Characters** in the upper right or press **F7**. The builder makes a level 1 character
+(D&D 5e 2014, SRD 5.1): Race, Class, Abilities, Background, Equipment, Spells for casters, Bio and Review. Go to any
+slide at any time; the list shows what is missing, and every change is saved. **Finish** opens the character sheet.
+Esc goes back.
+
+- `Assets/Adventure/Characters`: the rules, no Unity code. `CharacterDraft` holds only the player's choices and is what
+  is saved. `CharacterRules` gives the open choices (`Slots`), what is missing (`Validate`) and the finished numbers
+  (`Compute`). `CharacterStore` keeps one JSON file per character in `Application.persistentDataPath/Characters`.
+- `Characters/UI`: the UI Toolkit screen and slides; styles in `Characters/Resources/CharacterBuilder`.
+- The sheet ("The Legend") is `CharacterSheetView` with `UI/Legend`; its styles are in `Legend.uss`. The class picks the scene,
+  the medallions and the colours, the race picks the wreath: pictures in `Resources/CharacterBuilder/Art` as `scene_wizard`,
+  `wreath_elf` and so on. Icons there are named after compendium ids and come from game-icons.net (CC BY 3.0, see
+  `CREDITS.txt`: the authors must still be named before a release). Fonts: Grenze and Alegreya Sans (OFL).
+- `BuilderNumbers.cs`: standard array, point buy and starting gold. The SRD 5.1 does not have these; change them there.
+- The choices come from the compendium JSON, so new races, classes and backgrounds appear without code changes.
+- No feats at level 1 and no level-up yet.
+
+Test the rules without Unity: `dotnet run --project Tools/CharacterTests`.
+
 ## Adventure reference
 
 Browse the [fifth-edition compendium](Compendium/README.md) for

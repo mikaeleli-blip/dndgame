@@ -1,0 +1,8 @@
+@font-face{font-family:G;font-weight:600;src:url(fonts/Grenze-600.ttf)}@font-face{font-family:G;font-weight:800;src:url(fonts/Grenze-800.ttf)}@font-face{font-family:G;font-weight:900;src:url(fonts/Grenze-900.ttf)}
+@font-face{font-family:A;font-weight:500;src:url(fonts/AlegreyaSans-500.ttf)}@font-face{font-family:A;font-weight:700;src:url(fonts/AlegreyaSans-700.ttf)}@font-face{font-family:A;font-weight:500;font-style:italic;src:url(fonts/AlegreyaSans-500i.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#0d2431;font:500 18px/1.25 A;color:#2a2347}
+.a{position:absolute}.i{width:1em;height:1em;fill:currentColor;display:block;flex:none}
+img{position:absolute;display:block}
+h2{font:800 34px/1 G;color:#2b2466}
+.f{display:flex}.n{font-family:G;font-weight:800}

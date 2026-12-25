@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=relic.css>
+<style>.fact{display:flex;gap:12px;align-items:center}.fact b{font-weight:600;font-size:21px;color:#fff;display:block;line-height:23px}.fact i{font-style:normal;font-size:16px;color:var(--dim)}</style><body><script src=icons.js></script><script>
+const A='assets/',D=[];const H=s=>D.push(s);
+const img=(n,x,y,w,o='')=>H(`<img src="${A}${n}.png" style="left:${x}px;top:${y}px;width:${w}px;${o}">`);
+const ic=(n,s,c='#e9c888',o='')=>`<svg viewBox="0 0 512 512" style="flex:none;width:${s}px;height:${s}px;color:${c};${o}">${ICONS[n]}</svg>`;
+const sock=(n,lit,s=46,g=.5)=>`<span style="flex:none;position:relative;width:${s}px;height:${s}px;background:url(${A}sock${lit?'_wizard':''}.png) center/118%;display:flex;align-items:center;justify-content:center">${ic(n,s*g,lit?'#fff3d2':'#d8b57a')}</span>`;
+const CX=530,CY=572;
+img('bg_class',0,0,1920);img('glow_wizard',CX-900,CY-900,1800,'opacity:.45');
+img('panel_tablet',920,92,980);
+img('wheel',CX-482.5,CY-482.5,965);
+img('shade_class',0,0,1920);
+img('glow_wizard',CX-420,CY-420,840,'opacity:.5');
+img('rays',CX-430,CY-285,860);
+img('hero_wizard',CX-222.5,CY-222.5,445);img('glow_wizard',CX-190,CY-245,380,'opacity:.7');img('emblem_wizard',CX-131,CY-139,262);
+const cl=['wizard','barbarian','bard','cleric','druid','fighter','monk','paladin','ranger','rogue','sorcerer','warlock'];
+cl.forEach((c,i)=>{const a=i*Math.PI/6,R=i?333:352,x=CX+Math.cos(a)*R,y=CY+Math.sin(a)*R-10,d=i?142:206,N=c[0].toUpperCase()+c.slice(1);
+ if(!i)img('glow_wizard',x-190,y-190,380,'opacity:.95');
+ const s=d; img('seal_'+c,x-s/2,y-s/2,s);if(!i)img('halo',x-115,y-115,230,'opacity:.8');
+ H(`<div class="a c sh" style="left:${x-80}px;top:${y+(i?58:95)}px;width:160px;font:${i?500:600} ${i?20:24}px/1 RT;color:${i?'#eadcbd':'#fff'}">${N}</div>`)});
+// ---- tablet
+const X=1062,W=752;
+H(`<div class="a" style="left:${X}px;top:166px;font:600 92px/1 RT;color:transparent;background:linear-gradient(#fff0c4 30%,#e2b366 78%);-webkit-background-clip:text;filter:drop-shadow(0 3px 3px #000)">Wizard</div>
+<div class="a sh" style="left:${X}px;top:262px;width:${W}px;font-size:22px;color:#e6d8ba">A scholar of magic. You learn spells by study and carry them in a spellbook.</div>`);
+H(`<div class=a style="left:${X}px;top:310px;width:${W}px;display:flex;justify-content:space-between">`+[['perspective-dice-six-faces-random','d6','Hit die'],['brain','Intelligence','Spellcasting ability'],['edged-shield','Intelligence, Wisdom','Saving throws']].map(f=>`<div class=fact>${sock(f[0],1,56,.52)}<span><b>${f[1]}</b><i>${f[2]}</i></span></div>`).join('')+`</div>`);
+const head=(y,t,r='')=>H(`<div class=a style="left:${X}px;top:${y}px;width:${W}px;display:flex;align-items:center;gap:16px"><h2 style="font-size:32px">${t}</h2><span style="flex:1;height:2px;background:linear-gradient(90deg,#a87c40,transparent)"></span><span style="font-size:19px;color:var(--lit);font-weight:600">${r}</span></div>`);
+head(398,'Level 1');
+H(`<div class=a style="left:${X}px;top:446px;width:${W}px;display:grid;grid-template-columns:1fr 1fr;gap:34px">`+[['spell-book','Spellcasting','You know 3 cantrips. Your spellbook starts with 6 level 1 spells, and you have 2 spell slots to cast them.'],['anticlockwise-rotation','Arcane Recovery','Once a day, a short rest gives back spent spell slots worth up to half your wizard level, rounded up.']].map(f=>`<div style="display:flex;gap:14px">${sock(f[0],1,60,.54)}<div><div style="font-size:22px;font-weight:600;color:#fff;margin-bottom:4px">${f[1]}</div><div style="font-size:18px;line-height:23px;color:#ddcfb2">${f[2]}</div></div></div>`).join('')+`</div>`);
+H(`<div class=a style="left:${X}px;top:572px;width:${W}px;font-size:18px;color:#ddcfb2"><b style="color:var(--gold);font-weight:600">Trained with</b>&ensp;dagger, dart, sling, quarterstaff, light crossbow. No armor.</div>`);
+head(632,'Choose two skills','2 of 2 chosen');
+[['sparkles','Arcana','Int',1],['scroll-unfurled','History','Int'],['third-eye','Insight','Wis'],['magnifying-glass','Investigation','Int',1],['caduceus','Medicine','Wis'],['candle-light','Religion','Int']].forEach(([i,n,a,on],k)=>{const w=W/6,x=X+w*(k+.5),y=740,s=on?100:84;
+ if(on)img('glow_wizard',x-100,y-100,200,'opacity:.8');
+ img(on?'skill_on':'skill_off',x-s*.62,y-s*.62,s*1.24);
+ H(`<div class=a style="left:${x-(on?24:20)}px;top:${y-(on?24:20)}px">${ic(i,on?48:40,on?'#fff3d2':'#b59a6c')}</div><div class="a c sh" style="left:${x-70}px;top:${y+56}px;width:140px;font-size:20px;font-weight:${on?600:400};color:${on?'#fff':'#d3c5a8'}">${n}<div style="font-size:16px;color:${on?'var(--lit)':'var(--dim)'};font-weight:400">${a}</div></div>`)});
+H(`<div class=a style="left:${X}px;top:884px;width:${W}px;display:flex;align-items:center;gap:12px;font-size:18px;color:#ddcfb2">${ic('open-book',26)}<span>You pick your cantrips and spells in the Spells step.</span></div>`);
+// ---- steps
+img('steps',318,6,1284);
+[['Race','High Elf',2],['Class','Wizard',1],['Abilities'],['Background'],['Equipment'],['Spells'],['Bio'],['Review']].forEach(([n,v,st],i)=>{const x=410+i*157;
+H(`<div class="a" style="left:${x-70}px;top:${28}px;width:150px;height:44px;display:flex;align-items:center;justify-content:center;gap:7px"><span style="flex:none;width:24px;height:24px;background:url(${A}pip_${st?'on':'off'}.png) center/100%"></span><span style="font-size:20px;line-height:20px;font-weight:${st==1?600:400};color:${st==1?'#fff':st?'#eadcbd':'#bfae90'}">${n}</span></div>`);
+if(st==1)img('glow_wizard',x-90,0,190,'opacity:.55;height:100px')});
+img('btn',62,20,191);H(`<div class="a c sh" style="left:57px;top:43px;width:200px;font:500 20px/1 RT">Characters</div>`);
+img('btn',1667,20,191);H(`<div class="a c sh" style="left:1662px;top:43px;width:200px;font:500 20px/1 RT">Close</div>`);
+img('btn',1330,962,191);H(`<div class="a c sh" style="left:1325px;top:985px;width:200px;font:500 20px/1 RT">Back</div>`);
+img('btn_go',1545,946,283);H(`<div class="a c sh" style="left:1545px;top:978px;width:283px;font:600 25px/1 RT;color:#fff">Next: Abilities</div>`);
+document.body.innerHTML=D.join('');
+</script>

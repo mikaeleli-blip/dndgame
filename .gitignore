@@ -39,3 +39,6 @@ crashlytics-build.properties
 # Copied in only during player builds (CompendiumBuildStep)
 /Assets/StreamingAssets/Compendium/
 /Assets/StreamingAssets/Compendium.meta
+/Tools/CharacterTests/bin/
+/Tools/CharacterTests/obj/
+!/Tools/CharacterTests/CharacterTests.csproj

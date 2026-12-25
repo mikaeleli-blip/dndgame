@@ -1,0 +1,218 @@
+/* Unity's own elements, the button over the map, and what the slides that are not rebuilt yet still use (their own classes
+   are in Slides.uss). The look of the character screen is in Legend.uss. */
+
+:root {
+    --ink: rgb(17, 26, 33);
+    --paper: rgb(249, 242, 218);
+    --quiet: rgb(180, 200, 201);
+    --gold: rgb(239, 193, 114);
+    --tile: rgb(43, 59, 69);
+    --highlight: rgb(64, 86, 95);
+    --good: rgb(140, 225, 186);
+    --bad: rgb(255, 157, 137);
+}
+
+/* ---------- Unity's own elements ---------- */
+
+.unity-label {
+    color: var(--paper);
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.unity-base-field { margin: 0 0 8px 0; }
+.unity-base-field__label { color: var(--quiet); font-size: 15px; min-width: 120px; padding: 6px 8px 0 0; }
+
+.unity-base-text-field__input {
+    background-color: rgb(10, 17, 22);
+    border-width: 2px;
+    border-color: var(--highlight);
+    border-radius: 3px;
+    color: var(--paper);
+    font-size: 16px;
+    padding: 6px 8px;
+    min-height: 36px;
+    --unity-cursor-color: rgb(249, 242, 218);
+    --unity-selection-color: rgba(239, 193, 114, 0.4);
+}
+.unity-base-text-field__input > .unity-text-element { color: var(--paper); font-size: 16px; }
+.unity-base-text-field__input:hover { border-color: var(--quiet); }
+.unity-base-text-field:focus .unity-base-text-field__input,
+.unity-base-text-field .unity-base-text-field__input:focus { border-color: var(--gold); }
+.unity-base-text-field__input--multiline { white-space: normal; -unity-text-align: upper-left; }
+.unity-base-text-field__input--multiline .unity-text-element { white-space: normal; }
+
+.unity-toggle__checkmark {
+    width: 22px;
+    height: 22px;
+    background-color: rgb(10, 17, 22);
+    border-width: 2px;
+    border-color: var(--quiet);
+    border-radius: 3px;
+    -unity-background-image-tint-color: rgb(17, 26, 33);
+}
+.unity-toggle:checked .unity-toggle__checkmark { background-color: var(--gold); border-color: var(--gold); }
+.unity-toggle:focus .unity-toggle__checkmark { border-color: var(--paper); }
+.unity-toggle__text { color: var(--paper); font-size: 16px; margin-left: 8px; }
+
+.unity-base-popup-field__input {
+    background-color: rgb(10, 17, 22);
+    border-width: 2px;
+    border-color: var(--highlight);
+    border-radius: 3px;
+    color: var(--paper);
+    font-size: 16px;
+    padding: 6px 8px;
+    min-height: 36px;
+}
+.unity-base-popup-field:focus .unity-base-popup-field__input { border-color: var(--gold); }
+.unity-base-popup-field__text { color: var(--paper); }
+.unity-base-popup-field__arrow { -unity-background-image-tint-color: rgb(249, 242, 218); }
+.unity-base-dropdown__container-outer { background-color: var(--tile); border-width: 2px; border-color: var(--gold); }
+.unity-base-dropdown__item { padding: 4px 8px; min-height: 32px; }
+.unity-base-dropdown__item:hover { background-color: var(--highlight); }
+.unity-base-dropdown__label { color: var(--paper); font-size: 16px; }
+
+.unity-scroll-view .unity-scroller--vertical {
+    width: 12px;
+    min-width: 12px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+.unity-scroll-view .unity-scroller--vertical .unity-scroller__low-button,
+.unity-scroll-view .unity-scroller--vertical .unity-scroller__high-button { display: none; }
+.unity-scroll-view .unity-scroller--vertical .unity-scroller__slider { margin: 0; min-width: 12px; width: 12px; }
+.unity-scroll-view .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-width: 0;
+}
+.unity-scroll-view .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: var(--highlight);
+    border-width: 0;
+    border-radius: 4px;
+    width: 8px;
+    left: 2px;
+}
+.unity-scroll-view .unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--quiet); }
+
+/* ---------- Text ---------- */
+
+.h1 { font-size: 28px; -unity-font-style: bold; color: var(--paper); }
+.h2 { font-size: 19px; -unity-font-style: bold; color: var(--gold); margin-bottom: 6px; }
+
+.body { font-size: 16px; color: var(--paper); white-space: normal; }
+.muted { font-size: 14px; color: var(--quiet); white-space: normal; }
+.paragraph { margin-bottom: 10px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    background-color: var(--tile);
+    color: var(--paper);
+    border-width: 2px;
+    border-color: var(--highlight);
+    border-radius: 3px;
+    font-size: 16px;
+    min-height: 40px;
+    margin: 0 8px 0 0;
+    padding: 6px 16px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.btn--primary { background-color: var(--gold); border-color: var(--gold); color: var(--ink); -unity-font-style: bold; }
+.btn--quiet { background-color: rgba(0, 0, 0, 0); border-color: var(--highlight); color: var(--quiet); }
+
+.btn--small { font-size: 14px; min-height: 30px; padding: 2px 10px; }
+
+.btn:enabled:hover { background-color: var(--highlight); color: var(--paper); }
+.btn:enabled:focus { border-color: var(--paper); }
+.btn:enabled:active { background-color: var(--quiet); color: var(--ink); }
+.btn--primary:enabled:hover { background-color: var(--paper); color: var(--ink); }
+.btn--primary:enabled:focus { border-color: var(--good); }
+.btn:disabled { opacity: 0.45; }
+
+/* ---------- Boxes ---------- */
+
+.row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+
+.field { margin-bottom: 10px; }
+.scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; min-width: 0; }
+
+.card {
+    background-color: var(--tile);
+    border-width: 2px;
+    border-color: var(--tile);
+    border-radius: 4px;
+    padding: 12px;
+    margin: 0 10px 10px 0;
+    flex-shrink: 0;
+    white-space: normal;
+}
+.card:hover { border-color: var(--highlight); }
+.card:focus { border-color: var(--paper); }
+/* Selected is a lighter card with a gold frame and a thick gold bar on the left (the padding makes up for it). */
+.card--selected { background-color: var(--highlight); border-color: var(--gold); border-left-width: 8px; padding-left: 6px; }
+.card--selected:hover { border-color: var(--gold); }
+.card--selected:focus { border-color: var(--paper); border-left-color: var(--gold); }
+/* Cards are often buttons: keep Unity's grey button states away. */
+.card:enabled:hover, .card:enabled:active, .card:enabled:focus { background-color: var(--tile); }
+.card--selected:enabled:hover, .card--selected:enabled:active, .card--selected:enabled:focus { background-color: var(--highlight); }
+/* The default theme gives a button that is hovered and focused (just clicked) a blue frame. */
+.card.unity-button:enabled:hover:focus, .card.unity-button:enabled:active:focus { border-color: var(--paper); }
+.card--selected.unity-button:enabled:hover:focus, .card--selected.unity-button:enabled:active:focus { border-color: var(--gold); }
+.card--blocked { opacity: 0.5; }
+.card--blocked:hover { border-color: var(--tile); }
+.card--error { border-color: var(--bad); margin-right: 0; }
+
+.chip {
+    background-color: var(--tile);
+    color: var(--paper);
+    border-width: 2px;
+    border-color: var(--highlight);
+    border-radius: 16px;
+    font-size: 15px;
+    min-height: 32px;
+    margin: 0 8px 8px 0;
+    padding: 3px 14px;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+.chip:enabled:hover { background-color: var(--highlight); }
+.chip:enabled:focus { border-color: var(--paper); }
+/* Selected: gold, bold and squarer than the others. */
+.chip--selected { background-color: var(--gold); border-color: var(--gold); color: var(--ink); -unity-font-style: bold; border-radius: 4px; }
+.chip--selected > .unity-label { color: var(--ink); }
+.chip--selected:enabled:hover { background-color: var(--paper); color: var(--ink); }
+
+.tag {
+    font-size: 14px;
+    color: var(--gold);
+    border-width: 1px;
+    border-color: var(--gold);
+    border-radius: 3px;
+    padding: 1px 8px;
+    margin: 0 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ---------- The screen ---------- */
+
+.open-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    font-size: 16px;
+}
+
+.screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ink); }
+.page { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; border-top-width: 3px; border-color: var(--gold); }
+.page--message { padding: 40px 25%; }
