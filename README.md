@@ -95,8 +95,8 @@ item's text. Charges come back after a long rest.
 - An item's id says exactly what it is: `item.ring-of-protection`, but `item.flame-tongue|gear.longsword` and
   `item.spell-scroll-3rd|spell.fireball`. `CharacterRules.Forms(id)` lists all precise ids of an open one, for loot tables;
   `CharacterSession.Take(id, 1)` hands it over. `LiftCurse` is for Remove Curse.
-- **Test**, at the lower left of a sheet, gives any item, money or condition. It is compiled only for the Unity editor and
-  development builds (`CharacterSheetView.Test.cs`).
+- **Test**, at the lower left of a sheet, gives any item, money or condition. It is there only in the Unity editor
+  (`CharacterSheetView.Test.cs`).
 
 ### Inventory
 

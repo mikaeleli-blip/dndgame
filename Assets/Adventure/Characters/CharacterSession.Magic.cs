@@ -38,7 +38,6 @@ namespace Adventure.Characters
                 if (rules.WhyNotAttuned(draft, id) is string why) card.Notes.Add(why + ".");
                 else Act("Attune", _ => Attune(id, true), true);
             }
-            if (line.Attuned) Act("End attunement", _ => Attune(id, false));
             if (IsWorn(item)) Act(line.Worn ? "Take off" : "Wear", _ => Don(id, !line.Worn), !line.Worn);
 
             if (m.Charges != null) card.Notes.Add(ChargesLeft(item) + " of " + MaxCharges(item) + " charges left.");
@@ -49,6 +48,7 @@ namespace Adventure.Characters
                         Act(s.Name + (spell.ChargeCost > 0 ? " (" + spell.ChargeCost + ")" : ""), _ => CastFrom(id, spell));
                 if (m.Charges != null && m.Spells?.All(s => s.ChargeCost > 0) != true) Act("Use a charge", _ => UseCharge(id));
             }
+            if (line.Attuned) Act("End attunement", _ => Attune(id, false));
             card.Notes.AddRange(rules.Describe(id).Take(2).Select(Shortened));
         }
 

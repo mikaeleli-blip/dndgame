@@ -1,4 +1,4 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace Adventure.Characters.UI
 {
-    // For trying things out while the game cannot hand them out yet: give any item, money and conditions. Not in release builds.
+    // For trying things out while the game cannot hand them out yet: give any item, money and conditions. Not in any build.
     public sealed partial class CharacterSheetView
     {
         const float GiveRow = 54;
@@ -82,7 +82,7 @@ namespace Adventure.Characters.UI
             Pill("gold", "+100 gp", () => Do(null, _ => session.Coins(10000), null));
             Pill("poor", "\u2212100 gp", () => Do(null, _ => session.Coins(-10000), null));
             y += 60;
-            page.Add(Text("This page is only in the Unity editor and development builds. Players never see it.", "story__text", LeftX, y, 412, 60));
+            page.Add(Text("This page is only in the Unity editor. Players never see it.", "story__text", LeftX, y, 412, 60));
 
             // Right: every item there is.
             page.Add(Heading("Test: get items", RightX, 78, 412));

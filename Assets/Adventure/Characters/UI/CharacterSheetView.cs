@@ -137,7 +137,7 @@ namespace Adventure.Characters.UI
             if (!string.IsNullOrEmpty(from)) cardFrom = page.Q(from) ?? circle.Q(from) ?? lower.Q(from);
         }
 
-        /// <summary>Only in the editor and in development builds: CharacterSheetView.Test.</summary>
+        /// <summary>Only in the Unity editor: CharacterSheetView.Test.</summary>
         partial void AddTestPage(VisualElement canvas);
         partial void RefreshTestPage();
 
