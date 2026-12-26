@@ -22,7 +22,7 @@ public sealed class Coast
     {
         if (l == null) return 0.5f;
         float n = nz.Fbm(x / 330f + 5f, y / 330f - 8f, 3);
-        float r = l.At(Region.Snow, x, y) * 1.0f + l.At(Region.TundraIsles, x, y) * 0.85f + l.At(Region.Ash, x, y) * 0.8f + l.At(Region.CraterIsle, x, y) * 0.6f
+        float r = l.At(Region.Snow, x, y) * 1.0f + l.At(Region.TundraIsles, x, y) * 0.85f + l.At(Region.Ash, x, y) * 0.8f + l.At(Region.CraterIsle, x, y) * 0.9f
                 + l.At(Region.Temperate, x, y) * 0.42f + l.At(Region.Steppe, x, y) * 0.3f + l.At(Region.Desert, x, y) * 0.12f + l.At(Region.DarkLand, x, y) * 0.95f;
         return M.Clamp01(r + 0.9f * n);
     }
@@ -61,6 +61,15 @@ public sealed class Coast
 
         var c = new Coast { Sdf = new Grid(W, H), Land = new byte[W * H], Lake = new byte[W * H], LakeCount = s.LakeCount };
         var raw = c.Sdf;
+        var volcano = layers?.Landmarks.FirstOrDefault(m => m.Kind == "volcano-crater");
+        var pools = new List<(int id, float x, float y, float r, float c, float s)>();
+        for (int id = 1; id <= s.LakeCount && layers != null; id++)
+        {
+            double mx = 0, my = 0; int m = 0;
+            for (int i = 0; i < n; i++) if (s.LakeId[i] == id) { mx += i % s.W + 0.5; my += i / s.W + 0.5; m++; }
+            float cx = (float)(mx / m) * kmPerSrc, cy = (float)(my / m) * kmPerSrc, t = 0.5f * nz.Perlin(id * 1.7f, 5.5f);
+            if (layers.Landmarks.Any(o => o.Kind == "oasis" && MathF.Abs(o.X - cx) < 40f && MathF.Abs(o.Y - cy) < 40f)) pools.Add((id, cx, cy, MathF.Sqrt(m / MathF.PI) * kmPerSrc, MathF.Cos(t), MathF.Sin(t)));
+        }
         Parallel.For(0, H, y =>
         {
             for (int x = 0; x < W; x++)
@@ -79,7 +88,8 @@ public sealed class Coast
                     float free = M.Smooth(5f, 17f, room.Bilinear((x + 0.5f) / 4f, (y + 0.5f) / 4f));
                     fine = 0.55f * nz.Fbm(x / 2.9f + 5.1f, y / 2.9f, 3) * (0.5f + 0.7f * rk);
                     coarse = 1.1f * (0.7f + 1.3f * rk) * nz.Fbm(x / 11f, y / 11f, 4) * (0.4f + 0.6f * free);
-                    float bays = (4.8f + 8.5f * rk) * nz.Fbm(x / 52f + 9f, y / 52f - 14f, 3) * free;
+                    if (volcano != null && (x - volcano.X) * (x - volcano.X) + (y - volcano.Y) * (y - volcano.Y) < 75f * 75f) coarse *= 0.35f;      // the ring and its isle keep their size
+                    float bays = ((9f + 8f * rk) * nz.Fbm(x / 58f + 9f, y / 58f - 14f, 3) + (3.5f + 3f * rk) * nz.Fbm(x / 21f - 27f, y / 21f + 36f, 2)) * free;
                     d += (fine + coarse) * (1f - M.Smooth(7f, 16f, ad)) + bays * (1f - M.Smooth(12f, 30f, ad));
 
                     // fjords and drowned valleys: thin winding inlets into the rocky coasts
@@ -100,9 +110,10 @@ public sealed class Coast
                         if (swarm > 0.2f) d = MathF.Max(d, sk + (swarm - 1f) * 2f);
                         // bars and spits: thin strips of sand lying along the soft coasts, with gaps
                         float soft = M.Smooth(0.36f, 0.16f, rk) * free;
-                        float line = 8.5f + 2.5f * nz.Fbm(x / 90f + 8f, y / 90f + 61f, 2);
-                        float gaps = nz.Fbm(x / 48f - 17f, y / 48f + 23f, 2) + 0.22f * nz.Perlin(x / 9f, y / 9f + 7f);
-                        float bar = 1.7f * M.Smooth(0.10f, 0.26f, gaps) - MathF.Abs(-d0 - line * (1f - 0.8f * M.Smooth(0.42f, 0.30f, gaps + 0.1f)));
+                        float line = 8f + 9f * nz.Fbm(x / 110f + 8f, y / 110f + 61f, 2);
+                        float coastal = M.Smooth(0.06f, 0.20f, nz.Fbm(x / 300f + 44f, y / 300f - 12f, 2));      // only some stretches of coast have them
+                        float gaps = nz.Fbm(x / 85f - 17f, y / 85f + 23f, 2) + 0.16f * nz.Perlin(x / 13f, y / 13f + 7f) - 0.5f * (1f - coastal);
+                        float bar = (1.5f + 1.7f * nz.Fbm(x / 26f + 3f, y / 26f, 2)) * M.Smooth(0.10f, 0.26f, gaps) - MathF.Abs(-d0 - line * (1f - 0.8f * M.Smooth(0.42f, 0.30f, gaps + 0.1f)));
                         if (soft > 0.5f && gaps > 0.12f) d = MathF.Max(d, bar);
                     }
                 }
@@ -111,12 +122,22 @@ public sealed class Coast
                 if (d > 0)
                 {
                     float l0 = lakeSdfSrc.Bilinear(sx, sy) * kmPerSrc;
+                    // oases: a lake of the drawn size with a shore of its own
+                    bool oasis = false;
+                    foreach (var o in pools)
+                    {
+                        float ox = x + 0.5f - o.x, oy = y + 0.5f - o.y; if (ox * ox + oy * oy > 9f * o.r * o.r) continue;
+                        oasis = true;
+                        float px = (ox * o.c + oy * o.s) / 1.28f, py = (oy * o.c - ox * o.s) * 1.28f;
+                        if (o.r - MathF.Sqrt(px * px + py * py) + 0.95f * o.r * nz.Fbm(x / 15f + 60f, y / 15f, 3) + 0.5f * fine > 0) c.Lake[i] = (byte)o.id;
+                    }
+                    if (oasis) continue;
                     if (l0 > -12f)
                     {
                         int si = Math.Clamp((int)sy, 0, s.H - 1) * s.W + Math.Clamp((int)sx, 0, s.W - 1);
                         int id = idSpread[si];
                         bool big = id > 0 && s.LakeArea[id] > 3000;
-                        float ld = l0 + (big ? (1.3f * coarse + fine + 5f * nz.Fbm(x / 40f - 9f, y / 40f + 14f, 3)) * (1f - M.Smooth(8f, 20f, MathF.Abs(l0))) : 0.5f * (coarse + fine));
+                        float ld = l0 + (big ? (1.3f * coarse + fine + 5f * nz.Fbm(x / 40f - 9f, y / 40f + 14f, 3)) * (1f - M.Smooth(8f, 20f, MathF.Abs(l0))) : 0.8f * (coarse + fine) + 4.5f * nz.Fbm(x / 17f - 9f, y / 17f + 14f, 3));
                         if (ld > 0 && id > 0) c.Lake[i] = (byte)id;
                     }
                 }

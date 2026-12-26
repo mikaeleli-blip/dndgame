@@ -63,6 +63,7 @@ public static class Ground
             foreach (var (cx, cy, r) in cliffs) { float d2 = ((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (r * r); if (d2 < 3f) v = MathF.Max(v, MathF.Exp(-d2 * d2)); }
             return v;
         }
+        var crater = layers.Landmarks.FirstOrDefault(m => m.Kind == "volcano-crater");
         var h = new Grid(W, H); var sandG = new Grid(W, H);
         Parallel.For(0, H, y =>
         {
@@ -138,14 +139,25 @@ public static class Ground
                     // long slabs lying across each other; in places the cracks heal and the land is whole
                     var (b1, c1) = Blocks(dz, (qx + 0.6f * qy) / 78f, (qy - 0.6f * qx) / 38f); var (b2, c2) = Blocks(gz, (qx - 0.5f * qy) / 15f, (qy + 0.5f * qx) / 24f);
                     float torn = M.Smooth(-0.18f, 0.22f, nz.Fbm(x / 120f - 70f, y / 120f, 3)), small = M.Smooth(-0.05f, 0.25f, nz.Fbm(x / 70f, y / 70f - 90f, 3));
-                    z += dark * (260f * b1 * (0.5f + 0.5f * torn) - 230f * c1 * torn + small * (95f * b2 - 80f * c2) + 30f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
+                    z += dark * (190f * b1 * (0.5f + 0.5f * torn) - 170f * c1 * torn + small * (75f * b2 - 60f * c2) + 24f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
+                    // scarps: the land has dropped along ragged lines that begin and end nowhere
+                    float e = dz.Fbm(qx / 210f + 31f, qy / 210f, 3) + 0.02f * dz.Fbm(x / 12f, y / 12f, 2);
+                    z += dark * 340f * (M.Smooth(-0.012f, 0.014f, e) - 0.5f) * M.Smooth(0.16f, 0.03f, MathF.Abs(e)) * M.Smooth(-0.12f, 0.12f, nz.Fbm(x / 130f + 9f, y / 130f + 88f, 2));
+                    // chasms
+                    float g1 = dz.Fbm(qx / 150f - 50f, qy / 150f + 12f, 2) / 0.020f, open = M.Smooth(-0.08f, 0.14f, nz.Fbm(x / 110f + 60f, y / 110f - 5f, 2));
+                    float depth = open * 520f * M.Smooth(1.5f, 0.35f, MathF.Abs(g1) / (0.35f + open));
+                    z -= dark * MathF.Min(depth, 0.8f * MathF.Max(0f, z));
                 }
 
                 // ---- the shore
                 float fade = M.Smooth(0.3f, 10f, sdf);
                 z = M.Lerp(b, z, fade);
                 float rocky = Coast.Rocky(layers, cz, x, y);
-                float cl = CliffAt(x, y), face = cl * (300f + 260f * nz.Fbm(x / 34f, y / 34f, 3)) + (1f - cl) * 120f * M.Smooth(0.62f, 0.95f, rocky);
+                float cl = CliffAt(x, y);
+                // the crater isle ends in cliffs on parts of its outer coast
+                float isle = lands.At(Region.CraterIsle, x, y);
+                if (isle > 0.1f && crater != null && (x - crater.X) * (x - crater.X) + (y - crater.Y) * (y - crater.Y) > 90f * 90f) cl = MathF.Max(cl, isle * 0.85f * M.Smooth(-0.10f, 0.10f, nz.Fbm(x / 75f + 15f, y / 75f, 3)));
+                float face = cl * (300f + 260f * nz.Fbm(x / 34f, y / 34f, 3)) + (1f - cl) * 120f * M.Smooth(0.62f, 0.95f, rocky);
                 z += face * M.Smooth(0f, 1.7f, sdf) * MathF.Exp(-sdf / (18f + 34f * cl));
                 h.D[i] = Math.Clamp(MathF.Max(z, 0.6f + 2.5f * M.Smooth(0f, 4f, sdf)), 0.6f, Cfg.MaxH - 50f);
             }
@@ -158,34 +170,59 @@ public static class Ground
     /// <summary>0..1 where lava lies in the ash land; the colours use it too (noise seed + 900).</summary>
     public static float LavaField(Noise nz, float x, float y) => M.Smooth(0.03f, 0.05f, nz.Fbm(x / 150f + 12f, y / 150f - 40f, 5) + 0.06f * nz.Fbm(x / 11f, y / 11f, 3));
 
-    /// <summary>Metres of dune: long linear dunes, crescent ridges and star dunes, each in its own part of the sand sea.</summary>
+    /// <summary>
+    /// Metres of dune. Long dunes along one wind that turns slowly over the whole desert, with changing spacing, forks and broken crests,
+    /// and calm sheets of sand between the fields. A few small fields apart have crescents or star dunes, each a hill of its own.
+    /// </summary>
     static float Dunes(Noise n, float x, float y)
     {
-        // the wind swings slowly round over the desert
-        float a = 0.55f + 0.9f * n.Fbm(x / 1100f + 3f, y / 1100f, 2), type = n.Fbm(x / 260f - 9f, y / 260f + 4f, 2);
-        float jx = x + 3.5f * n.Fbm(x / 28f, y / 28f, 2), jy = y + 3.5f * n.Fbm(x / 28f + 11f, y / 28f, 2);
-        float size = 0.25f + 0.95f * M.Clamp01(0.55f + 1.3f * n.Fbm(x / 130f + 40f, y / 130f, 3));
-        float sx = -MathF.Sin(a), sy = MathF.Cos(a), h = 0;
-        float line = M.Smooth(-0.02f, -0.12f, type) , star = M.Smooth(0.16f, 0.26f, type), cres = 1f - line - star;
-        if (line > 0)
+        const float mean = 0.42f;                                             // the wind blows to the south-east by east
+        float a = mean + 0.75f * n.Fbm(x / 1500f + 3f, y / 1500f, 2);
+        var (sa, ca) = MathF.SinCos(a);
+        // small fields of single dunes; the long dunes die out before they begin
+        float apart = n.Fbm(x / 125f - 9f, y / 125f + 4f, 2), single = M.Smooth(0.36f, 0.42f, apart), clear = M.Smooth(0.33f, 0.25f, apart);
+        float calm = n.Fbm(x / 150f + 40f, y / 110f - 20f, 4), field = M.Smooth(-0.17f, 0.10f, calm) * clear, h = 0;
+        if (field > 0)
         {
-            var (c, _) = Ripples(n, jx / 17f, jy / 17f, sx, sy, 17f / 7.4f);
-            h += line * 105f * MathF.Pow(0.5f + 0.5f * c, 1.8f);
+            float jx = x + 9f * n.Fbm(x / 80f, y / 80f, 3), jy = y + 9f * n.Fbm(x / 80f + 11f, y / 80f, 3);
+            float space = 9.5f * MathF.Exp(0.75f * n.Fbm(x / 210f + 70f, y / 210f, 2));                 // km from crest to crest
+            // cells long in the wind, so that crests run far before they fork
+            var (ms, mc) = MathF.SinCos(mean); const float Lu = 46f, Lv = 21f;
+            float u = jx * mc + jy * ms, v = -jx * ms + jy * mc, nu = -sa * mc + ca * ms, nv = sa * ms + ca * mc;
+            var (c, s) = Ripples(n, u / Lu, v / Lv, Lu * nu / space, Lv * nv / space, 1f);
+            float t = MathF.Atan2(s, c) / 6.2832f + 0.5f, prof = t < 0.62f ? M.Smooth(0f, 1f, t / 0.62f) : M.Smooth(1f, 0f, (t - 0.62f) / 0.38f);
+            float solid = M.Clamp01(1.5f * MathF.Sqrt(c * c + s * s) - 0.35f);
+            float crest = M.Smooth(-0.42f, 0.12f, n.Fbm(u / 34f, v / 8f + 60f, 2) + 0.7f * calm);     // single crests sink and rise again
+            h = field * (0.35f + 0.65f * M.Clamp01(0.4f + 2f * calm)) * 9.5f * space * prof * solid * crest;
         }
-        if (cres > 0)
+        if (single > 0)
         {
-            // steep on the lee side; the crests swing and break into horns
-            var (c, s) = Ripples(n, jx / 15f + 90f, jy / 15f, MathF.Cos(a), MathF.Sin(a), 15f / 9.5f);
-            float t = MathF.Atan2(s, c) / 6.2832f + 0.5f, prof = t < 0.74f ? M.Smooth(0f, 1f, t / 0.74f) : 1f - (t - 0.74f) / 0.26f;
-            h += cres * 95f * MathF.Max(0f, prof) * (0.55f + 0.6f * n.Perlin(x / 8f, y / 8f + 60f)) * MathF.Min(1f, 1.4f * MathF.Sqrt(c * c + s * s));
+            bool stars = n.Fbm(x / 420f + 13f, y / 420f - 31f, 2) > 0f;
+            float cell = stars ? 23f : 15f, gx = x / cell, gy = y / cell, best = 0; int xi = (int)MathF.Floor(gx), yi = (int)MathF.Floor(gy);
+            for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++)
+            {
+                int p = xi + i, q = yi + j;
+                if (n.Rand(p + 401, q) > 0.8f) continue;
+                float size = 0.65f + 0.5f * n.Rand(p, q + 733), dx = x - (p + 0.15f + 0.7f * n.Rand(p + 17, q)) * cell, dy = y - (q + 0.15f + 0.7f * n.Rand(p, q + 29)) * cell;
+                if (stars)
+                {
+                    // three to five arms that meet in a peak
+                    float r = MathF.Sqrt(dx * dx + dy * dy) / (11.5f * size); if (r >= 1f) continue;
+                    int arms = 3 + (int)(3f * n.Rand(p - 61, q)); float arm = 0.5f + 0.5f * MathF.Cos(arms * (MathF.Atan2(dy, dx) + 0.8f * r + 6.2832f * n.Rand(p, q - 87)));
+                    best = MathF.Max(best, 210f * size * (1f - r) * (1f - r) * (0.55f + 0.45f * arm) + 130f * size * r * (1f - r) * arm * arm * arm * arm);
+                }
+                else
+                {
+                    // a crescent: long back to the wind, steep hollow front, horns pointing down the wind
+                    float R = 6.2f * size, w = (-dx * sa + dy * ca) / R; if (MathF.Abs(w) >= 1f) continue;
+                    float along = (dx * ca + dy * sa) / R, front = -0.15f + 0.95f * w * w, back = -0.95f + 0.45f * w * w;
+                    float z = along < front ? M.Smooth(back - 0.25f, front, along) : M.Smooth(front + 0.24f, front, along);
+                    best = MathF.Max(best, 105f * size * z * (1f - w * w));
+                }
+            }
+            h = MathF.Max(h, single * best);
         }
-        if (star > 0)
-        {
-            var (c, _) = Ripples(n, jx / 20f + 50f, jy / 20f, sx, sy, 20f / 12f); var (d, _) = Ripples(n, jx / 20f - 50f, jy / 20f + 9f, MathF.Cos(a + 0.35f), MathF.Sin(a + 0.35f), 20f / 12f);
-            float p = 0.5f + 0.5f * c, q = 0.5f + 0.5f * d;
-            h += star * 185f * (0.35f * MathF.Max(p * p * p, q * q * q) + 0.65f * p * q);
-        }
-        return h * size;
+        return h + 5f * n.Fbm(x / 13f, y / 13f, 3);
     }
 
     /// <summary>Cinder cones: small steep hills with a dimple, in swarms and lines through the ash land, a few in the dark land.</summary>

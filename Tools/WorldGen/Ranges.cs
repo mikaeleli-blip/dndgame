@@ -19,13 +19,26 @@ public static class Ranges
     static readonly Style Sand = new() { Height = 0.66f, Sigma = 17f, SpurLen = 84f, SpurStep = 40f, SpurHeight = 0.62f, Parallel = 1.5f, Foothills = 1.4f, Rough = 0.8f };
     static readonly Style Fire = new() { Height = 0.88f, Sigma = 13f, SpurLen = 88f, SpurStep = 21f, SpurHeight = 0.72f, Parallel = 0.9f, Foothills = 0.5f, Rough = 1.4f };
 
+    static readonly Style Black = new() { Height = 1.0f, Sigma = 9f, SpurLen = 74f, SpurStep = 19f, SpurHeight = 0.74f, Parallel = 0.9f, Foothills = 0.8f, Rough = 1.5f };
+
+    /// <summary>Nothing is drawn in the dark land, but it needs its own bones: broken black ridges (world km).</summary>
+    public static readonly RangeLine[] Dark =
+    {
+        new() { Id = "dark-edge", Height = 0.62f, Pts = new[] { (7230f, 4080f), (7340f, 3960f), (7500f, 3905f), (7610f, 3790f) } },
+        new() { Id = "dark-edge-2", Height = 0.70f, Pts = new[] { (7700f, 3800f), (7830f, 3690f), (7940f, 3560f), (8050f, 3500f), (8185f, 3370f) } },
+        new() { Id = "dark-inner", Height = 0.55f, Pts = new[] { (7650f, 4085f), (7790f, 3990f), (7860f, 3880f), (8010f, 3830f), (8185f, 3700f) } },
+        new() { Id = "dark-isle", Height = 0.50f, Pts = new[] { (7230f, 3700f), (7310f, 3650f), (7350f, 3570f), (7400f, 3500f) } },
+        new() { Id = "dark-isle-west", Height = 0.42f, Pts = new[] { (6880f, 3930f), (6950f, 3870f), (7020f, 3830f) } },
+        new() { Id = "dark-isle-north", Height = 0.42f, Pts = new[] { (7290f, 3420f), (7340f, 3360f), (7385f, 3335f) } },
+    };
+
     struct P { public float X, Y, H, S; }      // point, crest height, half-width (sigma, km)
 
     static Style At(Layers l, float x, float y)
     {
-        float a = l.At(Region.Temperate, x, y) + l.At(Region.DarkLand, x, y), f = l.At(Region.Snow, x, y) + l.At(Region.TundraIsles, x, y) + l.At(Region.CraterIsle, x, y);
+        float a = l.At(Region.Temperate, x, y), k = l.At(Region.DarkLand, x, y), f = l.At(Region.Snow, x, y) + l.At(Region.TundraIsles, x, y) + l.At(Region.CraterIsle, x, y);
         float d = l.At(Region.Steppe, x, y), s = l.At(Region.Desert, x, y), v = l.At(Region.Ash, x, y);
-        float Mix(Func<Style, float> g) => a * g(Alpine) + f * g(Frost) + d * g(Dry) + s * g(Sand) + v * g(Fire);
+        float Mix(Func<Style, float> g) => a * g(Alpine) + f * g(Frost) + d * g(Dry) + s * g(Sand) + v * g(Fire) + k * g(Black);
         return new Style { Height = Mix(t => t.Height), Sigma = Mix(t => t.Sigma), SpurLen = Mix(t => t.SpurLen), SpurStep = Mix(t => t.SpurStep), SpurHeight = Mix(t => t.SpurHeight), Parallel = Mix(t => t.Parallel), Foothills = Mix(t => t.Foothills), Rough = Mix(t => t.Rough) };
     }
 
@@ -34,7 +47,7 @@ public static class Ranges
         var sum = new Grid(W, H);
         var nz = new Noise(seed + 61);
         int k = 0;
-        foreach (var r in l.Ranges)
+        foreach (var r in l.Ranges.Concat(Dark))
         {
             var rng = new Random(seed * 7919 + 131 * k + 5);
             if (r.Id == "north-block") Massif(sum, l, r, nz, rng, k); else System_(sum, l, r, nz, rng, k);

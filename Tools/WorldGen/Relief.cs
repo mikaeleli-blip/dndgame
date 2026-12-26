@@ -156,9 +156,9 @@ public static class Relief
             for (int x = Math.Max(1, (int)(ox - 130) / 2); x < Math.Min(h.W - 1, (ox + 130) / 2); x++)
             {
                 float X = x * 2f + 1f, Y = y * 2f + 1f, dx = (X - ox) / 1.35f, dy = Y - oy;
-                float d = MathF.Sqrt(dx * dx + dy * dy) + 22f * nz.Fbm(X / 42f, Y / 42f, 4);
+                float d = MathF.Sqrt(dx * dx + dy * dy) + 22f * nz.Fbm(X / 42f, Y / 42f, 4) + 34f * nz.Fbm(X / 85f + ox, Y / 85f, 2);
                 float edge = dy < 0 ? M.Smooth(34f, 46f, d) : M.Smooth(26f, 78f, d);   // scarp to the north, long ramp to the south
-                float floor = 22f + 0.35f * MathF.Max(0f, d) + 5f * nz.Fbm(X / 14f, Y / 14f, 3);
+                float floor = 22f + 0.35f * MathF.Max(0f, d) + 26f * M.Smooth(12f, 45f, d) * (0.4f + nz.Fbm(X / 19f, Y / 19f, 4));
                 float z = h[x, y]; if (z <= 0) continue;
                 h[x, y] = M.Lerp(MathF.Min(z, floor), z, edge);
             }
@@ -196,7 +196,7 @@ public static class Relief
                     // the young cone, with a crater of its own
                     float t = M.Clamp01(1f - (r + 2.5f * nz.Fbm(X / 9f, Y / 9f, 3)) / (ri + 2f));
                     z = 2500f * MathF.Pow(t, 1.65f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
-                    float bowl = 7.5f; if (r < bowl) z = MathF.Min(z, 950f + 750f * MathF.Pow(r / bowl, 2f));
+                    float bowl = 0.22f * ri; if (r < bowl) z = MathF.Min(z, 950f + 750f * MathF.Pow(r / bowl, 2f));
                     z *= 1f - MathF.Exp(-sdf / 4f) * 0.8f;
                 }
                 else
@@ -218,28 +218,48 @@ public static class Relief
             }
     }
 
-    /// <summary>Shield volcanoes with calderas in the ash land, standing on its ridges or alone in the lava fields.</summary>
+    /// <summary>Volcanoes with calderas in the ash land. Two great ones stand alone in the lava fields (the paper map draws its smoking mountains there), the others are smaller.</summary>
     static void BigVolcanoes(Grid h, Coast coast, Lands lands, int seed)
     {
         var rng = new Random(seed + 4242); var nz = new Noise(seed + 23);
-        var at = new List<(float x, float y)>();
+        var at = new List<(float x, float y)> { (1505f, 1912f), (1768f, 1596f) };
         for (int k = 0; k < 6000 && at.Count < 9; k++)
         {
             float x = 700f + 1500f * (float)rng.NextDouble(), y = 1300f + 1100f * (float)rng.NextDouble();
-            if (lands.Layers.At(Region.Ash, x, y) < 0.8f || coast.Sdf.Bilinear(x, y) < 38f || at.Any(p => (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) < 120f * 120f)) continue;
+            if (lands.Layers.At(Region.Ash, x, y) < 0.8f || coast.Sdf.Bilinear(x, y) < 45f || Lands.On(lands.Ranges, x, y) > 0.12f || at.Any(p => (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) < 150f * 150f)) continue;
             at.Add((x, y));
-            float size = at.Count <= 3 ? 1.35f : 0.65f + 0.45f * (float)rng.NextDouble(), R = 50f * size, rc = 9.5f * size, top = 1150f * size;
-            float ph = 10f * at.Count;
+        }
+        for (int k = 0; k < at.Count; k++)
+        {
+            var (x, y) = at[k]; bool great = k < 2;
+            float size = 0.8f + 0.45f * (float)rng.NextDouble(), R = great ? 92f - 8f * k : 42f * size, rc = great ? 13.5f - k : 6.5f * size, top = great ? 2700f - 250f * k : 1250f * size, ph = 10f * k + 3f;
+            // the old ground under it, levelled so that the cone stands clear
+            float ground = 0; int m = 0;
+            for (int a = 0; a < 24; a++) { float v = h.Bilinear((x + 0.8f * R * MathF.Cos(a * 0.2618f)) / 2f, (y + 0.8f * R * MathF.Sin(a * 0.2618f)) / 2f); if (v > 0) { ground += v; m++; } }
+            ground /= Math.Max(1, m);
+            float Cone(float t) => top * (0.22f * t + 0.78f * MathF.Pow(t, 2.3f));
+            float gap = 6.2832f * (float)rng.NextDouble();                    // the rim is breached on one side
             for (int j = Math.Max(1, (int)(y - 1.5f * R) / 2); j < Math.Min(h.H - 1, (y + 1.5f * R) / 2); j++)
                 for (int i = Math.Max(1, (int)(x - 1.5f * R) / 2); i < Math.Min(h.W - 1, (x + 1.5f * R) / 2); i++)
                 {
                     if (h[i, j] <= 0) continue;
                     float X = i * 2f + 1f - x, Y = j * 2f + 1f - y, r = MathF.Sqrt(X * X + Y * Y) + 1e-3f, cx = X / r, cy = Y / r;
-                    float rr = r * (1f + 0.35f * nz.Fbm(cx * 1.6f + ph, cy * 1.6f, 3)) + 3f * nz.Fbm((X + x) / 14f, (Y + y) / 14f, 3);
-                    float t = M.Clamp01(1f - rr / R), z = top * (0.45f * t + 0.55f * t * t * t);
-                    float rim = rc * (1f + 0.25f * nz.Fbm(cx * 2f, cy * 2f + ph, 2));
-                    if (r < rim) { float lip = top * (0.45f * (1f - rim / R) + 0.55f * MathF.Pow(1f - rim / R, 3f)); z = MathF.Min(z, lip * (0.52f + 0.48f * M.Smooth(0.62f, 1f, r / rim)) + (r < rim * 0.3f ? 170f * size * (1f - r / (rim * 0.3f)) : 0f)); }
-                    h[i, j] = (r < rim ? h[i, j] * M.Smooth(rim * 0.6f, rim, r) * 0.7f : h[i, j]) * (1f - 0.6f * t) + z;
+                    float rim = rc * (1f + 0.22f * nz.Fbm(cx * 1.8f, cy * 1.8f + ph, 2)), out_ = MathF.Max(0f, r - rim);
+                    float reach = (R - rc) * (1f + 0.55f * nz.Fbm(cx * 1.6f + ph, cy * 1.6f, 3) + 0.10f * nz.Fbm((X + x) / 16f, (Y + y) / 16f, 3));
+                    float t = M.Clamp01(1f - out_ / reach), z = Cone(t);
+                    // ravines down the flanks
+                    float bend = 0.16f * nz.Fbm((X + x) / 30f, (Y + y) / 30f, 3), bx = cx + bend * cy, by = cy - bend * cx;
+                    float rav = MathF.Abs(nz.Perlin(bx * 4.6f + ph, by * 4.6f)) + 0.5f * MathF.Abs(nz.Perlin(bx * 11f, by * 11f + ph)) * (1f - t);
+                    z *= 1f - 0.34f * M.Smooth(0.25f, 0.02f, rav) * M.Smooth(0.97f, 0.8f, t) * M.Smooth(0f, 0.25f, t);
+                    float da = MathF.Abs(MathF.IEEERemainder(MathF.Atan2(cy, cx) - gap, 6.2832f)), notch = 0.22f * M.Smooth(0.55f, 0.1f, da) * M.Smooth(0.45f, 1f, t);
+                    z *= 1f + 0.10f * nz.Perlin(cx * 2.6f + ph, cy * 2.6f) * t - notch;
+                    if (r < rim)
+                    {
+                        float q = r / rim, floor = top * 0.70f + 12f * nz.Fbm((X + x) / 9f, (Y + y) / 9f, 2);
+                        z = MathF.Min(z, M.Lerp(floor, z, M.Smooth(0.66f, 1f, q)));
+                        if (great) { float d = MathF.Sqrt((X - 2f) * (X - 2f) + (Y + 1.5f) * (Y + 1.5f)) / (rc * 0.42f); if (d < 1f) z += 330f * MathF.Pow(1f - d, 1.3f); }
+                    }
+                    h[i, j] = M.Lerp(h[i, j], ground + 0.25f * (h[i, j] - ground), M.Smooth(0.05f, 0.5f, t)) + z;
                 }
         }
         Log.Info($"  {at.Count} volcanoes in the ash land");
