@@ -78,30 +78,6 @@ public static partial class Bake
         public int Volcanoes;
 
         /// <summary>The clearest calderas of the relief in the ash land: a rim that stands above both its inside and the country around it.</summary>
-        List<V2> Calderas(int count)
-        {
-            var h = w.Height.Downsample(4).Blur(1, 1);
-            var found = new List<(float s, V2 p)>();
-            float Around(float x, float y, float r, bool least)
-            {
-                float sum = 0, min = 1e9f;
-                for (int i = 0; i < 16; i++) { float v = h.Bilinear((x + r * MathF.Cos(i * 0.3927f)) / 4f, (y + r * MathF.Sin(i * 0.3927f)) / 4f); sum += v; min = MathF.Min(min, v); }
-                return least ? min : sum / 16;
-            }
-            for (float y = 60; y < Cfg.H - 60; y += 4)
-                for (float x = 60; x < Cfg.W - 60; x += 4)
-                {
-                    if (l.At(Region.Ash, x, y) < 0.8f || Dry(x, y) < 95 || Dry(x, y - 130) < 10) continue;
-                    float rim = Around(x, y, 13, false), dip = Around(x, y, 13, true) - Around(x, y, 6, false), rise = rim - Around(x, y, 46, false);
-                    if (dip > 0 && rise > 120) found.Add((dip + 0.25f * rise, new V2(x, y)));
-                }
-            var res = new List<V2>();
-            foreach (var (_, p) in found.OrderByDescending(f => f.s))
-                if (res.Count < count && res.All(q => MathF.Abs(q.X - p.X) > 230 || MathF.Abs(q.Y - p.Y) > 200)) res.Add(p);
-            foreach (var p in res) Log.Info($"  volcano at {p.X:F0}, {p.Y:F0}");
-            return res;
-        }
-
         void Mountains()
         {
             var all = new List<(float x, float y, float w, float h)>();
@@ -118,20 +94,17 @@ public static partial class Bake
             void Peak(float x, float y, float ww, float h, float t)
             {
                 var r = RegionAt(x, y - h * 0.3f);
-                float roll = rng.F();
-                Kind k = Kind.Peak;
-                if (r == Region.Desert && roll < 0.6f && h > 62 && !marks.Any(m => m.K == Kind.Mesa && MathF.Abs(m.X - x) < 0.62f * (m.W + ww) && MathF.Abs(m.Y - y) < 0.8f * (m.H + h) * 0.7f)) { k = Kind.Mesa; ww *= 1.15f; h *= 0.72f; }
-                else if (r is Region.Desert or Region.Steppe) { h *= 0.9f; ww *= 1.06f; }
+                if (r is Region.Desert or Region.Steppe) { h *= 0.9f; ww *= 1.06f; }
                 all.Add((x, y, ww, h));
-                Add(k, r, x, y, ww, h);
+                Add(Kind.Peak, r, x, y, ww, h);
                 Massif.Add((x, y - 0.25f * h, ww * 0.75f));
                 // the body, narrower towards the top, is closed to everything else
                 for (float v = 0; v < 0.95f; v += 0.08f) for (float u = -1; u <= 1; u += 0.12f) Set(taken, x + u * ww * 0.5f * (1 - v), y - v * h);
             }
             // the smoking mountains first: they keep their place free
-            foreach (var c in Calderas(2))
+            foreach (var c in Relief.GreatVolcanoes)
             {
-                const float ww = 194, h = 130; float x = c.X, y = c.Y + 0.62f * h;
+                const float ww = 194, h = 130; float x = c.x, y = c.y + 0.62f * h;
                 all.Add((x, y - 6, ww * 1.25f, h * 1.5f)); Add(Kind.Volcano, Region.Ash, x, y, ww, h); Massif.Add((x, y - 0.25f * h, ww * 0.8f)); Volcanoes++;
                 Block(x, y + 8, ww * 0.52f, h * 0.55f); Block(x, y - h * 0.4f, ww * 0.3f, h * 0.75f); Block(x + 0.25f * h, y - h, 0.42f * h, 0.95f * h);
             }

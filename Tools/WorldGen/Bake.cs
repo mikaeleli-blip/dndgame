@@ -71,13 +71,13 @@ public static partial class Bake
         var river12 = rq.GaussBlur(3.2f);
 
         var lands = Lands.Build(w.Layers, w.Coast, seed);      // the same borders, plateaus and lava as the relief
-        var gz = new Noise(seed + 900);
+        var gz = new Noise(seed + 900); var dz = new Noise(seed + 515);
         var mix = MixGrids(lands);
         var seaNear = new Grid(W / 4, H / 4);
         Parallel.For(0, H / 4, y => { for (int x = 0; x < W / 4; x++) seaNear.D[y * (W / 4) + x] = w.Coast.Sdf.D[(y * 4 + 2) * W + x * 4 + 2] < 0 ? 1 : 0; });
         seaNear = seaNear.GaussBlur(2.5f);
         Log.Info("Baking: forests");
-        var forest = Forests(w, nz, mix, b3, b40, river2, river12);
+        var forest = Forests(w, nz, mix, b3, b40, river2, river12, gz, dz);
 
         Log.Info("Baking: albedo, splat and biomes");
         var crater = w.Layers.Landmarks.Find(l => l.Kind == "volcano-crater");
@@ -240,6 +240,31 @@ public static partial class Bake
                     col = L(col, new(140, 163, 199), lie * M.Clamp01(-s.Light * 0.75f));
                     col = Mul(col, 1f + (0.10f + 0.24f * s.Mtn) * (1f - 0.7f * lie) * s.Light);
 
+                    // ---- chasms of the dark land: a pale lip of dead stone, red walls, a black bottom
+                    if (rw[RDark] > 0.3f)
+                    {
+                        var (across, open) = Ground.Chasm(dz, gz, x, y, s.Sdf);
+                        float k = rw[RDark] * open, a = across + 0.5f * s.Fine;
+                        col = L(col, L(new(150, 132, 116), new(108, 84, 70), M.Clamp01(0.5f + 1.5f * s.Fine + 0.4f * s.Grain)), k * M.Smooth(3.6f, 1.7f, a) * 0.85f);
+                        col = L(col, new(74, 34, 24), k * M.Smooth(1.35f, 1.05f, across));
+                        col = L(col, new(11, 9, 11), k * M.Smooth(0.95f, 0.55f, across));
+                    }
+                    // ---- the two great volcanoes: black cones, streams of young lava, fire in the crater
+                    foreach (var v0 in Relief.GreatVolcanoes)
+                    {
+                        float X = x + 0.5f - v0.x, Y = y + 0.5f - v0.y, d = MathF.Sqrt(X * X + Y * Y) + 1e-3f; if (d > v0.r * 1.3f) continue;
+                        float bend = 0.35f * nz.Fbm(x / 28f, y / 28f, 3), cx = (X + bend * Y) / d, cy = (Y - bend * X) / d;
+                        float body = M.Smooth(1.05f, 0.45f, d / v0.r + 0.35f * nz.Fbm(cx * 3f + v0.x, cy * 3f, 3));
+                        col = L(col, Mul(L(new(66, 58, 57), new(40, 36, 38), M.Clamp01(0.5f + 1.4f * s.Fine)), 1f + 0.3f * s.Light), body * 0.9f);
+                        // the whole cone turns one side to the north-west sun: that is what makes it stand up from far above
+                        float turn = -(cx * 0.62f + cy * 0.78f) * M.Smooth(1.0f, 0.6f, d / v0.r) * M.Smooth(4f, 10f, d);
+                        col = turn > 0 ? L(col, new(158, 142, 130), turn * 0.62f) : Mul(col, 1f + 0.62f * turn);
+                        float run = MathF.Abs(nz.Perlin(cx * 1.15f + v0.y, cy * 1.15f)), stop = 0.35f + 0.5f * (0.5f + nz.Perlin(cx * 1.9f - 7f, cy * 1.9f + v0.x));
+                        float lava = M.Smooth(0.060f, 0.016f, run * d / 26f) * M.Smooth(stop, stop - 0.2f, d / v0.r) * M.Smooth(4f, 9f, d);
+                        col = L(col, L(new(236, 118, 40), new(134, 52, 28), M.Smooth(0.1f, 0.6f, d / v0.r)), lava * 0.9f);
+                        col = L(col, L(new(255, 176, 74), new(206, 78, 30), M.Smooth(1f, 5f, d)), M.Smooth(5.0f, 3.4f, d));
+                    }
+
                     // ---- shores
                     float cliff = 0;
                     foreach (var c in cliffs) cliff = MathF.Max(cliff, M.Smooth(75f, 50f, MathF.Sqrt((x - c.X) * (x - c.X) + 0.35f * (y - c.Y) * (y - c.Y))));
@@ -331,7 +356,7 @@ public static partial class Bake
         0.6f * nz.Perlin(0.35f * x - 0.16f * y + 7f, 0.16f * x + 0.35f * y) + 0.4f * nz.Perlin(0.12f * x + 0.15f * y, 0.12f * y - 0.15f * x - 4f);
 
     /// <summary>0..1 tree cover: the drawn woods with ragged edges, clearings and a scatter of groves round them, thin woods elsewhere, gallery woods in dry lands.</summary>
-    static Grid Forests(World w, Noise nz, Grid[] mix, Grid b3, Grid b40, Grid river2, Grid river12)
+    static Grid Forests(World w, Noise nz, Grid[] mix, Grid b3, Grid b40, Grid river2, Grid river12, Noise gz, Noise dz)
     {
         int W = Cfg.W, H = Cfg.H;
         var f = new Grid(W, H);
@@ -379,6 +404,9 @@ public static partial class Bake
                     float deep = w.Coast.Sdf.D[i] + 34f * n1 + 12f * n2;
                     float dead = M.Smooth(26f, 48f, deep) * (1f - 0.9f * M.Smooth(0.24f, 0.36f, nz.Fbm(x / 60f, y / 60f + 50f, 4) + 0.15f * n2));
                     dead = MathF.Max(dead, 0.7f * M.Smooth(0.24f, 0.36f, 0.62f * n1 + 0.5f * n2));
+                    // nothing grows on the bare lips of the chasms
+                    var (across, open_) = Ground.Chasm(dz, gz, x, y, w.Coast.Sdf.D[i]);
+                    dead *= 1f - open_ * M.Smooth(4.6f, 2.6f, across + 0.8f * n2);
                     v = M.Lerp(v, dead * 0.97f, rw[RDark]);
                 }
                 // gallery woods along the rivers of the dry lands

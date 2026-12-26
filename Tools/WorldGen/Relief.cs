@@ -219,10 +219,11 @@ public static class Relief
     }
 
     /// <summary>Volcanoes with calderas in the ash land. Two great ones stand alone in the lava fields (the paper map draws its smoking mountains there), the others are smaller.</summary>
+    public static readonly (float x, float y, float r)[] GreatVolcanoes = { (1505f, 1912f, 66f), (1768f, 1596f, 60f) };
     static void BigVolcanoes(Grid h, Coast coast, Lands lands, int seed)
     {
         var rng = new Random(seed + 4242); var nz = new Noise(seed + 23);
-        var at = new List<(float x, float y)> { (1505f, 1912f), (1768f, 1596f) };
+        var at = new List<(float x, float y)> { (GreatVolcanoes[0].x, GreatVolcanoes[0].y), (GreatVolcanoes[1].x, GreatVolcanoes[1].y) };
         for (int k = 0; k < 6000 && at.Count < 9; k++)
         {
             float x = 700f + 1500f * (float)rng.NextDouble(), y = 1300f + 1100f * (float)rng.NextDouble();
@@ -232,12 +233,12 @@ public static class Relief
         for (int k = 0; k < at.Count; k++)
         {
             var (x, y) = at[k]; bool great = k < 2;
-            float size = 0.8f + 0.45f * (float)rng.NextDouble(), R = great ? 92f - 8f * k : 42f * size, rc = great ? 13.5f - k : 6.5f * size, top = great ? 2700f - 250f * k : 1250f * size, ph = 10f * k + 3f;
+            float size = 0.8f + 0.45f * (float)rng.NextDouble(), R = great ? GreatVolcanoes[k].r : 40f * size, rc = great ? 7f - 0.6f * k : 4.2f * size, top = great ? 4500f - 400f * k : 1900f * size, ph = 10f * k + 3f;
             // the old ground under it, levelled so that the cone stands clear
             float ground = 0; int m = 0;
             for (int a = 0; a < 24; a++) { float v = h.Bilinear((x + 0.8f * R * MathF.Cos(a * 0.2618f)) / 2f, (y + 0.8f * R * MathF.Sin(a * 0.2618f)) / 2f); if (v > 0) { ground += v; m++; } }
             ground /= Math.Max(1, m);
-            float Cone(float t) => top * (0.22f * t + 0.78f * MathF.Pow(t, 2.3f));
+            float Cone(float t) => top * (0.24f * t + 0.76f * MathF.Pow(t, 2.0f));
             float gap = 6.2832f * (float)rng.NextDouble();                    // the rim is breached on one side
             for (int j = Math.Max(1, (int)(y - 1.5f * R) / 2); j < Math.Min(h.H - 1, (y + 1.5f * R) / 2); j++)
                 for (int i = Math.Max(1, (int)(x - 1.5f * R) / 2); i < Math.Min(h.W - 1, (x + 1.5f * R) / 2); i++)
@@ -250,14 +251,13 @@ public static class Relief
                     // ravines down the flanks
                     float bend = 0.16f * nz.Fbm((X + x) / 30f, (Y + y) / 30f, 3), bx = cx + bend * cy, by = cy - bend * cx;
                     float rav = MathF.Abs(nz.Perlin(bx * 4.6f + ph, by * 4.6f)) + 0.5f * MathF.Abs(nz.Perlin(bx * 11f, by * 11f + ph)) * (1f - t);
-                    z *= 1f - 0.34f * M.Smooth(0.25f, 0.02f, rav) * M.Smooth(0.97f, 0.8f, t) * M.Smooth(0f, 0.25f, t);
-                    float da = MathF.Abs(MathF.IEEERemainder(MathF.Atan2(cy, cx) - gap, 6.2832f)), notch = 0.22f * M.Smooth(0.55f, 0.1f, da) * M.Smooth(0.45f, 1f, t);
-                    z *= 1f + 0.10f * nz.Perlin(cx * 2.6f + ph, cy * 2.6f) * t - notch;
+                    z *= 1f - 0.20f * M.Smooth(0.25f, 0.02f, rav) * M.Smooth(0.97f, 0.8f, t) * M.Smooth(0f, 0.25f, t);
+                    float da = MathF.Abs(MathF.IEEERemainder(MathF.Atan2(cy, cx) - gap, 6.2832f)), notch = 0.10f * M.Smooth(0.55f, 0.1f, da) * M.Smooth(0.45f, 1f, t);
+                    z *= 1f + 0.05f * nz.Perlin(cx * 2.6f + ph, cy * 2.6f) * t - notch;
                     if (r < rim)
                     {
-                        float q = r / rim, floor = top * 0.70f + 12f * nz.Fbm((X + x) / 9f, (Y + y) / 9f, 2);
+                        float q = r / rim, floor = top * 0.84f + 12f * nz.Fbm((X + x) / 9f, (Y + y) / 9f, 2);
                         z = MathF.Min(z, M.Lerp(floor, z, M.Smooth(0.66f, 1f, q)));
-                        if (great) { float d = MathF.Sqrt((X - 2f) * (X - 2f) + (Y + 1.5f) * (Y + 1.5f)) / (rc * 0.42f); if (d < 1f) z += 330f * MathF.Pow(1f - d, 1.3f); }
                     }
                     h[i, j] = M.Lerp(h[i, j], ground + 0.25f * (h[i, j] - ground), M.Smooth(0.05f, 0.5f, t)) + z;
                 }

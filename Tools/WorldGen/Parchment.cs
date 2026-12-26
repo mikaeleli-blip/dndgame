@@ -9,7 +9,7 @@ namespace WorldGen;
 /// </summary>
 public static partial class Bake
 {
-    enum Kind : byte { Peak, Mesa, Volcano, Hill, Dune, Ripple, Grass, Crack, Broadleaf, Fir, SnowFir, Acacia, Dead, Snag, Palm }
+    enum Kind : byte { Peak, Volcano, Hill, Dune, Ripple, Grass, Crack, Broadleaf, Fir, SnowFir, Acacia, Dead, Snag, Palm }
     struct Mark { public Kind K; public Region R; public float X, Y, W, H; public uint Seed; public Ink.Col C; }
 
     public static void Parchment(World w, string outDir, int seed)
@@ -56,7 +56,6 @@ public static partial class Bake
         switch (m.K)
         {
             case Kind.Peak: Sign.Peak(k, m.X, m.Y, m.W, m.H, RockOf(m.R), m.Seed); break;
-            case Kind.Mesa: Sign.Mesa(k, m.X, m.Y, m.W, m.H, Sign.Dry, m.Seed); break;
             case Kind.Volcano: Sign.Volcano(k, m.X, m.Y, m.W, m.H, Sign.Basalt, true, m.Seed); break;
             case Kind.Hill: Sign.Hill(k, m.X, m.Y, m.W, m.H, RockOf(m.R), m.C, m.Seed); break;
             case Kind.Dune: Sign.Dune(k, m.X, m.Y, m.W, m.H, m.Seed); break;

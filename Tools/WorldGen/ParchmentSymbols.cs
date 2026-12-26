@@ -146,63 +146,6 @@ public static class Sign
         k.Line(o, ow, s.Ink, 0.92f);
     }
 
-    /// <summary>A table mountain of the dry south: flat top, upright cliff, slopes of fallen stone.</summary>
-    public static void Mesa(Ink k, float x, float y, float w, float h, in Rock s, uint seed)
-    {
-        var r = new Rng(seed);
-        float tl = x - r.R(0.26f, 0.32f) * w, tr = x + r.R(0.24f, 0.31f) * w, ty = y - h, cy = y - h * r.R(0.44f, 0.54f), edge = tl + (tr - tl) * r.R(0.5f, 0.66f);
-        const int T = 8;
-        Span<V2> top = stackalloc V2[T + 1], mid = stackalloc V2[T + 1];
-        for (int i = 0; i <= T; i++)
-        {
-            float t = i / (float)T;
-            top[i] = new(tl + (tr - tl) * t, ty + r.R(-0.02f, 0.035f) * h + (i == 0 || i == T ? 0.03f * h : 0));
-            mid[i] = new(tl - 0.03f * w + (tr - tl + 0.06f * w) * t, cy + 0.05f * h * MathF.Sin(t * 3.1f) + r.R(-0.02f, 0.02f) * h);
-        }
-        V2 fl = new(x - 0.5f * w, y), fr = new(x + 0.5f * w, y), fm = new(edge + 0.05f * w, y + 0.07f * h);
-        Span<V2> b = stackalloc V2[40]; int n = 0;
-        b[n++] = fl; b[n++] = V2.Lerp(fl, mid[0], 0.55f) + new V2(0.02f * w, 0.05f * h);
-        b[n++] = mid[0]; for (int i = 0; i <= T; i++) b[n++] = top[i]; b[n++] = mid[T];
-        b[n++] = V2.Lerp(fr, mid[T], 0.55f) + new V2(-0.02f * w, 0.05f * h); b[n++] = fr; b[n++] = fm; b[n++] = new(x - 0.2f * w, y + 0.06f * h);
-        k.Fill(b[..n], s.Lit, 0f, Ink.Mode.Cover); k.Fill(b[..n], s.Lit, s.Tint, 0.1f, Ink.Mode.Paint);
-        // warm cliff, then the shaded half
-        n = 0; for (int i = 0; i <= T; i++) b[n++] = top[i]; for (int i = T; i >= 0; i--) b[n++] = mid[i];
-        k.Fill(b[..n], C(226, 176, 126), 0.6f, Ink.Mode.Multiply);
-        n = 0; int e = (int)((edge - tl) / (tr - tl) * T);
-        for (int i = e; i <= T; i++) b[n++] = top[i];
-        b[n++] = mid[T]; b[n++] = V2.Lerp(fr, mid[T], 0.55f) + new V2(-0.02f * w, 0.05f * h); b[n++] = fr; b[n++] = fm; b[n++] = mid[e];
-        k.Fill(b[..n], s.Shade, s.Dark, s.Dark * 0.25f, Ink.Mode.Multiply);
-        // cracks down the cliff
-        Span<V2> q = stackalloc V2[3];
-        float pen = 0.8f + 0.3f * MathF.Min(1, h / 90f);
-        for (float t = 0.02f; t < 0.99f; t += 6.5f / (tr - tl) * r.R(0.6f, 1.5f))
-        {
-            int i = Math.Min(T - 1, (int)(t * T)); float f = t * T - i;
-            V2 a = V2.Lerp(top[i], top[i + 1], f), c = V2.Lerp(mid[i], mid[i + 1], f);
-            bool dark = a.X > edge;
-            float t0 = r.P(0.6f) ? 0.02f : r.R(0.1f, 0.4f), t1 = r.R(0.55f, 1f);
-            if (!dark && r.P(0.35f)) continue;
-            q[0] = V2.Lerp(a, c, t0); q[1] = V2.Lerp(a, c, (t0 + t1) / 2) + new V2(r.R(-1, 1), 0); q[2] = V2.Lerp(a, c, t1);
-            k.Stroke(q, (dark ? 1.9f : 1.2f) * pen, 1.4f * pen, 0.5f, s.Ink, 0.85f);
-        }
-        // fallen stone: strokes down the slopes
-        for (int i = 0; i < 6 + h / 10; i++)
-        {
-            float t = r.F(); bool dark = t > 0.55f; if (!dark && r.P(0.5f)) continue;
-            int j = Math.Min(T - 1, (int)(t * T)); V2 a = V2.Lerp(mid[j], mid[j + 1], t * T - j), f = V2.Lerp(fl, fr, t);
-            float v = r.R(0.12f, 0.55f), v2 = v + r.R(0.15f, 0.35f);
-            q[0] = V2.Lerp(a, f, v); q[1] = V2.Lerp(a, f, v2);
-            k.Stroke(q[..2], 1.4f * pen, 1.1f * pen, 0.4f, s.Ink, 0.7f);
-        }
-        k.Stroke(top, 1.8f * pen, 2.6f * pen, 2.8f * pen, s.Ink, 0.95f, Ink.Mode.Paint, false);
-        k.Stroke(mid, 0.6f, 1.5f * pen, 1.2f * pen, s.Ink, 0.8f);
-        q[0] = top[0]; q[1] = mid[0]; k.Stroke(q[..2], 2f * pen, 1.8f * pen, 1.6f * pen, s.Ink, 0.95f);
-        q[0] = mid[0]; q[1] = V2.Lerp(fl, mid[0], 0.55f) + new V2(0.02f * w, 0.05f * h); q[2] = fl; k.Stroke(q, 1.7f * pen, 1.6f * pen, 0.6f, s.Ink, 0.95f);
-        q[0] = top[T]; q[1] = mid[T]; k.Stroke(q[..2], 2.8f * pen, 2.8f * pen, 2.4f * pen, s.Ink, 0.95f);
-        q[0] = mid[T]; q[1] = V2.Lerp(fr, mid[T], 0.55f) + new V2(-0.02f * w, 0.05f * h); q[2] = fr; k.Stroke(q, 2.6f * pen, 2.2f * pen, 0.8f, s.Ink, 0.95f);
-        q[0] = top[e]; q[1] = V2.Lerp(top[e], mid[e], 0.5f) + new V2(2, 0); q[2] = mid[e]; k.Stroke(q, 2f * pen, 1.7f * pen, 1.2f * pen, s.Ink, 0.9f);
-    }
-
     /// <summary>A fire mountain: a cone cut off at the top, its crater open, sometimes smoking.</summary>
     public static void Volcano(Ink k, float x, float y, float w, float h, in Rock s, bool smoke, uint seed)
     {

@@ -144,9 +144,8 @@ public static class Ground
                     float e = dz.Fbm(qx / 210f + 31f, qy / 210f, 3) + 0.02f * dz.Fbm(x / 12f, y / 12f, 2);
                     z += dark * 340f * (M.Smooth(-0.012f, 0.014f, e) - 0.5f) * M.Smooth(0.16f, 0.03f, MathF.Abs(e)) * M.Smooth(-0.12f, 0.12f, nz.Fbm(x / 130f + 9f, y / 130f + 88f, 2));
                     // chasms
-                    float g1 = dz.Fbm(qx / 150f - 50f, qy / 150f + 12f, 2) / 0.020f, open = M.Smooth(-0.08f, 0.14f, nz.Fbm(x / 110f + 60f, y / 110f - 5f, 2));
-                    float depth = open * 520f * M.Smooth(1.5f, 0.35f, MathF.Abs(g1) / (0.35f + open));
-                    z -= dark * MathF.Min(depth, 0.8f * MathF.Max(0f, z));
+                    var (across, open) = Chasm(dz, nz, x, y, sdf);
+                    z -= dark * MathF.Min(open * 1100f * M.Smooth(1.35f, 0.55f, across), 0.88f * MathF.Max(0f, z));
                 }
 
                 // ---- the shore
@@ -165,6 +164,18 @@ public static class Ground
         Cones(h, coast, lands, seed);
         sand = sandG;
         return h;
+    }
+
+    /// <summary>
+    /// The chasms of the dark land, for the relief and the colours (dz: noise seed + 515, nz: seed + 900).
+    /// across: 0 in the middle, 1 at the lip, more outside. open: 0..1, where the crack gapes and where it is healed.
+    /// </summary>
+    public static (float across, float open) Chasm(Noise dz, Noise nz, float x, float y, float sdf)
+    {
+        float open = M.Smooth(-0.17f, 0.03f, nz.Fbm(x / 110f + 60f, y / 110f - 5f, 2)) * M.Smooth(9f, 24f, sdf);      // never cuts through to the sea
+        if (open <= 0) return (99f, 0f);
+        float qx = x + 26f * nz.Fbm(x / 75f, y / 75f, 4), qy = y + 26f * nz.Fbm(x / 75f + 9f, y / 75f, 4);
+        return (MathF.Abs(dz.Fbm(qx / 150f - 50f, qy / 150f + 12f, 2)) / (0.034f * (0.35f + open)), open);
     }
 
     /// <summary>0..1 where lava lies in the ash land; the colours use it too (noise seed + 900).</summary>

@@ -559,14 +559,15 @@ float3 SurfaceColor(SurfaceIn i)
                 alb *= 1.0 - 0.52 * dg.x * burnt;
                 bump += dg.yz * (0.30 * burnt);
             }
-            // dunes with ripples on their backs
+            // dunes with ripples on their backs, along the same wind as the big dunes of the relief (Ground.Dunes in WorldGen)
             UNITY_BRANCH if (sand > 0.02)
             {
                 float big = saturate(1.5 - footKm * 5.0), mid = saturate(1.5 - footKm * 26.0), fine = saturate(1.5 - footKm * 120.0);
-                float3 d1 = Dunes(km, 0.55, float2(0.80, 0.60), 3.4);
+                float3 d1 = Dunes(km, 0.55, float2(0.91, -0.41), 1.7);
                 float3 d2 = float3(0.4, 0.0, 0.0), d3 = float3(0.4, 0.0, 0.0);
-                UNITY_BRANCH if (mid > 0.0) d2 = Dunes(km, 3.1, float2(0.93, 0.37), 2.2);
-                UNITY_BRANCH if (fine > 0.0 && full) d3 = Dunes(km, 15.0, float2(0.72, 0.69), 1.6);
+                UNITY_BRANCH if (mid > 0.0) d2 = Dunes(km, 3.1, float2(0.97, -0.24), 1.3);
+                UNITY_BRANCH if (fine > 0.0 && full) d3 = Dunes(km, 15.0, float2(0.83, -0.56), 0.8);
+                big *= 0.30 + 0.70 * smoothstep(0.34, 0.66, VNoise(km * 0.085 + 40.0) * 0.65 + VNoise(km * 0.27 + 9.0) * 0.35);     // calm sand between the fields
                 bump += (d1.yz * (0.34 * big) + d2.yz * (0.15 * mid) + d3.yz * (0.07 * fine)) * (sand * near01);
                 alb *= 1.0 + ((d1.x - 0.4) * 0.16 * big + (d2.x - 0.4) * 0.08 * mid) * sand * near01;
             }
