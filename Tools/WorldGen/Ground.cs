@@ -127,7 +127,7 @@ public static class Ground
                 if (ash > 0.05f)
                 {
                     float q = nz.Fbm(x / 150f + 12f, y / 150f - 40f, 5) + 0.06f * nz.Fbm(x / 11f, y / 11f, 3);
-                    float lava = M.Smooth(0.03f, 0.05f, q), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
+                    float lava = LavaField(nz, x, y), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
                     z += ash * (1f - M.Smooth(0.25f, 0.6f, mtn)) * lava * (80f + 170f * M.Smooth(0.05f, 0.4f, q) + 60f * (crust * crust - 0.5f) + 26f * nz.Perlin(x / 2.6f, y / 2.6f));
                     z += ash * 7f * nz.Eroded(x / 7f, y / 7f, 4, 0.55f, 0.8f);
                 }
@@ -154,6 +154,9 @@ public static class Ground
         sand = sandG;
         return h;
     }
+
+    /// <summary>0..1 where lava lies in the ash land; the colours use it too (noise seed + 900).</summary>
+    public static float LavaField(Noise nz, float x, float y) => M.Smooth(0.03f, 0.05f, nz.Fbm(x / 150f + 12f, y / 150f - 40f, 5) + 0.06f * nz.Fbm(x / 11f, y / 11f, 3));
 
     /// <summary>Metres of dune: long linear dunes, crescent ridges and star dunes, each in its own part of the sand sea.</summary>
     static float Dunes(Noise n, float x, float y)
