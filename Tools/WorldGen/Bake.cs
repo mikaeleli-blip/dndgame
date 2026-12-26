@@ -40,6 +40,7 @@ public static partial class Bake
         public float Mtn;                    // 0..1 the body of a drawn mountain range
         public float Light;                  // -1 (away from the north-west sun) .. +1, from the broad shape of the land
         public float Open;                   // how much sea lies around: about 0.5 on an open coast, small up a river mouth
+        public float Rough, Basin;           // metres: how uneven the ground is; how far below its wide surroundings
         public float River, Valley;          // 0..1 on the banks, 0..1 in the wider valley
         public float Broad, Hue, Mid, Fine, Grain, Streak;   // shared noises, about -1..1
         public float Dunes, Plateau, Lava, Cool;     // 0..1 sand cover, stony plateau, lava (as in the relief), the cool north
@@ -113,6 +114,8 @@ public static partial class Bake
                     float range = Lands.On(lands.Ranges, x, y);
                     // slopes facing the north-west sun, from three sizes of landform: ranges keep their shape when seen from far up
                     float l3 = (b3.At(x + 2, y) - b3.At(x - 2, y) + b3.At(x, y + 2) - b3.At(x, y - 2)) / 4000f;
+                    float dune = w.Sand != null ? M.Smooth(0.42f, 0.7f, w.Sand.D[i]) : 0f;       // the game lights the dunes; here they get only a breath of it
+                    l3 *= 1f - 0.75f * dune;
                     float l12 = (b12.Bilinear(qx + 1, qy) - b12.Bilinear(qx - 1, qy) + b12.Bilinear(qx, qy + 1) - b12.Bilinear(qx, qy - 1)) / 8000f;
                     float l40 = (b40.Bilinear(qx + 2, qy) - b40.Bilinear(qx - 2, qy) + b40.Bilinear(qx, qy + 2) - b40.Bilinear(qx, qy - 2)) / 16000f;
                     float light = 1.6f * l3 + 5f * l12 + 9f * l40;
@@ -121,7 +124,8 @@ public static partial class Bake
                         Light = light / MathF.Sqrt(1f + light * light), Open = seaNear.Bilinear(qx, qy),
                         X = x, Y = y, Z = z, Sdf = w.Coast.Sdf.D[i],
                         Slope = MathF.Sqrt(dzx * dzx + dzy * dzy),
-                        Curv = Math.Clamp((b3.D[i] - z) / (3f + 2.2f * dev.Bilinear(qx, qy)), -1f, 1f),
+                        Curv = Math.Clamp((b3.D[i] - z) / (3f + 2.2f * dev.Bilinear(qx, qy)), -1f, 1f) * (1f - 0.8f * dune),
+                        Rough = dev.Bilinear(qx, qy), Basin = b40.Bilinear(qx, qy) - z,
                         River = M.Clamp01(river2.Bilinear(qx, qy) * 3f), Valley = M.Clamp01(river12.Bilinear(qx, qy) * 7f),
                         Broad = nz.Fbm(sx / 210f + 31f, sy / 210f - 17f, 4), Hue = nz.Fbm(sx / 120f - 70f, sy / 120f + 12f, 4),
                         Mid = nz.Fbm(sx / 34f, sy / 34f + 9f, 3), Fine = nz.Fbm(sx / 8f + 3f, sy / 8f, 3),
@@ -144,7 +148,7 @@ public static partial class Bake
                     }
                     if (rw[RSnow] > 0) { Add(rw[RSnow], SnowLand(s, wind, out float sn), L(new(52, 68, 68), new(66, 78, 72), 0.5f + s.Fine), RSnow); ground += rw[RSnow] * sn; }
                     if (rw[RIsles] > 0) { Add(rw[RIsles], IslesLand(s, wind, out float sn), new(82, 90, 80), RIsles); ground += rw[RIsles] * sn; }
-                    if (rw[RAsh] > 0) Add(rw[RAsh], AshLand(nz, s, range), L(new(64, 60, 57), new(122, 113, 103), M.Clamp01(0.4f + 0.8f * s.Fine + 0.5f * s.Grain)), RAsh);
+                    if (rw[RAsh] > 0) Add(rw[RAsh], AshLand(nz, s, range), L(new(36, 33, 31), new(66, 60, 55), M.Clamp01(0.35f + 0.8f * s.Fine + 0.4f * s.Grain)), RAsh);
                     if (rw[RTemp] > 0) Add(rw[RTemp], GreenLand(s), GreenTrees(s), RTemp);
                     if (rw[RSteppe] > 0) Add(rw[RSteppe], SteppeLand(nz, s), L(new(68, 78, 38), new(60, 78, 42), s.Valley), RSteppe);
                     if (rw[RDesert] > 0)
@@ -173,14 +177,17 @@ public static partial class Bake
                     {
                         float d = MathF.Sqrt((x - o.X) * (x - o.X) + (y - o.Y) * (y - o.Y));
                         if (d > 90f) continue;
-                        float a = MathF.Atan2(y - o.Y, x - o.X);
-                        float reach = 25f + 12f * nz.Perlin(MathF.Cos(a) * 1.6f + o.X, MathF.Sin(a) * 1.6f) + 9f * s.Fine + 5f * s.Grain;
-                        oasis = MathF.Max(oasis, M.Smooth(reach + 5f, reach - 7f, d));
+                        // a belt drawn out along the hollow, torn by the ground, with scrub fading into the sand
+                        float turn = o.X * 0.013f, ca = MathF.Cos(turn), sa = MathF.Sin(turn), ox = x - o.X, oy = y - o.Y;
+                        d = MathF.Sqrt(MathF.Pow((ox * ca + oy * sa) / 1.7f, 2) + MathF.Pow(oy * ca - ox * sa, 2));
+                        float val = (24f - d) / 14f + 1.7f * nz.Fbm(x / 24f + 5f, y / 24f, 4) + 0.5f * s.Fine + 0.35f * s.Curv;
+                        oasis = MathF.Max(oasis, M.Smooth(-0.1f, 0.9f, val));
+                        g = L(g, new(168, 156, 92), M.Smooth(-1.3f, 0.2f, val + 0.8f * s.Grain + 0.5f * s.Fine) * M.Smooth(80f, 50f, d) * 0.55f);
                     }
                     if (oasis > 0)
                     {
                         g = L(g, L(new(134, 146, 74), new(98, 130, 62), M.Clamp01(0.5f + 1.5f * s.Fine)), oasis);
-                        fo = MathF.Max(fo, oasis * M.Smooth(-0.25f, 0.2f, s.Fine + 0.4f * s.Grain) * 0.9f);
+                        fo = MathF.Max(fo, oasis * M.Smooth(-0.15f, 0.3f, s.Fine + 0.4f * s.Grain) * 0.85f);
                         sand *= 1f - oasis; salt *= 1f - oasis;
                     }
 
@@ -204,7 +211,7 @@ public static partial class Bake
                     float dry = rw[RDesert] + 0.55f * rw[RSteppe] + 0.8f * rw[RAsh] + 0.8f * rw[RCrater] + 0.6f * rw[RDark] + 0.8f * rw[RSnow];
                     float jag = 0.10f * s.Fine + 0.05f * s.Grain - 0.05f * s.Curv;
                     float treeLine = 2300f - 700f * s.Cool;
-                    rock = M.Smooth(M.Lerp(0.30f, 0.10f, dry), M.Lerp(0.62f, 0.32f, dry), s.Slope + jag);
+                    rock = M.Smooth(M.Lerp(0.30f, 0.10f, dry), M.Lerp(0.62f, 0.32f, dry), s.Slope * (1f - 0.8f * dune) + jag);
                     // the body of a range is bare rock wherever it is not quite gentle
                     rock = MathF.Max(rock, s.Mtn * M.Smooth(0.00f, 0.13f, s.Slope + 0.8f * jag + 0.05f * M.Smooth(800f, 2000f, z)) * 0.95f);
                     rock = MathF.Max(rock, M.Smooth(treeLine - 500f, treeLine + 700f, z + 900f * jag) * 0.92f);
@@ -244,7 +251,7 @@ public static partial class Bake
                     col = L(col, mud, bank * (0.28f + 0.25f * s.Fine));
 
                     // ---- ambient occlusion: valleys darker, crests a touch brighter
-                    float cav = (b3.D[i] - z) / 260f + (b12.Bilinear(qx, qy) - z) / 800f + (b40.Bilinear(qx, qy) - z) / 2600f;
+                    float cav = (b3.D[i] - z) / 260f * (1f - 0.8f * dune) + (b12.Bilinear(qx, qy) - z) / 800f + (b40.Bilinear(qx, qy) - z) / 2600f;
                     col = Mul(col, 1f - 0.17f * M.Clamp01(cav) + 0.06f * M.Clamp01(-cav));
 
                     bio = Classify(s, rw, thaw, fo, rock, snow, sand, salt, wet, beach, oasis);
@@ -412,8 +419,9 @@ public static partial class Bake
 
     static C3 AshLand(Noise nz, in Spot s, float range)
     {
+        float u = (s.X + s.Y) * 0.7071f, v = (s.Y - s.X) * 0.7071f, drift = nz.Fbm(u / 130f, v / 42f + 7f, 4);     // broad veils of blown ash
         C3 g = L(new(80, 79, 80), new(112, 107, 102), M.Clamp01(0.5f + 1.9f * s.Hue));
-        g = L(g, new(152, 146, 138), M.Smooth(0.0f, 0.5f, s.Streak + 0.7f * s.Broad + 0.15f * s.Curv) * 0.65f);   // pale drifts
+        g = L(g, new(138, 132, 125), M.Smooth(-0.1f, 0.5f, drift + 0.5f * s.Broad + 0.12f * s.Fine) * 0.6f);   // pale drifts
         g = L(g, new(112, 88, 72), M.Smooth(0.12f, 0.5f, s.Mid - 0.5f * s.Hue) * 0.38f);                         // rust
         // old volcanoes and cones: burnt red towards the top
         float cone = M.Smooth(380f, 1000f, s.Z) * (1f - 0.75f * range) + 0.6f * (1f - 0.8f * range) * M.Smooth(0.06f, 0.16f, s.Slope) * M.Smooth(0.1f, 0.6f, -s.Curv);
@@ -457,12 +465,12 @@ public static partial class Bake
 
     static C3 SteppeLand(Noise nz, in Spot s)
     {
-        C3 g = L(new(152, 143, 76), new(182, 165, 96), M.Clamp01(0.5f + 1.8f * s.Hue));                           // yellow-olive grass
-        g = L(g, new(127, 132, 68), M.Smooth(-0.15f, 0.35f, s.Broad + 0.25f * s.Curv + 0.2f * s.Mid) * 0.8f);       // greener grass
+        C3 g = L(new(163, 148, 74), new(191, 170, 92), M.Clamp01(0.5f + 1.8f * s.Hue));                           // yellow-olive grass
+        g = L(g, new(146, 138, 66), M.Smooth(-0.1f, 0.4f, s.Broad + 0.25f * s.Curv + 0.2f * s.Mid) * 0.7f);       // greener grass
         g = L(g, new(178, 146, 84), M.Smooth(0.2f, 0.55f, s.Mid - s.Hue * 0.5f) * 0.3f);                          // bare earth
         // scrub in speckles, thicker in the hollows
         float scrub = M.Smooth(0.10f, 0.40f, s.Grain * 0.5f + s.Fine * 0.6f + 0.18f * s.Curv + 0.25f * s.Broad);
-        g = L(g, new(102, 106, 50), scrub * 0.42f);
+        g = L(g, new(114, 108, 52), scrub * 0.4f);
         g = L(g, new(104, 124, 58), M.Smooth(0.15f, 0.9f, s.Valley + 0.25f * s.Fine) * 0.7f);                      // the green ribbon
         return L(g, new(88, 114, 52), s.River * 0.7f);
     }
@@ -483,19 +491,18 @@ public static partial class Bake
         float wadi = Crack(nz, s.X + 900f, s.Y, 75f, 0.028f + 0.012f * s.Fine) * (1f - sand);
         g = L(g, new(228, 212, 172), wadi * 0.38f * M.Smooth(-0.2f, 0.25f, s.Mid));
         g = L(g, new(150, 142, 92), MathF.Max(s.River * 0.8f, s.Valley * 0.45f) * M.Smooth(-0.2f, 0.4f, s.Fine + 0.3f * s.Grain));
-        // salt pans: a few pale flats with a damp rim
+        // salt pans: a few pale flats in level basins
         salt = 0;
         {
             const float cell = 210f;
             int gx = (int)MathF.Floor(s.X / cell), gy = (int)MathF.Floor(s.Y / cell);
             for (int j = gy - 1; j <= gy + 1; j++) for (int i = gx - 1; i <= gx + 1; i++)
             {
-                if (nz.Rand(i * 7 + 3, j * 5 - 11) > 0.24f) continue;
+                if (nz.Rand(i * 7 + 3, j * 5 - 11) > 0.16f) continue;
                 float px = (i + nz.Rand(i, j + 77)) * cell, py = (j + nz.Rand(i + 55, j)) * cell, rad = 9f + 20f * nz.Rand(i - 9, j + 31);
                 float d = MathF.Sqrt((s.X - px) * (s.X - px) * 0.45f + (s.Y - py) * (s.Y - py) * 1.6f) + 34f * s.Mid + 12f * s.Fine;
-                float pan = M.Smooth(rad + 1.5f, rad - 3f, d), rim = M.Smooth(rad + 9f, rad, d) * (1f - pan);
-                float flat = M.Smooth(0.05f, 0.02f, s.Slope) * M.Smooth(12f, 30f, s.Sdf) * (1f - s.Dunes);
-                g = L(g, new(166, 138, 102), rim * 0.45f * flat);
+                float pan = M.Smooth(rad + 7f, rad - 9f, d);
+                float flat = M.Smooth(0.03f, 0.01f, s.Slope) * M.Smooth(9f, 4f, s.Rough) * M.Smooth(-5f, 15f, s.Basin) * M.Smooth(12f, 30f, s.Sdf) * (1f - s.Dunes) * (1f - s.Plateau);
                 salt = MathF.Max(salt, pan * flat);
             }
         }
@@ -507,7 +514,7 @@ public static partial class Bake
             du = Mul(du, 1f + 0.07f * big - 0.05f * s.Curv);
             g = L(g, du, M.Smooth(0f, 0.75f, sand) * (1f - salt));
         }
-        g = L(g, L(new(230, 222, 202), new(208, 194, 166), M.Clamp01(0.5f + 1.6f * s.Fine)), salt * 0.85f);
+        g = L(g, L(new(234, 218, 180), new(220, 198, 154), M.Clamp01(0.5f + 1.6f * s.Fine)), salt * 0.75f);
         sand *= 1f - salt;
         return Mul(g, 1f + 0.035f * s.Fine - 0.05f * s.Curv);
     }
@@ -517,9 +524,9 @@ public static partial class Bake
         // bare dark red-brown earth on the islets and along the shore, black mud under the dead woods inland
         float inland = M.Smooth(12f, 40f, s.Sdf + 20f * s.Mid + 6f * s.Fine);
         C3 g = L(new(74, 42, 32), new(52, 31, 25), M.Clamp01(0.5f + 1.6f * s.Hue + 0.4f * s.Mid));
-        g = L(g, L(new(38, 31, 26), new(52, 42, 31), M.Clamp01(0.5f + 1.6f * s.Hue)), inland * 0.8f);
+        g = L(g, L(new(32, 29, 28), new(46, 41, 38), M.Clamp01(0.5f + 1.6f * s.Hue)), inland * 0.9f);
         float zone = nz.Fbm(s.X / 95f + 300f, s.Y / 95f, 5), zone2 = nz.Fbm(s.X / 70f, s.Y / 70f + 300f, 5);
-        g = L(g, new(66, 61, 35), M.Smooth(0.14f, 0.36f, zone + 0.2f * s.Fine) * 0.5f);                    // a little sick moss
+        g = L(g, new(58, 52, 36), M.Smooth(0.18f, 0.40f, zone + 0.2f * s.Fine) * 0.3f);                    // a little sick moss
         g = L(g, new(108, 86, 72), M.Smooth(0.16f, 0.38f, zone2 + 0.25f * s.Fine - 0.12f * s.Curv) * 0.45f);   // pale crusts of ash
         g = Mul(g, 1f + 0.20f * s.Fine + 0.08f * s.Grain - 0.20f * s.Curv);
         // the cracks between the slabs hold tar and black water
@@ -538,9 +545,10 @@ public static partial class Bake
         g = L(g, new(118, 84, 67), M.Smooth(0.05f, 0.4f, flow + 0.35f * s.Mid) * 0.6f);                 // rust
         g = L(g, new(168, 160, 150), M.Smooth(0.02f, 0.4f, -flow + 0.5f * s.Streak + 0.2f * s.Fine) * 0.65f);   // pale ash
         g = L(g, new(108, 104, 84), M.Smooth(rim * 1.05f, rim * 1.9f, d + 40f * s.Mid) * 0.55f);       // poor moss on the outer shores
-        float near = M.Smooth(rim * 1.15f, ring * 1.1f, d + 130f * nz.Fbm(ca * 2.2f + 9f, sa * 2.2f, 2) + 60f * s.Mid);
+        // snow by height: it lies in the gullies and on the shaded side, and slides off the walls
         float isle = M.Smooth(ring * 0.9f, ring * 0.6f, d);
-        snow = M.Smooth(0.12f, 0.78f, near * 0.72f + 0.42f * s.Fine + 0.8f * flow * (1f - isle) + 0.3f * s.Curv - isle * (0.38f + 0.35f * dy / ring)) * M.Smooth(0.02f, 0.25f, near);
+        snow = M.Smooth(0.30f, 0.62f, (s.Z - 350f) / 2600f + 0.42f * s.Curv - 0.30f * s.Light + 0.22f * s.Fine + 0.10f * s.Mid - 0.15f * isle)
+               * M.Smooth(300f, 800f, s.Z + 250f * s.Fine) * (1f - 0.8f * M.Smooth(0.30f, 0.55f, s.Slope));
         return L(g, L(new(238, 241, 245), new(204, 214, 227), M.Clamp01(0.2f + 0.7f * s.Curv)), snow * 0.92f);
     }
 
@@ -593,6 +601,7 @@ public static partial class Bake
         float black = M.Clamp01(mix[RAsh].Bilinear(bx, by) + mix[RCrater].Bilinear(bx, by) + mix[RDark].Bilinear(bx, by));
         shallow = L(shallow, new(84, 96, 98), black * 0.8f); mid = L(mid, new(52, 68, 78), black * 0.7f);
         if (lake) { shallow = L(shallow, new(120, 138, 120), 0.6f); mid = L(mid, new(58, 90, 94), 0.6f); }
+        if (lake) { float dark = mix[RDark].Bilinear(bx, by); shallow = L(shallow, new(52, 48, 38), dark); mid = L(mid, new(26, 26, 24), dark); }     // murky
         // sand banks and weed meadows on the shelf
         float weed = nz.Fbm(x / 21f, y / 21f, 4);
         C3 c = L(shallow, mid, M.Smooth(4f, 70f, depth * (1f + 0.5f * weed)));
