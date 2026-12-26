@@ -214,6 +214,8 @@ For your own code (namespace `WorldMap`, units are km, x east, z north):
 - `Assets/WorldMap/Resources/World` – baked colour map, parchment map, splat map, lake depths, shore distances
 - `Assets/StreamingAssets/World` – heightmap (16-bit, 4 bands), climate grids, biome map, rivers, `world.json`
 - `Tools/WorldGen` – the world generator (C#/.NET 8)
+- `Tools/WorldPreview` – draws the map as the game camera sees it, without Unity (C++). It compiles the shader maths in
+  `WorldSurface.hlsl` itself, so keep that file to plain functions. Build and use: see the top of `preview.cpp`
 
 ## Rebuilding the world
 ```

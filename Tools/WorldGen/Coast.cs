@@ -92,7 +92,7 @@ public sealed class Coast
                         float half = 4.4f * (1f - M.Smooth(0f, reach, d0));                          // narrower inland, then gone
                         d = MathF.Min(d, M.Lerp(d, (a - half) * 0.8f, fj * free > 0.35f ? 1f : 0f));
                     }
-                    if (d0 < -1.5f && d0 > -26f && free > 0.3f)
+                    if (d0 < -1.5f && d0 > -26f && free > 0.6f)
                     {
                         // skerries: crumbs of rock off the rocky coasts
                         float swarm = M.Smooth(0.52f, 0.85f, rk + 0.35f * nz.Fbm(x / 60f + 33f, y / 60f, 2));

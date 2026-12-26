@@ -195,8 +195,8 @@ public static class Relief
                 {
                     // the young cone, with a crater of its own
                     float t = M.Clamp01(1f - (r + 2.5f * nz.Fbm(X / 9f, Y / 9f, 3)) / (ri + 2f));
-                    z = 1900f * MathF.Pow(t, 1.35f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
-                    float bowl = 6.5f; if (r < bowl + 2f) z = MathF.Min(z, 1050f + 420f * MathF.Pow(r / bowl, 2f));
+                    z = 2500f * MathF.Pow(t, 1.65f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
+                    float bowl = 7.5f; if (r < bowl) z = MathF.Min(z, 950f + 750f * MathF.Pow(r / bowl, 2f));
                     z *= 1f - MathF.Exp(-sdf / 4f) * 0.8f;
                 }
                 else
