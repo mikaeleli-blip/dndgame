@@ -51,6 +51,11 @@ static partial class Program
             var s = Of(b.Id.Substring(11));
             Check(s.Sheet.Features.Any(f => f.Name == b.Feature.Name && f.RefId == b.Id), b.Id + " perk on the sheet");
         }
+        string Words(string id) => string.Join(", ", ((Background)data.Find("background." + id)).StartingEquipment.Select(i => CharacterRules.InWords(data.Find(i.Equipment).Name, i.Quantity)));
+        Equal(Words("survivor"), "leatherworker's tools, a hunting trap, a dagger, a hempen rope (50 feet), a bedroll, a waterskin, 5 days of rations, a tinderbox, traveler's clothes", "gear in words");
+        Equal(Words("criminal"), "2 daggers, thieves' tools, a crowbar, 2 pouches, traveler's clothes", "plurals");
+        Equal(Words("acolyte"), "common clothes, a pouch, a book, vestments, 5 blocks of incense", "blocks of incense");
+        Equal(CharacterRules.InWords("Parchment (one sheet)", 8), "8 sheets of parchment", "parchment");
         // Draconic is there already: one more language to choose.
         var d = New("dragonborn", null, "fighter", null, "dragons-captive");
         Equal(Slot(d, "background/languages").Choose, 2, "a dragonborn chooses two");

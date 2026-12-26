@@ -314,5 +314,24 @@ namespace Adventure.Characters
             string slug = b.ToString().Trim('-');
             return slug.Length > 0 ? slug : "option";
         }
+
+        /// <summary>A gear name inside a sentence: "Rope, hempen (50 feet)" is "a hempen rope (50 feet)", three "Pouch" are "3 pouches".</summary>
+        public static string InWords(string name, int count)
+        {
+            name = name.ToLowerInvariant();
+            int open = name.IndexOf(" (", StringComparison.Ordinal);
+            string size = open < 0 ? "" : name.Substring(open);
+            if (open >= 0) name = name.Substring(0, open);
+            int comma = name.IndexOf(", ", StringComparison.Ordinal);
+            if (comma >= 0) name = name.Substring(comma + 2) + " " + name.Substring(0, comma);
+            if (count == 1) return (name.EndsWith("s", StringComparison.Ordinal) ? "" : "aeiou".IndexOf(name[0]) >= 0 ? "an " : "a ") + name + size;
+            // "Rations (1 day)" and "Parchment (one sheet)": the size says what one is.
+            if (name == "rations") return count + " days of rations";
+            if (name == "parchment") return count + " sheets of parchment";
+            int of = name.IndexOf(" of ", StringComparison.Ordinal);
+            string noun = of < 0 ? name : name.Substring(0, of);
+            if (!noun.EndsWith("s", StringComparison.Ordinal)) noun += noun.EndsWith("ch", StringComparison.Ordinal) ? "es" : "s";
+            return count + " " + noun + (of < 0 ? "" : name.Substring(of));
+        }
     }
 }

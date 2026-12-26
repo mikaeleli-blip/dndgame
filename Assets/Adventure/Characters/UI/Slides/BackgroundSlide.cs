@@ -136,8 +136,8 @@ namespace Adventure.Characters.UI
             if (!Data.TryGet<Background>(Draft.BackgroundId, out var chosen))
             {
                 Kit.Heading(root, "What a background gives you");
-                Kit.Text(root, "What you did before the adventure: skills, languages or tools, some gear, and a feature that opens doors.");
-                Kit.Text(root, "Choose a background to see its feature and choices.", "kit-text--gap");
+                Kit.Text(root, "What you did before the adventure: skills, languages or tools, some gear, and a perk of its own.");
+                Kit.Text(root, "Choose a background to see its perk and choices.", "kit-text--gap");
                 return;
             }
             var slots = Rules.Slots(Draft, BuilderStep.Background);
@@ -187,23 +187,16 @@ namespace Adventure.Characters.UI
         /// <summary>"a holy symbol", "common clothes", "a pouch", "15 gp".</summary>
         IEnumerable<string> Gear(Background background)
         {
-            string A(string name)
-            {
-                name = name.ToLowerInvariant();
-                int comma = name.IndexOf(", ", StringComparison.Ordinal);
-                if (comma > 0) name = name.Substring(comma + 2) + " " + name.Substring(0, comma);
-                return name.EndsWith("s", StringComparison.Ordinal) ? name : ("aeiou".IndexOf(name[0]) >= 0 ? "an " : "a ") + name;
-            }
             foreach (var option in background.StartingEquipmentOptions)
             {
                 string name = option.Description ?? Data.Find(option.From?.EquipmentCategory)?.Name;
                 if (string.IsNullOrEmpty(name)) continue;
-                yield return option.Description != null ? name : option.Choose == 1 && name.EndsWith("s", StringComparison.Ordinal) ? A(name.Substring(0, name.Length - 1)) : option.Choose + " " + name.ToLowerInvariant();
+                yield return option.Description != null ? name : option.Choose == 1 && name.EndsWith("s", StringComparison.Ordinal) ? CharacterRules.InWords(name.Substring(0, name.Length - 1), 1) : option.Choose + " " + name.ToLowerInvariant();
             }
             foreach (var item in background.StartingEquipment)
             {
                 string name = SlideUi.Name(Data, item.Equipment);
-                if (!string.IsNullOrEmpty(name)) yield return item.Quantity > 1 ? item.Quantity + " " + name.ToLowerInvariant() : A(name);
+                if (!string.IsNullOrEmpty(name)) yield return CharacterRules.InWords(name, item.Quantity);
             }
             if (background.StartingGold != null) yield return background.StartingGold.ToString();
         }
