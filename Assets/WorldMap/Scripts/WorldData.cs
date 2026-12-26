@@ -281,11 +281,10 @@ namespace WorldMap
 
         static void Spline(float f, out float w0, out float w1, out float w2, out float w3)
         {
-            float f2 = f * f, f3 = f2 * f;
-            w0 = (1f - 3f * f + 3f * f2 - f3) / 6f;
-            w1 = (4f - 6f * f2 + 3f * f3) / 6f;
-            w3 = f3 / 6f;
-            w2 = 1f - w0 - w1 - w3;
+            w0 = f * (-0.5f + f * (1f - 0.5f * f));
+            w1 = 1f + f * f * (-2.5f + 1.5f * f);
+            w2 = f * (0.5f + f * (2f - 1.5f * f));
+            w3 = f * f * (-0.5f + 0.5f * f);
         }
 
         /// <summary>March a ray against the displayed terrain. Returns false if it never hits.</summary>

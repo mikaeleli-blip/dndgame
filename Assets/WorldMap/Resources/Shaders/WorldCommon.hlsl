@@ -33,9 +33,9 @@ float HeightM(float2 uv, float lod)
     return lerp(_WorldHeightRange.x, _WorldHeightRange.y, v);
 }
 
-// Height for the shape of the ground: a smooth curve through the 1 km steps (cubic B-spline from four filtered reads).
-// Straight lines between them fold the mountains into flat facets, which throw square-cornered shadows.
-// WorldData.DisplayY does the same on the CPU. Far patches are coarser than the map and read the plain mips.
+// Height for the shape of the ground: a smooth curve through the 1 km heights (Catmull-Rom, nine filtered reads), so peaks
+// and ridges keep their full height. Straight lines between them fold the mountains into flat facets, which throw
+// square-cornered shadows. WorldData.DisplayY does the same on the CPU. Far patches are coarser and read the plain mips.
 float ShapeM(float2 uv, float lod)
 {
     float hM;
@@ -43,15 +43,17 @@ float ShapeM(float2 uv, float lod)
     {
         float2 p = uv * _WorldHeightTexel.zw - 0.5;
         float2 i = floor(p), f = p - i;
-        float2 f2 = f * f, f3 = f2 * f;
-        float2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
-        float2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
-        float2 w3 = f3 / 6.0;
-        float2 g0 = w0 + w1, g1 = 1.0 - g0;
-        float2 a = (i - 0.5 + w1 / g0) * _WorldHeightTexel.xy;
-        float2 b = (i + 1.5 + w3 / g1) * _WorldHeightTexel.xy;
-        hM = (HeightM(float2(a.x, a.y), 0.0) * g0.x + HeightM(float2(b.x, a.y), 0.0) * g1.x) * g0.y
-           + (HeightM(float2(a.x, b.y), 0.0) * g0.x + HeightM(float2(b.x, b.y), 0.0) * g1.x) * g1.y;
+        float2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+        float2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+        float2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+        float2 w3 = f * f * (-0.5 + 0.5 * f);
+        float2 wm = w1 + w2;
+        float2 a = (i - 0.5) * _WorldHeightTexel.xy;
+        float2 m = (i + 0.5 + w2 / wm) * _WorldHeightTexel.xy;
+        float2 b = (i + 2.5) * _WorldHeightTexel.xy;
+        hM = (HeightM(float2(a.x, a.y), 0.0) * w0.x + HeightM(float2(m.x, a.y), 0.0) * wm.x + HeightM(float2(b.x, a.y), 0.0) * w3.x) * w0.y
+           + (HeightM(float2(a.x, m.y), 0.0) * w0.x + HeightM(float2(m.x, m.y), 0.0) * wm.x + HeightM(float2(b.x, m.y), 0.0) * w3.x) * wm.y
+           + (HeightM(float2(a.x, b.y), 0.0) * w0.x + HeightM(float2(m.x, b.y), 0.0) * wm.x + HeightM(float2(b.x, b.y), 0.0) * w3.x) * w3.y;
     }
     else hM = HeightM(uv, lod);
     return hM;

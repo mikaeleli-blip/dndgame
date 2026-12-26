@@ -160,6 +160,32 @@ float3 Gullies(float2 km, float2 fall, float footKm, int octaves)
     return sum;
 }
 
+// Bare crags 100 to 500 m across: sharp ribs with clefts between them, drawn out down the slope.
+// x = height -0.5..0.5, yz = slope. fall = direction down the slope (unit length).
+float3 Crags(float2 km, float2 fall, float footKm, int octaves)
+{
+    float3 sum = float3(0, 0, 0);
+    float2 side = float2(-fall.y, fall.x);
+    float f = 1.7, a = 0.5;
+    for (int k = 0; k < 4; k++)
+    {
+        float fade = saturate(1.7 - f * footKm * 4.0);
+        UNITY_BRANCH if (fade > 0.0 && k < octaves)
+        {
+            // each octave leans on the one before, so small ribs branch off the big ones
+            float2 p = (km + sum.yz * 0.05) * f + float2(k * 11.3, k * 23.9);
+            float3 v = VNoiseD(p);
+            float s = v.x > 0.5 ? -2.0 : 2.0;
+            float2 g = v.yz * s;
+            // steeper across the ribs than along them
+            g = side * dot(g, side) * 1.25 + fall * dot(g, fall) * 0.60;
+            sum += float3((0.5 - abs(v.x * 2.0 - 1.0)) * a, g * 0.42) * fade;
+        }
+        f *= 2.13; a *= 0.60;
+    }
+    return sum;
+}
+
 // Trees are drawn as standing figures laid on the ground: seen at a slant, a tree covers the ground behind it for as long as
 // it is tall. q = this spot from the foot of the tree, in tree units; back = direction away from the viewer; tall = length of
 // the figure on the ground (0 = seen from straight above). kind 0 = leaf tree, 1 = conifer, 2 = dead.
@@ -428,6 +454,7 @@ float3 SurfaceColor(SurfaceIn i)
     float texKm = _WorldSize.x * _WorldHeightTexel.x;              // km per heightmap texel
     float lodF = max(0.0, log2(footKm / texKm));
     float stepT = exp2(lodF);
+    stepT *= lerp(0.5, 1.0, saturate(footKm * 4.0));              // close by the full sharpness of the map
     float2 o = _WorldHeightTexel.xy * stepT;
     float h  = HeightM(uv, lodF * 0.6);
     float hl = HeightM(uv - float2(o.x, 0), lodF), hr = HeightM(uv + float2(o.x, 0), lodF);
@@ -499,7 +526,21 @@ float3 SurfaceColor(SurfaceIn i)
                 alb *= 1.0 + gul.x * 0.13 * cut * (1.0 - 0.6 * snow);
             }
             // rock beds: darker and lighter layers that follow the height and show where the rock is steep
-            float bedK = bare * (1.0 - snow) * saturate(1.5 - footKm * 7.0) * smoothstep(0.12, 0.45, slope);
+            // craggy rock where it is steep, more so the higher it is
+        float crag = smoothstep(0.07, 0.34, slope * (0.75 + max(h, 0.0) * 0.00030)) * (1.0 - 0.35 * snow) * (1.0 - 0.75 * forest) * (1.0 - sand) * near01;
+        UNITY_BRANCH if (crag > 0.01)
+        {
+            float2 fall = rise / max(slope, 0.001);
+            float3 cr = Crags(km, fall, footKm, full ? 4 : 2);
+            bump += cr.yz * (0.85 * crag);
+            alb *= 1.0 + cr.x * 0.55 * crag * (1.0 - 0.6 * snow);
+            // ledges: flat steps and short walls that follow the height
+            float led = frac((h + cr.x * 130.0) / 170.0 + 1.3 * VNoise(km * 0.23));
+            float wall = smoothstep(0.52, 0.64, led) * (1.0 - smoothstep(0.86, 1.0, led));
+            float ledK = crag * saturate(0.17 / (max(slope, 0.05) * footKm * 5.0) - 0.4);
+            relief *= 1.0 + (wall * 0.95 - 0.36) * ledK * 0.75;
+        }
+        float bedK = bare * (1.0 - snow) * saturate(1.5 - footKm * 7.0) * smoothstep(0.12, 0.45, slope);
             UNITY_BRANCH if (bedK > 0.01)
             {
                 float beds = (h + g.x * 160.0) * 0.011 + 1.5 * VNoise(km * 0.11);
