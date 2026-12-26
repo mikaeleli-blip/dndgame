@@ -133,6 +133,7 @@ public static class Relief
                 h = h.Resample(w, hh, cubic: true);
                 for (int i = 0; i < h.D.Length; i++) if (outl[i]) h.D[i] = 0;
             }
+            DrawnRivers.Impose(h, coast, layers, warped: true);
             Log.Info($"Stream power {w}x{hh} ({km:F0} km cells), {iters[li]} iterations");
             d = StreamPower.Solve(h, U, K, outl, km, iters[li], 0.45f, 1e6f, 800f, jitter[li]);
             var (mn, mx) = h.MinMax();
