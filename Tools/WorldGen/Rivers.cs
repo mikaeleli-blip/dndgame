@@ -19,7 +19,7 @@ public static class Rivers
     const float MinLength = 70f;     // km
     const float Spacing = 20f;       // km: a stream that runs along another one closer than this is left out
 
-    public static List<River> Extract(Grid h8, Climate cl, Coast coast, Layers layers)
+    public static List<River> Extract(Grid h8, Grid sand, Climate cl, Coast coast, Layers layers)
     {
         int f = 2, W = Cfg.W / f, H = Cfg.H / f, n = W * H;
         float km = f;
@@ -133,7 +133,7 @@ public static class Rivers
             int at = 0;
             for (int i = 0; i < r.S.Length; i++)
             {
-                float t = M.Clamp01(r.S[i] / r.MouthS), s = t * len;
+                float t = M.Clamp01(r.S[i] / r.FullS), s = t * len;
                 while (at < ss.Length - 2 && ss[at + 1] < s) at++;
                 float nat = (M.Lerp(qs[at], qs[Math.Min(at + 1, qs.Length - 1)], M.Clamp01((s - ss[at]) / MathF.Max(1e-3f, ss[Math.Min(at + 1, ss.Length - 1)] - ss[at]))) - q0) / (q1 - q0);
                 float g = 0.5f * nat + 0.5f * t;
@@ -173,7 +173,7 @@ public static class Rivers
                 if (best < 0 || Q[best] < HeadQ || lake[best] != 0) break;
                 length += dist[best] * km; cells.Add(best);
             }
-            if (length < MinLength) continue;
+            if (length < MinLength || cells.Count(Sandy) * 20 > cells.Count) continue;      // nothing runs through a sand sea
             var rv = Line(cells, root);
             if (net.Crowded(rv, Spacing)) continue;
             foreach (int c in cells) owner[c] = rv;
@@ -185,6 +185,8 @@ public static class Rivers
         float total = 0; foreach (var r in rivers) total += Length(r);
         Log.Info($"Rivers: {drawn.Count} drawn, {kept} others, {wadis} wadis, {total:N0} km");
         return Clip(rivers, coast);
+
+        bool Sandy(int c) => sand != null && sand.D[(c / W * f + 1) * Cfg.W + c % W * f + 1] > 0.35f;
 
         // ---- cells (mouth first) to a natural line running downstream, joined to whatever the river flows into
         River Line(List<int> cells, int root, bool dry = false)
@@ -263,7 +265,7 @@ public static class Rivers
                 while (len < reach)
                 {
                     if (owner[c] != null || lake[c] != 0) { ok = false; break; }
-                    cells.Add(c); int r = rcv[c]; if (outlet[r] || r == c || (len > 90f && level[c] > z[c] + 4f)) break;     // a hollow: the water ends in a pan
+                    cells.Add(c); int r = rcv[c]; if (outlet[r] || r == c || (len > 90f && level[c] > z[c] + 4f) || Sandy(c)) break;     // the water ends in a pan or in the dunes
                     len += dist[c] * km; c = r;
                 }
                 if (!ok || len < 90f) continue;

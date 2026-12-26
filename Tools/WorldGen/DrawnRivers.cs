@@ -9,6 +9,7 @@ public sealed class DrawnRiver
     public int LakeIn, LakeOut;          // lake ids it comes from / runs into (0 = none)
     public float[] X, Y, S;              // km, S = km from the spring
     public float MouthS;                 // S where it meets the drawn shore
+    public float FullS;                  // S where the river has all its water (the head of the estuary, or the mouth)
     public float MouthQ;                 // m³/s
     /// <summary>Side arms of a delta: points and their share of the water.</summary>
     public List<((float x, float y)[] pts, float share)> Arms = new();
@@ -158,6 +159,7 @@ public static class DrawnRivers
         r.X = X.ToArray(); r.Y = Y.ToArray();
         Curve.Resample(ref r.X, ref r.Y, 0.7f);
         r.S = Curve.Along(r.X, r.Y);
+        r.FullS = !r.ToLake && KindOf(r.Id) == Mouth.Estuary ? r.MouthS - Reach(r.Size) : r.MouthS;
         if (!r.ToLake && KindOf(r.Id) == Mouth.Delta) AddArms(r, coast, seed);
         return r;
     }
@@ -172,6 +174,9 @@ public static class DrawnRivers
     }
 
     // ==================================================================== mouths
+
+    /// <summary>How far an estuary reaches inland (km).</summary>
+    static float Reach(float size) => 34f + 30f * size;
 
     static void AddArms(DrawnRiver r, Coast coast, int seed)
     {
@@ -240,7 +245,7 @@ public static class DrawnRivers
             }
             else if (kind == Mouth.Estuary)
             {
-                float L = 34f + 30f * size, wide = 3f + 3.8f * size;
+                float L = Reach(size), wide = 3f + 3.8f * size;
                 foreach (var (x, y, s) in Points(r, r.MouthS - L, r.MouthS + 6f))
                 {
                     float t = M.Clamp01((s - r.MouthS + L) / L), half = 1.15f + wide * MathF.Pow(t, 1.6f);
@@ -324,29 +329,39 @@ public static class DrawnRivers
                 bed[i] = MathF.Max(low, end + 0.03f * left);
                 if (r.FromLake) bed[i] = MathF.Min(bed[i], M.Lerp(end, level[r.LakeIn], M.Clamp01(left / r.MouthS)));
             }
-            for (int i = 0; i < n; i += Math.Max(1, (int)(0.6f * km / 0.7f)))
+            // the nearest point of the river for every cell in reach, then each cell is lowered once
+            float widest = 14f + 15f * r.Size; int edge = (int)(widest / km) + 2;
+            int x0 = Math.Max(0, (int)gx.Min() - edge), x1 = Math.Min(h.W - 1, (int)gx.Max() + edge), y0 = Math.Max(0, (int)gy.Min() - edge), y1 = Math.Min(h.H - 1, (int)gy.Max() + edge);
+            int bw = x1 - x0 + 1;
+            var near = new float[bw * (y1 - y0 + 1)]; var who = new int[near.Length]; Array.Fill(near, float.MaxValue);
+            for (int i = 0; i < n && r.S[i] <= r.MouthS + 2f; i += Math.Max(1, (int)(0.6f * km / 0.7f)))
             {
-                if (r.S[i] > r.MouthS + 2f) break;
-                float t = r.S[i] / r.MouthS;
-                float grow = 0.35f + 0.65f * M.Smooth(0f, 0.5f, r.FromLake ? 1f : t);
-                float floor = (1.2f + 1.9f * r.Size) * grow * (1f + 1.3f * nz.Fbm(r.S[i] / 24f, r.Size * 9f, 2)), reach = (14f + 15f * r.Size) * grow;
-                float steep = 3.5f + 0.022f * MathF.Min(bed[i], 1500f);
-                int R = (int)MathF.Ceiling(reach / km);
                 int cx = (int)gx[i], cy = (int)gy[i];
-                for (int y = Math.Max(0, cy - R); y <= Math.Min(h.H - 1, cy + R); y++)
-                    for (int x = Math.Max(0, cx - R); x <= Math.Min(h.W - 1, cx + R); x++)
+                for (int y = Math.Max(y0, cy - edge); y <= Math.Min(y1, cy + edge); y++)
+                    for (int x = Math.Max(x0, cx - edge); x <= Math.Min(x1, cx + edge); x++)
                     {
-                        int k = y * h.W + x;
-                        if (h.D[k] <= 0) continue;
-                        float d = Dist(x + 0.5f, y + 0.5f, gx[i], gy[i]) * km;
-                        if (d >= reach) continue;
-                        float side = MathF.Max(0f, d - floor);
-                        float lim = bed[i] + steep * MathF.Pow(side, 1.25f) + MathF.Min(0.8f * d, 3f) * (1f + 0.9f * nz.Perlin(x * km / 5f, y * km / 5f));   // levees, old channels
-                        float e = d / reach;
-                        lim += 1500f * e * e * e * e;           // the valley side runs out into the old ground
-                        if (lim < h.D[k]) h.D[k] = lim;
+                        float d = Sq(x + 0.5f - gx[i]) + Sq(y + 0.5f - gy[i]); int k = (y - y0) * bw + x - x0;
+                        if (d < near[k]) { near[k] = d; who[k] = i; }
                     }
             }
+            Parallel.For(y0, y1 + 1, y =>
+            {
+                for (int x = x0; x <= x1; x++)
+                {
+                    int k = (y - y0) * bw + x - x0, c = y * h.W + x;
+                    if (near[k] == float.MaxValue || h.D[c] <= 0) continue;
+                    int i = who[k]; float d = MathF.Sqrt(near[k]) * km;
+                    float grow = 0.35f + 0.65f * M.Smooth(0f, 0.5f, r.FromLake ? 1f : r.S[i] / r.MouthS);
+                    float floor = (1.2f + 1.9f * r.Size) * grow * (1f + 1.3f * nz.Fbm(r.S[i] / 24f, r.Size * 9f, 2));
+                    float reach = widest * grow * (1f + 0.5f * nz.Fbm(x * km / 14f, y * km / 14f, 3));
+                    if (d >= reach) continue;
+                    float side = MathF.Max(0f, d - floor);
+                    float bottom = bed[i] + 3f * side + MathF.Min(0.8f * d, 3f) * (1f + 0.9f * nz.Perlin(x * km / 5f, y * km / 5f));   // levees, old channels
+                    // the sides keep the old ground, only lower: spurs and gullies run down to the river
+                    float keep = MathF.Pow(M.Clamp01(side / MathF.Max(1f, reach - floor)), 0.75f);
+                    if (bottom < h.D[c]) h.D[c] = M.Lerp(bottom, h.D[c], keep);
+                }
+            });
         }
     }
 

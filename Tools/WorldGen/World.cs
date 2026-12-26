@@ -28,7 +28,7 @@ public sealed class World
         // ---------------------------------------------------------------- climate (coarse) & rivers
         DrawnRivers.Impose(h, coast, lands.Layers, warped: false);
         w.Climate = Climate.Build(h, coast.Land, 2048, 1024, seed, lands);
-        var rivers = w.RiverList = Rivers.Extract(h, w.Climate, coast, lands.Layers);
+        var rivers = w.RiverList = Rivers.Extract(h, w.Sand, w.Climate, coast, lands.Layers);
         Log.Info("Carving river valleys");
         w.RiverCover = Rivers.Carve(h, rivers, coast.Lake);
 
