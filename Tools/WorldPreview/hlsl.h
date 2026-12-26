@@ -12,6 +12,8 @@ struct float2; struct float3; struct float4;
 template <class V, int A, int B> struct Sw2 { float d[1]; operator V() const; };
 template <class V, int A, int B, int C> struct Sw3 { float d[1]; operator V() const; };
 
+template <class V, int A, int B, int C, int D> struct Sw4 { float d[1]; operator V() const; };
+
 struct float2
 {
     union { struct { float x, y; }; struct { float r, g; }; Sw2<float2, 1, 0> yx; Sw2<float2, 0, 0> xx; Sw3<float3, 0, 1, 0> xyx; };
@@ -38,17 +40,20 @@ struct float4
     union
     {
         struct { float x, y, z, w; }; struct { float r, g, b, a; };
-        Sw2<float2, 0, 1> xy; Sw2<float2, 0, 1> rg; Sw2<float2, 1, 2> yz; Sw2<float2, 2, 3> zw; Sw3<float3, 0, 1, 2> rgb; Sw3<float3, 0, 1, 2> xyz;
+        Sw2<float2, 0, 1> xy; Sw2<float2, 0, 1> rg; Sw2<float2, 1, 2> yz; Sw2<float2, 2, 3> zw; Sw3<float3, 0, 1, 2> rgb; Sw3<float3, 0, 1, 2> xyz; Sw4<float4, 1, 0, 2, 3> yxzw;
     };
     float4() {}
     float4(float v) : x(v), y(v), z(v), w(v) {}
     float4(float a_, float b_, float c_, float d_) : x(a_), y(b_), z(c_), w(d_) {}
+    float4(float2 v, float c_, float d_) : x(v.x), y(v.y), z(c_), w(d_) {}
     float4(float3 v, float d_) : x(v.x), y(v.y), z(v.z), w(d_) {}
 };
 typedef float2 half2; typedef float3 half3; typedef float4 half4;
 // swizzle 'xx' has the same letters in both sizes, so read through the raw floats
 template <class V, int A, int B> inline Sw2<V, A, B>::operator V() const { return V(d[A], d[B]); }
 template <class V, int A, int B, int C> inline Sw3<V, A, B, C>::operator V() const { return V(d[A], d[B], d[C]); }
+
+template <class V, int A, int B, int C, int D> inline Sw4<V, A, B, C, D>::operator V() const { return V(d[A], d[B], d[C], d[D]); }
 
 #define HL_OP(op) \
 inline float2 operator op(float2 a, float2 b) { return float2(a.x op b.x, a.y op b.y); } \

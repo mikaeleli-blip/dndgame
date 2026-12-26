@@ -180,7 +180,7 @@ namespace WorldMap
             Shader.SetGlobalFloat("_ParchmentBlend", parchment);
             Shader.SetGlobalFloat("_HeightScale", MapView.HeightScale);
             Shader.SetGlobalFloat("_PixelAngle", 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height));
-            Shader.SetGlobalFloat("_HazeDensity", 0.34f);      // per camera distance beyond the focus
+            Shader.SetGlobalFloat("_HazeDensity", 0.27f);      // per camera distance beyond the focus
             Shader.SetGlobalFloat("_CamDistance", Distance);
             CurrentDistance = Distance;
             cam.backgroundColor = Color.Lerp(MistColor, TableColor, parchment);

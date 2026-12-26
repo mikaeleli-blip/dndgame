@@ -252,7 +252,7 @@ static void Render(const View &v)
     // globals as MapCamera.Apply sets them
     _DayOfYear = optDay; _HeightScale = 4; _PatchQuads = 64; _CamDistance = v.dist;
     _ParchmentBlend = optParchment >= 0 ? optParchment : ParchmentFor(v.dist);
-    _HazeDensity = 0.34f;
+    _HazeDensity = 0.27f;
     _Time = float4(optTime / 20, optTime, optTime * 2, optTime * 3);
     float tanH = std::tan(20 * rad);
     _PixelAngle = pixelAngle = 2 * tanH / h;
