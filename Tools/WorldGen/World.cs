@@ -16,7 +16,7 @@ public sealed class World
     public Grid Macro;
     public Layers Layers;
 
-    public static World Build(SourceMap src, Coast coast, Grid macro, int seed, string outDir, Lands lands, Grid desertMask = null)
+    public static World Build(SourceMap src, Coast coast, Grid macro, int seed, string outDir, Lands lands)
     {
         var w = new World { Coast = coast, Macro = macro, Layers = lands.Layers };
         int W = Cfg.W, H = Cfg.H;
@@ -26,11 +26,9 @@ public sealed class World
         var h = Ground.Build(macro, coast, lands, seed, out w.Sand);
 
         // ---------------------------------------------------------------- climate (coarse) & rivers
-        w.Climate = Climate.Build(h, coast.Land, 2048, 1024, seed, desertMask);
-        var drain = RebuildDrainage(macro, coast);
-        var (rivers, _) = Rivers.Extract(macro, drain.d, drain.outlet, w.Climate, coast);
-        Rivers.ToWorld(rivers, coast);
-        w.RiverList = rivers;
+        DrawnRivers.Impose(h, coast, lands.Layers, warped: false);
+        w.Climate = Climate.Build(h, coast.Land, 2048, 1024, seed, lands);
+        var rivers = w.RiverList = Rivers.Extract(h, w.Sand, w.Climate, coast, lands.Layers);
         Log.Info("Carving river valleys");
         w.RiverCover = Rivers.Carve(h, rivers, coast.Lake);
 
@@ -85,23 +83,6 @@ public sealed class World
         float wx = 7f * warpNoise.Fbm(x / 60f, y / 60f, 3) + 3.4f * warpNoise.Fbm(x / 13f + 3.3f, y / 13f, 2) + 1.1f * warpNoise.Perlin(x / 4.5f + 1.7f, y / 4.5f);
         float wy = 7f * warpNoise.Fbm(x / 60f - 41.7f, y / 60f + 12.9f, 3) + 3.4f * warpNoise.Fbm(x / 13f - 8.1f, y / 13f + 5.5f, 2) + 1.1f * warpNoise.Perlin(x / 4.5f - 9.2f, y / 4.5f + 4.4f);
         return (wx, wy);
-    }
-
-    /// <summary>The macro drainage (same tree the stream-power used) for river tracing.</summary>
-    static (Drainage d, bool[] outlet) RebuildDrainage(Grid macro, Coast coast)
-    {
-        int w = macro.W, hh = macro.H, fac = Cfg.W / w;
-        var outlet = new bool[w * hh];
-        for (int y = 0; y < hh; y++)
-            for (int x = 0; x < w; x++)
-            {
-                int s = 0;
-                for (int j = 0; j < fac; j++) for (int i = 0; i < fac; i++) s += coast.Land[(y * fac + j) * Cfg.W + x * fac + i];
-                outlet[y * w + x] = s * 2 < fac * fac;
-            }
-        for (int x = 0; x < w; x++) { outlet[x] = true; outlet[(hh - 1) * w + x] = true; }
-        for (int y = 0; y < hh; y++) { outlet[y * w] = true; outlet[y * w + w - 1] = true; }
-        return (Drainage.Build(macro.D, outlet, w, hh), outlet);
     }
 
     // ==================================================================== cache: the finished world, for the baking stages

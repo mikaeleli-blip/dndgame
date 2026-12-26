@@ -4,7 +4,7 @@ using WorldGen;
 //   world:     coast, relief, climate, rivers, lakes → out/StreamingAssets and out/cache
 //   colour:    from the cache: albedo, splat, biomes        parchment: from the cache: the hand-drawn map
 //   --cache d  reads the finished world from another folder (colour and parchment only)
-string source = "source", outDir = "out", stage = "all", cache = null;
+string source = "source", outDir = "out", stage = "all", cache = null, macroDir = null;
 int seed = 1;
 for (int i = 0; i < args.Length; i++)
 {
@@ -14,6 +14,7 @@ for (int i = 0; i < args.Length; i++)
         case "--out": outDir = args[++i]; break;
         case "--seed": seed = int.Parse(args[++i]); break;
         case "--stage": stage = args[++i]; break;
+        case "--macro": macroDir = args[++i]; break;
         case "--cache": cache = args[++i]; break;
     }
 }
@@ -27,7 +28,10 @@ if (stage is "all" or "world")
 {
     var src = SourceMap.FromMask(Path.Combine(source, "land.png"));
     var coast = Coast.Build(src, seed, layers);
-    var (macro, lands) = Relief.Macro(coast, layers, seed);
+    DrawnRivers.OpenMouths(layers, coast);
+    // --macro d: take the macro relief of an earlier run (quick, while working on climate and rivers)
+    var (macro, lands) = macroDir == null ? Relief.Macro(coast, layers, seed)
+        : (IO.ReadFloats(Path.Combine(macroDir, "macro.f32"), 4096, 2048), Lands.Build(layers, coast, seed));
     Debug.Hillshade(Path.Combine(outDir, "debug_macro.png"), macro, 2f);
     world = World.Build(src, coast, macro, seed, outDir, lands);
     world.Export(outDir, seed);
