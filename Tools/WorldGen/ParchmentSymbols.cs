@@ -221,20 +221,22 @@ public static class Sign
         k.Fill(b[..n], s.Lit, 0f, Ink.Mode.Cover); k.Fill(b[..n], s.Lit, s.Tint, 0.1f, Ink.Mode.Paint);
         n = 0; b[n++] = new(x + 0.3f * cw, ty + 0.05f * h);
         for (int i = 0; i <= N; i++) b[n++] = Right(i / (float)N);
-        b[n++] = new(x + 0.2f * w, y + 0.05f * h); b[n++] = new(x + 0.09f * w, ty + 0.55f * h);
-        k.Fill(b[..n], s.Shade, s.Dark, s.Dark * 0.3f, Ink.Mode.Multiply);
+        b[n++] = new(x + 0.32f * w, y + 0.035f * h); b[n++] = new(x + 0.13f * w, y + 0.05f * h); b[n++] = new(x + 0.075f * w, ty + 0.62f * h); b[n++] = new(x + 0.05f * w, ty + 0.3f * h);
+        k.Fill(b[..n], s.Shade, s.Dark, 0f, Ink.Mode.Multiply);
         // the open mouth
         n = 0; for (int i = 0; i < 14; i++) { float a = i / 14f * 6.283f; b[n++] = new(x + cw * 1.02f * MathF.Cos(a), ty + 0.045f * h * MathF.Sin(a)); }
         k.Fill(b[..n], C(104, 48, 36), 0.95f);
         Span<V2> q = stackalloc V2[3];
-        // strokes that run down the cone from the rim, dense in the shade
-        for (float u = 0.04f; u < 1f; u += r.R(0.03f, 0.055f))
-        {
-            bool dark = u > 0.55f; if (!dark && r.P(0.55f)) continue;
-            float v0 = r.R(0.03f, dark ? 0.2f : 0.35f), v1 = MathF.Min(0.98f, v0 + r.R(0.25f, 0.6f)), vm = (v0 + v1) / 2;
-            q[0] = V2.Lerp(Left(v0), Right(v0), u); q[1] = V2.Lerp(Left(vm), Right(vm), u); q[2] = V2.Lerp(Left(v1), Right(v1), u);
-            k.Stroke(q, (dark ? 2f : 1.2f) * pen, 1.4f * pen, 0.4f, s.Ink, 0.85f);
-        }
+        // strokes that run down the cone: from the rim, and on a big one again lower down, dense in the shade
+        for (int row = 0; row < (h > 80 ? 3 : 1); row++)
+            for (float u = 0.04f; u < 0.99f; u += r.R(0.03f, 0.055f) / (1 + 0.35f * row))
+            {
+                float edge = 0.55f + 0.04f * row; bool dark = u > edge; if (!dark && r.P(0.55f + 0.1f * row)) continue;
+                float v0 = row * 0.27f + r.R(0.03f, dark ? 0.2f : 0.35f), v1 = MathF.Min(0.97f, v0 + r.R(0.2f, row == 0 ? 0.55f : 0.36f)), vm = (v0 + v1) / 2;
+                if (v0 > 0.86f) continue;
+                q[0] = V2.Lerp(Left(v0), Right(v0), u); q[1] = V2.Lerp(Left(vm), Right(vm), u); q[2] = V2.Lerp(Left(v1), Right(v1), u);
+                k.Stroke(q, (dark ? 2f : 1.2f) * pen, 1.4f * pen, 0.4f, s.Ink, 0.85f - 0.1f * row);
+            }
         Span<V2> o = stackalloc V2[N + 1];
         for (int i = 0; i <= N; i++) o[i] = Left(i / (float)N); k.Stroke(o, 2.2f * pen, 2f * pen, 0.7f, s.Ink, 0.95f, Ink.Mode.Paint, false);
         for (int i = 0; i <= N; i++) o[i] = Right(i / (float)N); k.Stroke(o, 3f * pen, 2.8f * pen, 0.8f, s.Ink, 0.95f, Ink.Mode.Paint, false);

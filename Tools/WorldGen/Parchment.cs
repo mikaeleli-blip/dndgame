@@ -4,7 +4,8 @@ namespace WorldGen;
 /// The hand-drawn map that is shown when the camera is far away: watercolour and ink on old paper.
 /// First the wash (land and sea colours, coast, water lines: ParchmentWash), then the rivers, then every sign from north to south
 /// so the nearer ones stand in front (placed by ParchmentPlan, drawn by ParchmentSymbols), then the show pieces (ParchmentDecor),
-/// last the paper itself with its folds and worn edges. Pen and brush are in ParchmentInk.
+/// last the paper itself with its folds and worn edges. Pen and brush are in ParchmentInk,
+/// the calm coastline that all of it follows in ParchmentCoast.
 /// </summary>
 public static partial class Bake
 {
@@ -16,16 +17,14 @@ public static partial class Bake
         Log.Info("Baking: parchment map");
         int W = Cfg.W, H = Cfg.H;
         var nz = new Noise(seed + 777);
-        var solid = new bool[W * H];
-        for (int i = 0; i < solid.Length; i++) solid[i] = w.Coast.Land[i] != 0 && w.Coast.Lake[i] == 0;
-        var shore = Edt.Signed(solid, W, H).Blur(1, 2);          // km to any water: + on dry land, - in sea and lakes
+        var shore = PaperCoast(w);                               // km to the drawn coast: + on dry land, - in sea and lakes
         var shoreSoft = shore.Downsample(2).GaussBlur(4f);       // rounder, for the outer water lines
         Log.Info("  shore distances");
 
         var rivers = MapRivers(w, shore, nz);
         var plan = new Planner(w, shore, nz, rivers);
         var marks = plan.Place();
-        Log.Info($"  {rivers.Count} rivers, {marks.Count} signs");
+        Log.Info($"  {plan.Volcanoes} volcanoes, {rivers.Count} rivers, {marks.Count} signs");
 
         var pix = Wash(w, shore, shoreSoft, plan, nz);
         var bare = (byte[])pix.Clone();
@@ -83,7 +82,7 @@ public static partial class Bake
 
     // ==================================================================== rivers
 
-    sealed class MapRiver { public V2[] P; public float[] W; public int Dry; }       // Dry: points up to the shore
+    sealed class MapRiver { public V2[] P; public float[] W; public int Dry; public bool Side; }       // Dry: points up to the shore
 
     /// <summary>The rivers of the drawing (along the real river of the world where it runs close by), and a few long side rivers.</summary>
     static List<MapRiver> MapRivers(World w, Grid shore, Noise nz)
@@ -103,7 +102,7 @@ public static partial class Bake
                 V2 g = new(shore.Bilinear(b.X - 8, b.Y) - shore.Bilinear(b.X + 8, b.Y), shore.Bilinear(b.X, b.Y - 8) - shore.Bilinear(b.X, b.Y + 8));     // the short way to the water
                 d = d * (0.8f / (d.Len + 1e-5f)) + g * (1f / (g.Len + 1e-5f)); path.Add(b + d * (4f / (d.Len + 1e-5f)));
             }
-            var river = Taper(path, 3f, 7.4f + 4.4f * l.Size);
+            var river = Taper(path, 3.6f, 9f + 5f * l.Size);
             while (river.Dry > 2 && (path[river.Dry - 1] - path[^1]).Len < 9f) river.Dry--;
             res.Add(river);
         }
@@ -111,10 +110,10 @@ public static partial class Bake
         int side = 0;
         foreach (var r in w.RiverList.Where(r => r.X.Count > 110).OrderByDescending(r => r.Q[^1]))
         {
-            if (side >= 7) break;
+            if (side >= 5) break;
             int n = r.X.Count, from = 0;
-            while (from < n - 1 && r.Q[from] < 250f) from++;
-            if (n - from < 110 || r.Q[^1] < 500f) continue;
+            while (from < n - 1 && r.Q[from] < 160f) from++;
+            if (n - from < 110 || r.Q[^1] < 400f) continue;
             V2 end = new(r.X[^1], r.Y[^1]);
             bool toWater = shore.Bilinear(end.X, end.Y) < 4f;
             float dEnd = 1e9f, dMid = 1e9f;
@@ -124,10 +123,14 @@ public static partial class Bake
                     dEnd = MathF.Min(dEnd, (p - end).Len);
                     for (int k = 0; k < 4; k++) { int j = from + (n - 1 - from) * k / 5; dMid = MathF.Min(dMid, (p - new V2(r.X[j], r.Y[j])).Len); }
                 }
-            if (!(toWater || dEnd < 14f) || dMid < 90f || toWater && dEnd < 220f) continue;
+            if (!(toWater || dEnd < 14f) || dMid < 170f || toWater && dEnd < 300f) continue;
             var path = new List<V2>();
             for (int i = from; i < n; i++) path.Add(new V2(r.X[i], r.Y[i]));
-            res.Insert(0, Taper(Smooth(path, 10), 1.4f, 4.6f)); side++;
+            path = Smooth(path, 60);
+            // a good side river has some length and bends; the rest would only look like scratches
+            float len = 0; for (int i = 1; i < path.Count; i++) len += (path[i] - path[i - 1]).Len;
+            if (len < 330f || (path[^1] - path[0]).Len > 0.84f * len) continue;
+            var sr = Taper(path, 1.2f, 4.2f); sr.Side = true; res.Insert(0, sr); side++;
         }
         return res;
     }
@@ -152,7 +155,7 @@ public static partial class Bake
         if (b - a < 20) return null;
         var p = new List<V2>();
         for (int i = a; i <= b; i++) p.Add(new V2(best.X[i], best.Y[i]));
-        return Smooth(p, 2);
+        return Smooth(p, 90);           // the tight meanders of the terrain would look like a worm at this width
 
         static int Near(River r, V2 p)
         {
@@ -205,7 +208,7 @@ public static partial class Bake
             {
                 int n = Math.Min(L + 1, end - a);
                 for (int i = 0; i < n; i++) w[i] = pass == 0 ? r.W[a + i] : MathF.Max(0, r.W[a + i] - 3.7f);
-                k.Line(r.P.AsSpan(a, n), w[..n], pass == 0 ? new(38, 66, 94) : new(112, 164, 188));
+                k.Line(r.P.AsSpan(a, n), w[..n], pass == 0 ? (r.Side ? new(78, 112, 128) : new(34, 62, 92)) : new(108, 164, 192));
             }
     }
 
