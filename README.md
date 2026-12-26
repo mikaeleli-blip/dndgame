@@ -222,7 +222,9 @@ For your own code (namespace `WorldMap`, units are km, x east, z north):
 ```
 python Tools/build_world.py
 ```
-Needs the .NET 8 SDK and Python 3 with numpy + pillow. The generator reads `Tools/WorldGen/source_map.png`
-(the hand-drawn continents: beige = land, blue = water, inked peaks = mountain ranges) and painted climate
-regions in `Tools/WorldGen/regions/` (e.g. `desert.png`, white = desert, world-aligned, any size), then copies the
-results into `Assets/WorldMap/Resources/World` and `Assets/StreamingAssets/World`.
+Needs the .NET 8 SDK and Python 3 with numpy + pillow. The generator reads `Tools/WorldGen/source/`, traced from
+Eli's drawing (`drawing.png`): `land.png` (coasts and lakes), `region.png` (snow, tundra, ash, temperate, steppe, desert,
+dark land, crater isle), `forest.png` and `features.json` (mountain ranges, rivers, landmarks). To change the world, edit
+those files, or edit the drawing and run `source/trace.py`. The results are copied into `Assets/WorldMap/Resources/World`
+and `Assets/StreamingAssets/World`. A full build takes 2 to 3 minutes. `--stage colour` or `--stage parchment` redoes
+only that part from the `cache` folder of an earlier build.

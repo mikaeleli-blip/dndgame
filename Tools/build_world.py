@@ -3,9 +3,9 @@ Regenerates the world and copies it into the Unity project.
 
     python Tools/build_world.py            (needs the .NET 8 SDK, Python 3 with numpy + pillow)
 
-Steps: run Tools/WorldGen (C#) on Tools/WorldGen/source_map.png → encode the colour maps as JPG →
+Steps: run Tools/WorldGen (C#) on Tools/WorldGen/source (traced from drawing.png) → encode the colour maps as JPG →
 copy textures to Assets/WorldMap/Resources/World and raw data to Assets/StreamingAssets/World.
-Painted climate regions live in Tools/WorldGen/regions (e.g. desert.png, white = desert).
+The climate regions are Tools/WorldGen/source/region.png.
 """
 import os, shutil, subprocess, sys
 
