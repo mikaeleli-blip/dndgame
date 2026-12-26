@@ -2,7 +2,10 @@
 //   build:  Tools/WorldPreview/build.sh [output file]
 //   use:    preview <generator out folder> <x km> <z km from the south> <distance km> <yaw> out.png [w h] [options]
 //           preview <generator out folder> -batch views.txt [options]     one view per line, the same words as above
+//            distance 0 = the opening view, the whole map fitted to the picture
 //   options: -base dir   folder for files the first one does not have (heights when only the colour stage was run)
+//            -show shadow|albedo|splat|lit   one ingredient of the picture, to find the cause of a flaw
+//            -detail 0..2   MapView.Detail, the quality switch
 //            -parchment 0..1   -day 0..365   -time s   -pitch degrees
 // The surface and river maths are not copied here: WorldSurface.hlsl of the game is compiled as C++ through hlsl.h.
 // Only the camera (MapCamera.cs), the sun (WorldBootstrap.cs), shadows and the rasteriser are written again below.
@@ -178,7 +181,8 @@ static void LoadWorld(bool needPaper)
 
 // ==================================================================== the game's camera: keep in step with MapCamera.cs
 struct View { float x, z, dist, yaw; std::string file; int w = 1600, h = 900; };
-static float optParchment = -1, optPitch = -1, optDay = 196, optTime = 3;
+static std::string optShow;
+static float optDetail = 2, optParchment = -1, optPitch = -1, optDay = 196, optTime = 3;
 static const float ParchmentStart = 2000, ParchmentEnd = 3900;
 
 static float PitchFor(float d)
@@ -188,6 +192,7 @@ static float PitchFor(float d)
     return mix(34.0f, 89.5f, t);
 }
 static float ParchmentFor(float d) { float t = unlerp(ParchmentStart, ParchmentEnd, d); return t * t * (3 - 2 * t); }
+static float FitDistance(float aspect) { return std::max(4696.0f, 8792.0f / aspect) / (2 * std::tan(0.34906585f)); }
 static float3 Background() { return lerp(MistColor(), SRGB(float3(0.11f, 0.095f, 0.08f)), float3(_ParchmentBlend)); }
 
 // ==================================================================== ray casting
@@ -202,7 +207,7 @@ static float Trace(float3 o, float3 d, float maxT)
     float top = maxDisplay * (1 - _ParchmentBlend);
     float t = o.y > top ? (o.y - top) / -d.y : 0, prev = t;
     float sea = d.y < 0 ? o.y / -d.y : maxT;
-    for (int i = 0; i < 3000 && t < sea && t < maxT; i++)
+    for (int i = 0; i < 3000 && t <= sea && t < maxT; i++)
     {
         float gap = o.y + d.y * t - Ground(o.x + d.x * t, o.z + d.z * t, MeshLod(t));
         if (gap <= 0)
@@ -211,10 +216,14 @@ static float Trace(float3 o, float3 d, float maxT)
             for (int k = 0; k < 9; k++) { float m = (a + b) * 0.5f; if (o.y + d.y * m > Ground(o.x + d.x * m, o.z + d.z * m, MeshLod(m))) a = m; else b = m; }
             return b;
         }
-        prev = t; t += std::max(t * pixelAngle * 0.8f, gap * 0.35f);
+        if (t >= sea * 0.999999f) break;
+        prev = t; t = std::min(t + std::max(t * pixelAngle * 0.8f, gap * 0.35f), sea);   // never past sea level: low plains lie just above it
     }
     return d.y < 0 && sea < maxT ? sea : -1;
 }
+
+static long sumTex, sumHash, sumPix;
+#pragma omp threadprivate(sumTex, sumHash, sumPix)
 
 static float SunShadow(float3 p, float3 l, float viewDist)
 {
@@ -225,7 +234,7 @@ static float SunShadow(float3 p, float3 l, float viewDist)
     {
         float y = p.y + l.y * t; if (y > top) break;
         float gap = y - Ground(p.x + l.x * t, p.z + l.z * t, lod);
-        lit = std::min(lit, saturate(0.5f + gap / (foot * 2.5f + 0.02f * t)));
+        lit = std::min(lit, saturate(0.5f + gap / (foot * 1.2f + 0.02f * t)));
         if (lit <= 0) break;
         t += std::max(std::max(foot, 0.2f), std::max(t * 0.05f, gap * 0.4f));
     }
@@ -250,7 +259,7 @@ static void Render(const View &v)
     const float rad = 3.14159265f / 180;
     int w = v.w, h = v.h;
     // globals as MapCamera.Apply sets them
-    _DayOfYear = optDay; _HeightScale = 4; _PatchQuads = 64; _CamDistance = v.dist;
+    _DayOfYear = optDay; _HeightScale = 4; _PatchQuads = 64; _MapDetail = optDetail; _CamDistance = v.dist;
     _ParchmentBlend = optParchment >= 0 ? optParchment : ParchmentFor(v.dist);
     _HazeDensity = 0.27f;
     _Time = float4(optTime / 20, optTime, optTime * 2, optTime * 3);
@@ -293,7 +302,12 @@ static void Render(const View &v)
         };
         s.dx = Step(RayDir(px + 1, py)); s.dy = Step(RayDir(px, py - 1));
         s.sunDir = sunDir; s.sunCol = sunCol; s.shadow = SunShadow(p, sunDir, dist); s.detail = 1;
-        return SurfaceColor(s);
+        if (optShow == "shadow") return float3(s.shadow);
+        if (optShow == "albedo") return float3(_WorldAlbedo.Grad(s.uv, s.dx * _WorldSize.zw, s.dy * _WorldSize.zw).rgb);
+        if (optShow == "splat") return float3(_WorldSplat.Grad(s.uv, s.dx * _WorldSize.zw, s.dy * _WorldSize.zw).rgb);
+        if (optShow == "lit") s.shadow = 1;      // everything but the cast shadows
+        long t0 = nTex, h0 = nHash; float3 c = SurfaceColor(s);
+        sumTex += nTex - t0; sumHash += nHash - h0; sumPix++; return c;
     };
 
     std::vector<float> depth((size_t)w * h); std::vector<float3> img((size_t)w * h);
@@ -318,6 +332,9 @@ static void Render(const View &v)
         img[i] = sum * float3(0.25f);
     }
     double t2 = Now();
+    long nt = 0, nh = 0, np = 0;
+    #pragma omp parallel reduction(+ : nt, nh, np)
+    { nt = sumTex; nh = sumHash; np = sumPix; sumTex = sumHash = sumPix = 0; }
 
     // rivers: the ribbons of RiverRenderer.cs, 4 samples per pixel, tested against the terrain depth
     if (_ParchmentBlend < 0.995f) for (auto &r : rivers)
@@ -370,7 +387,7 @@ static void Render(const View &v)
         }
     }
     WritePng(v.file, img, w, h);
-    fprintf(stderr, "%s  pitch %.0f parchment %.2f  trace %.1f shade %.1f rivers %.1f s\n", v.file.c_str(), pitch / rad, _ParchmentBlend, t1 - t0, t2 - t1, Now() - t2);
+    fprintf(stderr, "%s  pitch %.0f parchment %.2f  trace %.1f shade %.1f rivers %.1f s  per pixel %.1f textures %.0f hashes\n", v.file.c_str(), pitch / rad, _ParchmentBlend, t1 - t0, t2 - t1, Now() - t2, (double)nt / std::max(1L, np), (double)nh / std::max(1L, np));
 }
 
 int main(int argc, char **argv)
@@ -381,7 +398,7 @@ int main(int argc, char **argv)
     {
         std::string s = argv[i]; auto next = [&]() { if (i + 1 >= argc) Fail("no value after " + s); return std::string(argv[++i]); };
         if (s == "-batch") batch = next(); else if (s == "-base") dirB = next(); else if (s == "-parchment") optParchment = atof(next().c_str());
-        else if (s == "-day") optDay = atof(next().c_str()); else if (s == "-time") optTime = atof(next().c_str()); else if (s == "-pitch") optPitch = atof(next().c_str());
+        else if (s == "-day") optDay = atof(next().c_str()); else if (s == "-time") optTime = atof(next().c_str()); else if (s == "-show") optShow = next(); else if (s == "-detail") optDetail = atof(next().c_str()); else if (s == "-pitch") optPitch = atof(next().c_str());
         else a.push_back(s);
     }
     std::vector<View> views;
@@ -390,6 +407,7 @@ int main(int argc, char **argv)
         if (t.size() < 5) Fail("a view is: x z distance yaw out.png [w h]");
         View v; v.x = atof(t[0].c_str()); v.z = atof(t[1].c_str()); v.dist = atof(t[2].c_str()); v.yaw = atof(t[3].c_str()); v.file = t[4];
         if (t.size() > 6) { v.w = atoi(t[5].c_str()); v.h = atoi(t[6].c_str()); }
+        if (v.dist <= 0) v.dist = FitDistance((float)v.w / v.h);
         views.push_back(v);
     };
     if (a.empty()) { fprintf(stderr, "preview <out folder> <x km> <z km from south> <distance km> <yaw> out.png [w h] | <out folder> -batch views.txt\n"); return 1; }

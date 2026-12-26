@@ -2,7 +2,7 @@
 // and small rivers fade out as you zoom out (like a good map).
 Shader "WorldMap/River"
 {
-    Properties { }
+    Properties { [HideInInspector] _Unused ("Unused", Float) = 0 }
     SubShader
     {
         Tags { "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-10" }

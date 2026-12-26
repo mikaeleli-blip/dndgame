@@ -191,6 +191,7 @@ For your own code (namespace `WorldMap`, units are km, x east, z north):
   `MapCamera.CurrentDistance`; set `MapCamera.PointerBlocked` from your UI so the map ignores the wheel and drags over
   your panels
 - `MapView.HeightScale` (vertical exaggeration, 4) and `MapView.Parchment` (0 terrain … 1 parchment)
+- `MapView.Detail`: close-up quality, 2 (default) to 0, for weaker graphics cards
 
 ## Controls
 | | |
