@@ -90,6 +90,8 @@ public sealed class Coast
                     coarse = 1.1f * (0.7f + 1.3f * rk) * nz.Fbm(x / 11f, y / 11f, 4) * (0.4f + 0.6f * free);
                     if (volcano != null && (x - volcano.X) * (x - volcano.X) + (y - volcano.Y) * (y - volcano.Y) < 75f * 75f) { coarse *= 0.35f; free *= 0.1f; }      // the ring and its isle keep their size
                     float bays = ((9f + 8f * rk) * nz.Fbm(x / 58f + 9f, y / 58f - 14f, 3) + (3.5f + 3f * rk) * nz.Fbm(x / 21f - 27f, y / 21f + 36f, 2)) * free;
+                    // the drawing has a ruler-straight shore here: a headland between two coves
+                    if (MathF.Abs(x - 5880f) < 70f && MathF.Abs(y - 843f) < 40f) bays += 11f * MathF.Exp(-(x - 5878f) * (x - 5878f) / 90f) - 8f * MathF.Exp(-(x - 5900f) * (x - 5900f) / 130f) - 6f * MathF.Exp(-(x - 5860f) * (x - 5860f) / 60f);
                     d += (fine + coarse) * (1f - M.Smooth(7f, 16f, ad)) + bays * (1f - M.Smooth(12f, 30f, ad));
 
                     // fjords and drowned valleys: thin winding inlets into the rocky coasts
