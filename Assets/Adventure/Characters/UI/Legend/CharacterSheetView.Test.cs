@@ -163,6 +163,7 @@ namespace Adventure.Characters.UI
             if (item == null) return;
             string facts = item is MagicItem m ? Join(", ", m.Rarity, m.RequiresAttunement ? "attunement" : null, m.BaseType) : rules.Summary(item.Id) ?? "";
             line.Tip.Title = item.Name;
+            line.Tip.Icon = rules.IconOf(item.Id);
             line.Tip.Summary = facts;
             line.Tip.Text = () => rules.Describe(item.Id);
             StageUi.Show(line.Icon, "SmallIcons/" + rules.IconOf(item.Id), "SmallIcons/gear");

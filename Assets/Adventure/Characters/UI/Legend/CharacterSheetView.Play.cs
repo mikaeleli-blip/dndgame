@@ -27,10 +27,10 @@ namespace Adventure.Characters.UI
 
         // ---------- Clicks ----------
         /// <summary>A tip on hover, and a click (or Enter) that shows a card. 'act' gets advantage (Shift), disadvantage (Ctrl) or null.</summary>
-        T Act<T>(T e, string title, string summary, Func<IEnumerable<string>> text, string hint, Func<bool?, RollCard> act) where T : VisualElement
+        T Act<T>(T e, string title, string summary, Func<IEnumerable<string>> text, string hint, Func<bool?, RollCard> act, string icon = null) where T : VisualElement
         {
             if (string.IsNullOrEmpty(e.name)) e.name = title; // finds the element again after Rebuild
-            return Act(e, new TipText { Title = title, Summary = summary, Text = text, Choice = true, Hint = hint }, act);
+            return Act(e, new TipText { Title = title, Summary = summary, Text = text, Choice = true, Hint = hint, Icon = icon }, act);
         }
 
         T Act<T>(T e, TipText tip, Func<bool?, RollCard> act) where T : VisualElement
@@ -315,7 +315,7 @@ namespace Adventure.Characters.UI
                 chipArt.Set(chip, "plaque_on");
                 if (icon != null) chip.Add(chipArt.Icon(icon, "feature", "status__icon", true));
                 chip.Add(Ignored(Ui.Text(text, "plaque__text")));
-                status.Add(Act(chip, text, tip, null, hint, _ => click()));
+                status.Add(Act(chip, text, tip, null, hint, _ => click(), icon));
             }
             if (session.Play.Raging)
             {

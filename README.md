@@ -92,14 +92,26 @@ choose their prepared spells again (the **Prepare spells** plaque).
 
 All magic items of the compendium can be carried, but players get them from the game only. Attune to them (three at most), wear
 them, spend their charges, cast their spells, drink potions, read scrolls and study tomes from the inventory. Bonuses to Armor
-Class, saves, ability scores, attacks, damage, spells, speed and resistances count by themselves; everything else is in the
-item's text. Charges come back after a long rest.
+Class, saves, ability scores, attacks, damage, spells, speed and resistances count by themselves. Items with powers have
+buttons that roll their dice, name the save and spend the charge; others are switched on and off (boots of speed, ring of
+invisibility). Charges come back after a long rest.
+
+- What is only in an item's text is written out as data: `CharacterRules.MagicEffects.cs` (what counts while worn, and what is
+  switched on), `ItemPower.cs` (powers, extra damage on a hit, tables). About 40 items that only the story can decide are in
+  `ItemPower.TextOnly`. The tests compare every number with the item's text and fail for an item that is in none of these.
 
 - An item's id says exactly what it is: `item.ring-of-protection`, but `item.flame-tongue|gear.longsword` and
   `item.spell-scroll-3rd|spell.fireball`. `CharacterRules.Forms(id)` lists all precise ids of an open one, for loot tables;
   `CharacterSession.Take(id, 1)` hands it over. `LiftCurse` is for Remove Curse.
 - **Test**, at the lower left of a sheet, gives any item, money or condition. It is there only in the Unity editor
   (`CharacterSheetView.Test.cs`).
+
+### Hands
+
+As in the rules, there are two. A shield takes one, so two-handed weapons and crossbows ask to take it off first, and versatile
+weapons do their larger damage only with the other hand free. Attacking draws the weapon. After an attack with a light
+weapon the card offers the other hand's attack, without the ability modifier unless the fighting style adds it. Dueling
+counts by itself. Code: `CharacterSession.Hands.cs`; what is held is in `CharacterSheet.InHand`.
 
 ### Inventory
 

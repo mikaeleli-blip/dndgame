@@ -312,8 +312,8 @@ namespace Adventure.Characters.UI
         VisualElement SpellTip(VisualElement e, SpellLine s, bool onlyRitual = false)
         {
             string summary = Join("\n", rules.Summary(s.Id), s.Note);
-            if (!session.CanCast(s, onlyRitual)) return Tip(e, s.Name, summary, () => rules.Describe(s.Id));
-            return Act(e, s.Name, summary, () => rules.Describe(s.Id), onlyRitual ? "Not prepared. Click to cast as a ritual." : "Click to cast", adv => session.Cast(s, onlyRitual, adv));
+            if (!session.CanCast(s, onlyRitual)) return Tip(e, s.Name, summary, () => rules.Describe(s.Id), s.Id);
+            return Act(e, s.Name, summary, () => rules.Describe(s.Id), onlyRitual ? "Not prepared. Click to cast as a ritual." : "Click to cast", adv => session.Cast(s, onlyRitual, adv), s.Id);
         }
 
         // ---------- Attacks ----------
@@ -369,7 +369,7 @@ namespace Adventure.Characters.UI
                 if (third) box.Add(Fitted(details.Substring(a.Damage.Length + 2), "strike__note", LegendText.Body, 17, 15, x, middle + 20, width, 24));
             }
             string note = Join("\n", a.Damage, a.Note, a.Proficient ? null : "Not proficient: no proficiency bonus");
-            return Act(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)), RollHint, adv => session.Attack(a, adv));
+            return Act(box, title + " " + Ui.Signed(a.AttackBonus) + " to hit", note, item == null ? null : (Func<IEnumerable<string>>)(() => rules.Describe(item.Id)), RollHint, adv => session.Attack(a, adv), item == null ? "feature.martial-arts" : rules.IconOf(item.Id));
         }
 
         /// <summary>"1d6−1 bludgeoning, or 1d8−1 two-handed": the damage and as many short notes as fit. All are in the tip.</summary>
@@ -413,9 +413,10 @@ namespace Adventure.Characters.UI
                     var box = Box("small", 6 + i % 2 * 211, y + i / 2 * p.Gear, 210, p.Gear);
                     box.Add(art.Icon(rules.IconOf(item.Id), IconKind(item.Id), "small__icon", true));
                     var label = Ignored(Ui.Text(gearNames[i], "small__name"));
-                    Fit(label, LegendText.Body, item.Worn ? 128 : item.PutAway ? 108 : 176, 18.5f, 15);
+                    string mark = item.PutAway ? "put away" : item.Worn ? "worn" : session.HandOf(item.Id) != null ? "held" : null;
+                    Fit(label, LegendText.Body, item.PutAway ? 108 : mark != null ? 128 : 176, 18.5f, 15);
                     box.Add(label);
-                    if (item.Worn || item.PutAway) box.Add(Ignored(Ui.Text(item.PutAway ? "put away" : "worn", "small__worn")));
+                    if (mark != null) box.Add(Ignored(Ui.Text(mark, "small__worn")));
                     root.Add(GearTip(box, item));
                 }
             else
@@ -458,7 +459,7 @@ namespace Adventure.Characters.UI
         VisualElement GearTip(VisualElement e, ItemLine item)
         {
             string weight = item.WeightLb is double w && w > 0 ? w.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
-            return Act(e, GearName(item), Join(", ", item.Worn ? "Worn" : item.PutAway ? "Put away" : null, item.Attuned ? "attuned" : null, weight), () => rules.Describe(item.Id), GearHint, _ => session.ItemCard(item.Id));
+            return Act(e, GearName(item), Join(", ", item.Worn ? "Worn" : item.PutAway ? "Put away" : session.HandOf(item.Id) is string hand ? char.ToUpperInvariant(hand[0]) + hand.Substring(1) : null, item.Attuned ? "attuned" : null, weight), () => rules.Describe(item.Id), GearHint, _ => session.ItemCard(item.Id), rules.IconOf(item.Id));
         }
     }
 }

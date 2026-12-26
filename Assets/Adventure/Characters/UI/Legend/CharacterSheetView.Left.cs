@@ -71,7 +71,7 @@ namespace Adventure.Characters.UI
             string bonus = s.Expertise ? ", expertise " + Ui.Signed(2 * sheet.ProficiencyBonus)
                 : s.Proficient ? ", proficient " + Ui.Signed(sheet.ProficiencyBonus) : ", not proficient";
             return Act(box, s.Name + " " + Ui.Signed(s.Modifier), s.AbilityName + " " + Ui.Signed(ability) + bonus
-                + (s.Disadvantage == null ? "" : ", disadvantage from " + s.Disadvantage), () => rules.Describe(s.Id), RollHint, adv => session.Skill(s, adv));
+                + (s.Disadvantage == null ? "" : ", disadvantage from " + s.Disadvantage), () => rules.Describe(s.Id), RollHint, adv => session.Skill(s, adv), s.Id);
         }
 
         // ---------- Features and proficiencies ----------
@@ -125,7 +125,7 @@ namespace Adventure.Characters.UI
                     refresh.Add(Update);
                     Update();
                 }
-                grid.Add(session.CanUse(f.RefId) ? Act(box, f.Name, f.Source, () => f.Description, "Click to use", _ => session.Use(f)) : Tip(box, f.Name, f.Source, () => f.Description));
+                grid.Add(session.CanUse(f.RefId) ? Act(box, f.Name, f.Source, () => f.Description, "Click to use", _ => session.Use(f), f.RefId) : Tip(box, f.Name, f.Source, () => f.Description, f.RefId));
             }
             if (sheet.Features.Count == 0) root.Add(Text("None yet", "small__name", LeftX, 574, 200, 24));
             area.Add(grid);

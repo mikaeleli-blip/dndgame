@@ -237,6 +237,7 @@ namespace Adventure.Characters.UI
                 row.Index = index;
                 if (gear == null) return;
                 row.Tip.Title = gear.Name;
+                row.Tip.Icon = gear.Id;
                 row.Tip.Summary = context.Rules.Summary(gear.Id);
                 row.Tip.Text = () => context.Rules.Describe(gear.Id);
                 context.Draft.Purchases.TryGetValue(gear.Id, out int count);

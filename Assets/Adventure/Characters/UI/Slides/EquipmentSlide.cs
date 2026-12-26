@@ -315,7 +315,7 @@ namespace Adventure.Characters.UI
                 string name = coin ? gold.Quantity + (gold.Unit == "gp" ? " gold pieces" : " " + gold.Unit) : Times(StageUi.Natural(SlideUi.Name(Data, things[i].id)), things[i].count);
                 StageUi.Fitted(b, name, "st-shelf__name", LegendText.Line, 0, 118, middle * 2, 32, 19, 15);
                 if (coin) Kit.Tip(b, name, "From " + background.Name);
-                else Kit.Tip(b, name, "From " + things[i].source + ". " + (Rules.Summary(things[i].id) ?? ""), Describer(things[i].id));
+                else Kit.Tip(b, name, "From " + things[i].source + ". " + (Rules.Summary(things[i].id) ?? ""), Describer(things[i].id), false, things[i].id);
             }
         }
 

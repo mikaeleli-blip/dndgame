@@ -69,7 +69,7 @@ namespace Adventure.Characters.UI
         {
             var button = Kit.Press(glass, "s:background:" + background.Id, () => Choose(background.Id), "background-only");
             LegendFrame.Place(button, x - size / 2, y - size / 2, size, size);
-            Kit.Tip(button, background.Name, Rules.Summary(background.Id), () => Rules.Describe(background.Id), true);
+            Kit.Tip(button, background.Name, Rules.Summary(background.Id), () => Rules.Describe(background.Id), true, background.Id);
             if (chosen)
             {
                 RaceParts.Line(glass, background.Name, "background-name", x - 156, 912, 312, 26, 20);
@@ -113,7 +113,7 @@ namespace Adventure.Characters.UI
                 else button.Add(LegendFrame.Place(Kit.Icon(background.Id, "background"), 32, 32, 60, 60));
                 RaceParts.Line(button, background.Name, "background-one__name", 7, 124, 110, 26, LegendText.Fit(on ? LegendText.Heading : LegendText.Line, background.Name, 106, on ? 20 : 17, 15))
                     .AddToClassList("cut");
-                Kit.Tip(button, background.Name, Rules.Summary(background.Id), () => Rules.Describe(background.Id), true);
+                Kit.Tip(button, background.Name, Rules.Summary(background.Id), () => Rules.Describe(background.Id), true, background.Id);
             }
         }
 

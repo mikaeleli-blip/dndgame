@@ -88,7 +88,7 @@ namespace Adventure.Characters.UI
             picture.AddToClassList("race-window__picture");
             button.Add(picture);
             RaceParts.Line(button, race.Name, "race-window__name", 0, 248, 132, 26, LegendText.Fit(on ? LegendText.Heading : LegendText.Line, race.Name, 126, on ? 20 : 18, 15)).AddToClassList("cut");
-            return Kit.Tip(button, race.Name, Rules.Summary(id), () => new[] { RaceWords.Of(id) }, true);
+            return Kit.Tip(button, race.Name, Rules.Summary(id), () => new[] { RaceWords.Of(id) }, true, id);
         }
 
         // ---------- Parchment ----------

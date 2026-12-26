@@ -230,10 +230,10 @@ namespace Adventure.Characters.UI
             return e;
         }
 
-        T Tip<T>(T e, string title, string summary, Func<IEnumerable<string>> text = null) where T : VisualElement
+        T Tip<T>(T e, string title, string summary, Func<IEnumerable<string>> text = null, string icon = null) where T : VisualElement
         {
             e.pickingMode = PickingMode.Position;
-            e.AddManipulator(new LegendTip(tips, new TipText { Title = title, Summary = summary, Text = text }));
+            e.AddManipulator(new LegendTip(tips, new TipText { Title = title, Summary = summary, Text = text, Icon = icon }));
             return e;
         }
 

@@ -9,6 +9,8 @@ namespace Adventure.Characters.UI
     public sealed class TipText
     {
         public string Title, Summary;
+        /// <summary>The compendium id whose picture is shown large. Without a picture the tip has words only.</summary>
+        public string Icon;
         public Func<IEnumerable<string>> Text;
         /// <summary>On something to choose the left click chooses, so there the right button keeps the tip open.</summary>
         public bool Choice;
@@ -74,6 +76,7 @@ namespace Adventure.Characters.UI
         readonly LegendStage stage;
         readonly VisualElement bubble = Ui.Box("glass"), body = new VisualElement();
         readonly Label title = Ui.Text("", "glass__title"), summary = Ui.Text("", "glass__summary"), hint = Ui.Text("", "glass__hint");
+        readonly VisualElement head = Ui.Box("glass__head"), words = Ui.Box("glass__words"), icon = Ui.Box("glass__icon");
         readonly ScrollView scroll;
         readonly IVisualElementScheduledItem opening, fitting;
         int fits;
@@ -112,8 +115,11 @@ namespace Adventure.Characters.UI
             });
             fitting.Pause();
             scroll.Add(body);
-            bubble.Add(title);
-            bubble.Add(summary);
+            words.Add(title);
+            words.Add(summary);
+            head.Add(icon);
+            head.Add(words);
+            bubble.Add(head);
             bubble.Add(scroll);
             bubble.Add(hint);
             bubble.style.display = DisplayStyle.None;
@@ -197,19 +203,22 @@ namespace Adventure.Characters.UI
             longHint = Join(wanted.Hint, wanted.Choice ? "Right-click to keep open and scroll" : "Click to keep open and scroll");
             hint.text = wanted.Hint ?? longHint;
             title.text = wanted.Title ?? "";
+            var picture = wanted.Icon == null ? null : LegendArt.Find("Icons/" + wanted.Icon);
+            icon.style.display = picture == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (picture != null) icon.style.backgroundImage = new StyleBackground(picture);
             body.Clear();
             var text = wanted.Text;
             string line = wanted.Summary;
-            var words = new List<string>();
-            if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) words.Add(p); }, out var error)) words.Add(error);
+            var lines = new List<string>();
+            if (text != null && !Ui.Try(() => { foreach (var p in text()) if (!string.IsNullOrWhiteSpace(p)) lines.Add(p); }, out var error)) lines.Add(error);
             if (!string.IsNullOrEmpty(line))
             {
                 // Some summaries are the beginning of the text: say it once.
-                words.RemoveAll(p => p == line);
+                lines.RemoveAll(p => p == line);
                 string start = line.TrimEnd('\u2026', '.', ' ');
-                if (start.Length > 0 && words.Exists(p => p.StartsWith(start, StringComparison.Ordinal))) line = null;
+                if (start.Length > 0 && lines.Exists(p => p.StartsWith(start, StringComparison.Ordinal))) line = null;
             }
-            foreach (var p in words) body.Add(Ui.Text(p, "glass__text"));
+            foreach (var p in lines) body.Add(Ui.Text(p, "glass__text"));
             summary.text = line ?? "";
             summary.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
             scroll.style.display = body.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;

@@ -109,7 +109,7 @@ namespace Adventure.Characters.UI
             button.RegisterCallback<PointerLeaveEvent>(_ => Lift(false));
             button.RegisterCallback<FocusInEvent>(_ => { if (KeyboardFocus.Active) Lift(true); });
             button.RegisterCallback<FocusOutEvent>(_ => Lift(false));
-            return Kit.Tip(button, entry.Name, shut ? "The class of a finished character stays" : Rules.Summary(id), () => new[] { ClassWords.Of(id) }, true);
+            return Kit.Tip(button, entry.Name, shut ? "The class of a finished character stays" : Rules.Summary(id), () => new[] { ClassWords.Of(id) }, true, id);
         }
 
         // ---------- Parchment ----------

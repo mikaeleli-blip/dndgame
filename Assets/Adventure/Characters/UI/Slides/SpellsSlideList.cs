@@ -183,6 +183,7 @@ namespace Adventure.Characters.UI
             context.Rules.Data.TryGet<Spell>(option.Key, out var spell);
             row.Button.name = "s:slot:" + slot.Key + ":" + option.Key;
             row.Tip.Title = option.Label;
+            row.Tip.Icon = option.Key;
             row.Tip.Summary = option.Summary;
             row.Tip.Text = () => context.Rules.Describe(option.Key);
             StageUi.Show(row.Icon, "Icons/" + option.Key, "Icons/spell");

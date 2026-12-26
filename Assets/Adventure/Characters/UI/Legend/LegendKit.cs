@@ -157,13 +157,13 @@ namespace Adventure.Characters.UI
             if (entry == null) return element;
             // The summaries of the others are the first sentence of the text itself.
             bool own = entry is Gear || entry is Spell || entry is Race || entry is Subrace || entry is CharacterClass || entry is Skill || entry is Language;
-            return Tip(element, entry.Name, own ? rules.Summary(id) : null, () => rules.Describe(id), choice);
+            return Tip(element, entry.Name, own ? rules.Summary(id) : null, () => rules.Describe(id), choice, id);
         }
 
-        public T Tip<T>(T element, string title, string summary, Func<IEnumerable<string>> text = null, bool choice = false) where T : VisualElement
+        public T Tip<T>(T element, string title, string summary, Func<IEnumerable<string>> text = null, bool choice = false, string icon = null) where T : VisualElement
         {
             element.pickingMode = PickingMode.Position;
-            element.AddManipulator(new LegendTip(Tips, new TipText { Title = title, Summary = summary, Text = text, Choice = choice }));
+            element.AddManipulator(new LegendTip(Tips, new TipText { Title = title, Summary = summary, Text = text, Choice = choice, Icon = icon }));
             return element;
         }
 
@@ -191,7 +191,7 @@ namespace Adventure.Characters.UI
             Text(words, text, "plate__name").style.fontSize = LegendText.Fit(LegendText.Heading, text, room, blocked == null ? 21.5f : 19, SmallestName);
             if (blocked != null) Text(words, blocked, "plate__why");
             if (note != null) Text(plate, note, "plate__note");
-            if (blocked != null) Tip(plate, text, blocked, id == null ? (Func<IEnumerable<string>>)null : () => rules.Describe(id), true);
+            if (blocked != null) Tip(plate, text, blocked, id == null ? (Func<IEnumerable<string>>)null : () => rules.Describe(id), true, id);
             else if (id != null) Tip(plate, id, true);
             return plate;
         }
