@@ -43,7 +43,8 @@ namespace WorldMap
                 foreach (var r in bucket)
                 {
                     var p = r.Points;
-                    float along = 0;
+                    float along = 0, length = 0;
+                    for (int i = 1; i < p.Length; i++) length += Vector2.Distance(p[i - 1], p[i]);
                     int start = pos.Count;
                     for (int i = 0; i < p.Length; i++)
                     {
@@ -58,7 +59,7 @@ namespace WorldMap
                             pos.Add(new Vector3(p[i].x, 0f, p[i].y));
                             nrm.Add(new Vector3(side.x, 0f, side.y));
                             uv0.Add(new Vector2(s, half));
-                            uv1.Add(new Vector2(q, along));
+                            uv1.Add(new Vector2(q, Mathf.Min(along, length - along)));     // the shader melts the ends into the sea and the lakes
                         }
                         min = Vector2.Min(min, p[i]); max = Vector2.Max(max, p[i]);
                     }

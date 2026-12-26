@@ -35,13 +35,13 @@ Shader "WorldMap/River"
                 float4 positionOS : POSITION;   // centre line (km), y unused
                 float3 normalOS : NORMAL;       // sideways direction in xz
                 float2 uv0 : TEXCOORD0;         // x = side (-1/+1), y = real half width (km)
-                float2 uv1 : TEXCOORD1;         // x = discharge (m3/s), y = distance along (km)
+                float2 uv1 : TEXCOORD1;         // x = discharge (m3/s), y = distance to the nearer end (km)
             };
             struct RiverVaryings
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
-                float3 data : TEXCOORD1;        // side, alpha, along
+                float4 data : TEXCOORD1;        // side, alpha, mouth
             };
 
             RiverVaryings Vert(RiverAttributes v)
@@ -52,18 +52,19 @@ Shader "WorldMap/River"
                 r.s = v.uv0.x;
                 r.halfKm = v.uv0.y;
                 r.q = v.uv1.x;
+                r.endKm = v.uv1.y;
                 RiverPoint p = RiverVertex(r);
                 RiverVaryings o;
                 o.positionWS = p.posWS;
                 o.positionCS = TransformWorldToHClip(p.posWS);
-                o.data = float3(v.uv0.x, p.vis, v.uv1.y);
+                o.data = float4(v.uv0.x, p.vis, p.mouth);
                 return o;
             }
 
             half4 Frag(RiverVaryings i) : SV_Target
             {
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
-                float4 c = RiverColor(i.positionWS, i.data.x, i.data.y, sun.direction, sun.color, sun.shadowAttenuation);
+                float4 c = RiverColor(i.positionWS, i.data.x, i.data.y, i.data.zw, sun.direction, sun.color, sun.shadowAttenuation);
                 clip(c.a - 0.004);
                 return half4(c);
             }

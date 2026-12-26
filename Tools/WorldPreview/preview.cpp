@@ -339,17 +339,19 @@ static void Render(const View &v)
     // rivers: the ribbons of RiverRenderer.cs, 4 samples per pixel, tested against the terrain depth
     if (_ParchmentBlend < 0.995f) for (auto &r : rivers)
     {
-        struct Pt { float3 p; float sx, sy, z, vis; }; std::vector<Pt> pts(r.p.size() * 2);
-        size_t n = r.p.size(); float reach = v.dist * 6 + 50;
+        struct Pt { float3 p; float sx, sy, z, vis; float2 mouth; }; std::vector<Pt> pts(r.p.size() * 2);
+        size_t n = r.p.size(); float reach = v.dist * 6 + 50, total = 0, along = 0;
+        for (size_t i = 1; i < n; i++) total += length(r.p[i] - r.p[i - 1]);
         for (size_t i = 0; i < n; i++)
         {
+            if (i) along += length(r.p[i] - r.p[i - 1]);
             if (std::fabs(r.p[i].x - v.x) > reach || std::fabs(r.p[i].y - v.z) > reach) { pts[i * 2].z = pts[i * 2 + 1].z = -1; continue; }
             float2 a = r.p[i ? i - 1 : 0], b = r.p[std::min(n - 1, i + 1)], t = b - a; float l = length(t); if (l > 0) t = t / float2(l);
             float q = i < r.q.size() ? r.q[i] : 50;
             for (int s = 0; s < 2; s++)
             {
-                RiverIn in; in.centre = r.p[i]; in.side = float2(-t.y, t.x); in.s = s ? 1 : -1; in.halfKm = 0.0021f * std::sqrt(std::max(q, 1.0f)); in.q = q;
-                RiverPoint o = RiverVertex(in); Pt &k = pts[i * 2 + s]; k.p = o.posWS; k.vis = o.vis;
+                RiverIn in; in.centre = r.p[i]; in.side = float2(-t.y, t.x); in.s = s ? 1 : -1; in.halfKm = 0.0021f * std::sqrt(std::max(q, 1.0f)); in.q = q; in.endKm = std::min(along, total - along);
+                RiverPoint o = RiverVertex(in); Pt &k = pts[i * 2 + s]; k.p = o.posWS; k.vis = o.vis; k.mouth = o.mouth;
                 float3 c = o.posWS - cam; k.z = dot(c, fwd);
                 if (k.z > 0.01f) { k.sx = (dot(c, right) / k.z / (tanH * w / h) + 1) * 0.5f * w; k.sy = (1 - dot(c, up) / k.z / tanH) * 0.5f * h; }
             }
@@ -380,7 +382,7 @@ static void Render(const View &v)
                 if (t > 0 && z > t * 1.0008f) continue;
                 float3 p = A.p * float3(wa) + B.p * float3(wb) + C.p * float3(wc);
                 float dist = length(p - cam);
-                float4 c = RiverColor(p, sA * wa + sB * wb + sC * wc, A.vis * wa + B.vis * wb + C.vis * wc, sunDir, sunCol, SunShadow(p, sunDir, dist));
+                float4 c = RiverColor(p, sA * wa + sB * wb + sC * wc, A.vis * wa + B.vis * wb + C.vis * wc, A.mouth * float2(wa) + B.mouth * float2(wb) + C.mouth * float2(wc), sunDir, sunCol, SunShadow(p, sunDir, dist));
                 if (c.a < 0.004f) continue;
                 float3 &o = img[(size_t)y * w + x]; o = lerp(o, c.rgb, float3(c.a * hit * 0.25f));
             }

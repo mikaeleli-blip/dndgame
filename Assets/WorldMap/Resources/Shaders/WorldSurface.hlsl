@@ -715,8 +715,11 @@ float3 SurfaceColor(SurfaceIn i)
 
 // ==================================================================== rivers
 
-struct RiverIn { float2 centre, side; float s, halfKm, q; };   // side = unit vector across, s = -1 / +1
-struct RiverPoint { float3 posWS; float vis; };
+struct RiverIn { float2 centre, side; float s, halfKm, q, endKm; };   // side = unit vector across, s = -1 / +1, endKm = way along the river to its nearer end
+struct RiverPoint { float3 posWS; float vis; float2 mouth; };         // mouth.x = 0 inland .. 1 where the river meets the sea or a lake, y = fade at its very end
+
+// How far out in the sea or in a lake (km, negative on land)
+float WetKm(float2 water) { return max(-water.x, water.y); }
 
 RiverPoint RiverVertex(RiverIn v)
 {
@@ -730,6 +733,13 @@ RiverPoint RiverVertex(RiverIn v)
     o.vis = saturate((v.q - qMin) / max(qMin, 1.0)) * saturate(1.0 - _ParchmentBlend * 2.2);
     float minHalf = pix * lerp(0.5, 2.3, saturate(log10(max(v.q, 1.0)) / 3.8));
     float hw = max(v.halfKm * 2.0, minHalf) * 1.25;   // drawn twice as wide as real; the outer part is the soft bank
+    // the mouth: the last kilometres open like a funnel, and the ribbon has faded away before it ends
+    float wet = WetKm(SAMPLE_TEXTURE2D_LOD(_WorldWater, sampler_WorldWater, WorldUV(v.centre), 0.0).rg * 25.5 - 12.8);
+    float atWater = smoothstep(-6.0, -1.5, wet);
+    float reach = 4.0 + hw * 2.0;
+    o.mouth.x = atWater * (1.0 - smoothstep(0.0, reach, v.endKm));
+    o.mouth.y = lerp(1.0, smoothstep(0.0, clamp(hw * 1.2, 1.3, 5.0), v.endKm), atWater);
+    hw *= 1.0 + 1.6 * o.mouth.x * o.mouth.x;
     float3 p = c + float3(v.side.x, 0, v.side.y) * (v.s * hw);
     p.y = DisplayY(ShapeM(WorldUV(p.xz), 0));
     p.y = max(p.y, c.y) + dist * 0.0015 + 0.002;      // float just above the carved channel
@@ -738,14 +748,18 @@ RiverPoint RiverVertex(RiverIn v)
 }
 
 // side -1..1, returns colour and alpha
-float4 RiverColor(float3 posWS, float side, float vis, float3 sunDir, float3 sunCol, float shadow)
+float4 RiverColor(float3 posWS, float side, float vis, float2 mouth, float3 sunDir, float3 sunCol, float shadow)
 {
     float3 toCam = _WorldSpaceCameraPos - posWS;
     float viewDist = length(toCam);
     float3 V = toCam / viewDist;
     float s = abs(side);
-    float water = 1.0 - smoothstep(0.50, 0.80, s);
-    float bank = 1.0 - smoothstep(0.70, 1.0, s);
+    // over open water the river melts into it: the colour of the shallows, no banks, soft sides, then nothing
+    float2 ruv = WorldUV(posWS.xz), ddU = float2(_WorldHeightTexel.x, 0.0), ddV = float2(0.0, _WorldHeightTexel.y);
+    float wet = WetKm(ShoreKm(ruv, ddU, ddV, 0.0));
+    float melt = max(mouth.x, smoothstep(-0.6, 0.3, wet));
+    float water = 1.0 - smoothstep(lerp(0.50, 0.15, melt), lerp(0.80, 0.95, melt), s);
+    float bank = (1.0 - smoothstep(0.70, 1.0, s)) * (1.0 - melt);
     float tMean = SAMPLE_TEXTURE2D_LOD(_WorldClimT, sampler_WorldClimT, WorldUV(posWS.xz), 0.0).r;
     float cold = saturate((8.0 - tMean) / 9.0);
     // deeper in the middle; the bank is damp dark ground
@@ -753,19 +767,24 @@ float4 RiverColor(float3 posWS, float side, float vis, float3 sunDir, float3 sun
     // the water takes on some of the land it runs through
     float3 ground = SAMPLE_TEXTURE2D_LOD(_WorldAlbedo, sampler_WorldAlbedo, WorldUV(posWS.xz), 2.0).rgb;
     body = lerp(body, ground * float3(0.40, 0.50, 0.56), 0.22);
+    float3 shallows = WaterColor(2.0 + 4.0 * max(wet, 0.0), cold);
+    float foul = FoulWater(posWS.xz);
+    shallows = lerp(shallows, Grey(shallows) * float3(0.46, 0.66, 0.74) + float3(0.004, 0.012, 0.016), foul * 0.78) * (1.0 - 0.30 * foul);
+    body = lerp(body, shallows, melt);
     // in the snow a river is pale ice with a dark seam of open water, between snowy banks
     float frost = smoothstep(0.25, 0.6, SAMPLE_TEXTURE2D_LOD(_WorldSplat, sampler_WorldSplat, WorldUV(posWS.xz), 3.0).b);
     float3 ice = lerp(float3(0.30, 0.43, 0.52), float3(0.50, 0.62, 0.70), saturate(s * 1.5 + (VNoise(posWS.xz * 0.7) - 0.5) * 0.7));
-    body = lerp(body, ice, frost * 0.9);
+    body = lerp(body, ice, frost * 0.9 * (1.0 - melt));
     float3 bankCol = lerp(float3(0.045, 0.050, 0.030), float3(0.60, 0.68, 0.78), frost);
     float3 light = sunCol * (0.70 * shadow) + 0.30;
     float fres = 0.02 + 0.98 * pow(1.0 - saturate(V.y), 5.0);
     float glint = pow(saturate(normalize(sunDir + V).y), 60.0) * 0.05 * shadow;
     float3 col = lerp(body * light, float3(0.36, 0.52, 0.72), fres * 0.6) + sunCol * glint;
-    col = lerp(bankCol * light, col, water);
+    col = lerp(lerp(bankCol * light, col, melt), col, water);
     col = Shoulder(AddHaze(col, posWS, V, viewDist, sunDir));
     float inside = 1.0 - MistCover(posWS.xz, EdgeKm(posWS.xz));
-    return float4(col, lerp(bank * 0.45, 0.94, water) * vis * inside);
+    float open = 1.0 - smoothstep(-0.05, 0.75, wet);
+    return float4(col, lerp(bank * 0.45, 0.94, water) * vis * inside * mouth.y * open);
 }
 
 #endif

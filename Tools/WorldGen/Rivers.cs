@@ -416,9 +416,19 @@ public static class Rivers
         return c.Lake[iy * Cfg.W + ix] != 0;
     }
 
+    /// <summary>Carries a river on for two kilometres from the shore into open water, where the game lets the ribbon fade away.</summary>
+    static void Out(Coast water, River p, float x, float y, float dx, float dy, float q, bool start)
+    {
+        float l = MathF.Sqrt(dx * dx + dy * dy); if (l < 0.02f) return;
+        var far = new List<(float x, float y)>();
+        for (float d = 0.5f; d <= 2f; d += 0.5f) { float X = x + d * dx / l, Y = y + d * dy / l; if (d > 0.5f && !Wet(water, X, Y)) break; far.Add((X, Y)); }
+        if (start) far.Reverse();
+        foreach (var (X, Y) in far) { p.X.Add(X); p.Y.Add(Y); p.Q.Add(q); }
+    }
+
     /// <summary>
-    /// Split a river into its stretches over land. Each stretch that meets water ends (or starts) exactly on the
-    /// shoreline, so no ribbon is ever drawn out over a lake or the sea.
+    /// Split a river into its stretches over land. Each stretch that meets water goes two kilometres
+    /// on into it, so that the game can fade it out there.
     /// </summary>
     static List<River> SplitToLand(River r, Coast c)
     {
@@ -438,6 +448,7 @@ public static class Rivers
             if (s0 > 0)
             {
                 var (px, py) = Shore(c, r.X[s0], r.Y[s0], r.X[s0 - 1], r.Y[s0 - 1]);
+                Out(c, p, px, py, r.X[s0 - 1] - r.X[s0], r.Y[s0 - 1] - r.Y[s0], r.Q[s0], true);
                 p.X.Add(px); p.Y.Add(py); p.Q.Add(r.Q[s0]);
             }
             for (int i = s0; i < e; i++) { p.X.Add(r.X[i]); p.Y.Add(r.Y[i]); p.Q.Add(r.Q[i]); }
@@ -445,8 +456,7 @@ public static class Rivers
             {
                 var (px, py) = Shore(c, r.X[e - 1], r.Y[e - 1], r.X[e], r.Y[e]);
                 p.X.Add(px); p.Y.Add(py); p.Q.Add(r.Q[e - 1]);
-                float ox = px - r.X[e - 1], oy = py - r.Y[e - 1], ol = MathF.Sqrt(ox * ox + oy * oy);
-                if (ol > 0.05f) { p.X.Add(px + 0.6f * ox / ol); p.Y.Add(py + 0.6f * oy / ol); p.Q.Add(r.Q[e - 1]); }    // and a little way in
+                Out(c, p, px, py, r.X[e] - r.X[e - 1], r.Y[e] - r.Y[e - 1], r.Q[e - 1], false);
             }
             res.Add(p);
         }
