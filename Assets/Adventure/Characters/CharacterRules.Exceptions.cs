@@ -21,7 +21,7 @@ namespace Adventure.Characters
                 ["item.flame-tongue"] = ("Ablaze", "2d6", "fire", false), ["item.frost-brand"] = (null, "1d6", "cold", false),
                 ["item.dragon-slayer"] = ("Dragon", "3d6", null, false), ["item.giant-slayer"] = ("Giant", "2d6", null, false),
                 ["item.holy-avenger"] = ("Fiend or undead", "2d10", "radiant", false), ["item.mace-of-disruption"] = ("Fiend or undead", "2d6", "radiant", false),
-                ["item.dwarven-thrower"] = ("Thrown", "1d8", null, false), ["item.oathbow"] = ("Sworn enemy", "3d6", null, false),
+                ["item.dwarven-thrower"] = ("Thrown", "1d8", null, false), ["item.sun-blade"] = ("Undead", "1d8", "radiant", false), ["item.oathbow"] = ("Sworn enemy", "3d6", null, false),
                 ["item.sword-of-life-stealing"] = (null, "3d6", "necrotic", true), ["item.sword-of-sharpness"] = (null, "4d6", "slashing", true),
                 ["item.vicious-weapon"] = (null, "2d6", null, true), ["item.mace-of-smiting"] = (null, "2d6", "bludgeoning", true),
             };

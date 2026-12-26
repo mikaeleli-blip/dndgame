@@ -301,7 +301,7 @@ namespace Adventure.Characters.UI
             var row = Box("facts", 460, 990, 1000, 60);
             var initiative = Fact(row, Ui.Signed(sheet.Initiative), "Initiative");
             Act(initiative, "Initiative " + Ui.Signed(sheet.Initiative), "Dexterity check for the order in a fight", null, RollHint, adv => session.Initiative(adv));
-            var speed = Fact(row, session.Speed + " ft", sheet.Movement.Count > 0 ? "Speed, " + sheet.Movement[0].Split(' ')[0] : "Speed");
+            var speed = Fact(row, session.Speed + " ft", sheet.Movement.Find(m => m.Split(' ').Length > 1 && char.IsDigit(m.Split(' ')[1][0])) is string way ? "Speed, " + way.Split(' ')[0] : "Speed");
             Tip(speed, "Speed " + sheet.Speed + " ft", Join("\n", sheet.Movement.Concat(sheet.Senses).Select(m => char.ToUpperInvariant(m[0]) + m.Substring(1)).ToArray()));
             refresh.Add(() => ((Label)speed[0]).text = session.Speed + " ft");
             Fact(row, Ui.Signed(sheet.ProficiencyBonus), "Proficiency");
@@ -396,7 +396,7 @@ namespace Adventure.Characters.UI
             gem.Add(art.Picture(0, 0, 230, 246, "shield"));
             gem.Add(Fitted(sheet.ArmorClass.ToString(), "gem__number", LegendText.Black, 128, 40, 45, 18, 140, 176));
             var lines = ArmorLines();
-            root.Add(Tip(gem, "Armor Class " + sheet.ArmorClass, string.Join(" ", lines), () => sheet.Warnings));
+            root.Add(Tip(gem, "Armor Class " + sheet.ArmorClass, string.Join(" ", lines), () => sheet.Defenses.Concat(sheet.Warnings)));
             root.Add(Text("Armor Class", "lower__title lower--right", 1464, 891, 170, 50));
             for (int i = 0; i < lines.Count && i < 5; i++) root.Add(Fitted(lines[i], "lower__line lower--right", LegendText.Body, 19, 15, 1454, 933 + i * 24, 180, 24));
         }

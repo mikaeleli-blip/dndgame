@@ -39,6 +39,7 @@ namespace Adventure.Characters
             change(next);
             Play.Inventory = next;
             Reckon();
+            StopWhatIsGone();
         }
 
         /// <summary>The sheet again. A lower maximum (an amulet taken off) never takes the last hit point.</summary>
@@ -63,6 +64,9 @@ namespace Adventure.Characters
             i.Charges.Remove(id);
             i.Attuned.Remove(id);
             i.Wearing.Remove(id);
+            i.Held.RemoveAll(x => x == id);
+            i.Resting.Remove(id);
+            if (i.Oiled == id) i.Oiled = null;
             if (i.ArmorId == id) i.ArmorId = null;
             if (i.ShieldId == id) i.ShieldId = null;
         }
@@ -100,7 +104,7 @@ namespace Adventure.Characters
             var gear = info.Base;
             string weight = item.WeightLb > 0 ? item.WeightLb.Value.ToString("0.##", CultureInfo.InvariantCulture) + " lb" : null;
             var card = new RollCard { Title = item.Name, Quiet = true };
-            card.Subtitle = string.Join(", ", new[] { item.Quantity > 1 ? "You have " + item.Quantity : null, item.Worn ? "worn" : item.PutAway ? "put away" : null, item.Attuned ? "attuned" : null, weight }.Where(x => x != null));
+            card.Subtitle = string.Join(", ", new[] { item.Quantity > 1 ? "You have " + item.Quantity : null, item.Worn ? "worn" : item.PutAway ? "put away" : HandOf(id), item.Attuned ? "attuned" : null, weight }.Where(x => x != null));
             string facts = rules.Summary(id);
             if (!string.IsNullOrEmpty(facts)) card.Notes.Add(facts);
             void Act(string label, Func<int, RollCard> run, bool main = false) => card.Actions.Add(new CardAction { Label = label, Main = main, Run = run });
@@ -111,7 +115,7 @@ namespace Adventure.Characters
                 else if (rules.WhyNotWorn(draft, id) is string why) card.Notes.Add(why);
                 else Act(rules.IsShield(id) ? "Hold" : "Wear", _ => Wear(id, true), true);
             }
-            if (info.IsWeapon) Act(item.PutAway ? "Ready" : "Put away", _ => Ready(id, item.PutAway), item.PutAway);
+            if (info.IsWeapon) HandActions(card, item);
             if (info.Magic != null) MagicActions(card, item, info);
             else if (Consumables.TryGetValue(id, out var use)) Act(use.label, _ => UseUp(id), true);
             else if (gear?.Uses is int uses)
@@ -125,6 +129,9 @@ namespace Adventure.Characters
             return card;
         }
 
+        /// <summary>"in hand", "in both hands" for a pair, "in the other hand", or null.</summary>
+        public string HandOf(string id) => !InHand(id) ? null : Sheet.InHand.Count(x => x == id) > 1 ? "one in each hand" : Sheet.InHand[0] == id ? "in hand" : "in the other hand";
+
         int UsedOf(string id) => Play.Inventory?.Used != null && Play.Inventory.Used.TryGetValue(id, out int n) ? n : 0;
 
         // ---------- Wearing ----------
@@ -135,6 +142,8 @@ namespace Adventure.Characters
             if (Has(id) == 0 || info.Kind != "armor") return null;
             var g = info.Base;
             if (on && rules.WhyNotWorn(draft, id) is string why) return Refuse(info.Name, "Not worn", why);
+            if (!on && info.Is("item.demon-armor") && IsAttuned(id)) return Refuse(info.Name, "It will not come off", "The armor is cursed: only magic such as Remove Curse ends this.");
+            string second = on && rules.IsShield(id) && Sheet.InHand.Count > 1 ? Sheet.InHand[1] : null;
             return Do(() =>
             {
                 Change(i =>
@@ -152,6 +161,7 @@ namespace Adventure.Characters
                 var card = new RollCard { Title = info.Name, Headline = "Armor Class " + Sheet.ArmorClass, Subtitle = on ? "Worn" : "Taken off" };
                 string time = on ? g.DonTime : g.DoffTime;
                 if (time != null) card.Notes.Add((on ? "Putting it on takes " : "Taking it off takes ") + time + ".");
+                if (second != null && Sheet.ShieldArm != null) card.Notes.Add("You put the " + One(second) + " away: that hand holds the shield now.");
                 if (on && Sheet.Untrained != null) card.Notes.Add(Sheet.Warnings.Find(w => w.StartsWith("Not proficient", StringComparison.Ordinal)) + ".");
                 return card;
             });
@@ -165,7 +175,9 @@ namespace Adventure.Characters
                 Change(i =>
                 {
                     i.PutAway.RemoveAll(x => x == id);
-                    if (!ready) i.PutAway.Add(id);
+                    if (ready) return;
+                    i.PutAway.Add(id);
+                    i.Held.RemoveAll(x => x == id);
                 });
                 return new RollCard { Title = rules.Item(id).Name, Headline = ready ? "Ready" : "Put away", Subtitle = ready ? "It is among your attacks again" : "No longer among your attacks" };
             });
@@ -286,7 +298,7 @@ namespace Adventure.Characters
                 {
                     Add(i, id, bundles * rules.BundleOf(id));
                     // A luck blade or a necklace of fireballs: how many it has is rolled once.
-                    if (rules.Item(id).Magic?.Charges?.MaxDice is string dice && !i.Charges.ContainsKey(id)) i.Charges[id] = Roll(dice, 0, "charges").Total;
+                    if ((rules.Item(id).Magic?.Charges?.MaxDice ?? CharacterRules.FoundDice(rules.Item(id)) ?? PoolOf(rules.Item(id))) is string dice && !i.Charges.ContainsKey(id)) i.Charges[id] = Roll(dice, 0, "charges").Total;
                 });
                 return new RollCard { Title = Piled(id, bundles * rules.BundleOf(id)), Headline = "Added to your gear", Subtitle = "You carry " + Has(id) };
             });

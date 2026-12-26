@@ -28,6 +28,16 @@ namespace Adventure.Characters
         /// <summary>Racial traits, class and subclass features (the chosen options included), background feature.</summary>
         public List<FeatureLine> Features = new List<FeatureLine>();
         public List<ItemLine> Items = new List<ItemLine>();
+        /// <summary>From magic items that count now, for the rolls.</summary>
+        public List<ActiveEffect> Effects = new List<ActiveEffect>();
+        /// <summary>"Cloak of Displacement: attacks against you have disadvantage".</summary>
+        public List<string> Defenses = new List<string>();
+        /// <summary>Pounds that a bag of holding takes off.</summary>
+        public double InBagsLb;
+        /// <summary>Weapons in the hands, the main hand first: none, one or two (the same id twice for a pair).</summary>
+        public List<string> InHand = new List<string>();
+        /// <summary>The worn shield when it takes a hand, or null.</summary>
+        public string ShieldArm;
         /// <summary>Money left, in copper pieces.</summary>
         public long Copper;
         /// <summary>Weight on the character: animals and vehicles are not counted. Capacity is null without a Strength score.</summary>
@@ -108,6 +118,11 @@ namespace Adventure.Characters
         public bool Melee, Weapon, Finesse, TwoHanded;
         /// <summary>Why attacks with it have disadvantage, or null.</summary>
         public string Disadvantage;
+        /// <summary>Why it cannot attack beside the shield ("It takes both hands"), or null.</summary>
+        public string Blocked;
+        /// <summary>The bonus action of two-weapon fighting.</summary>
+        public bool OtherHand;
+        public AttackLine Copy() => (AttackLine)MemberwiseClone();
     }
 
     public sealed class ExtraDamage
@@ -168,6 +183,8 @@ namespace Adventure.Characters
         public string AbilityId;
         /// <summary>Fixed by the magic item it is cast from.</summary>
         public int? SaveDc, AttackBonus;
+        /// <summary>Cast from a magic item: no components, so no free hand.</summary>
+        public bool FromItem;
         /// <summary>"Life domain, always prepared", "High Elf, Intelligence" or null.</summary>
         public string Note;
     }

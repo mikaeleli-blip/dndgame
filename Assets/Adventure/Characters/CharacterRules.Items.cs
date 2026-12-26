@@ -24,6 +24,8 @@ namespace Adventure.Characters
 
         public bool IsWeapon => Base != null && Base.IsWeapon;
         public bool NeedsAttunement => Magic != null && Magic.RequiresAttunement;
+        /// <summary>Also for the hammer of thunderbolts, which has a bonus without it and its powers with it.</summary>
+        public bool MayAttune => Magic != null && Magic.Attunement != "none" && Magic.Attunement != null;
         public bool Is(string magicId) => Magic?.Id == magicId;
     }
 
@@ -153,6 +155,7 @@ namespace Adventure.Characters
         {
             var item = Item(id);
             var g = item?.Base;
+            if (Bags.TryGetValue(id, out var bag)) return bag.weight;
             if (item?.Magic?.WeightLb != null) return item.Magic.WeightLb;
             if (g == null) return null;
             if (item.Is(Exceptions.MithralArmor)) return g.WeightLb; // lighter in the story, not in the numbers
@@ -173,6 +176,11 @@ namespace Adventure.Characters
         /// <summary>"Only for a sorcerer, warlock, or wizard" when this character cannot attune to it, or null. What the sheet cannot know (alignment is free text to argue about) is allowed.</summary>
         public string WhyNotAttuned(CharacterDraft d, string id)
         {
+            if (Item(id)?.Is(Hammer) == true)
+            {
+                var others = Safe(d.Play?.Inventory?.Attuned);
+                return others.Contains("item.gauntlets-of-ogre-power") && others.Any(x => x.StartsWith("item.belt-of-giant-strength", StringComparison.Ordinal)) ? null : "Only with a belt of giant strength and gauntlets of ogre power";
+            }
             string only = Item(id)?.Magic?.AttunementCondition;
             if (only == null || !only.StartsWith("by a", StringComparison.Ordinal)) return null;
             string why = "Only for " + only.Substring(3);
@@ -191,10 +199,9 @@ namespace Adventure.Characters
         /// </summary>
         List<ItemInfo> ActiveItems(CharacterInventory inventory, List<string> potions)
         {
-            bool Carried(string id) => inventory.Changes != null && inventory.Changes.TryGetValue(id, out int n) && n > 0;
             var ids = inventory == null ? Enumerable.Empty<string>() : Safe(inventory.Attuned).Where(id => Item(id)?.IsWeapon != true || Safe(inventory.PutAway).Contains(id) == false)
-                .Concat(Safe(inventory.Wearing).Where(id => Item(id)?.NeedsAttunement == false)).Distinct().Where(Carried);
-            return ids.Concat(Safe(potions)).Select(Item).Where(i => i?.Magic != null && i.Kind != "armor").ToList();
+                .Concat(Safe(inventory.Wearing).Where(id => Item(id)?.NeedsAttunement == false)).Where(id => Carried(inventory, id));
+            return ids.Concat(Safe(potions)).Distinct().Select(Item).Where(i => i?.Magic != null && i.Kind != "armor").ToList();
         }
 
         int? ItemScore(int? own, string abilityId, CharacterInventory inventory, List<ItemInfo> active)
@@ -205,6 +212,8 @@ namespace Adventure.Characters
             var gifts = active.SelectMany(i => Safe(i.Magic.AbilityScores)).Where(x => x.AbilityId == abilityId).ToList();
             foreach (var x in gifts) if (x.Increase is int more && score < (x.Maximum ?? 30)) score = Math.Min(x.Maximum ?? 30, score + more);
             foreach (var x in gifts) if (x.SetTo is int to) score = Math.Max(score, to);
+            // The hammer adds to the belt's strength.
+            if (abilityId == "ability.str" && active.Any(i => i.Is(Hammer)) && active.Any(i => i.Is("item.gauntlets-of-ogre-power")) && active.Any(i => i.Magic.Id.StartsWith("item.belt-of-giant-strength", StringComparison.Ordinal))) score += 4;
             return Math.Min(30, score);
         }
 

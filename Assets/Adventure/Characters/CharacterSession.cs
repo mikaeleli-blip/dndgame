@@ -140,6 +140,7 @@ namespace Adventure.Characters
             }
             if (Sheet.Resistances.Count > 0) card.Notes.Add("Resistant, half damage: " + string.Join(", ", Sheet.Resistances) + ".");
             if (Sheet.Immunities.Count > 0) card.Notes.Add("Immune, no damage: " + string.Join(", ", Sheet.Immunities) + ".");
+            foreach (var x in Sheet.Defenses) card.Notes.Add(x + ".");
             if (Suffers("petrified")) card.Notes.Add("Petrified: half damage of every kind.");
             if (Play.Raging) card.Notes.Add("Raging: use Half damage for bludgeoning, piercing and slashing.");
             card.Amount = Math.Max(1, amount);
@@ -259,12 +260,15 @@ namespace Adventure.Characters
         public RollCard DeathSave()
         {
             if (!Down || Play.Dead || Play.Stable) return HitPointCard();
+            if (Effects.Any(x => x.ItemId == Periapt))
+                return Do(() => { Stabilize(); return new RollCard { Title = "Periapt of Wound Closure", Headline = "Stable", Notes = { "It closes your wounds: no death saves." } }; });
             return Do(() =>
             {
                 var roll = Throw("death save", 0);
                 Hinder(roll, Rolls.Save, null);
+                MagicHelps(roll, Rolls.Save, null);
                 var card = new RollCard { Title = "Death save", D20 = roll };
-                switch (D20.Resolve(RollKind.DeathSave, 0, 10, false, false, roll.Kept).Outcome)
+                switch (D20.Resolve(RollKind.DeathSave, roll.Modifier, 10, false, false, roll.Kept).Outcome)
                 {
                     case RollOutcome.RegainHitPoint:
                         Regain(1);
@@ -294,6 +298,8 @@ namespace Adventure.Characters
                 return card;
             });
         }
+
+        const string Periapt = "item.periapt-of-wound-closure";
 
         // ---------- Rests ----------
         public RollCard RestCard()
@@ -355,10 +361,11 @@ namespace Adventure.Characters
             {
                 Play.HitDiceSpent++;
                 var roll = Roll("d" + Sheet.HitDie, Mod("ability.con"), "hit points");
-                int healed = Regain(roll.Total);
+                int times = Effects.Any(x => x.ItemId == Periapt) ? 2 : 1, healed = Regain(roll.Total * times);
                 var card = RestedCard("Hit die");
+                if (times == 2) card.Notes.Add("Periapt of Wound Closure: doubled to " + roll.Total * 2 + ".");
                 card.Dice.Add(roll);
-                if (healed < roll.Total) card.Notes.Add("Now at full hit points.");
+                if (healed < roll.Total * times) card.Notes.Add("Now at full hit points.");
                 return card;
             });
         }

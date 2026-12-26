@@ -22,7 +22,9 @@ namespace Adventure.Characters
                 Speed = a.Race?.Speed ?? 0, HitDie = a.Class?.HitDie ?? 0,
             };
             var inventory = starting ? null : d.Play?.Inventory;
-            var active = starting ? new List<ItemInfo>() : ActiveItems(inventory, d.Play?.Potions);
+            var working = starting ? new List<string>() : Working(d, inventory);
+            var active = starting ? new List<ItemInfo>() : ActiveItems(inventory, working);
+            FillEffects(d, s, active, working);
             int Items(Func<ItemBonuses, int> bonus) => active.Sum(i => i.Magic.Bonuses == null ? 0 : bonus(i.Magic.Bonuses));
             s.ProficiencyBonus += Items(b => b.ProficiencyBonus);
 
@@ -61,10 +63,11 @@ namespace Adventure.Characters
             }
 
             s.Initiative = Mod("ability.dex") + Half("ability.dex") + checks;
-            s.PassivePerception = D20.Passive(s.Skills.Find(x => x.Id == "skill.perception")?.Modifier ?? Mod("ability.wis"));
+            bool alert = s.Effects.Any(x => ItemEffect.Lists(x.Effect.Checks, "skill.perception"));
+            s.PassivePerception = (alert ? 5 : 0) + D20.Passive(s.Skills.Find(x => x.Id == "skill.perception")?.Modifier ?? Mod("ability.wis"));
             if (a.Class != null)
             {
-                int con = Mod("ability.con"), perLevel = a.FeatureIds.Sum(f => Exceptions.HitPointsPerLevel.TryGetValue(f, out int hp) ? hp : 0);
+                int con = Mod("ability.con"), perLevel = a.FeatureIds.Sum(f => Exceptions.HitPointsPerLevel.TryGetValue(f, out int hp) ? hp : 0) + s.Effects.Sum(x => x.Effect.HitPointsPerLevel);
                 s.HitPoints = Math.Max(1, a.Class.HitDie + con + perLevel);
                 for (int level = 2; level <= a.Level; level++)
                     s.HitPoints += Math.Max(1, (d.HitPointRolls != null && d.HitPointRolls.TryGetValue(level, out int roll) ? roll : FixedHitPoints(a.Class.HitDie)) + con) + perLevel;
@@ -74,7 +77,7 @@ namespace Adventure.Characters
             s.LevelTable = a.Class == null ? null : LevelRow(a.Class.Id, null, a.Level)?.ClassSpecific;
             s.BreathWeapon = a.Features.Select(f => f.Key).OfType<RacialTrait>().Select(t => t.TraitSpecific?.BreathWeapon).FirstOrDefault(b => b != null);
             FillProficiencies(a, s);
-            s.SpellAttackBonus = Items(b => b.SpellAttack);
+            s.SpellAttackBonus = Items(b => b.SpellAttack) + s.Effects.Sum(x => x.Effect.SpellAttack);
             s.SpellDcBonus = Items(b => b.SpellSaveDc);
             FillItems(d, a, s, inventory);
             FillArmor(a, s, Mod, inventory, active);
@@ -83,7 +86,13 @@ namespace Adventure.Characters
             if (wornGear.Count == 0) s.Speed += s.LevelTable?.UnarmoredMovement ?? 0;
             if (Has(Exceptions.FastMovement) && wornGear.All(g => g?.ArmorCategory != "Heavy")) s.Speed += 10;
             s.CriticalFrom = Has(Exceptions.SuperiorCritical) ? 18 : Has(Exceptions.ImprovedCritical) ? 19 : 20;
+            QuickenSpeed(s);
             FillItemGifts(s, active);
+            FillWornEffects(d, s, s.Items.Where(x => x.Worn).Select(x => Item(x.Id)).Where(i => i.Kind == "armor" && i.Magic != null && (!i.NeedsAttunement || inventory?.Attuned?.Contains(i.Id) == true)).ToList(), inventory, working);
+            s.InBagsLb = InBags(s, inventory);
+            s.CarriedLb -= s.InBagsLb;
+            if (s.CarriedLb > s.CapacityLb) s.Warnings.Insert(0, "Carrying " + Number(s.CarriedLb) + " lb, more than the " + s.CapacityLb + " lb your Strength allows");
+            FillHands(s, inventory, working);
             FillAttacks(a, s, Mod, inventory);
             FillSpells(a, s, Mod);
             FillFeatures(a, s, Mod);
@@ -184,7 +193,6 @@ namespace Adventure.Characters
             }
             s.CarriedLb = s.Items.Sum(i => Data.Find(i.Id) is Gear g && g.Category == "mounts-and-vehicles" ? 0 : i.WeightLb ?? 0);
             s.CapacityLb = s.Abilities.Find(x => x.Id == "ability.str")?.Score * BuilderNumbers.CarryPerStrength;
-            if (s.CarriedLb > s.CapacityLb) s.Warnings.Add("Carrying " + Number(s.CarriedLb) + " lb, more than the " + s.CapacityLb + " lb your Strength allows");
         }
 
         // ---------- Armor Class ----------
@@ -197,6 +205,7 @@ namespace Adventure.Characters
             int Magic(ItemInfo i) => i.Magic?.Bonuses == null || i.NeedsAttunement && inventory?.Attuned?.Contains(i.Id) != true ? 0 : i.Magic.Bonuses.ArmorClass;
             int ShieldBonus(ItemInfo i) => (i.Base.ArmorClass.Bonus ?? 0) + Magic(i);
             bool dressed = inventory?.Dressed == true;
+            bool Trained(ItemInfo i) => a.GearProficiency.Contains(i.Base.Id) || i.Is("item.elven-chain");
             foreach (var item in s.Items)
             {
                 var info = Item(item.Id);
@@ -208,11 +217,11 @@ namespace Adventure.Characters
                     if (item.Id != (IsShield(g) ? inventory.ShieldId : inventory.ArmorId)) continue;
                     if (IsShield(g)) shield = info;
                     else armors.Add(info);
-                    if (a.GearProficiency.Contains(g.Id)) continue;
+                    if (Trained(info)) continue;
                     s.Untrained = s.Untrained == null ? info.Name : s.Untrained + " and " + info.Name;
                     continue;
                 }
-                if (!a.GearProficiency.Contains(g.Id)) s.Warnings.Add("Not proficient with " + info.Name + ": not worn");
+                if (!Trained(info)) s.Warnings.Add("Not proficient with " + info.Name + ": not worn");
                 else if (a.Class?.ArmorRestriction != null && !Exceptions.NonMetalArmor.Contains(g.Id)) s.Warnings.Add(info.Name + " not worn: " + a.Class.ArmorRestriction);
                 else if (!IsShield(g)) armors.Add(info);
                 else if (shield == null || ShieldBonus(info) > ShieldBonus(shield)) shield = info;
@@ -278,6 +287,7 @@ namespace Adventure.Characters
                     if (stealth != null) stealth.Disadvantage = worn.Name;
                 }
                 int need = wornItem.Is(Exceptions.MithralArmor) ? 0 : worn.StrengthMinimum ?? 0;
+                if (s.Effects.Any(x => x.Effect.NoArmorSlowdown)) need = 0;
                 if (s.Abilities.Find(x => x.Id == "ability.str")?.Score < need && a.Race?.HeavyArmorSpeedPenalty != false)
                 {
                     s.Speed = Math.Max(0, s.Speed - 10);
@@ -298,6 +308,21 @@ namespace Adventure.Characters
         static string Plainly(int n) => n < 0 ? "−" + -n : n.ToString();
 
         static bool HasStyle(Analysis a, string style) => a.FeatureIds.Any(f => f.EndsWith(style, StringComparison.Ordinal));
+
+        // ---------- Hands ----------
+        void FillHands(CharacterSheet s, CharacterInventory inventory, List<string> working)
+        {
+            s.ShieldArm = s.Items.Find(i => i.Worn && IsShield(i.Id))?.Id;
+            if (inventory != null && s.ShieldArm != null && Safe(working).Contains(s.ShieldArm)) s.ShieldArm = null; // an animated shield hovers
+            foreach (var id in Safe(inventory?.Held))
+            {
+                var item = s.Items.Find(i => i.Id == id);
+                if (item == null || item.PutAway || Item(id)?.IsWeapon != true || s.InHand.Count(x => x == id) >= item.Quantity) continue;
+                bool both = Item(id).Base.HasProperty("property.two-handed");
+                if (s.InHand.Count > 0 && (both || s.ShieldArm != null || s.InHand.Count > 1 || Item(s.InHand[0]).Base.HasProperty("property.two-handed"))) continue;
+                s.InHand.Add(id);
+            }
+        }
 
         // ---------- Attacks ----------
         void FillAttacks(Analysis a, CharacterSheet s, Func<string, int> mod, CharacterInventory inventory)
@@ -321,18 +346,26 @@ namespace Adventure.Characters
                 bool ranged = g.WeaponRange == "Ranged", twoHanded = g.HasProperty("property.two-handed");
                 bool monk = martialArts != null && g.HasProperty("property.monk");
                 int ability = monk || finesse ? bestOfBoth : ranged ? dex : str;
-                bool proficient = a.GearProficiency.Contains(g.Id);
+                bool proficient = a.GearProficiency.Contains(g.Id) || s.Effects.Any(x => ItemEffect.Lists(x.Effect.Weapons, g.Id)) || sun && a.GearProficiency.Contains("gear.shortsword");
+                int gift = s.Effects.Where(x => ItemEffect.Lists(x.Effect.Weapons, g.Id)).Sum(x => x.Effect.WeaponDamage);
+                // Oil of sharpness: +3, beside the bonus of the weapon itself.
+                bool oiled = inventory?.Oiled == item.Id && s.Effects.Any(x => x.ItemId == Oil);
+                int hitBonus = (bonuses?.Attack ?? 0) + (oiled ? 3 : 0), harm = (bonuses?.Damage ?? 0) + (oiled ? 3 : 0) + gift;
                 // Monk weapons may use the Martial Arts die once it is the larger one.
                 string dice = g.Damage?.Dice, largerDie = monk && dice != null && martialArts.DiceValue > DiceText.Parse(dice).Dice.Select(x => x.sides).DefaultIfEmpty(0).Max() ? martialArts.ToString() : null;
                 dice = largerDie ?? dice;
                 string twoHandedDice = g.TwoHandedDamage == null || largerDie != null && martialArts.DiceValue > DiceText.Parse(g.TwoHandedDamage.Dice).Dice.Select(x => x.sides).DefaultIfEmpty(0).Max() ? null : g.TwoHandedDamage.Dice;
                 var note = new List<string>();
+                // A shield leaves one hand.
+                string blocked = s.ShieldArm == null ? null : twoHanded ? "It takes both hands" : g.AmmunitionId != null ? "It takes a free hand to load" : null;
+                if (s.ShieldArm != null) twoHandedDice = null;
+                if (blocked != null) note.Add(twoHanded ? "Not with a shield: needs both hands" : "Not with a shield: needs a hand to load");
                 if (small && g.HasProperty("property.heavy"))
                 {
                     note.Add("Disadvantage: heavy weapon, Small character");
                     heavy.Add(g.Name);
                 }
-                if (twoHandedDice != null) note.Add(DamageText(twoHandedDice, ability + (bonuses?.Damage ?? 0), null) + " two-handed");
+                if (twoHandedDice != null) note.Add(DamageText(twoHandedDice, ability + harm, null) + " two-handed");
                 if (g.ThrownRangeFt != null) note.Add("Thrown " + Range(g.ThrownRangeFt));
                 else if (g.RangeFt != null) note.Add("Range " + Range(g.RangeFt));
                 if (g.HasProperty("property.reach")) note.Add("Reach");
@@ -344,6 +377,7 @@ namespace Adventure.Characters
                 bool empty = g.AmmunitionId != null && s.Items.All(i => i.Id != g.AmmunitionId);
                 if (!ranged && !twoHanded && HasStyle(a, Exceptions.Dueling)) note.Add("Dueling: +2 damage in one hand with no other weapon");
                 if (!ranged && (twoHanded || g.TwoHandedDamage != null) && HasStyle(a, Exceptions.GreatWeapon)) note.Add("Great Weapon Fighting: reroll 1s and 2s with two hands");
+                if (oiled) note.Add("Oil of Sharpness: +3");
                 if (Safe(g.Special).Count > 0) note.Add("Special rules");
                 // Magic ammunition has a line of its own beside the plain one.
                 var ammunition = g.AmmunitionId == null ? new List<ItemInfo>() : s.Items.Select(i => Item(i.Id)).Where(i => i.Magic?.Category == "ammunition" && i.Base.Id == g.AmmunitionId).ToList();
@@ -353,27 +387,31 @@ namespace Adventure.Characters
                     Name = info.Name + (shot == null ? "" : ", " + shot.Name), GearId = info.Id, AmmunitionId = shot?.Id ?? g.AmmunitionId, Proficient = proficient,
                     Note = note.Count > 0 || empty && shot == null ? string.Join("; ", empty && shot == null ? note.Concat(new[] { "No ammunition (" + NameOf(g.AmmunitionId) + ")" }) : note) : null,
                     Extra = extra,
-                    AttackBonus = (bonuses?.Attack ?? 0) + (shot?.Magic.Bonuses?.Attack ?? 0) + ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
-                    Damage = g.Damage == null ? "—" : DamageText(dice, ability + (bonuses?.Damage ?? 0) + (shot?.Magic.Bonuses?.Damage ?? 0), damageType),
-                    Dice = dice, TwoHandedDice = twoHandedDice, DamageModifier = ability + (bonuses?.Damage ?? 0) + (shot?.Magic.Bonuses?.Damage ?? 0),
+                    AttackBonus = hitBonus + (shot?.Magic.Bonuses?.Attack ?? 0) + ability + (proficient ? s.ProficiencyBonus : 0) + (ranged && HasStyle(a, Exceptions.Archery) ? 2 : 0),
+                    Damage = g.Damage == null ? "—" : DamageText(dice, ability + harm + (shot?.Magic.Bonuses?.Damage ?? 0), damageType),
+                    Dice = dice, TwoHandedDice = twoHandedDice, DamageModifier = ability + harm + (shot?.Magic.Bonuses?.Damage ?? 0),
                     DamageType = NameOf(damageType)?.ToLowerInvariant(),
                     AbilityId = (monk || finesse ? dex > str : ranged) ? "ability.dex" : "ability.str",
-                    Melee = !ranged, Weapon = true, Finesse = finesse, TwoHanded = twoHanded,
-                    Disadvantage = small && g.HasProperty("property.heavy") ? "heavy weapon, Small character" : null,
+                    Melee = !ranged, Weapon = true, Finesse = finesse, TwoHanded = twoHanded, Blocked = blocked,
+                    Disadvantage = small && g.HasProperty("property.heavy") ? "heavy weapon, Small character" : Jealousy(s, item.Id),
                 });
             }
             if (heavy.Count > 0) s.Warnings.Add("Small: disadvantage on attacks with " + string.Join(", ", heavy));
 
             int fist = martialArts != null ? bestOfBoth : str;
+            bool claws = s.Effects.Any(x => Item(x.ItemId).Is("item.demon-armor"));
+            string fistDice = claws ? "1d8" : martialArts?.ToString() ?? "1";
             s.Attacks.Add(new AttackLine
             {
-                Name = "Unarmed strike", Proficient = true, AttackBonus = fist + s.ProficiencyBonus,
-                Damage = DamageText(martialArts?.ToString() ?? "1", fist, "damage.bludgeoning"),
-                Dice = martialArts?.ToString() ?? "1", DamageModifier = fist, DamageType = "bludgeoning", Melee = true,
+                Name = "Unarmed strike", Proficient = true, AttackBonus = fist + s.ProficiencyBonus + (claws ? 1 : 0),
+                Damage = DamageText(fistDice, fist + (claws ? 1 : 0), claws ? "damage.slashing" : "damage.bludgeoning"),
+                Dice = fistDice, DamageModifier = fist + (claws ? 1 : 0), DamageType = claws ? "slashing" : "bludgeoning", Melee = true,
                 AbilityId = martialArts != null && dex > str ? "ability.dex" : "ability.str",
                 Note = martialArts != null ? "Martial Arts: also as a bonus action after an Attack action with it or a monk weapon" : null,
             });
         }
+
+        static string Jealousy(CharacterSheet s, string id) => s.Effects.Find(x => x.Effect.Jealous && x.ItemId != id)?.Name is string axe ? "the curse of the " + axe : null;
 
         /// <summary>"1d8+3 slashing"; fixed damage is added up ("4 bludgeoning", never below 0).</summary>
         string DamageText(string dice, int modifier, string typeId)

@@ -90,6 +90,7 @@ namespace Adventure.Characters
             return Do(() =>
             {
                 Play.Conditions.RemoveAll(c => c == id);
+                if (id == "condition.invisible") Appear();
                 return new RollCard { Title = data.Find(id)?.Name, Headline = id == Prone ? "Back on your feet" : "Over" };
             });
         }

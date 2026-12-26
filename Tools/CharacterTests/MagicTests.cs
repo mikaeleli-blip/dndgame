@@ -201,6 +201,7 @@ static partial class Program
         s.Take("item.weapon-2", 1);
         Equal(s.Has("item.weapon-2"), 0, "a weapon of no kind does not exist");
 
+        s.Wear("gear.shield", false);
         const string flame = "item.flame-tongue|gear.greatsword";
         s.Take(flame, 1);
         var line = s.Sheet.Attacks.Find(a => a.GearId == flame);

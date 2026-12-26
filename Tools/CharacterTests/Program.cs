@@ -60,6 +60,11 @@ static partial class Program
         Run("magic: weapons", MagicWeapons);
         Run("magic: charges and spells", MagicCharges);
         Run("magic: potions, scrolls, books", MagicUsed);
+        Run("hands", Hands);
+        Run("magic: effects", MagicEffects);
+        Run("magic: switched on", MagicToggles);
+        Run("magic: powers", MagicPowers);
+        Run("magic: every item", MagicEverything);
         Run("prepared spells", Preparing);
         Run("finished characters", FinishedStays);
         Run("levels: fighter", LevelFighter);
@@ -286,7 +291,8 @@ static partial class Program
         Equal(Skill(s, "Persuasion"), 3, "Persuasion");
         Equal(s.PassivePerception, 13, "passive Perception");
         Attack(s, "Warhammer", 4, "1d8+2 bludgeoning");
-        Check(s.Attacks.Find(x => x.Name == "Warhammer").Note.Contains("1d10+2 two-handed"), "versatile");
+        Check(s.Attacks.Find(x => x.Name == "Warhammer").TwoHandedDice == null, "versatile, but the shield takes a hand");
+        Check(s.Attacks.Find(x => x.Name == "Crossbow, light").Blocked != null, "no crossbow with a shield");
         Attack(s, "Crossbow, light", 1, "1d8−1 piercing");
         Attack(s, "Unarmed strike", 4, "3 bludgeoning");
         Equal(s.Spellcasting.SaveDc, 13, "spell DC");

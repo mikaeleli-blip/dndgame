@@ -101,6 +101,8 @@ namespace Adventure.Characters
             });
             if (!roll.Advantage) Offer(true);
             if (!roll.Disadvantage) Offer(false);
+            var luck = roll.Name == "death save" ? null : Luck(roll, () => D20Card(title, subtitle, roll, finish, true));
+            if (luck != null) card.Actions.Add(luck);
             return card;
         }
 
@@ -127,6 +129,7 @@ namespace Adventure.Characters
             RageHelps(roll, a.Id);
             ArmorHinders(roll, a.Id);
             Hinder(roll, Rolls.Check, a.Id);
+            MagicHelps(roll, Rolls.Check, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " check", null, roll, Might(a.Id));
         }
@@ -137,10 +140,16 @@ namespace Adventure.Characters
             RageHelps(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
             ArmorHinders(roll, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
             Hinder(roll, Rolls.Check, null);
+            MagicHelps(roll, Rolls.Check, Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id, s.Id);
             if (s.Disadvantage != null) Bend(roll, false, s.Disadvantage);
             Bend(roll, advantage);
             if (s.Proficient && Sheet.FeatureIds.Contains(Ids.ReliableTalent)) roll.Floor = 10;
-            return D20Card(s.Name, s.AbilityName + " check", roll, Might(Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id));
+            var might = Might(Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
+            return D20Card(s.Name, s.AbilityName + " check", roll, card =>
+            {
+                might?.Invoke(card);
+                card.Notes.AddRange(MagicCheckNotes(s.Id));
+            });
         }
 
         /// <summary>Indomitable Might: a Strength check is at least the score.</summary>
@@ -155,6 +164,7 @@ namespace Adventure.Characters
             var roll = Throw("initiative", Sheet.Initiative);
             ArmorHinders(roll, "ability.dex");
             Hinder(roll, Rolls.Check, "ability.dex");
+            MagicHelps(roll, Rolls.Check, "ability.dex", null, true);
             if (Sheet.FeatureIds.Contains(Ids.FeralInstinct)) Bend(roll, true, "Feral Instinct");
             Bend(roll, advantage);
             return D20Card("Initiative", null, roll);
@@ -168,6 +178,7 @@ namespace Adventure.Characters
             RageHelps(roll, a.Id);
             ArmorHinders(roll, a.Id);
             Hinder(roll, Rolls.Save, a.Id);
+            MagicHelps(roll, Rolls.Save, a.Id);
             Bend(roll, advantage);
             return D20Card(a.FullName + " save", a.SaveProficient ? "Proficient" : null, roll, card => card.Notes.AddRange(SaveNotes(a.Id)));
         }
@@ -175,6 +186,7 @@ namespace Adventure.Characters
         /// <summary>"Dwarven Resilience: advantage against poison". It depends on the danger, so the player decides.</summary>
         IEnumerable<string> SaveNotes(string abilityId)
         {
+            foreach (var note in MagicSaveNotes()) yield return note;
             if (abilityId == "ability.dex" && Sheet.FeatureIds.Contains(Ids.DangerSense)) yield return "Danger Sense: advantage against what you can see, such as traps and spells";
             foreach (var trait in Sheet.FeatureIds.OrderBy(x => x, StringComparer.Ordinal).Select(data.Find).OfType<RacialTrait>())
                 foreach (var s in trait.SaveAdvantages ?? new List<SaveAdvantage>())
@@ -188,6 +200,7 @@ namespace Adventure.Characters
             if (Play.Concentration == null || con == null) return null;
             var roll = Throw("save", con.Save);
             Hinder(roll, Rolls.Save, con.Id);
+            MagicHelps(roll, Rolls.Save, con.Id);
             // Losing the spell is a click, because advantage may still be added.
             return D20Card("Concentration", "Constitution save, DC " + dc, roll, card =>
             {
@@ -213,21 +226,27 @@ namespace Adventure.Characters
         public RollCard Attack(AttackLine a, bool? advantage = null)
         {
             if (Helpless is string helpless) return Refuse(a.Name, "You cannot act", helpless);
-            if (a.AmmunitionId == null) return Strike(a, advantage);
-            if (Has(a.AmmunitionId) == 0) return Refuse(a.Name, "Out of ammunition", "It needs " + Many(a.AmmunitionId) + ".");
+            if (a.Blocked != null) return ShieldInTheWay(a.Name, a.Blocked);
+            bool draws = a.GearId != null && !InHand(a.GearId);
+            if (a.AmmunitionId == null && !draws && !Hidden) return Strike(a, advantage);
+            if (a.AmmunitionId != null && Has(a.AmmunitionId) == 0) return Refuse(a.Name, "Out of ammunition", "It needs " + Many(a.AmmunitionId) + ".");
             return Do(() =>
             {
-                Change(i => Add(i, a.AmmunitionId, -1));
-                return Strike(a, advantage);
+                string drawn = draws ? Draw(a.GearId) : null;
+                if (a.AmmunitionId != null) Change(i => Add(i, a.AmmunitionId, -1));
+                var card = Strike(a, advantage, drawn);
+                if (Appear() is string seen) card.Notes.Add(seen);
+                return card;
             });
         }
 
-        RollCard Strike(AttackLine a, bool? advantage)
+        RollCard Strike(AttackLine a, bool? advantage, string drawn = null)
         {
             var roll = Throw("to hit", a.AttackBonus);
             if (a.Disadvantage != null) Bend(roll, false, a.Disadvantage);
             ArmorHinders(roll, a.AbilityId);
             Hinder(roll, Rolls.Attack, a.AbilityId);
+            MagicHelps(roll, Rolls.Attack, a.AbilityId);
             Bend(roll, advantage);
             int left = a.AmmunitionId == null ? 0 : Has(a.AmmunitionId);
             var damage = new List<DiceThrow>();
@@ -238,7 +257,12 @@ namespace Adventure.Characters
             DiceThrow onTwenty = null;
             bool rage = Play.Raging && a.Melee && a.AbilityId == "ability.str";
             if (rage && Sheet.LevelTable?.RageDamageBonus is int bonus && damage.Count > 0) damage[0].Text.Flat += bonus;
-            string style = Sheet.FeatureIds.FirstOrDefault(f => f.EndsWith("fighting-style-great-weapon-fighting", StringComparison.Ordinal));
+            bool greatWeapon = HasStyle("great-weapon-fighting");
+            // One melee weapon in one hand and no other weapon; a shield is fine.
+            int dueling = a.Weapon && a.Melee && !twoHands && !a.OtherHand && damage.Count > 0 && Sheet.InHand.Count < 2 && HasStyle("dueling") ? 2 : 0;
+            if (dueling > 0) damage[0].Text.Flat += dueling;
+            var resized = new List<string>();
+            if (a.Weapon) Resize(damage, resized);
             var rerolled = new HashSet<DiceThrow>();
             var used = new HashSet<string>();
 
@@ -250,10 +274,14 @@ namespace Adventure.Characters
                 {
                     onTwenty = onTwenty ?? Roll(a.Extra.Dice, 0, "extra " + Named(a.Extra.Type));
                     card.Dice.Add(onTwenty); // not doubled: it is there because of the 20
+                    if (rules.Item(a.GearId)?.Is("item.sword-of-life-stealing") == true) card.Actions.Add(new CardAction { Label = "Take " + onTwenty.Total + " temporary hit points", Main = true, Run = _ => Temporary(onTwenty.Total) });
                 }
                 if (a.AmmunitionId != null) card.Notes.Add(left == 0 ? "That was the last of your " + Many(a.AmmunitionId) + "." : left + " " + (left == 1 ? One(a.AmmunitionId) : Many(a.AmmunitionId)) + " left.");
+                if (drawn != null) card.Notes.Add(drawn);
+                if (dueling > 0) card.Notes.Add("Dueling: +2 damage");
+                card.Notes.AddRange(resized);
                 if (rage) card.Notes.Add("Rage: +" + (Sheet.LevelTable?.RageDamageBonus ?? 0) + " damage");
-                if (twoHands && a.Melee && style != null && damage.Count > 0)
+                if (twoHands && a.Melee && greatWeapon && damage.Count > 0)
                 {
                     int before = damage[0].Total;
                     RerollLow(damage[0].Faces, damage[0], rerolled);
@@ -264,13 +292,14 @@ namespace Adventure.Characters
                 {
                     used.Add(label);
                     add();
-                    return D20Card(a.Name, null, roll, Finish, true);
+                    return D20Card(a.Name, a.OtherHand ? "Other hand, as a bonus action" : null, roll, Finish, true);
                 } });
-                if (!twoHands && a.TwoHandedDice != null)
+                if (!twoHands && a.TwoHandedDice != null && Sheet.InHand.Count < 2)
                     Extra("In two hands", () =>
                     {
                         twoHands = true;
-                        int flat = damage[0].Text.Flat - (used.Contains("Dueling +2") ? 2 : 0);
+                        int flat = damage[0].Text.Flat - dueling;
+                        dueling = 0;
                         damage[0] = Roll(a.TwoHandedDice, flat, damage[0].Name);
                     });
                 if (a.Extra?.When is string when && !used.Contains(when)) Extra(when, () => damage.Add(Roll(a.Extra.Dice, 0, Named(a.Extra.Type) + ", " + when.ToLowerInvariant())));
@@ -293,11 +322,10 @@ namespace Adventure.Characters
                             return D20Card(a.Name, "Level " + slot + " slot used, " + SlotsLeft(slot) + " left", roll, Finish, true);
                         }) });
                     }
-                if (a.Weapon && a.Melee && !twoHands && damage.Count > 0 && !used.Contains("Dueling +2")
-                    && Sheet.FeatureIds.Any(f => f.EndsWith("fighting-style-dueling", StringComparison.Ordinal)))
-                    Extra("Dueling +2", () => damage[0].Text.Flat += 2);
+                MagicHits(card, a, damage, used, left2 => D20Card(a.Name, left2?.TrimEnd('.'), roll, Finish, true));
+                if (!twoHands) OtherHand(card, a);
             }
-            return D20Card(a.Name, a.Proficient ? null : "Not proficient", roll, Finish);
+            return D20Card(a.Name, a.OtherHand ? "Other hand, as a bonus action" : a.Proficient ? null : "Not proficient", roll, Finish);
         }
 
         static string Named(string type) => type == null ? "damage" : type + " damage";
@@ -381,10 +409,12 @@ namespace Adventure.Characters
                     how = "Level " + slot + (Sheet.Spellcasting.PactMagic ? " pact slot used, " : " slot used, ") + SlotsLeft(slot) + " left";
                 }
                 if (spell.Concentration) ended = Concentrate(spell);
-                return SpellCard(line, spell, level, how, advantage, ended, 1);
+                var cast = SpellCard(line, spell, level, how, advantage, ended, 1);
+                if (Appear() is string seen) cast.Notes.Add(seen);
+                return cast;
             }
             var before = Play.Copy();
-            var card = slot > 0 || once != null || spell.Concentration ? Do(Build) : Build();
+            var card = slot > 0 || once != null || spell.Concentration || Hidden ? Do(Build) : Build();
             if (slot > 0 && canRitual)
                 card.Actions.Insert(0, new CardAction { Label = "As a ritual instead", Stays = true, Run = _ =>
                 {
@@ -448,6 +478,7 @@ namespace Adventure.Characters
                 card.Notes.Add(string.Join(", ", new[] { spell.CastingTime, spell.Range, spell.Duration }.Where(x => !string.IsNullOrEmpty(x))));
                 if (spell.MaterialCost != null) card.Notes.Add("Needs: " + spell.Material);
                 if (spell.Concentration) card.Notes.Add("You concentrate on it" + (ended == null ? "." : "; " + ended + " ends."));
+                if (HandsFull && !line.FromItem && spell.HasComponent("S")) card.Notes.Add("Your hands are full: it needs a free hand, or a focus that you hold.");
                 if (beam < beams)
                     card.Actions.Add(new CardAction { Label = "Attack " + (beam + 1) + " of " + beams, Main = true, Run = _ => SpellCard(line, spell, level, how, null, null, beam + 1) });
                 if (healing != null && Play.HitPointsLost > 0 && !Play.Dead) card.Actions.Add(new CardAction { Label = "Heal yourself", Main = true, Run = _ => Heal(healing.Total) });
@@ -457,6 +488,7 @@ namespace Adventure.Characters
             if (roll != null)
             {
                 Hinder(roll, Rolls.Attack, line.AbilityId);
+                MagicHelps(roll, Rolls.Attack, line.AbilityId);
                 Bend(roll, advantage);
                 return D20Card(spell.Name, subtitle, roll, Finish);
             }

@@ -56,6 +56,8 @@ namespace Adventure.Characters
         public string ArmorId, ShieldId;
         /// <summary>Weapons put away: no attacks with them on the sheet.</summary>
         public List<string> PutAway = new List<string>();
+        /// <summary>Weapons in the hands, the main hand first. CharacterSheet.InHand has what is left of it now.</summary>
+        public List<string> Held = new List<string>();
         /// <summary>Item id → uses or charges taken (healer's kit, wands).</summary>
         public Dictionary<string, int> Used = new Dictionary<string, int>();
         /// <summary>Item id → charges it was found with, for items where that is rolled.</summary>
@@ -67,11 +69,18 @@ namespace Adventure.Characters
         /// <summary>"item|spell" cast today, for items that do it once a day.</summary>
         public Dictionary<string, int> Today = new Dictionary<string, int>();
 
+        /// <summary>Item id → long rests until it can be used again (horns, figurines).</summary>
+        public Dictionary<string, int> Resting = new Dictionary<string, int>();
+        /// <summary>The weapon with oil of sharpness on it.</summary>
+        public string Oiled;
+
         public CharacterInventory Copy()
         {
             var copy = (CharacterInventory)MemberwiseClone();
             copy.Changes = new Dictionary<string, int>(Changes ?? new Dictionary<string, int>());
             copy.PutAway = new List<string>(PutAway ?? new List<string>());
+            copy.Resting = new Dictionary<string, int>(Resting ?? new Dictionary<string, int>());
+            copy.Held = new List<string>(Held ?? new List<string>());
             copy.Used = new Dictionary<string, int>(Used ?? new Dictionary<string, int>());
             copy.Charges = new Dictionary<string, int>(Charges ?? new Dictionary<string, int>());
             copy.Attuned = new List<string>(Attuned ?? new List<string>());

@@ -14,10 +14,11 @@ namespace Adventure.Characters
         bool IsAttuned(string id) => Play.Inventory?.Attuned?.Contains(id) == true;
         /// <summary>Its magic works: no attunement asked for, or attuned.</summary>
         bool Awake(ItemInfo i) => !i.NeedsAttunement || IsAttuned(i.Id);
+        bool AllAwake(ItemInfo i) => !i.MayAttune || IsAttuned(i.Id);
 
         /// <summary>Something that gives its bonus while it is worn, and asks for no attunement.</summary>
         static bool IsWorn(ItemInfo i) => i.Kind == "magic" && !i.NeedsAttunement && !i.IsWeapon && !IsBook(i) && (i.Magic.Bonuses != null || i.Magic.AbilityScores != null || i.Magic.DamageResistances != null
-            || i.Magic.DamageImmunities != null || i.Magic.ConditionImmunities != null || i.Magic.Speeds != null || i.Magic.Senses != null);
+            || CharacterRules.EffectOf(i) != null && !CharacterRules.IsBag(i.Id) || i.Magic.DamageImmunities != null || i.Magic.ConditionImmunities != null || i.Magic.Speeds != null || i.Magic.Senses != null);
         static bool IsBook(ItemInfo i) => i.Magic?.AbilityScores?.Any(x => x.MaximumIncrease != null) == true;
 
         // ---------- Its buttons on the item card ----------
@@ -31,9 +32,9 @@ namespace Adventure.Characters
             else if (item.Spell != null) Act("Read", _ => Read(id), true);
             else if (m.Category == "potion") Act("Drink", _ => Quaff(id), true);
             else if (IsBook(item)) Act("Study", _ => Study(id), true);
-            else if (item.Kind == "potion") Act("Use", _ => Quaff(id), true);
+            else if (item.Kind == "potion" && PowersOf(item).Length == 0) Act("Use", _ => Quaff(id), true);
 
-            if (item.NeedsAttunement && !line.Attuned)
+            if (item.MayAttune && !line.Attuned)
             {
                 if (rules.WhyNotAttuned(draft, id) is string why) card.Notes.Add(why + ".");
                 else Act("Attune", _ => Attune(id, true), true);
@@ -46,7 +47,8 @@ namespace Adventure.Characters
                 foreach (var spell in m.Spells ?? new List<ItemSpell>())
                     if (data.Find(spell.SpellId) is Spell s)
                         Act(s.Name + (spell.ChargeCost > 0 ? " (" + spell.ChargeCost + ")" : ""), _ => CastFrom(id, spell));
-                if (m.Charges != null && m.Spells?.All(s => s.ChargeCost > 0) != true) Act("Use a charge", _ => UseCharge(id));
+                PowerActions(card, item);
+                if (m.Charges != null && m.Spells?.All(s => s.ChargeCost > 0) != true && PowersOf(item).Length == 0 && !ItemPower.OnHit.ContainsKey(m.Id)) Act("Use a charge", _ => UseCharge(id));
             }
             if (line.Attuned) Act("End attunement", _ => Attune(id, false));
             card.Notes.AddRange(rules.Describe(id).Take(2).Select(Shortened));
@@ -56,7 +58,7 @@ namespace Adventure.Characters
         public RollCard Attune(string id, bool on)
         {
             var item = rules.Item(id);
-            if (Has(id) == 0 || !item.NeedsAttunement || IsAttuned(id) == on) return null;
+            if (Has(id) == 0 || !item.MayAttune || IsAttuned(id) == on) return null;
             if (!on && item.Magic.Cursed) return Refuse(item.Name, "It will not let go", "The item is cursed: only magic such as Remove Curse ends this.");
             if (on && rules.WhyNotAttuned(draft, id) is string why) return Refuse(item.Name, "It does not answer you", why + ".");
             if (on && Bag.Attuned.Count >= MostAttuned) return Refuse(item.Name, "Attuned to three items already", "End one first: " + string.Join(", ", Bag.Attuned.Select(x => rules.Item(x)?.Name)) + ".");
@@ -73,6 +75,8 @@ namespace Adventure.Characters
             Change(i =>
             {
                 i.Attuned.Remove(item.Id);
+                // Without belt or gauntlets the hammer of thunderbolts lets go.
+                if (!on && (item.Is("item.gauntlets-of-ogre-power") || item.Magic.Id.StartsWith("item.belt-of-giant-strength", StringComparison.Ordinal))) i.Attuned.RemoveAll(x => rules.Item(x)?.Is("item.hammer-of-thunderbolts") == true);
                 if (on) i.Attuned.Add(item.Id);
             });
             var card = new RollCard { Title = item.Name, Headline = on ? "Attuned" : "No longer attuned", Subtitle = Bag.Attuned.Count + " of " + MostAttuned + " items" };
@@ -127,6 +131,11 @@ namespace Adventure.Characters
             Change(i => i.Used[item.Id] = UsedOf(item.Id) + count);
             var charges = item.Magic.Charges;
             var fate = charges.DestroyRoll ?? charges.NonmagicalRoll;
+            if (ChargesLeft(item) == 0 && CrumblesAtZero.Contains(item.Magic.Id))
+            {
+                Change(i => Add(i, item.Id, -1));
+                return "That was the last charge: it is gone.";
+            }
             if (ChargesLeft(item) > 0) return ChargesLeft(item) + " of " + MaxCharges(item) + " charges left.";
             if (fate == null) return "That was the last charge.";
             int roll = Face(fate.Die);
@@ -138,6 +147,8 @@ namespace Adventure.Characters
             });
             return "The last charge: a " + roll + " on the d" + fate.Die + (charges.DestroyRoll != null ? ". It crumbles to dust." : ". Its magic is gone.");
         }
+
+        static readonly HashSet<string> CrumblesAtZero = new HashSet<string> { "item.scarab-of-protection", "item.talisman-of-pure-good", "item.talisman-of-ultimate-evil", "item.gem-of-brightness" };
 
         public RollCard UseCharge(string id)
         {
@@ -173,6 +184,7 @@ namespace Adventure.Characters
                 notes.Add(item.Name + ": " + ChargesLeft(item) + " of " + MaxCharges(item) + " charges.");
             }
             if (Bag.Today?.Count > 0) Change(i => i.Today.Clear());
+            if (Bag.Resting?.Count > 0) Change(i => i.Resting = i.Resting.Where(x => x.Value > 1).ToDictionary(x => x.Key, x => x.Value - 1));
             return notes;
         }
 
@@ -209,7 +221,9 @@ namespace Adventure.Characters
             {
                 string fate = SpendCharges(item, used), ended = spell.Concentration ? Concentrate(spell) : null;
                 if (from.UsesPerDay != null) Change(i => i.Today[today] = (i.Today.TryGetValue(today, out int n) ? n : 0) + 1);
-                var line = new SpellLine { Id = spell.Id, Name = spell.Name, Level = spell.Level, AbilityId = CastingAbility, SaveDc = from.SaveDc, AttackBonus = from.AttackBonus };
+                var line = new SpellLine { Id = spell.Id, Name = spell.Name, Level = spell.Level, AbilityId = CastingAbility, SaveDc = from.SaveDc, AttackBonus = from.AttackBonus, FromItem = true };
+                string seen = Appear();
+                if (seen != null) fate = (fate == null ? "" : fate + " ") + seen;
                 return SpellCard(line, spell, level, "From " + item.Name + (level > spell.Level ? ", at level " + level : "") + (fate == null ? "" : ". " + fate.TrimEnd('.')), null, ended, 1);
             });
         }
@@ -250,11 +264,13 @@ namespace Adventure.Characters
             RollCard Build()
             {
                 if (spell.Concentration) ended = Concentrate(spell);
-                var line = new SpellLine { Id = spell.Id, Name = spell.Name, Level = spell.Level, AbilityId = ability, SaveDc = item.Magic.SaveDc, AttackBonus = item.Magic.AttackBonus };
+                var line = new SpellLine { Id = spell.Id, Name = spell.Name, Level = spell.Level, AbilityId = ability, SaveDc = item.Magic.SaveDc, AttackBonus = item.Magic.AttackBonus, FromItem = true };
                 return SpellCard(line, spell, spell.Level, "From a scroll, which turns to dust", null, ended, 1);
             }
+            bool hidden = Hidden;
             var card = Build();
-            if (spell.Concentration) Changed?.Invoke();
+            if (Appear() is string seen) card.Notes.Add(seen);
+            if (spell.Concentration || hidden) Changed?.Invoke();
             return card;
         }
 
@@ -266,19 +282,23 @@ namespace Adventure.Characters
             if (Has(id) == 0 || item.Kind != "potion" || item.Spell != null) return null;
             if (Play.Dead) return Refuse(item.Name, "Too late for that");
             if (Helpless is string helpless && item.Magic.Category != "potion") return Refuse(item.Name, "You cannot act", helpless);
+            if (SpecialPotion(item) is RollCard special) return special;
             return Do(() =>
             {
+                var toggle = CharacterRules.ToggleOf(item);
                 var before = Sheet;
-                bool lasts = item.Magic.Category == "potion" && (item.Magic.AbilityScores != null || item.Magic.DamageResistances != null || item.Magic.Speeds != null || Hours(item) > 0);
+                bool lasts = item.Magic.Category == "potion" && (item.Magic.AbilityScores != null || item.Magic.DamageResistances != null || item.Magic.Speeds != null || toggle != null || Hours(item) > 0);
                 Change(i => Add(i, id, -1));
                 if (lasts && Play.Potions?.Contains(id) != true)
                 {
-                    Play.Potions = (Play.Potions ?? new List<string>()).Concat(new[] { id }).ToList();
-                    Reckon();
+                    StartWorking(id);
                 }
                 if (id == "item.potion-of-heroism") Play.TemporaryHitPoints = Math.Max(Play.TemporaryHitPoints, 10);
                 var card = new RollCard { Title = item.Name, Headline = lasts ? "It works" : null };
+                if (before.Speed != Sheet.Speed) card.Notes.Add("Speed " + before.Speed + " to " + Sheet.Speed + " ft.");
                 card.Notes.AddRange(Differences(before));
+                if (toggle?.Note != null) card.Notes.Add(toggle.Note);
+                card.Notes.AddRange(LikeSpells(item));
                 card.Notes.AddRange(rules.Describe(id).Take(2).Select(Shortened));
                 card.Notes.Add(LeftOver(id));
                 return card;
@@ -288,6 +308,7 @@ namespace Adventure.Characters
         /// <summary>From the text: "for 1 hour", "lasts for 24 hours". 0 = nothing that lasts.</summary>
         static int Hours(ItemInfo i)
         {
+            if (CharacterRules.ToggleOf(i) is ItemToggle toggle) return toggle.Hours == 0 ? 1000 : toggle.Hours;
             var match = System.Text.RegularExpressions.Regex.Match(string.Join(" ", i.Magic.Description), @"[Ff]or (\d+|an) (hour|minute)");
             if (!match.Success) return 0;
             int n = int.TryParse(match.Groups[1].Value, out int number) ? number : 1;
@@ -298,8 +319,7 @@ namespace Adventure.Characters
         void EndPotions(int hours)
         {
             if (Play.Potions == null || Play.Potions.Count == 0) return;
-            Play.Potions = Play.Potions.Where(id => rules.Item(id) is ItemInfo i && Hours(i) > hours).ToList();
-            Reckon();
+            foreach (var id in Play.Potions.Where(id => !(rules.Item(id) is ItemInfo i) || Hours(i) <= hours).ToList()) StopWorking(id);
         }
 
         public RollCard PotionCard(string id)
@@ -307,14 +327,14 @@ namespace Adventure.Characters
             if (Play.Potions?.Contains(id) != true) return null;
             var card = new RollCard { Title = rules.Item(id)?.Name, Subtitle = "Still working", Quiet = true };
             card.Notes.AddRange(rules.Describe(id).Take(2).Select(Shortened));
-            card.Actions.Add(new CardAction { Label = "It wore off", Run = _ => EndPotion(id) });
+            if (CharacterRules.ToggleOf(rules.Item(id))?.Note is string note) card.Notes.Insert(0, note);
+            card.Actions.Add(new CardAction { Label = CharacterRules.ToggleOf(rules.Item(id))?.Off ?? "It wore off", Run = _ => EndPotion(id) });
             return card;
         }
 
         public RollCard EndPotion(string id) => Play.Potions?.Contains(id) != true ? null : Do(() =>
         {
-            Play.Potions = Play.Potions.Where(x => x != id).ToList();
-            Reckon();
+            StopWorking(id);
             return new RollCard { Title = rules.Item(id)?.Name, Headline = "No longer working" };
         });
 

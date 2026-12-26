@@ -76,6 +76,7 @@ static partial class Program
     {
         var d = Knight();
         var s = Session(d);
+        Check(Press(s.Attack(s.Sheet.Attacks.Find(a => a.AmmunitionId != null)), "Take off the shield") != null, "two hands for a crossbow");
         var bow = s.Sheet.Attacks.Find(a => a.AmmunitionId != null);
         int bolts = s.Has("gear.crossbow-bolt");
         Equal(bolts, 20, "bolts");

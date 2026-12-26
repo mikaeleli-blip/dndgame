@@ -32,7 +32,7 @@ namespace Adventure.Characters.UI
 
         string CarriedText() => sheet.CarriedLb.ToString("0.#", CultureInfo.InvariantCulture) + (sheet.CapacityLb is int most ? " of " + most : "") + " lb carried";
 
-        static string State(ItemLine item) => item.PutAway ? "put away" : item.Attuned ? item.Worn ? "worn, attuned" : "attuned" : item.Worn ? "worn" : null;
+        string State(ItemLine item) => item.PutAway ? "put away" : session.HandOf(item.Id) is string hand ? item.Attuned ? hand + ", attuned" : hand : item.Attuned ? item.Worn ? "worn, attuned" : "attuned" : item.Worn ? "worn" : null;
 
         // ---------- What is carried ----------
         void FillBag()
