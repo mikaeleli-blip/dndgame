@@ -15,7 +15,7 @@ public static partial class Bake
         (new(182, 193, 130), new(157, 179, 113), new(200, 200, 142), new(132, 158, 98)),      // Temperate
         (new(221, 206, 136), new(204, 193, 118), new(226, 202, 130), new(188, 180, 106)),      // Steppe
         (new(238, 211, 148), new(229, 194, 124), new(241, 217, 158), new(214, 188, 114)),     // Desert
-        (new(108, 98, 102), new(82, 75, 84), new(104, 82, 80), new(80, 72, 78)),             // DarkLand
+        (new(102, 63, 53), new(80, 49, 44), new(112, 74, 59), new(38, 29, 30)),             // DarkLand
         (new(214, 198, 172), new(190, 172, 150), new(202, 178, 148), new(176, 166, 142)),     // CraterIsle
     };
 
@@ -47,7 +47,8 @@ public static partial class Bake
             {
                 float X = (x + 0.5f) * F, Y = (y + 0.5f) * F;
                 // broad blooms, some with a harder edge where a wet wash dried
-                float n1 = nz.Fbm(X / 330f, Y / 330f, 4), n2 = nz.Fbm(X / 150f + 40, Y / 150f - 7, 4), n3 = nz.Fbm(X / 85f - 20, Y / 85f + 60, 4);
+                float U = 0.89f * X - 0.456f * Y, V = 0.456f * X + 0.89f * Y;       // turned, or the noise lies in upright bands
+                float n1 = nz.Fbm(U / 330f, V / 330f, 4), n2 = nz.Fbm(U / 150f + 40, V / 150f - 7, 4), n3 = nz.Fbm(U / 85f - 20, V / 85f + 60, 4);
                 float ring = MathF.Abs(n3 + 0.12f); bloom[x, y] = 0.5f * n2 + 0.35f * n1 - 0.10f * MathF.Exp(-ring * ring / 0.0009f) * M.Smooth(-0.1f, 0.25f, n1);
                 float wx = X + 46f * nz.Fbm(X / 170f, Y / 170f, 2) + 24f * nz.Fbm(X / 42f, Y / 42f, 3), wy = Y + 46f * nz.Fbm(X / 170f + 31f, Y / 170f - 12f, 2) + 24f * nz.Fbm(X / 42f + 9, Y / 42f + 5, 3);
                 float sum = 0;
@@ -57,7 +58,7 @@ public static partial class Bake
                 for (int r = 1; r < Layers.Regions; r++)
                 {
                     if (wt[r] <= 0.0001f * sum) continue;
-                    var p = LandWash[r]; float k = wt[r] / sum, ff = r == (int)Region.DarkLand ? fo * 0.3f : fo;
+                    var p = LandWash[r]; float k = wt[r] / sum, ff = r == (int)Region.DarkLand ? M.Smooth(-26f, 14f, DarkWood(X, Y, nz)) : fo;
                     C3 o = L(L(L(p.a, p.b, mix), p.c, patch), p.forest, ff);
                     c = new(c.r + o.r * k, c.g + o.g * k, c.b + o.b * k);
                 }
@@ -161,36 +162,26 @@ public static partial class Bake
     static void Paper(byte[] pix, Noise nz)
     {
         int W = Cfg.W, H = Cfg.H; const int F = 4; int gw = W / F, gh = H / F;
-        // tone: soft stains, a few drying rings, the folds, the worn dark rim
+        // tone: soft stains, a few drying rings, the worn dark rim
         var tone = new Grid(gw, gh);
         var rings = new (float x, float y, float r)[] { (1180, 3560, 250), (6950, 1010, 330), (3010, 260, 190), (7480, 2560, 210), (4700, 2350, 280) };
-        float[] fx = { W / 4f, W / 2f, 3 * W / 4f }; float fy = H / 2f;
         Parallel.For(0, gh, y =>
         {
             for (int x = 0; x < gw; x++)
             {
                 float X = (x + 0.5f) * F, Y = (y + 0.5f) * F;
-                float t = 1.005f + 0.075f * nz.Fbm(X / 640f + 7, Y / 640f, 4) + 0.04f * nz.Fbm(X / 95f, Y / 95f + 3, 4);
+                float t = 1.005f + 0.075f * nz.Fbm((0.8f * X + 0.6f * Y) / 640f + 7, (0.8f * Y - 0.6f * X) / 640f, 4) + 0.04f * nz.Fbm(X / 95f, Y / 95f + 3, 4);
                 foreach (var (rx, ry, rr) in rings)
                 {
                     float d = MathF.Sqrt((X - rx) * (X - rx) + (Y - ry) * (Y - ry)); if (d > rr * 1.4f) continue;
                     float q = d / rr + 0.16f * nz.Fbm(X / 120f + rx, Y / 120f, 3);
                     t -= 0.022f * (1 - M.Smooth(0.9f, 1.0f, q)) + 0.03f * MathF.Exp(-(q - 0.97f) * (q - 0.97f) / 0.0006f);
                 }
-                foreach (float f in fx) t += Fold(X - f - 5 * nz.Perlin(Y / 260f, f), nz.Perlin(Y / 70f, f + 9));
-                t += Fold(Y - fy - 5 * nz.Perlin(X / 260f, 5.5f), nz.Perlin(X / 70f, 77));
                 float e = MathF.Min(MathF.Min(X, W - X), MathF.Min(Y, H - Y)), en = nz.Fbm(X / 130f, Y / 130f, 4);
                 t -= 0.13f * MathF.Exp(-e / (210f + 130f * en)) + 0.20f * MathF.Exp(-e / (20f + 16f * en));
                 tone[x, y] = t;
             }
         });
-        static float Fold(float d, float wear)
-        {
-            // one side catches the light, the other lies in shade, the crease itself is rubbed pale
-            if (MathF.Abs(d) > 90) return 0;
-            float s = 0.020f * MathF.Exp(-MathF.Abs(d) / 26f) * (d < 0 ? 1 : -1);
-            return s + (0.022f + 0.022f * wear) * MathF.Exp(-d * d / 7f);
-        }
         // fibres: short bent hairs, some pale, some dark
         var fib = new sbyte[W * H];
         var r = new Rng(909);
