@@ -1,5 +1,18 @@
 # dndgame
 
+## 5e combat sandbox
+
+In Unity, choose **Adventure → Open Combat Sandbox** and press **Play**. The [standalone scene](Assets/Adventure/CombatLab/CombatSandbox.unity) uses four test creatures on a 50 × 50 ft board. Each of its 100 squares represents 5 ft. No campaign save is required.
+
+- Use **Free play** to try attacks or **Turns** to track movement and actions. **Reset** restores the starting positions.
+- Select an action and click a highlighted square. The arrow keys move the target cursor. Enter or Space confirms and Esc returns to movement.
+- Press **B** to browse 232 combat and preparation spells. Select a spell, then choose a valid target. The [spell checklist](Compendium/spells/combat-checklist.md) describes the tabletop rules simplified for each cast.
+- Try the knight’s longsword and shortbow, the wizard’s quarterstaff, the goblin’s scimitar and the orc’s greataxe.
+
+The sandbox uses base casts, shared visual effects and preset combatants. It does not enforce class access, spell slots, material costs or upcasting. See [SRD attribution](Compendium/SOURCES.md).
+
+For the Unity smoke tests, launch the editor with this project and add `-executeMethod Adventure.CombatLab.CombatLabEditor.Launch -combatBookCheck`. In a separate run, use `-combatFxCheck` instead of `-combatBookCheck` to test weapon and core spell impacts. The editor writes sample frames under `Temp`. To regenerate the checklist from a completed book test, run `node Tools/CombatAudit/checklist.cjs path/to/editor.log`.
+
 ## Roll a d20 in Unity
 
 With the world map running, click **d20** in the upper left or press **F8**. Choose a roll type and normal, advantage or disadvantage. Use the − and + buttons to set your **total modifier** and the target. Press **Enter** or click **Roll d20**. Close with **Esc** or **F8**.
