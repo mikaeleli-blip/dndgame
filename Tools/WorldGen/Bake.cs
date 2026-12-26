@@ -182,6 +182,8 @@ public static partial class Bake
                     float treeLine = 2300f - 700f * s.Cool;
                     rock = M.Smooth(M.Lerp(0.30f, 0.09f, dry), M.Lerp(0.62f, 0.30f, dry), s.Slope + jag);
                     rock = MathF.Max(rock, M.Smooth(treeLine - 500f, treeLine + 700f, z + 900f * jag) * 0.92f);
+                    // the wind keeps the crests of the frozen ranges bare
+                    rock = MathF.Max(rock, rw[RSnow] * M.Smooth(0.05f, 0.15f, s.Slope) * M.Smooth(0.0f, 0.5f, -s.Curv + 0.5f * s.Fine) * 0.85f);
                     float band = nz.Fbm(x / 26f, z / 170f + y / 60f, 3);       // beds of rock that follow the height lines
                     C3 rc = L(rl, rd, M.Clamp01(0.45f + 0.75f * band + 0.35f * s.Fine + 0.30f * s.Curv));
                     // mountain meadow between wood and rock
@@ -206,7 +208,7 @@ public static partial class Bake
                     // ---- rivers are ribbons drawn by the game at every zoom: only their damp banks are painted here
                     float bank = M.Smooth(0.15f, 0.8f, w.RiverCover.D[i]) * (1f - rw[RSnow]) * (1f - fo) * (1f - rock);
                     C3 mud = L(new(84, 108, 62), new(58, 58, 50), rw[RAsh] + rw[RDark] + rw[RCrater]);
-                    col = L(col, mud, bank * 0.55f);
+                    col = L(col, mud, bank * (0.28f + 0.25f * s.Fine));
 
                     // ---- ambient occlusion: valleys darker, crests a touch brighter
                     float cav = (b3.D[i] - z) / 260f + (b12.Bilinear(qx, qy) - z) / 800f + (b40.Bilinear(qx, qy) - z) / 2600f;
