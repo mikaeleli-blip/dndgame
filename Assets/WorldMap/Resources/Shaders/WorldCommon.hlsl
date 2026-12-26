@@ -1,5 +1,7 @@
 #ifndef WORLDMAP_COMMON_INCLUDED
 #define WORLDMAP_COMMON_INCLUDED
+// Tools/WorldPreview compiles this file and WorldSurface.hlsl as C++ (see its hlsl.h), so the off-line preview shows the
+// same picture as the game. Keep to plain functions here: no out parameters, no ddx/ddy, textures with _LOD or _GRAD.
 
 // World textures and constants are set once as globals by WorldData.BindGlobals / MapCamera.
 TEXTURE2D(_WorldHeight);    SAMPLER(sampler_WorldHeight);
@@ -60,6 +62,7 @@ float Fbm3(float2 p)
     return VNoise(p) * 0.55 + VNoise(p * 2.13 + 17.1) * 0.3 + VNoise(p * 4.37 - 5.3) * 0.15;
 }
 
+#ifndef WORLDMAP_PREVIEW
 // Patch vertex → displaced world position. posOS.xz in 0..1, posOS.y = skirt flag.
 float3 PatchWorld(float3 posOS, out float2 uv, out float hM)
 {
@@ -75,5 +78,6 @@ float3 PatchWorld(float3 posOS, out float2 uv, out float hM)
     wp.y = DisplayY(hM) - skirt * max(0.3, patchKm * 0.03);
     return wp;
 }
+#endif
 
 #endif
