@@ -127,16 +127,18 @@ public static class Ground
                 if (ash > 0.05f)
                 {
                     float q = nz.Fbm(x / 150f + 12f, y / 150f - 40f, 5) + 0.06f * nz.Fbm(x / 11f, y / 11f, 3);
-                    float lava = M.Smooth(0.03f, 0.075f, q), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
+                    float lava = M.Smooth(0.03f, 0.05f, q), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
                     z += ash * (1f - M.Smooth(0.25f, 0.6f, mtn)) * lava * (80f + 170f * M.Smooth(0.05f, 0.4f, q) + 60f * (crust * crust - 0.5f) + 26f * nz.Perlin(x / 2.6f, y / 2.6f));
                     z += ash * 7f * nz.Eroded(x / 7f, y / 7f, 4, 0.55f, 0.8f);
                 }
                 // ---- dark land: the ground is broken into slabs
                 if (dark > 0.05f)
                 {
-                    float qx = x + 6f * nz.Fbm(x / 22f, y / 22f, 3), qy = y + 6f * nz.Fbm(x / 22f + 9f, y / 22f, 3);
-                    var (b1, c1) = Blocks(dz, qx / 34f, qy / 34f); var (b2, c2) = Blocks(gz, qx / 11f, qy / 11f);
-                    z += dark * (330f * b1 - 210f * c1 + 80f * b2 - 60f * c2 + 26f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
+                    float qx = x + 26f * nz.Fbm(x / 75f, y / 75f, 4), qy = y + 26f * nz.Fbm(x / 75f + 9f, y / 75f, 4);
+                    // long slabs lying across each other; in places the cracks heal and the land is whole
+                    var (b1, c1) = Blocks(dz, (qx + 0.6f * qy) / 78f, (qy - 0.6f * qx) / 38f); var (b2, c2) = Blocks(gz, (qx - 0.5f * qy) / 15f, (qy + 0.5f * qx) / 24f);
+                    float torn = M.Smooth(-0.18f, 0.22f, nz.Fbm(x / 120f - 70f, y / 120f, 3)), small = M.Smooth(-0.05f, 0.25f, nz.Fbm(x / 70f, y / 70f - 90f, 3));
+                    z += dark * (260f * b1 * (0.5f + 0.5f * torn) - 230f * c1 * torn + small * (95f * b2 - 80f * c2) + 30f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
                 }
 
                 // ---- the shore

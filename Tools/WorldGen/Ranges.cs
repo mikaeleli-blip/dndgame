@@ -15,7 +15,7 @@ public static class Ranges
 
     static readonly Style Alpine = new() { Height = 1.0f, Sigma = 17f, SpurLen = 108f, SpurStep = 36f, SpurHeight = 0.70f, Parallel = 1.25f, Foothills = 1.0f, Rough = 1.0f };
     static readonly Style Frost = new() { Height = 1.05f, Sigma = 16f, SpurLen = 98f, SpurStep = 31f, SpurHeight = 0.78f, Parallel = 1.1f, Foothills = 0.7f, Rough = 1.2f };
-    static readonly Style Dry = new() { Height = 0.72f, Sigma = 19f, SpurLen = 100f, SpurStep = 38f, SpurHeight = 0.66f, Parallel = 1.5f, Foothills = 1.2f, Rough = 0.8f };
+    static readonly Style Dry = new() { Height = 0.72f, Sigma = 19f, SpurLen = 100f, SpurStep = 38f, SpurHeight = 0.80f, Parallel = 1.5f, Foothills = 1.2f, Rough = 0.8f };
     static readonly Style Sand = new() { Height = 0.66f, Sigma = 17f, SpurLen = 84f, SpurStep = 40f, SpurHeight = 0.62f, Parallel = 1.5f, Foothills = 1.4f, Rough = 0.8f };
     static readonly Style Fire = new() { Height = 0.88f, Sigma = 13f, SpurLen = 88f, SpurStep = 21f, SpurHeight = 0.72f, Parallel = 0.9f, Foothills = 0.5f, Rough = 1.4f };
 
