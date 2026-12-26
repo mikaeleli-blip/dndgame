@@ -9,7 +9,7 @@ namespace Adventure.Characters
     /// Playing a character from its sheet (D&amp;D 5e 2014), without any Unity code: every method rolls or changes something
     /// and returns the card to show. What changes is in CharacterDraft.Play; Changed says when to save and redraw.
     /// The parts: this file has the state, hit points and rests; .Rolls checks, attacks and spells; .Features the class
-    /// and racial features.
+    /// and racial features; .Perks those of the backgrounds.
     /// </summary>
     public sealed partial class CharacterSession
     {
@@ -135,6 +135,7 @@ namespace Adventure.Characters
                 {
                     card.Notes.Add(DeathLine());
                     card.Actions.Add(new CardAction { Label = "Roll death save", Main = true, Run = _ => DeathSave() });
+                    DeathPerk(card);
                     card.Actions.Add(new CardAction { Label = "Stabilized", Run = _ => Do(() => { Stabilize(); return HitPointCard(); }) });
                 }
             }
@@ -180,6 +181,7 @@ namespace Adventure.Characters
                         card.Notes.Add("To keep concentrating on " + ConcentrationName + ": Constitution save, DC " + dc + ".");
                         card.Actions.Add(new CardAction { Label = "Roll concentration", Main = true, Run = _ => ConcentrationSave(dc) });
                     }
+                    DamagePerks(card, before);
                     return card;
                 }
                 card.Bad = true;
@@ -198,6 +200,7 @@ namespace Adventure.Characters
                 if (UsesLeft(Ids.RelentlessEndurance) > 0)
                     card.Actions.Add(new CardAction { Label = "Relentless Endurance", Main = true, Run = _ => RelentlessEndurance() });
                 card.Actions.Add(new CardAction { Label = "Roll death save", Run = _ => DeathSave() });
+                DeathPerk(card);
                 return card;
             });
         }
@@ -256,14 +259,23 @@ namespace Adventure.Characters
             return card;
         });
 
-        public RollCard DeathSave()
+        public RollCard DeathSave() => DeathSave(false);
+
+        /// <param name="perk">Spend Hard to Kill for advantage.</param>
+        RollCard DeathSave(bool perk)
         {
             if (!Down || Play.Dead || Play.Stable) return HitPointCard();
             return Do(() =>
             {
                 var roll = Throw("death save", 0);
                 Hinder(roll, Rolls.Save, null);
+                if (perk && Ready(Perks.HardToKill))
+                {
+                    Spend(Perks.HardToKill);
+                    Bend(roll, true, PerkName(Perks.HardToKill));
+                }
                 var card = new RollCard { Title = "Death save", D20 = roll };
+                card.Notes.AddRange(roll.Reasons);
                 switch (D20.Resolve(RollKind.DeathSave, 0, 10, false, false, roll.Kept).Outcome)
                 {
                     case RollOutcome.RegainHitPoint:
@@ -290,6 +302,7 @@ namespace Adventure.Characters
                 {
                     card.Notes.Add(DeathLine());
                     card.Actions.Add(new CardAction { Label = "Next death save", Main = true, Run = _ => DeathSave() });
+                    DeathPerk(card);
                 }
                 return card;
             });

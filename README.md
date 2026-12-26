@@ -49,11 +49,16 @@ Esc goes back.
   `wreath_elf` and so on. `Icons/map.txt` says which
   icon each compendium entry uses; `Big` and `Small` hold the two drawings of it. All icons are stained glass in one style:
   the rules are in `Tools/Icons/glass/RULES.md`, the drawings in `Tools/Icons/glass/batches`. To change one, edit its drawing (or
-  `Tools/Icons/choices.txt` for another icon) and run `Tools/Icons/build.py`. 979 are drawn from scratch, 35 build on shapes from
+  `Tools/Icons/choices.txt` for another icon) and run `Tools/Icons/build.py`. 993 are drawn from scratch, 35 build on shapes from
   game-icons.net (CC BY 3.0: the five authors in `CREDITS.txt` must be named in the game before a release). Fonts: Grenze and Alegreya Sans (OFL).
 - `BuilderNumbers.cs`: standard array, point buy and starting gold. The SRD 5.1 does not have these; change them there.
 - The choices come from the compendium JSON, so new races, classes and backgrounds appear without code changes.
 - No feats at level 1: they come with levels.
+- Fifteen backgrounds: Acolyte, Criminal, Sage and Soldier from the SRD, eleven of our own. They are written in
+  `Compendium/tools/backgrounds.mjs`; `node Compendium/tools/build.mjs <5e-database> rules` makes the JSON. Each has one perk that the
+  game carries out by itself, most of them once per long rest, in `CharacterSession.Perks.cs`. The perk shows up as a button on the
+  roll it helps. For chests the game asks `CanLootTwice` and calls `LootTwice`. A curse on an attacker (`Mother's Curse`) is
+  only a message until combat reads it.
 
 ### Level up
 

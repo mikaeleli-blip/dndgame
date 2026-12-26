@@ -1,4 +1,5 @@
 import { refineCharacters } from './characters.mjs'
+import { addBackgrounds } from './backgrounds.mjs'
 
 // Source categories used for typed links in character options and progression.
 const types = {
@@ -53,6 +54,7 @@ export function build({ read, write, doc }) {
       ...convert(fields)
     }))
     refineCharacters(type, records)
+    if (type === 'background') addBackgrounds(records)
     if (['level', 'feature'].includes(type)) {
       if (type === 'feature') {
         // Supreme Healing belongs to the Life domain (SRD 5.1, pp. 17–18).
@@ -114,7 +116,7 @@ export function build({ read, write, doc }) {
     'Open a class for starting choices and progression. The feature guides include optional abilities, prerequisites and spell lists where applicable. For data, combine the [class](classes.json) level with the applicable [subclass](subclasses.json) row at that level. A subclass row adds features to the base level.',
     ['| Class | Hit die | Saves | SRD subclass | Levels | Features |', '|---|---|---|---|---|---|', ...classTable].join('\n'),
     '## Building a character',
-    'Choose a [race](races.json), applicable [subrace](subraces.json) and [traits](traits.json). Look up [languages](languages.json), [alignments](alignments.json), [backgrounds](backgrounds.json) and [feats](feats.json). The SRD selection includes Acolyte and Grappler. These are reference options for future character creation.',
+    'Choose a [race](races.json), applicable [subrace](subraces.json) and [traits](traits.json). Look up [languages](languages.json), [alignments](alignments.json), [backgrounds](backgrounds.json) and [feats](feats.json). The backgrounds are four from the SRD (5.1 and 5.2.1) and eleven made for this game ([source](../tools/backgrounds.mjs)). The only SRD feat is Grappler. These are reference options for future character creation.',
     'For [proficiencies](proficiencies.json) and equipment options, use [gear choices](gear-choices.json) to resolve categories into mundane gear IDs. A choice counts options, so a single option can contain a bundle. Resolve skill, saving throw and equipment proficiencies against their specific reference IDs.',
     'Starting ammunition counts individual arrows or bolts. Store prices apply to the listed lot. A subclass spell may depend on a choice such as terrain. Consult the class text before granting abilities. No character or campaign state is stored here.'
   ].join('\n\n'))

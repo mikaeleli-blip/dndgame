@@ -154,6 +154,7 @@ namespace Adventure.Characters
                     up.Notes.Add("It takes half of your movement: " + Speed / 2 + " ft.");
                     return up;
                 } });
+            if (id == Prone && Play.Conditions.Contains(Prone) && Helpless == null) StandPerk(card);
             return card;
         }
     }

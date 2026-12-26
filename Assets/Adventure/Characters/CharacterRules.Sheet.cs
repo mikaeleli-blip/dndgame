@@ -459,11 +459,14 @@ namespace Adventure.Characters
                 s.Features.Add(line);
             }
             if (a.Background?.Feature != null)
+            {
+                s.FeatureIds.Add(a.Background.Id);
                 s.Features.Add(new FeatureLine
                 {
                     Name = a.Background.Feature.Name, Source = a.Background.Name, RefId = a.Background.Id,
                     Description = Plain(Safe(a.Background.Feature.Description)),
                 });
+            }
         }
 
         static string ParentOf(Definition def) => (def as ClassFeature)?.Parent ?? (def as RacialTrait)?.Parent;

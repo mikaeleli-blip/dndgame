@@ -143,6 +143,7 @@ namespace Adventure.Characters.UI
             var slots = Rules.Slots(Draft, BuilderStep.Background);
             var sheet = Rules.Compute(Draft, true);
 
+            if (RaceWords.Of(chosen.Id) is string story) Kit.Text(root, story);
             Kit.Heading(root, "What you get");
             var skills = Kit.Box(root, "gains");
             var others = new List<string>();
@@ -163,6 +164,7 @@ namespace Adventure.Characters.UI
                 Kit.Text(words, RaceParts.Short(Data, skill.AbilityScore) + (known && line != null ? " " + Ui.Signed(line.Modifier) : "") + ", proficient", "trait__text");
                 Kit.Tip(one, skill.Id);
             }
+            others.AddRange(chosen.Languages.Select(l => SlideUi.Name(Data, l)));
             Kit.Info(root, "Also", others);
             Kit.Info(root, "Gear", Gear(chosen));
 

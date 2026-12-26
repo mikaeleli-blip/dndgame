@@ -130,7 +130,9 @@ namespace Adventure.Characters
                     break;
                 case Background b:
                     if (Safe(b.StartingProficiencies).Count > 0) Add("Proficiencies: " + string.Join(", ", b.StartingProficiencies.Select(p => DisplayName(Data.Find(p)))) + ".");
-                    if (b.LanguageOptions != null) Add("Languages: " + b.LanguageOptions.Choose + " of your choice.");
+                    var languages = Safe(b.Languages).Select(NameOf).ToList();
+                    if (b.LanguageOptions != null) languages.Add(b.LanguageOptions.Choose + (languages.Count > 0 ? " more" : "") + " of your choice");
+                    if (languages.Count > 0) Add("Languages: " + string.Join(", ", languages) + ".");
                     var gear = Safe(b.StartingEquipment).Select(i => NameOf(i.Equipment) + (i.Quantity > 1 ? " ×" + i.Quantity : ""))
                         .Concat(Safe(b.StartingEquipmentOptions).Select(o => o.Description ?? NameOf(o.From?.EquipmentCategory) + " (choose " + o.Choose + ")"));
                     if (b.StartingGold != null) gear = gear.Concat(new[] { b.StartingGold.ToString() });

@@ -49,6 +49,7 @@ namespace Adventure.Characters
         public int Kept => !TwoDice ? First : Advantage ? Math.Max(First, Second.Value) : Math.Min(First, Second.Value);
         /// <summary>The die counts as at least this (Reliable Talent). 0 = no such rule.</summary>
         public int Floor;
+        public string FloorName = "Reliable Talent";
         public bool Raised => Kept < Floor;
         public int Total => Math.Max(Kept, Floor) + Modifier;
     }

@@ -22,6 +22,18 @@
       {
         "equipment": "gear.pouch",
         "quantity": 1
+      },
+      {
+        "equipment": "gear.book",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.vestments",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.block-of-incense",
+        "quantity": 5
       }
     ],
     "startingGold": {
@@ -39,11 +51,14 @@
       }
     ],
     "feature": {
-      "name": "Shelter of the Faithful",
+      "name": "Answered Prayer",
       "description": [
-        "As an acolyte, you command the respect of those who share your faith, and you can perform the religious ceremonies of your deity. You and your adventuring companions can expect to receive free healing and care at a temple, shrine, or other established presence of your faith, though you must provide any material components needed for spells. Those who share your religion will support you (but only you) at a modest lifestyle.",
-        "You might also have ties to a specific temple dedicated to your chosen deity or pantheon, and you have a residence there. This could be the temple where you used to serve, if you remain on good terms with it, or a temple where you have found a new home. While near your temple, you can call upon the priests for assistance, provided the assistance you ask for is not hazardous and you remain in good standing with your temple."
-      ]
+        "Add 1d4 to one saving throw, after you see the roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
     },
     "personalityTraits": {
       "choose": 2,
@@ -217,6 +232,2440 @@
           {
             "optionType": "string",
             "string": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.criminal",
+    "name": "Criminal",
+    "startingProficiencies": [
+      "proficiency.skill-sleight-of-hand",
+      "proficiency.skill-stealth",
+      "proficiency.thieves-tools"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.dagger",
+        "quantity": 2
+      },
+      {
+        "equipment": "gear.thieves-tools",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.crowbar",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.pouch",
+        "quantity": 2
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 16,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Second Shadow",
+      "description": [
+        "Roll a Stealth check again. You must keep the second roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I look for the way out before I sit down."
+          },
+          {
+            "optionType": "string",
+            "string": "I never give my real name on the first day."
+          },
+          {
+            "optionType": "string",
+            "string": "I steal small things without thinking, and sometimes put them back."
+          },
+          {
+            "optionType": "string",
+            "string": "The calmer the room, the more nervous I get."
+          },
+          {
+            "optionType": "string",
+            "string": "I would rather talk about your past than mine."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Loyalty. I never sell out the people I work with.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Freedom. Locks and chains are made to be opened.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Mercy. I take only from those who will not go hungry for it.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Greed. If it shines and nobody is looking, it is mine.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "My old partner took the blame for me, and I mean to get them out."
+          },
+          {
+            "optionType": "string",
+            "string": "I owe a debt to someone who does not forgive debts."
+          },
+          {
+            "optionType": "string",
+            "string": "I stole something I should not have, and its owner is still looking."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "When I see a locked chest, I can think of nothing else."
+          },
+          {
+            "optionType": "string",
+            "string": "I run first and feel ashamed later."
+          },
+          {
+            "optionType": "string",
+            "string": "I believe everyone is lying, even when they are not."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.sage",
+    "name": "Sage",
+    "startingProficiencies": [
+      "proficiency.skill-arcana",
+      "proficiency.skill-history",
+      "proficiency.calligraphers-supplies"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.quarterstaff",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.calligraphers-supplies",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.book",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.parchment-one-sheet",
+        "quantity": 8
+      },
+      {
+        "equipment": "gear.robes",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Read It Somewhere",
+      "description": [
+        "When you roll 9 or lower on the d20 for an Arcana or History check, count it as a 10. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I correct people before I have decided whether I should."
+          },
+          {
+            "optionType": "string",
+            "string": "I write everything down, even in the middle of trouble."
+          },
+          {
+            "optionType": "string",
+            "string": "I speak to old books as if they were friends."
+          },
+          {
+            "optionType": "string",
+            "string": "I will walk for days to read a single page."
+          },
+          {
+            "optionType": "string",
+            "string": "I forget to eat when a question has hold of me."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Truth. A hard answer is better than a kind lie.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Sharing. Knowledge kept under lock is knowledge lost.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Order. The world has rules, and I will find them.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Power. Whoever knows the most rules the rest.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "The library that raised me burned, and I am gathering what was lost."
+          },
+          {
+            "optionType": "string",
+            "string": "I am looking for the last pages of a book that ends too early."
+          },
+          {
+            "optionType": "string",
+            "string": "My teacher vanished while working on a question I have now taken up."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I open things that should stay shut, because I must know."
+          },
+          {
+            "optionType": "string",
+            "string": "I think a clever plan is the same as a safe one."
+          },
+          {
+            "optionType": "string",
+            "string": "I look down on those who never learned to read."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.soldier",
+    "name": "Soldier",
+    "startingProficiencies": [
+      "proficiency.skill-athletics",
+      "proficiency.skill-intimidation",
+      "proficiency.dice-set"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.spear",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.shortbow",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.arrow",
+        "quantity": 20
+      },
+      {
+        "equipment": "gear.quiver",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.healers-kit",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.dice-set",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 14,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Hold the Line",
+      "description": [
+        "Take advantage on one saving throw against fear, before or after you roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I wake before dawn, whether I want to or not."
+          },
+          {
+            "optionType": "string",
+            "string": "I measure every room by how I would defend it."
+          },
+          {
+            "optionType": "string",
+            "string": "I make bad jokes when things are at their worst."
+          },
+          {
+            "optionType": "string",
+            "string": "I share my last bread without a word."
+          },
+          {
+            "optionType": "string",
+            "string": "I cannot stand a dull blade, mine or yours."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Duty. Someone has to stand at the gate.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Protection. The strong are there for those who are not.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Survival. Honor does not bury the dead, people do.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Might. Whoever holds the field makes the law.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I carry the badge of a friend who did not come home."
+          },
+          {
+            "optionType": "string",
+            "string": "I will find out who gave the order that killed my company."
+          },
+          {
+            "optionType": "string",
+            "string": "I fight so that my village never has to."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I follow a firm voice before I ask where it leads."
+          },
+          {
+            "optionType": "string",
+            "string": "I hear the battle again on quiet nights, and I drink to stop it."
+          },
+          {
+            "optionType": "string",
+            "string": "I never forgive a coward, and I call people cowards too quickly."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.survivor",
+    "name": "Survivor",
+    "startingProficiencies": [
+      "proficiency.skill-athletics",
+      "proficiency.skill-survival",
+      "proficiency.leatherworkers-tools"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.leatherworkers-tools",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.hunting-trap",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.dagger",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.rope-hempen-50-feet",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.bedroll",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.waterskin",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.rations-1-day",
+        "quantity": 5
+      },
+      {
+        "equipment": "gear.tinderbox",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 31,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Hard to Kill",
+      "description": [
+        "Roll one death save with advantage. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I keep a piece of bread in my pocket, always."
+          },
+          {
+            "optionType": "string",
+            "string": "I sleep with my boots on."
+          },
+          {
+            "optionType": "string",
+            "string": "I count the people around me, again and again."
+          },
+          {
+            "optionType": "string",
+            "string": "I laugh at things that frighten others."
+          },
+          {
+            "optionType": "string",
+            "string": "I do not speak of that winter."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Life. Every day after that one is a gift, and I will use it.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Memory. As long as I live, they are not forgotten.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Self-reliance. In the end, nobody comes for you.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Hunger. I will never be the one who goes without again.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I carry a list of the names of everyone who died, and I read it every night."
+          },
+          {
+            "optionType": "string",
+            "string": "Someone left us there to die, and I want to know why."
+          },
+          {
+            "optionType": "string",
+            "string": "I promised a dying friend that I would find their child."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I hoard food and lie about it."
+          },
+          {
+            "optionType": "string",
+            "string": "I am sure I lived because someone better did not."
+          },
+          {
+            "optionType": "string",
+            "string": "I turn back when others would press on."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.grave-keeper",
+    "name": "Grave Keeper",
+    "startingProficiencies": [
+      "proficiency.skill-medicine",
+      "proficiency.skill-religion",
+      "proficiency.carpenters-tools"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.shovel",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.lantern-hooded",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.candle",
+        "quantity": 10
+      },
+      {
+        "equipment": "gear.carpenters-tools",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.block-of-incense",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-common",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 34,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Used to the Dead",
+      "description": [
+        "You always have advantage on saving throws against fear caused by the undead."
+      ]
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I speak softly, so as not to wake anyone."
+          },
+          {
+            "optionType": "string",
+            "string": "I remember names better than faces."
+          },
+          {
+            "optionType": "string",
+            "string": "I find graveyards restful."
+          },
+          {
+            "optionType": "string",
+            "string": "I leave a small stone wherever something died."
+          },
+          {
+            "optionType": "string",
+            "string": "I am never in a hurry."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Rest. The dead have earned their peace, and I will see that they get it.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Tradition. The old rites are there for a reason.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Equality. King or beggar, the hole is the same size.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Secrets. The dead know a great deal, and I have learned to listen.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "One grave in my yard was empty in the morning, and I am going to find who was in it."
+          },
+          {
+            "optionType": "string",
+            "string": "I tend the grave of someone nobody else remembers."
+          },
+          {
+            "optionType": "string",
+            "string": "The keeper before me left a key and no explanation."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I get along with the dead better than the living."
+          },
+          {
+            "optionType": "string",
+            "string": "I say what others are too polite to say about death."
+          },
+          {
+            "optionType": "string",
+            "string": "I cannot leave a body unburied, whatever is chasing us."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.runaway-noble",
+    "name": "Runaway Noble",
+    "startingProficiencies": [
+      "proficiency.skill-history",
+      "proficiency.skill-persuasion",
+      "proficiency.playing-card-set"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.clothes-fine",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.signet-ring",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.playing-card-set",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 27,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Court Manners",
+      "description": [
+        "Roll a Persuasion check again. You must keep the second roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I give orders by accident."
+          },
+          {
+            "optionType": "string",
+            "string": "I have never cooked a meal, and I am proud of the one I tried."
+          },
+          {
+            "optionType": "string",
+            "string": "I turn my ring inward when strangers are near."
+          },
+          {
+            "optionType": "string",
+            "string": "I bow to innkeepers and argue with dukes."
+          },
+          {
+            "optionType": "string",
+            "string": "I am delighted by things everyone else finds ordinary."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Freedom. A golden cage is still a cage.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Responsibility. I was born with much, so I owe much.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Honor. A name is only worth what you do with it.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Pride. I left the castle, not the blood.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I left a brother or sister behind, and I will go back for them."
+          },
+          {
+            "optionType": "string",
+            "string": "My family has sent someone to bring me home."
+          },
+          {
+            "optionType": "string",
+            "string": "I was promised in marriage to seal a peace, and my leaving may have broken it."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I expect someone else to pay."
+          },
+          {
+            "optionType": "string",
+            "string": "I cannot let an insult pass."
+          },
+          {
+            "optionType": "string",
+            "string": "I lie about where I come from, badly."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.bonesetter",
+    "name": "Bonesetter",
+    "startingProficiencies": [
+      "proficiency.skill-insight",
+      "proficiency.skill-medicine",
+      "proficiency.herbalism-kit"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.healers-kit",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.herbalism-kit",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.dagger",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.bedroll",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-common",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 36,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Steady Hands",
+      "description": [
+        "As an action, spend one use of a healer’s kit to heal yourself or a creature next to you for 1d6 + your proficiency bonus. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I look at how people walk before I listen to what they say."
+          },
+          {
+            "optionType": "string",
+            "string": "I hum while I work, and the worse the wound, the louder I hum."
+          },
+          {
+            "optionType": "string",
+            "string": "I wash my hands more than anyone finds normal."
+          },
+          {
+            "optionType": "string",
+            "string": "I tell patients the truth, unless it would kill them."
+          },
+          {
+            "optionType": "string",
+            "string": "I have seen worse, and I will tell you about it."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Care. A wound has no banner.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Craft. Good work is its own reward.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Balance. Some should be saved, and some should be let go.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Price. Pain opens purses.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I lost one patient I should have saved, and I keep their belt."
+          },
+          {
+            "optionType": "string",
+            "string": "An old healer taught me everything, and I send half my coin home to them."
+          },
+          {
+            "optionType": "string",
+            "string": "I once healed a stranger who turned out to be a monster, and I must put it right."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I will stop in the middle of a fight to help the wrong side."
+          },
+          {
+            "optionType": "string",
+            "string": "I am so used to pain that I forget others are not."
+          },
+          {
+            "optionType": "string",
+            "string": "I test my own mixtures on myself."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.failed-apprentice",
+    "name": "Failed Apprentice",
+    "startingProficiencies": [
+      "proficiency.skill-arcana",
+      "proficiency.skill-investigation",
+      "proficiency.calligraphers-supplies"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.component-pouch",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.calligraphers-supplies",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.ink-pen",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.robes",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 14,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Half-Learned Spell",
+      "description": [
+        "Cast Magic Missile at level 1 without a spell slot. Roll a d6 first: on a 1 the spell fizzles and nothing happens. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I explain magic with great confidence and some mistakes."
+          },
+          {
+            "optionType": "string",
+            "string": "My sleeves are singed, and I say it is the fashion."
+          },
+          {
+            "optionType": "string",
+            "string": "I flinch when someone says \"simple spell\"."
+          },
+          {
+            "optionType": "string",
+            "string": "I collect the notes that real wizards throw away."
+          },
+          {
+            "optionType": "string",
+            "string": "I practice the hand signs when I think nobody sees."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Proof. I will show them all what I can do.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Wonder. Magic belongs to everyone who loves it.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Discipline. This time I will read the whole page.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Shortcuts. There is always a faster way, and I will take it.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I still have a book I was never allowed to take."
+          },
+          {
+            "optionType": "string",
+            "string": "My mistake turned my master into something, and I am looking for the cure."
+          },
+          {
+            "optionType": "string",
+            "string": "The apprentice who took my place was my best friend."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I never admit that I do not know how it works."
+          },
+          {
+            "optionType": "string",
+            "string": "I touch things with glowing runes on them."
+          },
+          {
+            "optionType": "string",
+            "string": "Praise makes me forget every warning I was given."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.caravan-guard",
+    "name": "Caravan Guard",
+    "startingProficiencies": [
+      "proficiency.skill-perception",
+      "proficiency.skill-survival",
+      "proficiency.land-vehicles"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.spear",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.shield",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.bedroll",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.signal-whistle",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.rations-1-day",
+        "quantity": 5
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 33,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Road Instinct",
+      "description": [
+        "Take advantage on one initiative roll, before or after you roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I sit where I can see the road."
+          },
+          {
+            "optionType": "string",
+            "string": "I know a song for every stretch between two inns."
+          },
+          {
+            "optionType": "string",
+            "string": "I trust a mule before I trust a merchant."
+          },
+          {
+            "optionType": "string",
+            "string": "I can sleep anywhere, for exactly as long as I choose."
+          },
+          {
+            "optionType": "string",
+            "string": "I judge a town by its well."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Reliability. If I take your coin, you arrive.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Fellowship. On the road, everyone at the fire is family.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Wandering. The next hill is always the better one.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Pay. Swords are cheap, mine is not.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "One caravan I guarded never arrived, and I was the only one who had left it."
+          },
+          {
+            "optionType": "string",
+            "string": "A merchant once shared his water with me, and I will not forget it."
+          },
+          {
+            "optionType": "string",
+            "string": "I am looking for the bandit with the painted horse."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "Walls and roofs make me restless."
+          },
+          {
+            "optionType": "string",
+            "string": "I pick the fight before it picks me."
+          },
+          {
+            "optionType": "string",
+            "string": "I gamble away my pay the night I get it."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.dragons-captive",
+    "name": "Dragon’s Captive",
+    "startingProficiencies": [
+      "proficiency.skill-perception",
+      "proficiency.skill-persuasion"
+    ],
+    "languages": [
+      "language.draconic"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.manacles",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.dagger",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.blanket",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-common",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 45,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Burned Before",
+      "description": [
+        "Take advantage on one saving throw against a breath weapon, before or after you roll. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I flatter anything bigger than me, out of habit."
+          },
+          {
+            "optionType": "string",
+            "string": "I wake at the sound of large wings."
+          },
+          {
+            "optionType": "string",
+            "string": "I know the worth of a gem at a glance."
+          },
+          {
+            "optionType": "string",
+            "string": "I keep still when I am afraid. Very still."
+          },
+          {
+            "optionType": "string",
+            "string": "Sunlight still surprises me."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Freedom. Nobody should be kept, by a dragon or a king.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Patience. I outwaited something that lives a thousand years.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Revenge. It has a name, and I know where it sleeps.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Hoarding. I learned from the best.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "Others are still in that cave."
+          },
+          {
+            "optionType": "string",
+            "string": "The dragon let me go, and I do not know why."
+          },
+          {
+            "optionType": "string",
+            "string": "I took one coin when I fled, and it feels warm when it should not."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I cannot bear closed doors."
+          },
+          {
+            "optionType": "string",
+            "string": "I bargain when I should run."
+          },
+          {
+            "optionType": "string",
+            "string": "I miss the talks we had, and I hate that I do."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.witchs-child",
+    "name": "Witch’s Child",
+    "startingProficiencies": [
+      "proficiency.skill-deception",
+      "proficiency.skill-nature",
+      "proficiency.herbalism-kit"
+    ],
+    "languages": [
+      "language.sylvan"
+    ],
+    "startingEquipment": [
+      {
+        "equipment": "gear.herbalism-kit",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.sickle",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.pot-iron",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.pouch",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.candle",
+        "quantity": 5
+      },
+      {
+        "equipment": "gear.clothes-common",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 41,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Mother’s Curse",
+      "description": [
+        "When an enemy hits you, curse it: its next attack has disadvantage. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I greet crows by name."
+          },
+          {
+            "optionType": "string",
+            "string": "I taste a stew before I trust the cook."
+          },
+          {
+            "optionType": "string",
+            "string": "I tie knots in things when I am thinking."
+          },
+          {
+            "optionType": "string",
+            "string": "People tell me I stare."
+          },
+          {
+            "optionType": "string",
+            "string": "I say thank you to trees, and only sometimes to people."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Kindness. My mother healed those who spat at her, and so will I.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "The Wild. The forest was here first.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Bargains. Everything has a price, and a promise is a promise.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Spite. They wanted a witch, so they shall have one.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "The village took my mother away one night, and I will learn where."
+          },
+          {
+            "optionType": "string",
+            "string": "Something in the deep woods watched over me, and it will ask for its due."
+          },
+          {
+            "optionType": "string",
+            "string": "I carry a doll that I must never lose."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I expect to be hated, so I start first."
+          },
+          {
+            "optionType": "string",
+            "string": "I cannot resist a deal with something strange."
+          },
+          {
+            "optionType": "string",
+            "string": "I curse people under my breath, a little too loudly."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.tomb-robber",
+    "name": "Tomb Robber",
+    "startingProficiencies": [
+      "proficiency.skill-investigation",
+      "proficiency.skill-sleight-of-hand",
+      "proficiency.thieves-tools"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.thieves-tools",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.shovel",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.crowbar",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.lantern-hooded",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.sack",
+        "quantity": 2
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 14,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Grave Luck",
+      "description": [
+        "When you open a chest, find its treasure twice and keep the one you want. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I knock on walls and listen."
+          },
+          {
+            "optionType": "string",
+            "string": "I apologize to the dead, and then I take the ring."
+          },
+          {
+            "optionType": "string",
+            "string": "I never step on the middle of a floor."
+          },
+          {
+            "optionType": "string",
+            "string": "I tell a different story about each of my scars."
+          },
+          {
+            "optionType": "string",
+            "string": "I smell of dust, whatever I do."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Discovery. What lies buried helps nobody.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Respect. Take the gold, leave the bones in peace.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Thrill. The best room is always behind the last trap.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Profit. The dead do not spend.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I opened a grave that should have stayed shut, and something followed me out."
+          },
+          {
+            "optionType": "string",
+            "string": "I sold a crown, and I must get it back before anyone wears it."
+          },
+          {
+            "optionType": "string",
+            "string": "My digging partner is still down there."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "One more room, and then we leave. I always say it."
+          },
+          {
+            "optionType": "string",
+            "string": "I steal from the graves of friends of friends."
+          },
+          {
+            "optionType": "string",
+            "string": "I hear whispers from things I have taken, and I answer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.pit-fighter",
+    "name": "Pit Fighter",
+    "startingProficiencies": [
+      "proficiency.skill-acrobatics",
+      "proficiency.skill-intimidation",
+      "proficiency.dice-set"
+    ],
+    "languageOptions": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "optionSetType": "resource_list",
+        "collection": "languages"
+      }
+    },
+    "startingEquipment": [
+      {
+        "equipment": "gear.trident",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.net",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.shield",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.dice-set",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-common",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 33,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Up Again",
+      "description": [
+        "Stand up from prone for only 5 feet of movement. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I raise my arms when I win, even when nobody is watching."
+          },
+          {
+            "optionType": "string",
+            "string": "I size people up by their feet."
+          },
+          {
+            "optionType": "string",
+            "string": "I never hit a man who is down, unless the crowd asks."
+          },
+          {
+            "optionType": "string",
+            "string": "I tell every fight a little bigger than it was."
+          },
+          {
+            "optionType": "string",
+            "string": "Silence after a fight makes me uneasy."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Freedom. I bought mine with blood, and I will help others get theirs.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Glory. They will sing my name again.",
+            "alignments": [
+              "alignment.chaotic-good",
+              "alignment.chaotic-neutral",
+              "alignment.chaotic-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Fairness. One against one, and no knives in the boot.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Cruelty. The crowd was right to cheer.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "The one who owned me still runs the pit."
+          },
+          {
+            "optionType": "string",
+            "string": "I spared someone in the sand, and we swore to meet again as free people."
+          },
+          {
+            "optionType": "string",
+            "string": "I wear the wooden token that proves I am free."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I cannot walk away from a challenge."
+          },
+          {
+            "optionType": "string",
+            "string": "I play to the crowd when I should finish the fight."
+          },
+          {
+            "optionType": "string",
+            "string": "I solve most things the one way I know."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "background.disgraced-squire",
+    "name": "Disgraced Squire",
+    "startingProficiencies": [
+      "proficiency.skill-animal-handling",
+      "proficiency.skill-athletics",
+      "proficiency.smiths-tools",
+      "proficiency.land-vehicles"
+    ],
+    "startingEquipment": [
+      {
+        "equipment": "gear.smiths-tools",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.shield",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.spear",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.whetstone",
+        "quantity": 1
+      },
+      {
+        "equipment": "gear.clothes-travelers",
+        "quantity": 1
+      }
+    ],
+    "startingGold": {
+      "quantity": 17,
+      "unit": "gp"
+    },
+    "startingEquipmentOptions": [],
+    "feature": {
+      "name": "Not This Time",
+      "description": [
+        "When damage takes you below half of your hit points and you are still standing, you gain temporary hit points equal to your proficiency bonus. You can do this once per long rest."
+      ],
+      "uses": {
+        "count": 1,
+        "recharge": "long-rest"
+      }
+    },
+    "personalityTraits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I polish armor that is not mine."
+          },
+          {
+            "optionType": "string",
+            "string": "I stand up when a knight enters, and hate myself for it."
+          },
+          {
+            "optionType": "string",
+            "string": "I know every horse by its temper."
+          },
+          {
+            "optionType": "string",
+            "string": "I say \"I am sorry\" before I know what for."
+          },
+          {
+            "optionType": "string",
+            "string": "I practice the same three strokes every morning."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "ideal",
+            "description": "Atonement. I will become the knight my knight believed in.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.neutral-good",
+              "alignment.chaotic-good"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Oaths. I still keep the ones I never got to swear.",
+            "alignments": [
+              "alignment.lawful-good",
+              "alignment.lawful-neutral",
+              "alignment.lawful-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Truth. It was not my fault, and I will prove it.",
+            "alignments": [
+              "alignment.neutral-good",
+              "alignment.lawful-neutral",
+              "alignment.neutral",
+              "alignment.chaotic-neutral",
+              "alignment.neutral-evil"
+            ]
+          },
+          {
+            "optionType": "ideal",
+            "description": "Bitterness. They took my name, so I will take theirs.",
+            "alignments": [
+              "alignment.lawful-evil",
+              "alignment.neutral-evil",
+              "alignment.chaotic-evil"
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I carry my knight’s broken sword, and nobody else may touch it."
+          },
+          {
+            "optionType": "string",
+            "string": "I know who really caused it, and nobody believed me."
+          },
+          {
+            "optionType": "string",
+            "string": "My knight left a child who thinks I am a murderer."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "optionSetType": "options_array",
+        "options": [
+          {
+            "optionType": "string",
+            "string": "I throw myself in front of blows that were not meant for me."
+          },
+          {
+            "optionType": "string",
+            "string": "I freeze when someone calls me by my old title."
+          },
+          {
+            "optionType": "string",
+            "string": "I hide who I am until it is too late to explain."
           }
         ]
       }

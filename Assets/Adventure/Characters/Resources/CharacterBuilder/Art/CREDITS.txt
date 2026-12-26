@@ -1,5 +1,5 @@
 ICONS (Art/Icons)
-979 of the 1014 icons are drawn from scratch for this game (Tools/Icons/glass). The others are built on shapes from
+993 of the 1028 icons are drawn from scratch for this game (Tools/Icons/glass). The others are built on shapes from
 https://game-icons.net, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) unless marked CC0.
 Changes made: redrawn as stained glass, with new colours, parts and details.
 Written by Tools/Icons/build.py. For the credits page of the game: "Some icons are based on work by DarkZaitzev, Delapouite, Kier Heyl, Lorc, Skoll, game-icons.net, CC BY 3.0".

@@ -793,6 +793,20 @@ grappler=grapple
 
 [background]
 acolyte=candle-flame
+criminal=background-criminal
+sage=background-sage
+soldier=background-soldier
+survivor=background-survivor
+grave-keeper=background-grave-keeper
+runaway-noble=background-runaway-noble
+bonesetter=background-bonesetter
+failed-apprentice=background-failed-apprentice
+caravan-guard=background-caravan-guard
+dragons-captive=background-dragons-captive
+witchs-child=background-witchs-child
+tomb-robber=background-tomb-robber
+pit-fighter=background-pit-fighter
+disgraced-squire=background-disgraced-squire
 
 # ---------- The first set: level 1, gear and the general icons (no prefix) ----------
 []

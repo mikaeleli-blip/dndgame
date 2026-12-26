@@ -352,7 +352,14 @@ namespace Adventure.Characters
             var b = a.Background;
             var from = new Origin { Step = BuilderStep.Background, Source = b.Name, GrantSource = b.Name };
             foreach (var p in Safe(b.StartingProficiencies)) GainProficiency(a, p, from, BackgroundPrefix.TrimEnd('/'));
-            AddChoice(a, b.LanguageOptions, from, BackgroundPrefix + "languages");
+            int known = 0;
+            foreach (var l in Safe(b.Languages))
+                if (a.Has(l)) known++;
+                else Gain(a, l, b.Name);
+            // A language the character has already is replaced by one more to choose.
+            var languages = b.LanguageOptions;
+            if (known > 0) languages = new Choice { Choose = (languages?.Choose ?? 0) + known, Type = "languages", From = new OptionSet { OptionSetType = "resource_list", Collection = "languages" } };
+            AddChoice(a, languages, from, BackgroundPrefix + "languages");
             void Suggestion(Choice c, string key, string title)
             {
                 var n = AddChoice(a, c, from, BackgroundPrefix + key, title: title);

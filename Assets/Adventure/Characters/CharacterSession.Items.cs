@@ -197,18 +197,10 @@ namespace Adventure.Characters
             if (Has(id) == 0) return null;
             string name = rules.Item(id).Name;
             if (Helpless is string helpless) return Refuse(name, "You cannot act", helpless);
-            if (data.Find(id) is Gear kit && kit.Uses is int uses)
+            if (data.Find(id) is Gear kit && kit.Uses != null)
                 return Do(() =>
                 {
-                    bool empty = UsedOf(id) + 1 >= uses;
-                    Change(i =>
-                    {
-                        i.Used[id] = UsedOf(id) + 1;
-                        if (!empty) return;
-                        i.Used.Remove(id);
-                        Add(i, id, -1);
-                    });
-                    var card = new RollCard { Title = name, Headline = "One use spent", Notes = { empty ? "The kit is used up." : uses - UsedOf(id) + " of " + uses + " uses left." } };
+                    var card = new RollCard { Title = name, Headline = "One use spent", Notes = { UseOf(id) } };
                     if (id == "gear.healers-kit") card.Notes.Insert(0, "It stabilizes a creature at 0 hit points, without a check.");
                     return card;
                 });
@@ -232,6 +224,21 @@ namespace Adventure.Characters
                     card.Notes.Add(left);
                 });
             });
+        }
+
+        /// <summary>One use of a kit is gone, and with the last one the kit. Returns what to say about it. Only inside Do.</summary>
+        string UseOf(string id)
+        {
+            int uses = (data.Find(id) as Gear)?.Uses ?? 1;
+            bool empty = UsedOf(id) + 1 >= uses;
+            Change(i =>
+            {
+                i.Used[id] = UsedOf(id) + 1;
+                if (!empty) return;
+                i.Used.Remove(id);
+                Add(i, id, -1);
+            });
+            return empty ? "The kit is used up." : uses - UsedOf(id) + " of " + uses + " uses left.";
         }
 
         public RollCard Unpack(string id)

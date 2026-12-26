@@ -383,6 +383,8 @@ namespace Adventure.Data
     public sealed class Background : Definition
     {
         public List<string> StartingProficiencies = new List<string>();
+        /// <summary>language.* ids it gives without a choice.</summary>
+        public List<string> Languages = new List<string>();
         public Choice LanguageOptions;
         public List<StartingItem> StartingEquipment = new List<StartingItem>();
         public Cost StartingGold;
@@ -394,10 +396,13 @@ namespace Adventure.Data
         public Choice Flaws;
     }
 
+    /// <summary>The background's perk. What it does is in CharacterSession.Perks.cs.</summary>
     public sealed class BackgroundFeature
     {
         public string Name;
         public List<string> Description = new List<string>();
+        /// <summary>Null when it always works.</summary>
+        public FeatureUses Uses;
     }
 
     /// <summary>feat.* (characters/feats.json).</summary>

@@ -37,7 +37,7 @@ namespace Adventure.Characters
         FeatureUses UsesOf(string id)
         {
             var def = data.Find(id);
-            return def is ClassFeature f ? f.Resource ?? f.Uses : (def as RacialTrait)?.Uses;
+            return def is ClassFeature f ? f.Resource ?? f.Uses : def is Background b ? b.Feature?.Uses : (def as RacialTrait)?.Uses;
         }
 
         const string Once = "once:";
@@ -158,6 +158,7 @@ namespace Adventure.Characters
                     return over;
                 });
             if (UsesLeft(id) <= 0) return Refuse(f.Name, "Nothing left", "Back after a " + (RechargeOf(id) == "short-rest" ? "short or long" : "long") + " rest.");
+            if (UsePerk(f) is RollCard perk) return perk;
             switch (id)
             {
                 case Ids.LayOnHands: return LayOnHands();

@@ -85,7 +85,7 @@ namespace Adventure.Characters
         {
             var card = new RollCard { Title = title, Subtitle = subtitle, D20 = roll, Quiet = again };
             card.Notes.AddRange(roll.Reasons);
-            if (roll.Raised) card.Notes.Add("Reliable Talent: " + roll.Kept + " counts as " + roll.Floor);
+            if (roll.Raised) card.Notes.Add(roll.FloorName + ": " + roll.Kept + " counts as " + roll.Floor);
             if (roll.Advantage && roll.Disadvantage) card.Notes.Add("Advantage and disadvantage cancel out.");
             finish?.Invoke(card);
             void Offer(bool advantage) => card.Actions.Add(new CardAction
@@ -140,7 +140,13 @@ namespace Adventure.Characters
             if (s.Disadvantage != null) Bend(roll, false, s.Disadvantage);
             Bend(roll, advantage);
             if (s.Proficient && Sheet.FeatureIds.Contains(Ids.ReliableTalent)) roll.Floor = 10;
-            return D20Card(s.Name, s.AbilityName + " check", roll, Might(Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id));
+            var might = Might(Sheet.Abilities.Find(a => a.FullName == s.AbilityName)?.Id);
+            RollCard Show(D20Throw thrown, bool again) => D20Card(s.Name, s.AbilityName + " check", thrown, card =>
+            {
+                might?.Invoke(card);
+                SkillPerks(card, s.Id, Show);
+            }, again);
+            return Show(roll, false);
         }
 
         /// <summary>Indomitable Might: a Strength check is at least the score.</summary>
@@ -157,7 +163,8 @@ namespace Adventure.Characters
             Hinder(roll, Rolls.Check, "ability.dex");
             if (Sheet.FeatureIds.Contains(Ids.FeralInstinct)) Bend(roll, true, "Feral Instinct");
             Bend(roll, advantage);
-            return D20Card("Initiative", null, roll);
+            RollCard Show(bool again) => D20Card("Initiative", null, roll, card => Steady(card, Perks.RoadInstinct, () => Show(true)), again);
+            return Show(false);
         }
 
         public RollCard Save(AbilityLine a, bool? advantage = null)
@@ -169,13 +176,19 @@ namespace Adventure.Characters
             ArmorHinders(roll, a.Id);
             Hinder(roll, Rolls.Save, a.Id);
             Bend(roll, advantage);
-            return D20Card(a.FullName + " save", a.SaveProficient ? "Proficient" : null, roll, card => card.Notes.AddRange(SaveNotes(a.Id)));
+            RollCard Show(bool again) => D20Card(a.FullName + " save", a.SaveProficient ? "Proficient" : null, roll, card =>
+            {
+                card.Notes.AddRange(SaveNotes(a.Id));
+                SavePerks(card, a.Id, () => Show(true));
+            }, again);
+            return Show(false);
         }
 
         /// <summary>"Dwarven Resilience: advantage against poison". It depends on the danger, so the player decides.</summary>
         IEnumerable<string> SaveNotes(string abilityId)
         {
             if (abilityId == "ability.dex" && Sheet.FeatureIds.Contains(Ids.DangerSense)) yield return "Danger Sense: advantage against what you can see, such as traps and spells";
+            if (abilityId == "ability.wis" && Sheet.FeatureIds.Contains(Perks.UsedToTheDead)) yield return PerkName(Perks.UsedToTheDead) + ": advantage against fear caused by the undead";
             foreach (var trait in Sheet.FeatureIds.OrderBy(x => x, StringComparer.Ordinal).Select(data.Find).OfType<RacialTrait>())
                 foreach (var s in trait.SaveAdvantages ?? new List<SaveAdvantage>())
                     if (s.Abilities == null || s.Abilities.Count == 0 || s.Abilities.Contains(abilityId))
@@ -189,13 +202,15 @@ namespace Adventure.Characters
             var roll = Throw("save", con.Save);
             Hinder(roll, Rolls.Save, con.Id);
             // Losing the spell is a click, because advantage may still be added.
-            return D20Card("Concentration", "Constitution save, DC " + dc, roll, card =>
+            RollCard Show(bool again) => D20Card("Concentration", "Constitution save, DC " + dc, roll, card =>
             {
                 bool kept = card.D20.Total >= dc;
                 card.Headline = kept ? "You keep " + ConcentrationName : "You lose " + ConcentrationName;
                 card.Bad = !kept;
                 if (!kept) card.Actions.Add(new CardAction { Label = "End the spell", Main = true, Run = _ => StopConcentrating() });
-            });
+                Offer(card, Perks.AnsweredPrayer, () => Prayed(roll, () => Show(true)), ": +1d4");
+            }, again);
+            return Show(false);
         }
 
         public RollCard StopConcentrating()

@@ -71,6 +71,20 @@ namespace Adventure.Characters.UI
             ["trait.infernal-legacy"] = "The Thaumaturgy cantrip now, and more dark magic at levels 3 and 5.",
 
             ["background.acolyte"] = "You grew up in the service of a temple, between lamps, hymns and holy days. Its doors are still open to you.",
+            ["background.criminal"] = "You lived by quick fingers and quicker exits. Somewhere there is a door you still cannot walk past.",
+            ["background.sage"] = "You spent your years among shelves and candle ends, chasing one question through a thousand pages.",
+            ["background.soldier"] = "You marched, you held the line, and you came home. Not all of you did.",
+            ["background.survivor"] = "Everyone else died and you did not. You have been asking why ever since.",
+            ["background.grave-keeper"] = "You dug the graves, lit the lamps and kept the dead company. They were never the frightening ones.",
+            ["background.runaway-noble"] = "You climbed out of a high window with a ring, a good coat and no plan at all.",
+            ["background.bonesetter"] = "You set bones, stitched wounds and learned what a body can live through. It is more than most people think.",
+            ["background.failed-apprentice"] = "A wizard taught you, until the day of the accident. You left with half a spell and singed sleeves.",
+            ["background.caravan-guard"] = "You walked beside the wagons from one end of the land to the other, and watched every hill on the way.",
+            ["background.dragons-captive"] = "A dragon kept you for years, among its gold and its moods. Then one day you got out.",
+            ["background.witchs-child"] = "You were raised deep in the woods by someone the village feared. They were not entirely wrong.",
+            ["background.tomb-robber"] = "You opened a grave that should have stayed shut. You took what was in it anyway.",
+            ["background.pit-fighter"] = "You bled in the sand for a cheering crowd, until you had won enough to buy yourself free.",
+            ["background.disgraced-squire"] = "Your knight died, and people say it was your fault. You kept the shield.",
         };
     }
 }

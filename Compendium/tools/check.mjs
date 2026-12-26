@@ -79,7 +79,7 @@ for (const [id, row] of byId) {
 
 for (const [kind, count] of Object.entries({
   spell: 319, gear: 237, item: 366, class: 12, subclass: 12, level: 294, feature: 407,
-  race: 9, subrace: 4, trait: 38,
+  race: 9, subrace: 4, trait: 38, background: 15,
   school: 8, condition: 15, property: 11, ability: 6, damage: 13, skill: 18
 })) assert.equal(totals[kind], count, kind)
 assert.equal(byId.get('gear.longsword').damage.dice, '1d8')

@@ -31,7 +31,7 @@ Open a class for starting choices and progression. The feature guides include op
 
 ## Building a character
 
-Choose a [race](races.json), applicable [subrace](subraces.json) and [traits](traits.json). Look up [languages](languages.json), [alignments](alignments.json), [backgrounds](backgrounds.json) and [feats](feats.json). The SRD selection includes Acolyte and Grappler. These are reference options for future character creation.
+Choose a [race](races.json), applicable [subrace](subraces.json) and [traits](traits.json). Look up [languages](languages.json), [alignments](alignments.json), [backgrounds](backgrounds.json) and [feats](feats.json). The backgrounds are four from the SRD (5.1 and 5.2.1) and eleven made for this game ([source](../tools/backgrounds.mjs)). The only SRD feat is Grappler. These are reference options for future character creation.
 
 For [proficiencies](proficiencies.json) and equipment options, use [gear choices](gear-choices.json) to resolve categories into mundane gear IDs. A choice counts options, so a single option can contain a bundle. Resolve skill, saving throw and equipment proficiencies against their specific reference IDs.
 
