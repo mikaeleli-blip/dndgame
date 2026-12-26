@@ -31,13 +31,14 @@ struct float3
     float3(float a) : x(a), y(a), z(a) {}
     float3(float a, float b, float c) : x(a), y(b), z(c) {}
     float3(float2 a, float c) : x(a.x), y(a.y), z(c) {}
+    float3(float a, float2 b) : x(a), y(b.x), z(b.y) {}
 };
 struct float4
 {
     union
     {
         struct { float x, y, z, w; }; struct { float r, g, b, a; };
-        Sw2<float2, 0, 1> xy; Sw2<float2, 0, 1> rg; Sw2<float2, 2, 3> zw; Sw3<float3, 0, 1, 2> rgb; Sw3<float3, 0, 1, 2> xyz;
+        Sw2<float2, 0, 1> xy; Sw2<float2, 0, 1> rg; Sw2<float2, 1, 2> yz; Sw2<float2, 2, 3> zw; Sw3<float3, 0, 1, 2> rgb; Sw3<float3, 0, 1, 2> xyz;
     };
     float4() {}
     float4(float v) : x(v), y(v), z(v), w(v) {}

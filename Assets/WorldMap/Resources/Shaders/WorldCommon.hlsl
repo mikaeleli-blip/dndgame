@@ -32,6 +32,9 @@ float HeightM(float2 uv, float lod)
     return lerp(_WorldHeightRange.x, _WorldHeightRange.y, v);
 }
 
+// km inside the map border (negative outside)
+float EdgeKm(float2 xz) { float2 e = min(xz, _WorldSize.xy - xz); return min(e.x, e.y); }
+
 // rendered surface height in world units (km): sea is flat at 0, lakes are stored as their surface
 float DisplayY(float hM) { return max(hM, 0.0) * 0.001 * _HeightScale * (1.0 - _ParchmentBlend); }
 
@@ -57,6 +60,19 @@ float VNoise(float2 p)
     return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
 }
 
+// value noise with its slope: x = value 0..1, yz = d/dp
+float3 VNoiseD(float2 p)
+{
+    float2 i = floor(p), f = frac(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float2 du = 6.0 * f * (1.0 - f);
+    float a = Hash21(i), b = Hash21(i + float2(1, 0)), c = Hash21(i + float2(0, 1)), d = Hash21(i + float2(1, 1));
+    float k = a - b - c + d;
+    return float3(a + (b - a) * u.x + (c - a) * u.y + k * u.x * u.y,
+                  du.x * ((b - a) + k * u.y),
+                  du.y * ((c - a) + k * u.x));
+}
+
 float Fbm3(float2 p)
 {
     return VNoise(p) * 0.55 + VNoise(p * 2.13 + 17.1) * 0.3 + VNoise(p * 4.37 - 5.3) * 0.15;
@@ -74,7 +90,7 @@ float3 PatchWorld(float3 posOS, out float2 uv, out float hM)
     float kmPerTexel = _WorldSize.x * _WorldHeightTexel.x;
     float lod = max(0.0, log2(patchKm / _PatchQuads / kmPerTexel));
     uv = WorldUV(wp.xz);
-    hM = HeightM(uv, lod);
+    hM = HeightM(uv, lod) * saturate(1.0 + EdgeKm(wp.xz) / 80.0);   // past the border the land sinks into the mist
     wp.y = DisplayY(hM) - skirt * max(0.3, patchKm * 0.03);
     return wp;
 }

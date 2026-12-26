@@ -3,7 +3,7 @@
 //   use:    preview <generator out folder> <x km> <z km from the south> <distance km> <yaw> out.png [w h] [options]
 //           preview <generator out folder> -batch views.txt [options]     one view per line, the same words as above
 //   options: -base dir   folder for files the first one does not have (heights when only the colour stage was run)
-//            -parchment 0..1   -day 0..365   -time s   -pitch degrees   -plain (old map edge)
+//            -parchment 0..1   -day 0..365   -time s   -pitch degrees
 // The surface and river maths are not copied here: WorldSurface.hlsl of the game is compiled as C++ through hlsl.h.
 // Only the camera (MapCamera.cs), the sun (WorldBootstrap.cs), shadows and the rasteriser are written again below.
 #include "hlsl.h"
@@ -164,7 +164,7 @@ static void LoadWorld(bool needPaper)
     }
     int w, h;
     { Bytes b = ReadRgb("albedo"); Make<uint8_t, 3>(_WorldAlbedo, sAlb, b.data(), W, H, 3, true, true, true); _WorldAlbedo.load = LoadSrgb; }
-    if (needPaper) { Bytes b = ReadRgb("parchment"); Make<uint8_t, 3>(_WorldParchment, sPaper, b.data(), W, H, 3, true, true, true); _WorldParchment.load = LoadSrgb; }
+    if (!needPaper) _WorldParchment = _WorldAlbedo; else { Bytes b = ReadRgb("parchment"); Make<uint8_t, 3>(_WorldParchment, sPaper, b.data(), W, H, 3, true, true, true); _WorldParchment.load = LoadSrgb; }
     { Bytes b = ReadPng(Find("Textures/splat.png"), w, h, 4); Make<uint8_t, 4>(_WorldSplat, sSplat, b.data(), w, h, 4, true, false, true); _WorldSplat.load = LoadRGBA8; }
     { Bytes b = ReadPng(Find("Textures/lakedepth.png"), w, h, 1); Make<uint8_t, 1>(_WorldLake, sLake, b.data(), w, h, 1, true, false, true); _WorldLake.load = LoadR8; }
     { Bytes b = ReadPng(Find("Textures/water.png"), w, h, 3); Make<uint8_t, 2>(_WorldWater, sWater, b.data(), w, h, 3, true, false, true); _WorldWater.load = LoadRG8; }
@@ -179,22 +179,22 @@ static void LoadWorld(bool needPaper)
 // ==================================================================== the game's camera: keep in step with MapCamera.cs
 struct View { float x, z, dist, yaw; std::string file; int w = 1600, h = 900; };
 static float optParchment = -1, optPitch = -1, optDay = 196, optTime = 3;
-static const float ParchmentStart = 2300, ParchmentEnd = 4300;
+static const float ParchmentStart = 2000, ParchmentEnd = 3900;
 
 static float PitchFor(float d)
 {
-    float t = unlerp(std::log(15.0f), std::log(3200.0f), std::log(std::max(1.0f, d)));
+    float t = unlerp(std::log(12.0f), std::log(2400.0f), std::log(std::max(1.0f, d)));
     t = t * t * (3 - 2 * t);
-    return mix(38.0f, 89.5f, t);
+    return mix(34.0f, 89.5f, t);
 }
 static float ParchmentFor(float d) { float t = unlerp(ParchmentStart, ParchmentEnd, d); return t * t * (3 - 2 * t); }
-static const float3 Background() { return float3(toLinear[28], toLinear[24], toLinear[20]); }
+static float3 Background() { return lerp(MistColor(), SRGB(float3(0.11f, 0.095f, 0.08f)), float3(_ParchmentBlend)); }
 
 // ==================================================================== ray casting
 static float pixelAngle;
 // the terrain mesh gets coarser with distance (TerrainRenderer: patches of 64 quads, split nearer than 2.4 x their size)
 static float MeshLod(float dist) { return clamp(std::log2(std::max(dist, 1.0f) / 2.4f / 64.0f / 1.4f), 0, 9); }
-static float Ground(float x, float z, float lod) { return DisplayY(HeightM(float2(x / W, z / H), lod)); }
+static float Ground(float x, float z, float lod) { return DisplayY(HeightM(float2(x / W, z / H), lod) * saturate(1.0f + EdgeKm(float2(x, z)) / 80.0f)); }
 
 static float Trace(float3 o, float3 d, float maxT)
 {
@@ -252,7 +252,7 @@ static void Render(const View &v)
     // globals as MapCamera.Apply sets them
     _DayOfYear = optDay; _HeightScale = 4; _PatchQuads = 64; _CamDistance = v.dist;
     _ParchmentBlend = optParchment >= 0 ? optParchment : ParchmentFor(v.dist);
-    _HazeDensity = 0.22f / (v.dist * 2.2f + 40.0f);
+    _HazeDensity = 0.34f;
     _Time = float4(optTime / 20, optTime, optTime * 2, optTime * 3);
     float tanH = std::tan(20 * rad);
     _PixelAngle = pixelAngle = 2 * tanH / h;
@@ -268,7 +268,7 @@ static void Render(const View &v)
     float sp = 38 * rad, sy = 150 * rad;
     float3 sunDir(-std::sin(sy) * std::cos(sp), std::sin(sp), -std::cos(sy) * std::cos(sp));
     auto lin = [](float c) { return std::pow((c + 0.055f) / 1.055f, 2.4f); };
-    float3 sunCol = float3(1, lin(0.96f), lin(0.9f)) * float3(1.15f);
+    float3 sunCol = float3(1, lin(0.95f), lin(0.86f)) * float3(1.4f);
 
     auto RayDir = [&](float px, float py)   // py counts down from the top
     {
@@ -279,7 +279,7 @@ static void Render(const View &v)
     {
         if (t < 0) return Background();
         float3 d = RayDir(px, py), p = cam + d * float3(t);
-        if (p.x < 0 || p.z < 0 || p.x > W || p.z > H) return Background();
+        if (p.x < -W / 2 || p.z < -H || p.x > W * 1.5f || p.z > H * 2) return Background();   // where TerrainRenderer stops
         float dist = length(p - cam), lod = MeshLod(dist), e = std::exp2(lod);
         // the plane of the mesh triangle here gives the pixel derivatives
         float3 n(-(Ground(p.x + e, p.z, lod) - Ground(p.x - e, p.z, lod)), 2 * e, -(Ground(p.x, p.z + e, lod) - Ground(p.x, p.z - e, lod)));
