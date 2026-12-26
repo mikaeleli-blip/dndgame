@@ -108,12 +108,21 @@ def witchs_child():
     for x in(346,384): i.add(cap(x,254,x-6,292,16),'amber',group='amber')
     i.mark(circ(318,96,15),'#ffc93c'); i.mark(circ(316,96,7)); return i
 def tomb_robber():
-    """dead fingers that will not let go of the jewel"""
-    i=Icon(focus=(256,150))
-    i.behind(circ(256,180,150),['cream','straw','gold','amber'],rays(256,150,range(10,370,45)),group='gold')
-    i.put(skeletal_hand(),256,300,420)
-    i.put(gem(('cream','rose','rose','ruby','ruby','wine')),262,196,230)
-    for x,y in((160,196),(214,226),(316,214),(368,216)): i.add(cap(x,y,x+(262-x)*.22,y+34,36),'bone',group='cream')
+    """a dead hand still holding the jewel it was buried with: thumb on one side, fingers around the other"""
+    i=Icon(focus=(230,170))
+    def bone(pts,w,tip=10):
+        for k,(a,b) in enumerate(zip(pts,pts[1:])):
+            last=k==len(pts)-2
+            i.add(tube([a,((a[0]+b[0])/2,(a[1]+b[1])/2),b],[w,w*.8,tip if last else w]),'bone' if k%2 else 'cream',group='cream')
+        for q in pts[1:-1]: i.add(circ(*q,w*.62),'straw',group='cream')
+    # sleeve, wrist and palm behind the jewel
+    i.add(P("M150 330C120 400 170 420 180 470L330 470C340 420 420 390 410 300Z"),['bone','cream','straw','fur'],[line((215,300),(220,400),(226,490)),line((275,300),(272,400),(276,490)),line((340,300),(326,400),(320,490))],group='cream')
+    i.add(P("M130 440L200 456L256 438L312 456L380 440L400 512L112 512Z"),['violet','purple','indigo'],[L((200,430),(190,520)),L((312,430),(322,520))],group='violet')
+    i.put(gem(('cream','rose','rose','ruby','ruby','wine')),256,206,330)
+    # three fingers come round from behind on the right, the thumb closes on the left
+    for y,x,t in((292,392,300),(222,436,322),(146,446,330)): bone([(x-30,y+58),(x,y),(t,y-16)],50)
+    bone([(168,384),(92,306),(82,214),(196,176)],58,14)
+    i.put(spark(),130,70,110,cuts=False); i.put(spark(),404,56,70,cuts=False)
     return i
 def pit_fighter():
     """a fist raised over the sand, the chain broken"""
