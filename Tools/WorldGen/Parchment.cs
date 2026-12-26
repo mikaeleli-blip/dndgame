@@ -4,12 +4,12 @@ namespace WorldGen;
 /// The hand-drawn map that is shown when the camera is far away: watercolour and ink on old paper.
 /// First the wash (land and sea colours, coast, water lines: ParchmentWash), then the rivers, then every sign from north to south
 /// so the nearer ones stand in front (placed by ParchmentPlan, drawn by ParchmentSymbols), then the show pieces (ParchmentDecor),
-/// last the paper itself with its folds and worn edges. Pen and brush are in ParchmentInk,
+/// last the paper itself with its stains and worn edges. Pen and brush are in ParchmentInk,
 /// the calm coastline that all of it follows in ParchmentCoast.
 /// </summary>
 public static partial class Bake
 {
-    enum Kind : byte { Peak, Mesa, Volcano, Hill, Dune, Ripple, Grass, Crack, Broadleaf, Fir, SnowFir, Acacia, Dead, Palm }
+    enum Kind : byte { Peak, Mesa, Volcano, Hill, Dune, Ripple, Grass, Crack, Broadleaf, Fir, SnowFir, Acacia, Dead, Snag, Palm }
     struct Mark { public Kind K; public Region R; public float X, Y, W, H; public uint Seed; public Ink.Col C; }
 
     public static void Parchment(World w, string outDir, int seed)
@@ -68,6 +68,7 @@ public static partial class Bake
             case Kind.SnowFir: Sign.Fir(k, m.X, m.Y, m.H, m.C, true, m.Seed); break;
             case Kind.Acacia: Sign.Acacia(k, m.X, m.Y, m.H, m.C, m.Seed); break;
             case Kind.Dead: Sign.Dead(k, m.X, m.Y, m.H, m.C, m.Seed); break;
+            case Kind.Snag: Sign.Snag(k, m.X, m.Y, m.H, m.C, m.Seed); break;
             case Kind.Palm: Sign.Palm(k, m.X, m.Y, m.H, m.Seed); break;
         }
     }
@@ -130,6 +131,8 @@ public static partial class Bake
             // a good side river has some length and bends; the rest would only look like scratches
             float len = 0; for (int i = 1; i < path.Count; i++) len += (path[i] - path[i - 1]).Len;
             if (len < 330f || (path[^1] - path[0]).Len > 0.84f * len) continue;
+            int wood = 0; foreach (var p in path) if (w.Layers.ForestAt(p.X, p.Y) > 0.3f) wood++;
+            if (wood > 0.4f * path.Count || end.Y < 700) continue;             // it would cut a wood in two; the north keeps to its drawn rivers
             var sr = Taper(path, 1.2f, 4.2f); sr.Side = true; res.Insert(0, sr); side++;
         }
         return res;
@@ -221,17 +224,23 @@ public static partial class Bake
         var r = new Rng(4711); var ink = Sign.Basalt.Ink;
         Span<V2> q = stackalloc V2[3];
         V2 On(float a, float rr) => new(c.X + MathF.Cos(a) * rr, c.Y + MathF.Sin(a) * rr);
+        // the outer shore of the ring in every direction, seen from the middle of its water
+        float Lip(float a)
+        {
+            for (float t = c.RingRadius; t < c.RingRadius + 45; t += 1) { V2 p = On(a, t); if (shore.Bilinear(p.X, p.Y) > 6) return t; }
+            return c.RingRadius + 21;
+        }
         for (float a = 0; a < 6.283f; a += 0.07f)       // a soft glaze on the side away from the light
         {
             float dark = M.Smooth(-0.1f, 0.9f, (MathF.Cos(a) + MathF.Sin(a)) * 0.7f); if (dark < 0.05f) continue;
-            for (int j = 0; j < 5; j++) { q[0] = On(a, c.RingRadius + 26); q[1] = On(a, c.RingRadius + 42 + 13 * j); if (shore.Bilinear(q[1].X, q[1].Y) > 6) k.Stroke(q[..2], 9, 10, 5, new(196, 172, 148), 0.16f * dark, Ink.Mode.Multiply); }
+            for (int j = 0; j < 5; j++) { q[0] = On(a, Lip(a) + 5); q[1] = On(a, Lip(a) + 21 + 13 * j); if (shore.Bilinear(q[1].X, q[1].Y) > 6) k.Stroke(q[..2], 9, 10, 5, new(196, 172, 148), 0.16f * dark, Ink.Mode.Multiply); }
         }
         // the outer wall of the ring: strokes that run down and away from the water, long and dense in the shade
         for (int ring = 0; ring < 3; ring++)
             for (float a = 0; a < 6.283f; a += r.R(0.035f, 0.065f) / (1 + 0.3f * ring))
             {
                 float dark = M.Smooth(-0.9f, 0.9f, (MathF.Cos(a) + MathF.Sin(a)) * 0.7f);
-                float r0 = c.RingRadius + 24 + ring * 24 + r.R(-7, 7), l = (20 + 26 * dark) * r.R(0.7f, 1.2f), da = r.R(-0.03f, 0.03f);
+                float r0 = Lip(a) + 4 + ring * 24 + r.R(-7, 7), l = (20 + 26 * dark) * r.R(0.7f, 1.2f), da = r.R(-0.03f, 0.03f);
                 bool skip = r.P(0.55f - 0.5f * dark + 0.12f * ring);
                 q[0] = On(a, r0); q[1] = On(a + da * 0.5f, r0 + l * 0.5f); q[2] = On(a + da, r0 + l);
                 if (skip || shore.Bilinear(q[0].X, q[0].Y) < 6 || shore.Bilinear(q[2].X, q[2].Y) < 8) continue;
@@ -241,12 +250,13 @@ public static partial class Bake
         V2 last = default; bool has = false;
         for (int i = 0; i <= 120; i++)
         {
-            V2 p = On(i / 120f * 6.283f, c.RingRadius + 21 + (i % 2 == 0 ? 2.5f : -2.5f) * r.R(0.3f, 1f));
+            V2 p = On(i / 120f * 6.283f, Lip(i / 120f * 6.283f) + 2.5f + (i % 2 == 0 ? 2.5f : -2.5f) * r.R(0.3f, 1f));
             bool dry = shore.Bilinear(p.X, p.Y) > 5;
             if (dry && has) { q[0] = last; q[1] = p; k.Stroke(q[..2], 1.9f, 2.2f, 1.9f, ink, 0.85f, Ink.Mode.Paint, false); }
             last = p; has = dry;
         }
-        Sign.Volcano(k, c.X, c.Y + 24, 70, 46, Sign.Basalt, true, 99);
+        float isle = Math.Clamp(shore.Bilinear(c.X, c.Y), 16, 40);       // the young cone fits its islet
+        Sign.Volcano(k, c.X, c.Y + 0.6f * isle, 1.95f * isle, 1.65f * isle, Sign.Basalt, true, 99);
     }
 
     static void Cliffs(Ink k, World w, Grid shore)

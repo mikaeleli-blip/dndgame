@@ -2,6 +2,21 @@ namespace WorldGen;
 
 public static partial class Bake
 {
+    static readonly V2[] WoodEdge = { new(7100, 4118), new(7170, 4090), new(7430, 3985), new(7737, 3820), new(7860, 3690), new(7960, 3560), new(8060, 3425), new(8192, 3330) };
+
+    /// <summary>The wall of dead wood in the dark land, as it was drawn: km behind its front (minus = the bare shore and the islets before it).</summary>
+    static float DarkWood(float x, float y, Noise nz)
+    {
+        float best = 1e9f, sign = -1;
+        for (int i = 0; i + 1 < WoodEdge.Length; i++)
+        {
+            V2 a = WoodEdge[i], v = WoodEdge[i + 1] - a, p = new V2(x, y) - a;
+            V2 d = p - v * M.Clamp01((p.X * v.X + p.Y * v.Y) / (v.X * v.X + v.Y * v.Y));
+            if (d.Len < best) { best = d.Len; sign = v.X * p.Y - v.Y * p.X > 0 ? 1 : -1; }
+        }
+        return best * sign + 26f * nz.Fbm(x / 90f + 3, y / 90f, 3);
+    }
+
     /// <summary>Decides where every sign of the parchment map stands: ranges, hills, dunes, forests and small things.</summary>
     sealed class Planner
     {
@@ -231,7 +246,10 @@ public static partial class Bake
                 case Region.Ash:
                     Add(Kind.Dead, r, x, y, 34, 44 * size, new(44, 36, 36)); break;
                 case Region.DarkLand:
-                    if (f < 0.24f) Add(Kind.Fir, r, x, y, 24, 48 * size, Mix(new(56, 54, 56), new(68, 58, 62), f * 4)); else Add(Kind.Dead, r, x, y, 34, 45 * size, new(28, 22, 26));
+                    // nearly black firs shoulder to shoulder, dead ones pale as bone between them
+                    if (f < 0.6f) Add(Kind.Fir, r, x, y, 28, 58 * size, Mix(new(50, 46, 44), new(76, 66, 56), rng.F()));
+                    else if (f < 0.84f) Add(Kind.Snag, r, x, y, 26, 60 * size, Mix(new(132, 114, 94), new(98, 82, 70), rng.F()));
+                    else Add(Kind.Dead, r, x, y, 34, 50 * size, Mix(new(138, 120, 98), new(104, 86, 74), rng.F()));
                     break;
                 case Region.CraterIsle:
                     if (f < 0.5f) Add(Kind.Dead, r, x, y, 30, 38 * size, new(60, 48, 42)); break;
@@ -277,8 +295,9 @@ public static partial class Bake
                     float f = l.ForestAt(x, y), c = nz.Rand(gx - 500, gy + 40), v = nz.Rand(gx + 41, gy - 8);
                     if (r == Region.DarkLand)
                     {
-                        float p = M.Smooth(-0.22f, 0.3f, nz.Fbm(x / 190f - 5, y / 190f, 3)) * 0.5f * f;
-                        if (c < p) Tree(r, x, y, v); continue;
+float wood = DarkWood(x, y, nz);
+                        if (c < (wood > 0 ? 0.98f : wood > -34 ? 0.1f : 0f)) Tree(r, x, y, v);
+                        continue;
                     }
                     float keep = r switch { Region.Ash => 0.52f, Region.Steppe => 0.5f, Region.Desert => 0.4f, _ => 0.97f };
                     if (f > 0.34f + 0.3f * v) { if (c < keep) Tree(r, x, y, v); }
