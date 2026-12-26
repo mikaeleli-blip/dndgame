@@ -29,8 +29,8 @@ namespace WorldMap
             var sunGo = new GameObject("Sun");
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.color = new Color(1f, 0.96f, 0.9f);
-            sun.intensity = 1.15f;
+            sun.color = new Color(1f, 0.95f, 0.86f);
+            sun.intensity = 1.4f;
             sun.shadows = LightShadows.Soft;
             sun.shadowStrength = 0.85f;
             sun.shadowBias = 0.6f;
@@ -49,7 +49,7 @@ namespace WorldMap
                 camGo.AddComponent<AudioListener>();
             }
             if (!cam.TryGetComponent(out MapCamera mc)) mc = cam.gameObject.AddComponent<MapCamera>();
-            mc.Focus = new Vector2(world.Width * 0.5f, world.Height * 0.5f);
+            mc.Focus = MapCamera.HomeFocus;
 
             gameObject.AddComponent<TerrainRenderer>();
             gameObject.AddComponent<RiverRenderer>();

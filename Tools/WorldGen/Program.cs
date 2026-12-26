@@ -26,10 +26,10 @@ World world;
 if (stage is "all" or "world")
 {
     var src = SourceMap.FromMask(Path.Combine(source, "land.png"));
-    var coast = Coast.Build(src, seed);
-    var (macro, _, _) = Relief.Macro(coast, src, layers, seed);
+    var coast = Coast.Build(src, seed, layers);
+    var (macro, lands) = Relief.Macro(coast, layers, seed);
     Debug.Hillshade(Path.Combine(outDir, "debug_macro.png"), macro, 2f);
-    world = World.Build(src, coast, macro, seed, outDir, layers);
+    world = World.Build(src, coast, macro, seed, outDir, lands);
     world.Export(outDir, seed);
     world.Save(cache);
     Debug.Hillshade(Path.Combine(outDir, "debug_height.png"), world.Height.Downsample(2), 2f, 1.5f);

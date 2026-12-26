@@ -42,8 +42,10 @@ namespace WorldMap
             drawn = 0;
             float top = world.MaxDisplayKm(MapView.HeightScale) * (1f - MapView.Parchment) + 0.5f;
             float root = world.Height;   // 4096 km square roots
-            for (float x = 0; x < world.Width; x += root)
-                Visit(x, 0, root, top, cam.transform.position);
+            // one ring of empty squares around the world carries the mist, or the rim of the paper map
+            for (float z = -root; z <= root; z += root)
+                for (float x = -root; x <= world.Width; x += root)
+                    Visit(x, z, root, top, cam.transform.position);
         }
 
         void Visit(float x0, float z0, float size, float top, Vector3 camPos)
@@ -51,7 +53,8 @@ namespace WorldMap
             var b = new Bounds(new Vector3(x0 + size * 0.5f, top * 0.5f - 0.5f, z0 + size * 0.5f), new Vector3(size, top + 1f, size));
             if (!GeometryUtility.TestPlanesAABB(planes, b)) return;
             float d = Mathf.Sqrt(b.SqrDistance(camPos));
-            if (size > MinPatchKm && d < size * SplitFactor)
+            bool outside = x0 >= world.Width || z0 >= world.Height || x0 + size <= 0 || z0 + size <= 0;
+            if (size > (outside ? 256f : MinPatchKm) && d < size * SplitFactor)
             {
                 float h = size * 0.5f;
                 Visit(x0, z0, h, top, camPos);

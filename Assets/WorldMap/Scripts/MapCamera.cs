@@ -15,15 +15,18 @@ namespace WorldMap
     [RequireComponent(typeof(Camera))]
     public sealed class MapCamera : MonoBehaviour
     {
-        public Vector2 Focus = new Vector2(4700, 2300);   // km
-        public float Distance = 6500f;                    // km from focus
+        public Vector2 Focus = HomeFocus;                 // km
+        public float Distance = HomeDistance;             // km from focus
         public float Yaw;
         public MapMode Mode = MapMode.Auto;
 
+        /// <summary>The opening view and the Home key: the whole continent.</summary>
+        public static readonly Vector2 HomeFocus = new Vector2(4000, 2080);
+        public const float HomeDistance = 5900f;
         public const float MinDistance = 5f, MaxDistance = 7800f;
         /// <summary>Camera distance from its focus this frame (km), for other systems.</summary>
-        public static float CurrentDistance = 6500f;
-        public const float ParchmentStart = 2300f, ParchmentEnd = 4300f;
+        public static float CurrentDistance = HomeDistance;
+        public const float ParchmentStart = 2000f, ParchmentEnd = 3900f;
         /// <summary>
         /// Optional hook for your UI: return true when the mouse (screen pixels, origin bottom-left) is over a panel, so
         /// the map ignores the wheel and drags there. Unset = the map takes every input.
@@ -37,6 +40,9 @@ namespace WorldMap
         bool rotating; float rotateStartX, rotateStartYaw;
         float parchment;
 
+        // beyond the drawn world: mist around the land, a dark table around the paper (as in WorldSurface.hlsl)
+        static readonly Color MistColor = new Color(0.30f, 0.39f, 0.46f).gamma, TableColor = new Color(0.11f, 0.095f, 0.08f);
+
         public Camera Cam => cam;
 
         void Awake()
@@ -44,7 +50,7 @@ namespace WorldMap
             cam = GetComponent<Camera>();
             cam.fieldOfView = 40f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.11f, 0.095f, 0.08f);
+            cam.backgroundColor = TableColor;
             targetDistance = Distance;
         }
 
@@ -53,8 +59,8 @@ namespace WorldMap
         public void ShowWholeWorld()
         {
             if (world == null) return;
-            Focus = new Vector2(world.Width * 0.5f, world.Height * 0.5f);
-            targetDistance = 6500f; Yaw = 0;
+            Focus = HomeFocus;
+            targetDistance = HomeDistance; Yaw = 0;
         }
 
         public void LookAt(Vector2 km, float distance)
@@ -130,16 +136,19 @@ namespace WorldMap
         void ClampFocus()
         {
             if (world == null) return;
-            Focus.x = Mathf.Clamp(Focus.x, 0f, world.Width);
-            Focus.y = Mathf.Clamp(Focus.y, 0f, world.Height);
+            // keep the map in the picture: the further out, the closer the focus stays to the middle
+            float half = Mathf.Min(Distance, targetDistance) * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * 0.72f;
+            float mx = Mathf.Min(half * cam.aspect, world.Width * 0.47f), mz = Mathf.Min(half, world.Height * 0.46f);
+            Focus.x = Mathf.Clamp(Focus.x, mx, world.Width - mx);
+            Focus.y = Mathf.Clamp(Focus.y, mz, world.Height - mz);
         }
 
-        /// <summary>Camera tilt: ~40° above the ground up close, straight down at continental zoom.</summary>
+        /// <summary>Camera tilt: 34° above the ground up close, straight down at continental zoom.</summary>
         public static float PitchFor(float distance)
         {
-            float t = Mathf.InverseLerp(Mathf.Log(15f), Mathf.Log(3200f), Mathf.Log(Mathf.Max(1f, distance)));
+            float t = Mathf.InverseLerp(Mathf.Log(12f), Mathf.Log(2400f), Mathf.Log(Mathf.Max(1f, distance)));
             t = t * t * (3f - 2f * t);
-            return Mathf.Lerp(38f, 89.5f, t);
+            return Mathf.Lerp(34f, 89.5f, t);
         }
 
         void Apply(bool snap)
@@ -171,9 +180,10 @@ namespace WorldMap
             Shader.SetGlobalFloat("_ParchmentBlend", parchment);
             Shader.SetGlobalFloat("_HeightScale", MapView.HeightScale);
             Shader.SetGlobalFloat("_PixelAngle", 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height));
-            Shader.SetGlobalFloat("_HazeDensity", 0.22f / (Distance * 2.2f + 40f));
+            Shader.SetGlobalFloat("_HazeDensity", 0.27f);      // per camera distance beyond the focus
             Shader.SetGlobalFloat("_CamDistance", Distance);
             CurrentDistance = Distance;
+            cam.backgroundColor = Color.Lerp(MistColor, TableColor, parchment);
 
             if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urp)
                 urp.shadowDistance = Mathf.Clamp(Distance * 3.2f, 40f, 5000f);
