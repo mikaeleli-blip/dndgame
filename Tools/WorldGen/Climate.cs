@@ -28,7 +28,7 @@ public sealed class Climate
     {
         var l = new Weather[Layers.Regions];
         l[(int)Region.Snow] = new(-9.5f, 5.5f, 430, 0.5f, 0.8f, 0.2f, 330);
-        l[(int)Region.TundraIsles] = new(-1.9f, 5.8f, 400, 0.4f, 0.5f, 0.2f, 330);
+        l[(int)Region.TundraIsles] = new(-2.4f, 5.2f, 400, 0.4f, 0.5f, 0.2f, 330);
         l[(int)Region.CraterIsle] = new(-0.8f, 4.6f, 520, 0.4f, 0.5f, 0.25f, 330);
         l[(int)Region.Ash] = new(5.5f, 8.5f, 400, 0.5f, 1.0f, 0.2f, 300);
         l[(int)Region.Temperate] = new(11.2f, 8.4f, 900, 1f, 1.7f, 0.2f, 300);
