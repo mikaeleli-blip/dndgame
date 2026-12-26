@@ -500,6 +500,22 @@ public static class Sign
         k.Stroke(q, 0.6f, 1.8f, 0.6f, ink, 0.85f);
     }
 
+    /// <summary>A dead spruce: a bare pole with broken, hanging boughs.</summary>
+    public static void Snag(Ink k, float x, float y, float s, Ink.Col ink, uint seed)
+    {
+        var r = new Rng(seed);
+        float l = r.R(-0.07f, 0.07f) * s;
+        Span<V2> q = stackalloc V2[3] { new(x, y), new(x + 0.4f * l, y - 0.5f * s), new(x + l, y - s) };
+        k.Stroke(q, 3.8f, 2.6f, 0.6f, ink, 0.95f);
+        int n = r.I(6, 9);
+        for (int i = 0; i < n; i++)
+        {
+            float t = 0.24f + 0.68f * i / n + r.R(-0.02f, 0.02f), side = i % 2 == 0 ? 1 : -1, len = s * (0.28f - 0.2f * t) * r.R(0.55f, 1.25f), bx = x + l * t;
+            q[0] = new(bx, y - t * s); q[1] = new(bx + side * 0.6f * len, y - t * s + 0.1f * len); q[2] = new(bx + side * len, y - t * s + r.R(0.35f, 0.65f) * len);
+            k.Stroke(q, 1.9f, 1.4f, 0.5f, ink, 0.95f);
+        }
+    }
+
     public static void Palm(Ink k, float x, float y, float s, uint seed)
     {
         var r = new Rng(seed);
