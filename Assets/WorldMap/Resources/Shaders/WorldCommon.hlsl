@@ -33,6 +33,32 @@ float HeightM(float2 uv, float lod)
     return lerp(_WorldHeightRange.x, _WorldHeightRange.y, v);
 }
 
+// Height for the shape of the ground: a smooth curve through the 1 km heights (Catmull-Rom, nine filtered reads), so peaks
+// and ridges keep their full height. Straight lines between them fold the mountains into flat facets, which throw
+// square-cornered shadows. WorldData.DisplayY does the same on the CPU. Far patches are coarser and read the plain mips.
+float ShapeM(float2 uv, float lod)
+{
+    float hM;
+    UNITY_BRANCH if (lod < 0.5)
+    {
+        float2 p = uv * _WorldHeightTexel.zw - 0.5;
+        float2 i = floor(p), f = p - i;
+        float2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+        float2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+        float2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+        float2 w3 = f * f * (-0.5 + 0.5 * f);
+        float2 wm = w1 + w2;
+        float2 a = (i - 0.5) * _WorldHeightTexel.xy;
+        float2 m = (i + 0.5 + w2 / wm) * _WorldHeightTexel.xy;
+        float2 b = (i + 2.5) * _WorldHeightTexel.xy;
+        hM = (HeightM(float2(a.x, a.y), 0.0) * w0.x + HeightM(float2(m.x, a.y), 0.0) * wm.x + HeightM(float2(b.x, a.y), 0.0) * w3.x) * w0.y
+           + (HeightM(float2(a.x, m.y), 0.0) * w0.x + HeightM(float2(m.x, m.y), 0.0) * wm.x + HeightM(float2(b.x, m.y), 0.0) * w3.x) * wm.y
+           + (HeightM(float2(a.x, b.y), 0.0) * w0.x + HeightM(float2(m.x, b.y), 0.0) * wm.x + HeightM(float2(b.x, b.y), 0.0) * w3.x) * w3.y;
+    }
+    else hM = HeightM(uv, lod);
+    return hM;
+}
+
 // km inside the map border (negative outside)
 float EdgeKm(float2 xz) { float2 e = min(xz, _WorldSize.xy - xz); return min(e.x, e.y); }
 
@@ -101,7 +127,7 @@ float3 PatchWorld(float3 posOS, out float2 uv, out float hM)
     float kmPerTexel = _WorldSize.x * _WorldHeightTexel.x;
     float lod = max(0.0, log2(patchKm / _PatchQuads / kmPerTexel));
     uv = WorldUV(wp.xz);
-    hM = HeightM(uv, lod) * saturate(1.0 + EdgeKm(wp.xz) / 80.0);   // past the border the land sinks into the mist
+    hM = ShapeM(uv, lod) * saturate(1.0 + EdgeKm(wp.xz) / 80.0);   // past the border the land sinks into the mist
     wp.y = DisplayY(hM) - skirt * max(0.3, patchKm * 0.03);
     return wp;
 }

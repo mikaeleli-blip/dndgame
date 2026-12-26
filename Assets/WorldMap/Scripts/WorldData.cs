@@ -265,7 +265,27 @@ namespace WorldMap
 
         /// <summary>Height of the rendered surface in world units (km), matching the terrain shader.</summary>
         public float DisplayY(float x, float z) =>
-            Mathf.Max(0f, HeightAt(x, z)) * 0.001f * MapView.HeightScale * (1f - MapView.Parchment);
+            Mathf.Max(0f, ShapeAt(x, z)) * 0.001f * MapView.HeightScale * (1f - MapView.Parchment);
+
+        /// <summary>The smooth ground the shader draws through the 1 km heights (ShapeM in WorldCommon.hlsl), in metres.</summary>
+        float ShapeAt(float x, float z)
+        {
+            float px = x - 0.5f, pz = z - 0.5f;
+            int x0 = Mathf.FloorToInt(px), z0 = Mathf.FloorToInt(pz);
+            Spline(px - x0, out float a0, out float a1, out float a2, out float a3);
+            Spline(pz - z0, out float b0, out float b1, out float b2, out float b3);
+            float Row(int zi) => Raw(x0 - 1, zi) * a0 + Raw(x0, zi) * a1 + Raw(x0 + 1, zi) * a2 + Raw(x0 + 2, zi) * a3;
+            float v = Row(z0 - 1) * b0 + Row(z0) * b1 + Row(z0 + 1) * b2 + Row(z0 + 2) * b3;
+            return MinH + v / 65535f * (MaxH - MinH);
+        }
+
+        static void Spline(float f, out float w0, out float w1, out float w2, out float w3)
+        {
+            w0 = f * (-0.5f + f * (1f - 0.5f * f));
+            w1 = 1f + f * f * (-2.5f + 1.5f * f);
+            w2 = f * (0.5f + f * (2f - 1.5f * f));
+            w3 = f * f * (-0.5f + 0.5f * f);
+        }
 
         /// <summary>March a ray against the displayed terrain. Returns false if it never hits.</summary>
         public bool Raycast(Ray ray, out Vector3 hit, float maxDistance = 30000f)

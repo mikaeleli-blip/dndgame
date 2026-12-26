@@ -23,10 +23,10 @@ namespace WorldMap
         /// <summary>The opening view and the Home key: the whole map with its frame.</summary>
         public static readonly Vector2 HomeFocus = new Vector2(4096, 2048);
         public const float HomeDistance = 6900f;          // at 16:9; the camera works out its own, see FitDistance
-        public const float MinDistance = 5f, MaxDistance = 10000f;
+        public const float MinDistance = 15f, MaxDistance = 10000f;
         /// <summary>Camera distance from its focus this frame (km), for other systems.</summary>
         public static float CurrentDistance = HomeDistance;
-        public const float ParchmentStart = 2000f, ParchmentEnd = 3900f;
+        public const float ParchmentStart = 2400f, ParchmentEnd = 3300f;
         /// <summary>
         /// Optional hook for your UI: return true when the mouse (screen pixels, origin bottom-left) is over a panel, so
         /// the map ignores the wheel and drags there. Unset = the map takes every input.
@@ -41,7 +41,7 @@ namespace WorldMap
         float parchment;
 
         // beyond the drawn world: mist around the land, a dark table around the paper (as in WorldSurface.hlsl)
-        static readonly Color MistColor = new Color(0.30f, 0.39f, 0.46f).gamma, TableColor = new Color(0.11f, 0.095f, 0.08f);
+        static readonly Color MistColor = new Color(0.36f, 0.44f, 0.51f).gamma, TableColor = new Color(0.11f, 0.095f, 0.08f);
 
         public Camera Cam => cam;
 

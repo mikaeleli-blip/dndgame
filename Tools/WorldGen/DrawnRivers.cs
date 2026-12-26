@@ -11,7 +11,8 @@ public sealed class DrawnRiver
     public float MouthS;                 // S where it meets the drawn shore
     public float FullS;                  // S where the river has all its water (the head of the estuary, or the mouth)
     public float MouthQ;                 // m³/s
-    /// <summary>Side arms of a delta: points and their share of the water.</summary>
+    public float EndS;                   // S where the drawn ribbon stops, already in open water
+    /// <summary>Side arms of a delta: points up to the open water, and their share of the river.</summary>
     public List<((float x, float y)[] pts, float share)> Arms = new();
     public float Length => S[^1];
 }
@@ -26,7 +27,7 @@ public static class DrawnRivers
     static Mouth KindOf(string id) => id switch
     {
         "lake-outlet" or "central" or "east" or "east-arc-south" => Mouth.Delta,
-        "great-steppe-river" or "north-east" or "west" or "north-west" => Mouth.Estuary,
+        "north-east" or "west" or "north-west" => Mouth.Estuary,
         _ => Mouth.Plain,
     };
 
@@ -143,8 +144,10 @@ public static class DrawnRivers
         var room = new float[bx0.Length];
         for (int i = 0; i < room.Length; i++) room[i] = M.Smooth(3f, 26f, coast.Sdf.Bilinear(bx0[i], by0[i])) * (r.FromLake ? M.Smooth(0f, 25f, i) : 0.35f + 0.65f * M.Smooth(0f, 60f, i));
         Curve.Wander(bx0, by0, room, 9f, seed);
-        // an estuary is a long quiet reach
-        if (!r.ToLake && KindOf(r.Id) == Mouth.Estuary) for (int i = 0; i < room.Length; i++) room[i] *= 0.12f + 0.88f * M.Smooth(45f, 95f, room.Length - 1 - i);
+        // the last stretch is quiet: an estuary or a delta takes over from the meanders
+        var kind = r.ToLake ? Mouth.Plain : KindOf(r.Id);
+        float quiet = kind == Mouth.Estuary ? Reach(r.Size) : kind == Mouth.Delta ? DeltaBack(r.Size) : 0;
+        if (quiet > 0) for (int i = 0; i < room.Length; i++) room[i] *= M.Smooth(quiet - 5f, quiet + 35f, room.Length - 1 - i);
         var (mx, my) = Curve.Meander(bx0, by0, room, width: 0.9f + 0.6f * line.Size, belt: 5f + 6f * line.Size, steps: 300, seed + 1);
         var X = mx.ToList(); var Y = my.ToList();
 
@@ -159,8 +162,28 @@ public static class DrawnRivers
         r.X = X.ToArray(); r.Y = Y.ToArray();
         Curve.Resample(ref r.X, ref r.Y, 0.7f);
         r.S = Curve.Along(r.X, r.Y);
-        r.FullS = !r.ToLake && KindOf(r.Id) == Mouth.Estuary ? r.MouthS - Reach(r.Size) : r.MouthS;
-        if (!r.ToLake && KindOf(r.Id) == Mouth.Delta) AddArms(r, coast, seed);
+        if (quiet > 0)
+        {
+            // iron out the corner at the shore, then let it swing gently on its way out
+            float from = r.MouthS - quiet - 10f;
+            var sx = (float[])r.X.Clone(); var sy = (float[])r.Y.Clone(); Curve.Smooth(sx, sy, 14f);
+            var nz = new Noise(seed + 9); int n = r.X.Length;
+            float swing = kind == Mouth.Estuary ? 7f : 3.2f, wave = kind == Mouth.Estuary ? 34f : 17f;
+            for (int i = 0; i < n; i++) { float t = M.Smooth(from, from + 25f, r.S[i]); r.X[i] = M.Lerp(r.X[i], sx[i], t); r.Y[i] = M.Lerp(r.Y[i], sy[i], t); }
+            sx = (float[])r.X.Clone(); sy = (float[])r.Y.Clone();
+            for (int i = 6; i < n - 6; i++)
+            {
+                float dx = sx[i + 6] - sx[i - 6], dy = sy[i + 6] - sy[i - 6], l = MathF.Sqrt(dx * dx + dy * dy) + 1e-6f;
+                float off = swing * M.Smooth(from, from + 30f, r.S[i]) * nz.Fbm(r.S[i] / wave, 4.4f, 2) * M.Smooth(0f, 12f, r.S[^1] - r.S[i]);
+                r.X[i] = sx[i] - dy / l * off; r.Y[i] = sy[i] + dx / l * off;
+            }
+            r.S = Curve.Along(r.X, r.Y);
+            // where it meets the shore now
+            int m = n - 1; while (m > 1 && (r.S[m] > r.MouthS + 20f || coast.Sdf.Bilinear(r.X[m], r.Y[m]) < 0)) m--;
+            r.MouthS = r.S[m];
+        }
+        r.FullS = kind == Mouth.Estuary ? r.MouthS - Reach(r.Size) : r.MouthS;
+        r.EndS = r.S[^1];
         return r;
     }
 
@@ -178,29 +201,44 @@ public static class DrawnRivers
     /// <summary>How far an estuary reaches inland (km).</summary>
     static float Reach(float size) => 34f + 30f * size;
 
-    static void AddArms(DrawnRiver r, Coast coast, int seed)
+    /// <summary>How far up the river the first arm of a delta leaves it, and how far the delta pushes the shore out (km).</summary>
+    static float DeltaBack(float size) => 24f + 10f * size;
+    static float DeltaOut(float size) => 10f + 10f * size;
+
+    /// <summary>
+    /// The arms of a delta. Each keeps its own distance to the main stem, growing towards the sea, so arms of one side never cross.
+    /// Lengths run past the new shore; OpenMouths cuts them where they reach the water.
+    /// </summary>
+    static List<((float x, float y)[] pts, float share)> Arms(DrawnRiver r)
     {
-        var nz = new Noise(seed + 5);
-        float reach = 10f + 10f * r.Size;                       // how far the delta pushes the shore out
-        (float back, float turn, float share)[] arms = { (28f * r.Size, 0.62f, 0.17f), (21f * r.Size, -0.66f, 0.14f), (9f * r.Size, 0.5f, 0.09f), (5f * r.Size, -0.55f, 0.06f) };
-        foreach (var (back, turn, share) in arms)
+        var res = new List<((float x, float y)[], float)>();
+        var nz = new Noise(r.Id.Length * 31 + (int)(r.MouthS * 3));
+        float back = DeltaBack(r.Size), first = nz.Rand(1, 1) < 0.5f ? -1f : 1f;
+        // (how far up it leaves, spread, share)
+        (float up, float side, float spread, float share)[] arms = { (back, first, 0.62f, 0.17f), (back * 0.8f, -first, 0.66f, 0.14f), (back * 0.38f, first, 0.42f, 0.09f), (back * 0.24f, -first, 0.44f, 0.06f) };
+        int k = 0;
+        foreach (var (up, side, spread, share) in arms)
         {
-            var (x, y, dx, dy) = At(r, r.MouthS - back);
-            var (ex, ey, _, _) = At(r, r.MouthS + 8f);
-            float vx = ex - x, vy = ey - y, l = MathF.Sqrt(vx * vx + vy * vy) + 1e-6f; vx /= l; vy /= l;
-            float ca = MathF.Cos(turn), sa = MathF.Sin(turn);
-            float wx = vx * ca - vy * sa, wy = vx * sa + vy * ca, len = back + reach * 0.95f;
-            var pts = new List<(float, float)> { (x, y) };
-            for (float s = 1.2f; s < len + 6f; s += 1.2f)
+            k++;
+            var pts = new List<(float x, float y)>();
+            for (float s = r.MouthS - up; s < r.MouthS + DeltaOut(r.Size) + 12f && s < r.S[^1] - 1f; s += 0.7f)
             {
-                float t = M.Smooth(0f, 9f, s);               // leave along the river, then turn away
-                float px = M.Lerp(dx, wx, t), py = M.Lerp(dy, wy, t), pl = MathF.Sqrt(px * px + py * py);
-                float bend = 1.1f * M.Smooth(6f, 20f, s) * nz.Fbm(s / 11f, turn * 9f, 2);
-                float c = MathF.Cos(bend), q = MathF.Sin(bend); (px, py) = ((px * c - py * q) / pl, (px * q + py * c) / pl);
-                x += px * 1.2f; y += py * 1.2f; pts.Add((x, y));
+                float a = s - (r.MouthS - up), g = spread * (a - 6f * (1f - MathF.Exp(-a / 6f)));    // leaves along the river, then turns away
+                float bend = MathF.Min(0.45f * g, 2.6f) * (nz.Fbm(a / 13f, k * 7.3f, 2) + 0.35f * MathF.Sin(a / 3.1f + k * 2f));
+                var (x, y, dx, dy) = Way(r, s, 14f);
+                pts.Add((x - dy * side * (g + bend), y + dx * side * (g + bend)));
             }
-            r.Arms.Add((pts.ToArray(), share));
+            res.Add((pts.ToArray(), share));
         }
+        return res;
+    }
+
+    /// <summary>Point on the river with the general direction over a longer stretch.</summary>
+    static (float x, float y, float dx, float dy) Way(DrawnRiver r, float s, float span)
+    {
+        var (x, y, _, _) = At(r, s); var (ax, ay, _, _) = At(r, MathF.Max(0, s - span)); var (bx, by, _, _) = At(r, MathF.Min(r.S[^1], s + span));
+        float dx = bx - ax, dy = by - ay, l = MathF.Sqrt(dx * dx + dy * dy) + 1e-6f;
+        return (x, y, dx / l, dy / l);
     }
 
     /// <summary>Opens estuaries and builds deltas in the coastline. Call after Coast.Build and before the relief.</summary>
@@ -209,56 +247,125 @@ public static class DrawnRivers
         var all = Of(layers, coast);
         var sdf = coast.Sdf;
         var nz = new Noise(909);
-        // delta first: a low tongue of silt along every arm; then estuaries cut a funnel
         foreach (var r in all)
         {
-            var kind = r.ToLake ? Mouth.Plain : KindOf(r.Id);
             float size = r.Size;
-            if (kind == Mouth.Delta)
+            if (r.ToLake)
             {
-                float reach = 10f + 10f * size;
-                var (mx, my, _, _) = At(r, r.MouthS);
-                var tongues = new List<(float x, float y, float rad)>();
-                void Tongue(IEnumerable<(float x, float y)> pts, float to)
-                {
-                    float s = 0; (float x, float y)? last = null;
-                    foreach (var (x, y) in pts)
-                    {
-                        if (last is var (lx, ly)) s += Dist(lx, ly, x, y);
-                        last = (x, y);
-                        if (s <= to) tongues.Add((x, y, M.Lerp(8f, 3.4f, M.Clamp01(s / to)) * (0.7f + 0.3f * size)));
-                    }
-                }
-                Tongue(Range(r, r.MouthS - 14f, r.MouthS + reach).ToList(), 14f + reach);
-                foreach (var (pts, _) in r.Arms) Tongue(pts, Curve.Along(pts.Select(q => q.x).ToList(), pts.Select(q => q.y).ToList())[^1] - 6f);
-                int R = (int)(reach * 2.6f + 20f);
-                for (int y = Math.Max(1, (int)my - R); y < Math.Min(Cfg.H - 1, my + R); y++)
-                    for (int x = Math.Max(1, (int)mx - R); x < Math.Min(Cfg.W - 1, mx + R); x++)
-                    {
-                        float sum = 0;                          // soft union, so that the bays between the arms silt up a little
-                        foreach (var (tx, ty, rad) in tongues) { float d = rad - Dist(x + 0.5f, y + 0.5f, tx, ty); if (d > -16f) sum += MathF.Exp(d / 2.6f); }
-                        if (sum <= 0) continue;
-                        float v = 2.6f * MathF.Log(sum) - 7.2f + 1.5f * nz.Fbm(x / 8f, y / 8f, 3);
-                        int i = y * Cfg.W + x;
-                        if (v > sdf.D[i]) Set(i, v);
-                    }
+                // the river widens into the lake
+                float L = 12f + 10f * size;
+                var way = Points(r, 0, r.S[^1]).Select(p => (p.x, p.y)).ToList();
+                int e = way.FindIndex(p => LakeAt(coast, p.x, p.y) == r.LakeOut);
+                if (r.LakeOut == 0 || e < 0) continue;
+                r.EndS = r.S[e] - L * 0.8f;
+                Funnel(way, r.S, r.S[e], L, 0.9f, 1.2f + 1.7f * size, r.LakeOut);
+                continue;
             }
-            else if (kind == Mouth.Estuary)
+            switch (KindOf(r.Id))
             {
-                float L = Reach(size), wide = 3f + 3.8f * size;
-                foreach (var (x, y, s) in Points(r, r.MouthS - L, r.MouthS + 6f))
+                case Mouth.Estuary:
                 {
-                    float t = M.Clamp01((s - r.MouthS + L) / L), half = 1.15f + wide * MathF.Pow(t, 1.6f);
-                    int R = (int)(half + 9f);
-                    for (int j = Math.Max(1, (int)y - R); j < Math.Min(Cfg.H - 1, y + R); j++)
-                        for (int i = Math.Max(1, (int)x - R); i < Math.Min(Cfg.W - 1, x + R); i++)
-                        {
-                            int k = j * Cfg.W + i;
-                            float v = Dist(i + 0.5f, j + 0.5f, x, y) - half * (1f + 0.4f * t * nz.Fbm(i / 8f, j / 8f, 3));
-                            if (v < sdf.D[k] && coast.Lake[k] == 0) Set(k, v);
-                        }
+                    float L = Reach(size);
+                    r.EndS = r.MouthS - 0.76f * L;
+                    Funnel(Points(r, 0, r.S[^1]).Select(p => (p.x, p.y)).ToList(), r.S, r.MouthS, L, 0.8f, 3.5f + 5f * size, 0);
+                    break;
+                }
+                case Mouth.Delta:
+                {
+                    var arms = Arms(r);
+                    Silt(r, arms);
+                    // every arm opens to the sea in a small mouth of its own
+                    r.EndS = OpenArm(Points(r, 0, r.S[^1]).Select(p => (p.x, p.y)).ToList(), r.S, r.MouthS - 4f, 1.9f);
+                    foreach (var (pts, share) in arms)
+                    {
+                        var s = Curve.Along(pts.Select(q => q.x).ToList(), pts.Select(q => q.y).ToList());
+                        float end = OpenArm(pts.ToList(), s, 6f, 0.7f + 3f * share);
+                        int n = Array.FindLastIndex(s, v => v <= end);
+                        if (n > 6) r.Arms.Add((pts[..(n + 1)], share));
+                    }
+                    break;
                 }
             }
+        }
+
+        // cuts a mouth where the line leaves the land after s0; returns how far along the line the ribbon should run
+        float OpenArm(List<(float x, float y)> line, float[] s, float s0, float wide)
+        {
+            int e = -1;
+            for (int i = 0; i < line.Count; i++) if (s[i] > s0 && sdf.Bilinear(line[i].x, line[i].y) < 0) { e = i; break; }
+            if (e < 0) return s[^1];
+            Funnel(line, s, s[e], 9f, 0.45f, wide, 0);
+            return s[e] - 1.2f;
+        }
+
+        // low land of silt along the main stem and the arms, with shallow bays between them
+        void Silt(DrawnRiver r, List<((float x, float y)[] pts, float share)> arms)
+        {
+            float reach = DeltaOut(r.Size);
+            var (mx, my, _, _) = At(r, r.MouthS);
+            var tongues = new List<(float x, float y, float rad)>();
+            void Tongue(IEnumerable<(float x, float y)> pts, float to)
+            {
+                float s = 0; (float x, float y)? last = null;
+                foreach (var (x, y) in pts)
+                {
+                    if (last is var (lx, ly)) s += Dist(lx, ly, x, y);
+                    last = (x, y);
+                    if (s <= to) tongues.Add((x, y, M.Lerp(8.5f, 3.8f, M.Clamp01(s / to)) * (0.7f + 0.3f * r.Size)));
+                }
+            }
+            Tongue(Range(r, r.MouthS - 14f, r.MouthS + reach).ToList(), 14f + reach);
+            foreach (var (pts, _) in arms) Tongue(pts, 0.7f * pts.Length - 13f - 5f * nz.Rand((int)pts[0].x, pts.Length));
+            int R = (int)(reach * 2.6f + 30f);
+            Parallel.For(Math.Max(1, (int)my - R), Math.Min(Cfg.H - 1, (int)my + R), y =>
+            {
+                for (int x = Math.Max(1, (int)mx - R); x < Math.Min(Cfg.W - 1, mx + R); x++)
+                {
+                    float sum = 0;                          // soft union, so that the bays between the arms silt up a little
+                    foreach (var (tx, ty, rad) in tongues) { float d = rad - Dist(x + 0.5f, y + 0.5f, tx, ty); if (d > -16f) sum += MathF.Exp(d / 2.6f); }
+                    if (sum <= 0) continue;
+                    float v = 2.6f * MathF.Log(sum) - 8.7f + 2.4f * nz.Fbm(x / 8f, y / 8f, 3);
+                    int i = y * Cfg.W + x;
+                    if (v > sdf.D[i]) Set(i, v);
+                }
+            });
+        }
+
+        // A mouth that opens like a trumpet over the last L km before s = mouth: h0 half-width at its head, h0 + wide at the shore.
+        // The banks are uneven and the corners at the shore are worn round. lake != 0: widen that lake instead of the sea.
+        void Funnel(List<(float x, float y)> line, float[] s, float mouth, float L, float h0, float wide, int lake)
+        {
+            var discs = new List<(float x, float y, float r)>();
+            float past = lake != 0 ? 3f : 0.25f * L;
+            for (int i = 1; i < line.Count - 1; i++)
+            {
+                if (s[i] < mouth - L || s[i] > mouth + past) continue;
+                float t = (s[i] - mouth + L) / L, half = h0 + wide * MathF.Pow(t, 2.4f), loose = M.Smooth(0.15f, 0.6f, t);
+                float dx = line[i + 1].x - line[i - 1].x, dy = line[i + 1].y - line[i - 1].y, l = MathF.Sqrt(dx * dx + dy * dy) + 1e-6f;
+                float bank = MathF.Max(5f, L / 6f), off = loose * 0.7f * half * nz.Fbm(s[i] / bank, line[0].x, 2);
+                half *= 1f + 0.55f * loose * nz.Fbm(s[i] / bank * 1.7f + 40f, line[0].y, 2);
+                discs.Add((line[i].x - dy / l * off, line[i].y + dx / l * off, half));
+            }
+            if (discs.Count == 0) return;
+            float rim = h0 + wide + 14f;
+            int x0 = Math.Max(1, (int)(discs.Min(d => d.x) - rim)), x1 = Math.Min(Cfg.W - 2, (int)(discs.Max(d => d.x) + rim));
+            int y0 = Math.Max(1, (int)(discs.Min(d => d.y) - rim)), y1 = Math.Min(Cfg.H - 2, (int)(discs.Max(d => d.y) + rim));
+            float round = MathF.Min(6f, 1.1f * wide);
+            Parallel.For(y0, y1 + 1, y =>
+            {
+                for (int x = x0; x <= x1; x++)
+                {
+                    float v = 1e9f; foreach (var (cx, cy, rad) in discs) v = MathF.Min(v, Dist(x + 0.5f, y + 0.5f, cx, cy) - rad);
+                    if (v > 13f) continue;
+                    int k = y * Cfg.W + x;
+                    if (lake != 0) { if (v < 0 && coast.Land[k] != 0) coast.Lake[k] = (byte)lake; continue; }
+                    if (coast.Lake[k] != 0) continue;
+                    v += 0.5f * nz.Fbm(x / 6f, y / 6f, 2) * M.Smooth(0f, 6f, v);
+                    float a = sdf.D[k], mix = MathF.Max(0f, round - MathF.Abs(a - v)) / round;
+                    float m = MathF.Min(a, v) - 0.25f * round * mix * mix;
+                    if (m < a) Set(k, m);
+                }
+            });
         }
         void Set(int i, float v) { sdf.D[i] = v; coast.Land[i] = (byte)(v > 0 ? 1 : 0); }
     }

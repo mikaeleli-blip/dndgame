@@ -109,11 +109,14 @@ public static class Rivers
         var stay = new bool[bw * bh];
         for (int i = 0; i < n; i++) if (outlet[i] || lake[i] != 0 || path[i] >= 0) stay[i / W / bf * bw + i % W / bf] = true;
         var loose = Edt.DistanceTo(stay, bw, bh);
-        var high = ground.Downsample(bf).GaussBlur(2.5f);
+        var rough = ground.GaussBlur(7f);                    // how hilly the country is (m)
+        for (int i = 0; i < n; i++) rough.D[i] = MathF.Abs(rough.D[i] - ground.D[i]);
+        rough = rough.Downsample(bf).GaussBlur(2.5f);
+        var floor = ground.GaussBlur(1f);
         (float, float) Bend(float x, float y)
         {
             float gx = x / (km * bf), gy = y / (km * bf);
-            float a = 20f * M.Smooth(4f, 60f, loose.Bilinear(gx, gy) * km * bf) * (1f - 0.85f * M.Smooth(450f, 1100f, high.Bilinear(gx, gy)));
+            float a = 20f * M.Smooth(4f, 60f, loose.Bilinear(gx, gy) * km * bf) * (1f - M.Smooth(14f, 55f, rough.Bilinear(gx, gy)));
             if (a <= 0) return (x, y);
             return (x + a * nz.Fbm(x / 80f + 5f, y / 80f, 3), y + a * nz.Fbm(x / 80f, y / 80f - 60f, 3));
         }
@@ -122,6 +125,7 @@ public static class Rivers
         var rivers = new List<River>();
         var owner = new River[n];
         var net = new Occupied();
+        var whole = new HashSet<River>();         // rivers that already end where they should
         for (int k = 0; k < drawn.Count; k++)
         {
             var r = drawn[k]; var cells = courses[k];
@@ -131,7 +135,7 @@ public static class Rivers
             float q0 = qs[0], q1 = MathF.Max(qs[^1], q0 + 1e-3f), len = MathF.Max(1f, ss[^1]);
             var rv = new River();
             int at = 0;
-            for (int i = 0; i < r.S.Length; i++)
+            for (int i = 0; i < r.S.Length && r.S[i] <= r.EndS; i++)
             {
                 float t = M.Clamp01(r.S[i] / r.FullS), s = t * len;
                 while (at < ss.Length - 2 && ss[at + 1] < s) at++;
@@ -141,13 +145,14 @@ public static class Rivers
                 rv.Q.Add(r.MouthQ * (r.FromLake ? 0.86f + 0.14f * g : 0.1f + 0.9f * g));
             }
             rivers.Add(rv);
+            if (r.EndS < r.S[^1] && !r.FromLake) whole.Add(rv);
             foreach (int c in cells) owner[c] = rv;
             net.Add(rv);
             foreach (var (pts, share) in r.Arms)
             {
                 var arm = new River();
                 foreach (var (x, y) in pts) { arm.X.Add(x); arm.Y.Add(y); arm.Q.Add(r.MouthQ * share); }
-                rivers.Add(arm);
+                rivers.Add(arm); whole.Add(arm); net.Add(arm);
             }
         }
 
@@ -174,22 +179,22 @@ public static class Rivers
                 length += dist[best] * km; cells.Add(best);
             }
             if (length < MinLength || cells.Count(Sandy) * 20 > cells.Count) continue;      // nothing runs through a sand sea
-            var rv = Line(cells, root);
-            if (net.Crowded(rv, Spacing)) continue;
-            foreach (int c in cells) owner[c] = rv;
+            var (rv, into, share) = Line(cells, root);
+            if (rv.X.Count < 40 || net.Crowded(rv, Spacing)) continue;
+            // cells below the place where it met another river belong to that one
+            for (int k = 0; k < cells.Count; k++) owner[cells[k]] = into != null && 1f - k / (float)cells.Count > share ? into : rv;
             net.Add(rv); rivers.Add(rv); kept++;
             foreach (int c in cells) Offer(c);
         }
-        int wadis = Wadis();
 
         float total = 0; foreach (var r in rivers) total += Length(r);
-        Log.Info($"Rivers: {drawn.Count} drawn, {kept} others, {wadis} wadis, {total:N0} km");
-        return Clip(rivers, coast);
+        Log.Info($"Rivers: {drawn.Count} drawn, {kept} others, {total:N0} km");
+        return Clip(rivers, coast, whole);
 
         bool Sandy(int c) => sand != null && sand.D[(c / W * f + 1) * Cfg.W + c % W * f + 1] > 0.35f;
 
         // ---- cells (mouth first) to a natural line running downstream, joined to whatever the river flows into
-        River Line(List<int> cells, int root, bool dry = false)
+        (River r, River into, float share) Line(List<int> cells, int root)
         {
             int m = cells.Count, next = rcv[root];
             var x = new float[m + 1]; var y = new float[m + 1]; var q = new float[m + 1];
@@ -197,7 +202,7 @@ public static class Rivers
             {
                 int c = cells[m - 1 - i];
                 x[i] = (c % W + 0.5f) * km; y[i] = (c / W + 0.5f) * km;
-                q[i] = dry ? 0 : Q[c] <= 300f ? Q[c] : 300f * MathF.Pow(Q[c] / 300f, 0.35f);      // no other river rivals the drawn ones
+                q[i] = Q[c] <= 300f ? Q[c] : 300f * MathF.Pow(Q[c] / 300f, 0.35f);      // no other river rivals the drawn ones
             }
             x[m] = (next % W + 0.5f) * km; y[m] = (next / W + 0.5f) * km; q[m] = q[m - 1];
             var parent = owner[next];
@@ -210,9 +215,20 @@ public static class Rivers
             var qAlong = q; int before = x.Length;
             (x, y) = Curve.Meander(x, y, room, 0.75f, 3.6f, 70, 31 + root % 100003);
             Curve.Resample(ref x, ref y, 0.7f);
+            Settle(x, y);
+            Curve.Resample(ref x, ref y, 0.7f);
             q = new float[x.Length];
             for (int i = 0; i < q.Length; i++) { float t = (float)i / (q.Length - 1) * (before - 1); int a = Math.Min((int)t, before - 2); q[i] = M.Lerp(qAlong[a], qAlong[a + 1], t - a); }
             var r = new River(); r.X.AddRange(x); r.Y.AddRange(y); r.Q.AddRange(q);
+            // another river in the way: end there
+            float full = r.X.Count, cutAt = 1f; River met = null;
+            for (int i = 6; i < r.X.Count && met == null; i++)
+            {
+                var o = net.Touch(r.X[i], r.Y[i], 1.2f);
+                if (o == null) continue;
+                met = parent = o; r.X.RemoveRange(i + 1, r.X.Count - i - 1); r.Y.RemoveRange(i + 1, r.Y.Count - i - 1); r.Q.RemoveRange(i + 1, r.Q.Count - i - 1);
+                cutAt = i / full;
+            }
             if (parent != null)
             {
                 // stop a little before the greater river and swing into it downstream, so that nothing crosses to the far bank
@@ -225,10 +241,12 @@ public static class Rivers
                     int to = Math.Min(parent.X.Count - 1, at + (int)(0.5f + d / 0.7f));
                     float ex = parent.X[to], ey = parent.Y[to], reach = 0.45f * MathF.Sqrt(Sq(ex - ax) + Sq(ey - ay));
                     float mx = ax + tx / tl * reach, my = ay + ty / tl * reach, last = r.Q[^1];
-                    for (int k = 1; k <= 6; k++)
+                    for (int k = 1; k <= 12; k++)
                     {
-                        float t = k / 6f, u = 1 - t;
+                        float t = k / 12f, u = 1 - t;
                         r.X.Add(u * u * ax + 2 * u * t * mx + t * t * ex); r.Y.Add(u * u * ay + 2 * u * t * my + t * t * ey); r.Q.Add(last);
+                        var (nx, ny, off) = Nearest(parent, r.X[^1], r.Y[^1]);
+                        if (off < 0.6f) { r.X[^1] = nx; r.Y[^1] = ny; break; }       // already there
                     }
                     break;
                 }
@@ -240,44 +258,31 @@ public static class Rivers
                 float dx = r.X[e] - r.X[b], dy = r.Y[e] - r.Y[b], l = MathF.Sqrt(dx * dx + dy * dy) + 1e-6f;
                 for (int i = 0; i < 12 && !Wet(coast, r.X[^1], r.Y[^1]); i++) { r.X.Add(r.X[^1] + 0.6f * dx / l); r.Y.Add(r.Y[^1] + 0.6f * dy / l); r.Q.Add(r.Q[^1]); }
             }
-            return r;
+            return (r, met, cutAt);
         }
 
-        // ---- a few dry valleys that run after rain, from the desert's mountains out into the sand
-        int Wadis()
+        // ---- slides a line sideways onto the valley floor: smoothing cuts across spurs that the water went round
+        void Settle(float[] x, float[] y)
         {
-            int made = 0;
-            var starts = new List<(float score, int c)>();
-            for (int y = 4; y < H - 4; y += 6)
-                for (int x = 4; x < W - 4; x += 6)
-                {
-                    int i = y * W + x; if (outlet[i]) continue;
-                    if (layers.At(Region.Desert, (x + 0.5f) * km, (y + 0.5f) * km) < 0.75f) continue;
-                    starts.Add((ground.D[i] + 500f * nz.Rand(x, y), i));
-                }
-            starts.Sort((a, b) => a.score != b.score ? b.score.CompareTo(a.score) : a.c.CompareTo(b.c));
-            var springs = new List<int>();
-            foreach (var (_, c0) in starts)
+            int m = x.Length; var off = new float[m];
+            foreach (float range in new[] { 6f, 5f, 4f, 3f, 2f })
             {
-                if (made >= 9) break;
-                if (springs.Any(s => Sq(s % W - c0 % W) + Sq(s / W - c0 / W) < Sq(190f / km))) continue;
-                var cells = new List<int>(); float len = 0, reach = 150f + 170f * nz.Rand(c0, 3); int c = c0; bool ok = true;
-                while (len < reach)
+                var ox = (float[])x.Clone(); var oy = (float[])y.Clone(); var nx = new float[m]; var ny = new float[m];
+                for (int i = 0; i < m; i++)
                 {
-                    if (owner[c] != null || lake[c] != 0) { ok = false; break; }
-                    cells.Add(c); int r = rcv[c]; if (outlet[r] || r == c || (len > 90f && level[c] > z[c] + 4f) || Sandy(c)) break;     // the water ends in a pan or in the dunes
-                    len += dist[c] * km; c = r;
+                    int a = Math.Max(0, i - 4), b = Math.Min(m - 1, i + 4);
+                    float tx = ox[b] - ox[a], ty = oy[b] - oy[a], l = MathF.Sqrt(tx * tx + ty * ty) + 1e-6f; nx[i] = -ty / l; ny[i] = tx / l;
+                    float lim = MathF.Min(range, 0.35f * Math.Min(i, m - 1 - i)), best = float.MaxValue; off[i] = 0;
+                    for (float o = -lim; o <= lim + 0.01f; o += MathF.Max(0.5f, lim / 6f))
+                    {
+                        float g = floor.Bilinear((ox[i] + nx[i] * o) / km, (oy[i] + ny[i] * o) / km) + 5f * MathF.Abs(o);
+                        if (g < best) { best = g; off[i] = o; }
+                    }
                 }
-                if (!ok || len < 90f) continue;
-                cells.Reverse();
-                var rv = Line(cells, cells[0], dry: true);
-                if (net.Crowded(rv, 30f)) continue;
-                int m = rv.X.Count;
-                for (int i = 0; i < m; i++) { float t = i / (float)(m - 1); rv.Q[i] = 2f + 16f * MathF.Sin(MathF.PI * MathF.Pow(t, 0.7f)); }
-                foreach (int k in cells) owner[k] = rv;
-                net.Add(rv); rivers.Add(rv); springs.Add(c0); made++;
+                Curve.Smooth1(off, 3.5f);
+                for (int i = 0; i < m; i++) { x[i] = ox[i] + nx[i] * off[i]; y[i] = oy[i] + ny[i] * off[i]; }
+                Curve.Smooth(x, y, 1.5f);
             }
-            return made;
         }
     }
 
@@ -357,28 +362,29 @@ public static class Rivers
     sealed class Occupied
     {
         const float Box = 32f;
-        readonly Dictionary<(int, int), List<(float x, float y)>> boxes = new();
+        readonly Dictionary<(int, int), List<(float x, float y, River r)>> boxes = new();
         public void Add(River r)
         {
-            for (int i = 0; i < r.X.Count; i += 3)
+            for (int i = 0; i < r.X.Count; i++)
             {
                 var k = ((int)(r.X[i] / Box), (int)(r.Y[i] / Box));
                 if (!boxes.TryGetValue(k, out var l)) boxes[k] = l = new();
-                l.Add((r.X[i], r.Y[i]));
+                l.Add((r.X[i], r.Y[i], r));
             }
         }
-        bool Near(float x, float y, float d)
+        /// <summary>The first river found within d km.</summary>
+        public River Touch(float x, float y, float d)
         {
             int bx = (int)(x / Box), by = (int)(y / Box);
             for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++)
-                if (boxes.TryGetValue((bx + i, by + j), out var l)) foreach (var (px, py) in l) if (Sq(px - x) + Sq(py - y) < d * d) return true;
-            return false;
+                if (boxes.TryGetValue((bx + i, by + j), out var l)) foreach (var (px, py, o) in l) if (Sq(px - x) + Sq(py - y) < d * d) return o;
+            return null;
         }
         /// <summary>Does most of this river, its last bit before the confluence apart, run close beside others?</summary>
         public bool Crowded(River r, float d)
         {
             int n = r.X.Count - (int)(1.6f * d / 0.7f), near = 0, all = 0;
-            for (int i = 0; i < n; i += 5) { all++; if (Near(r.X[i], r.Y[i], d)) near++; }
+            for (int i = 0; i < n; i += 5) { all++; if (Touch(r.X[i], r.Y[i], d) != null) near++; }
             return all < 8 || near > 0.4f * all;
         }
     }
@@ -386,10 +392,12 @@ public static class Rivers
     static float Sq(float v) => v * v;
 
     /// <summary>Cut every river at the shores of the sea and the lakes.</summary>
-    static List<River> Clip(List<River> rivers, Coast coast)
+    static List<River> Clip(List<River> rivers, Coast coast, HashSet<River> whole)
     {
         var res = new List<River>();
-        foreach (var r in rivers) foreach (var p in SplitToLand(r, coast)) if (p.X.Count >= 2 && Length(p) >= 5f) res.Add(p);
+        foreach (var r in rivers)
+            if (whole.Contains(r)) res.Add(r);
+            else foreach (var p in SplitToLand(r, coast)) if (p.X.Count >= 2 && Length(p) >= 5f) res.Add(p);
         Log.Info($"Rivers clipped to the shore: {rivers.Count} → {res.Count} land stretches");
         return res.OrderByDescending(p => p.Q[^1]).ToList();
     }
@@ -403,7 +411,7 @@ public static class Rivers
 
     static bool Wet(Coast c, float x, float y)
     {
-        if (c.Sdf.Bilinear(x, y) < 0) return true;
+        if (c.Sdf.Bilinear(x, y) < 0 || x < 1 || y < 1 || x > Cfg.W - 1 || y > Cfg.H - 1) return true;      // the map's edge ends a river too
         int ix = Math.Clamp((int)x, 0, Cfg.W - 1), iy = Math.Clamp((int)y, 0, Cfg.H - 1);
         return c.Lake[iy * Cfg.W + ix] != 0;
     }
@@ -437,6 +445,8 @@ public static class Rivers
             {
                 var (px, py) = Shore(c, r.X[e - 1], r.Y[e - 1], r.X[e], r.Y[e]);
                 p.X.Add(px); p.Y.Add(py); p.Q.Add(r.Q[e - 1]);
+                float ox = px - r.X[e - 1], oy = py - r.Y[e - 1], ol = MathF.Sqrt(ox * ox + oy * oy);
+                if (ol > 0.05f) { p.X.Add(px + 0.6f * ox / ol); p.Y.Add(py + 0.6f * oy / ol); p.Q.Add(r.Q[e - 1]); }    // and a little way in
             }
             res.Add(p);
         }
@@ -459,55 +469,160 @@ public static class Rivers
     /// <summary>River width in metres from discharge (hydraulic geometry).</summary>
     public static float WidthM(float q) => 4.2f * MathF.Sqrt(q);
 
+    const float Fall = 16f;          // m a bed may drop from one point to the next (0.7 km)
+
+    /// <summary>
+    /// The height of every river's bed at its points: never rising downstream, a river never higher than what flows into it.
+    /// </summary>
+    static float[][] Beds(Grid h, List<River> rivers, byte[] lake8)
+    {
+        var bed = new float[rivers.Count][];
+        var boxes = new Dictionary<(int, int), List<(int r, int i)>>();
+        for (int k = 0; k < rivers.Count; k++)
+        {
+            var r = rivers[k]; bed[k] = new float[r.X.Count];
+            for (int i = 0; i < r.X.Count; i++)
+            {
+                bed[k][i] = MathF.Max(0.3f, h.Bilinear(r.X[i], r.Y[i]) - 2f - 0.15f * MathF.Sqrt(r.Q[i]));
+                var b = ((int)(r.X[i] / 4f), (int)(r.Y[i] / 4f));
+                if (!boxes.TryGetValue(b, out var l)) boxes[b] = l = new();
+                l.Add((k, i));
+            }
+        }
+        // links: the bed at (b, j) may not be higher than the bed at (a, i)
+        var links = new List<(int a, int i, int b, int j)>();
+        var into = new Dictionary<int, List<int>>(); var from = new Dictionary<int, List<int>>();
+        for (int k = 0; k < rivers.Count; k++)
+        {
+            var r = rivers[k]; int e = r.X.Count - 1;
+            if (Other(k, e) is var (p, at) && p >= 0) links.Add((k, e, p, at));
+            else if (LakeNear(r.X[e], r.Y[e]) is var id && id != 0) (into.TryGetValue(id, out var l) ? l : into[id] = new()).Add(k);
+            if (Other(k, 0) is var (q, on) && q >= 0) links.Add((q, on, k, 0));
+            else if (LakeNear(r.X[0], r.Y[0]) is var id && id != 0) (from.TryGetValue(id, out var l) ? l : from[id] = new()).Add(k);
+        }
+        foreach (var (id, outs) in from) if (into.TryGetValue(id, out var ins)) foreach (int o in outs) foreach (int n in ins) links.Add((n, rivers[n].X.Count - 1, o, 0));
+        for (int pass = 0; pass < 60; pass++)
+        {
+            bool changed = false;
+            foreach (var b in bed)
+            {
+                for (int i = 1; i < b.Length; i++) if (b[i] > b[i - 1]) b[i] = b[i - 1];
+                for (int i = b.Length - 2; i >= 0; i--) if (b[i] > b[i + 1] + Fall) b[i] = b[i + 1] + Fall;     // rapids, not cliffs
+            }
+            foreach (var (a, i, b, j) in links) if (bed[b][j] > bed[a][i] + 0.01f) { bed[b][j] = bed[a][i]; changed = true; }
+            if (!changed) break;
+        }
+        return bed;
+
+        (int, int) Other(int k, int i)
+        {
+            float x = rivers[k].X[i], y = rivers[k].Y[i], best = 1.2f; (int, int) res = (-1, 0);
+            for (int v = -1; v <= 1; v++) for (int u = -1; u <= 1; u++)
+                if (boxes.TryGetValue(((int)(x / 4f) + u, (int)(y / 4f) + v), out var l))
+                    foreach (var (o, j) in l)
+                    {
+                        if (o == k) continue;
+                        float d = MathF.Sqrt(Sq(rivers[o].X[j] - x) + Sq(rivers[o].Y[j] - y));
+                        // two rivers that start or end at the same place do not feed each other
+                        if (d < best && j > 0 && j < rivers[o].X.Count - 1) { best = d; res = (o, j); }
+                    }
+            return res;
+        }
+        int LakeNear(float x, float y)
+        {
+            for (int v = -2; v <= 2; v++) for (int u = -2; u <= 2; u++)
+            { int id = lake8[Math.Clamp((int)y + v, 0, h.H - 1) * h.W + Math.Clamp((int)x + u, 0, h.W - 1)]; if (id != 0) return id; }
+            return 0;
+        }
+    }
+
     /// <summary>Carve channels + floodplains into the 8K height so rivers sit in their valleys; returns river coverage (0..1).</summary>
     public static Grid Carve(Grid h8, List<River> rivers, byte[] lake8)
     {
         int W = h8.W, H = h8.H;
         var cover = new Grid(W, H);
         var orig = h8.Clone();
-        foreach (var r in rivers)
+        var beds = Beds(orig, rivers, lake8);
+        // Every cell takes the bed of the water nearest to it (weights fall off steeply), so that a low reach does not dig away the ground
+        // under a higher one next to it.
+        var sum = new float[W * H]; var sumBed = new float[W * H]; var side = new Grid(W, H, 1f).D;
+        for (int n = 0; n < rivers.Count; n++)
         {
-            // walk downstream in 0.35 km steps; bed never rises downstream
-            float bed = float.MaxValue;
-            for (int i = 0; i < r.X.Count - 1; i++)
+            var r = rivers[n]; var bed = beds[n];
+            foreach (var (x, y, i, t) in Steps(r))
             {
-                float x0 = r.X[i], y0 = r.Y[i], x1 = r.X[i + 1], y1 = r.Y[i + 1];
-                float len = MathF.Sqrt(Sq(x1 - x0) + Sq(y1 - y0));
-                int steps = Math.Max(1, (int)(len / 0.35f));
-                for (int s = 0; s < steps; s++)
-                {
-                    float t = s / (float)steps;
-                    float x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-                    float q = r.Q[i] + (r.Q[i + 1] - r.Q[i]) * t;
-                    float g = orig.Bilinear(x, y);
-                    if (g < bed) bed = g;
-                    float wkm = WidthM(q) / 1000f;
-                    float depth = 2f + 0.9f * MathF.Sqrt(q) / 6f;
-                    float target = MathF.Max(0.3f, bed - depth);
-                    float rin = 0.45f + wkm * 0.5f;                     // channel
-                    float rout = rin + 1.2f + 0.05f * MathF.Sqrt(q);     // floodplain
-                    int xa = (int)MathF.Floor(x - rout), xb = (int)MathF.Ceiling(x + rout);
-                    int ya = (int)MathF.Floor(y - rout), yb = (int)MathF.Ceiling(y + rout);
-                    float vis = MathF.Max(wkm * 0.5f, 0.18f + 0.0015f * MathF.Sqrt(q) * 10f);   // drawn half-width (km)
-                    for (int py = Math.Max(0, ya); py <= Math.Min(H - 1, yb); py++)
-                        for (int px = Math.Max(0, xa); px <= Math.Min(W - 1, xb); px++)
-                        {
-                            int k = py * W + px;
-                            if (lake8[k] != 0) continue;
-                            float dx = px + 0.5f - x, dy = py + 0.5f - y;
-                            float dist = MathF.Sqrt(dx * dx + dy * dy);
-                            if (dist > rout) continue;
-                            float tt = M.Smooth(rin * 0.4f, rout, dist);
-                            float nh = target + (h8.D[k] - target) * tt;
-                            if (nh < h8.D[k] && h8.D[k] > 0) h8.D[k] = MathF.Max(0.3f, nh);
-                            float cv = M.Clamp01(vis + 0.5f - dist);           // ~1 px antialiased line
-                            cv *= M.Clamp01(vis * 2f + 0.15f);
-                            if (cv > cover.D[k]) cover.D[k] = cv;
-                        }
-                }
+                float q = M.Lerp(r.Q[i], r.Q[i + 1], t), target = M.Lerp(bed[i], bed[i + 1], t);
+                float wkm = WidthM(q) / 1000f;
+                float cut = MathF.Max(0f, orig.Bilinear(x, y) - target);
+                float rin = 0.45f + wkm * 0.5f;                                                     // channel
+                float rout = rin + 1.2f + 0.05f * MathF.Sqrt(q) + MathF.Min(5f, cut / 22f);         // floodplain, wider where the cut is deep
+                int xa = (int)MathF.Floor(x - rout), xb = (int)MathF.Ceiling(x + rout);
+                int ya = (int)MathF.Floor(y - rout), yb = (int)MathF.Ceiling(y + rout);
+                float vis = MathF.Max(wkm * 0.5f, 0.18f + 0.0015f * MathF.Sqrt(q) * 10f);           // drawn half-width (km)
+                for (int py = Math.Max(0, ya); py <= Math.Min(H - 1, yb); py++)
+                    for (int px = Math.Max(0, xa); px <= Math.Min(W - 1, xb); px++)
+                    {
+                        int k = py * W + px;
+                        if (lake8[k] != 0) continue;
+                        float dx = px + 0.5f - x, dy = py + 0.5f - y;
+                        float dist = MathF.Sqrt(dx * dx + dy * dy);
+                        if (dist > rout) continue;
+                        float tt = M.Smooth(rin * 0.4f, rout, dist);
+                        float wt = 1f / (dist * dist + 0.1f); wt *= wt * wt;
+                        sum[k] += wt; sumBed[k] += wt * target; if (tt < side[k]) side[k] = tt;
+                        float cv = M.Clamp01(vis + 0.5f - dist);           // ~1 px antialiased line
+                        cv *= M.Clamp01(vis * 2f + 0.15f);
+                        if (cv > cover.D[k]) cover.D[k] = cv;
+                    }
             }
         }
+        Parallel.For(0, W * H, k =>
+        {
+            if (sum[k] <= 0 || orig.D[k] <= 0) return;
+            float b = sumBed[k] / sum[k], v = b + (orig.D[k] - b) * side[k];
+            if (orig.D[k] < b && side[k] < 0.7f) { h8.D[k] = b; return; }           // level pits in the river's floor
+            if (v < h8.D[k]) h8.D[k] = MathF.Max(0.3f, v);
+        });
+        // the ground right under the line must really be the bed, or the water would climb over the pixels beside it
+        for (int n = 0; n < rivers.Count; n++)
+            foreach (var (x, y, i, t) in Steps(rivers[n]))
+            {
+                float lim = M.Lerp(beds[n][i], beds[n][i + 1], t) + 0.7f;
+                int px = (int)MathF.Floor(x - 0.5f), py = (int)MathF.Floor(y - 0.5f);
+                for (int v = 0; v < 2; v++) for (int u = 0; u < 2; u++)
+                {
+                    int k = Math.Clamp(py + v, 0, H - 1) * W + Math.Clamp(px + u, 0, W - 1);
+                    if (lake8[k] == 0 && h8.D[k] > lim) h8.D[k] = lim;
+                }
+            }
+        // where a steep reach shares pixels with the next one, take the last bumps off
+        for (int pass = 0; pass < 4; pass++)
+            foreach (var r in rivers)
+            {
+                float low = float.MaxValue;
+                foreach (var (x, y, _, _) in Steps(r))
+                {
+                    float z = h8.Bilinear(x, y);
+                    if (z <= low + 2f) { low = MathF.Max(0.3f, MathF.Min(low, z)); continue; }
+                    int px = (int)MathF.Floor(x - 0.5f), py = (int)MathF.Floor(y - 0.5f);
+                    for (int v = 0; v < 2; v++) for (int u = 0; u < 2; u++)
+                    {
+                        int k = Math.Clamp(py + v, 0, H - 1) * W + Math.Clamp(px + u, 0, W - 1);
+                        if (lake8[k] == 0 && h8.D[k] > low + 1f) h8.D[k] = low + 1f;
+                    }
+                }
+            }
         return cover;
+    }
+
+    /// <summary>Places every 0.35 km down a river: position, the point before it and the share of the way to the next.</summary>
+    static IEnumerable<(float x, float y, int i, float t)> Steps(River r)
+    {
+        for (int i = 0; i < r.X.Count - 1; i++)
+        {
+            int steps = Math.Max(1, (int)(MathF.Sqrt(Sq(r.X[i + 1] - r.X[i]) + Sq(r.Y[i + 1] - r.Y[i])) / 0.35f));
+            for (int s = 0; s < steps; s++) { float t = s / (float)steps; yield return (M.Lerp(r.X[i], r.X[i + 1], t), M.Lerp(r.Y[i], r.Y[i + 1], t), i, t); }
+        }
     }
 
     public static void WriteJson(string path, List<River> rivers)
