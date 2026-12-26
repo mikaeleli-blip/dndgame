@@ -317,6 +317,8 @@ namespace WorldMap
     {
         /// <summary>Vertical exaggeration of the 3D terrain (1 = true scale).</summary>
         public static float HeightScale = 4f;
+        /// <summary>Close-up quality: 2 = everything, 1 = no tree shadows and fewer noise octaves, 0 = plain ground (weak graphics cards).</summary>
+        public static int Detail = 2;
         /// <summary>0 = realistic terrain, 1 = flat parchment map.</summary>
         public static float Parchment;
     }

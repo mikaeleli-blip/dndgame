@@ -46,6 +46,7 @@ struct float4
     float4(float v) : x(v), y(v), z(v), w(v) {}
     float4(float a_, float b_, float c_, float d_) : x(a_), y(b_), z(c_), w(d_) {}
     float4(float2 v, float c_, float d_) : x(v.x), y(v.y), z(c_), w(d_) {}
+    float4(float a_, float2 v, float d_) : x(a_), y(v.x), z(v.y), w(d_) {}
     float4(float3 v, float d_) : x(v.x), y(v.y), z(v.z), w(d_) {}
 };
 typedef float2 half2; typedef float3 half3; typedef float4 half4;
@@ -84,10 +85,15 @@ inline float saturate(float v) { return clamp(v, 0, 1); }
 inline float lerp(float a, float b, float t) { return a + (b - a) * t; }
 inline float step(float e, float v) { return v >= e ? 1.0f : 0.0f; }
 inline float smoothstep(float a, float b, float v) { float t = saturate((v - a) / (b - a)); return t * t * (3.0f - 2.0f * t); }
+// what a pixel costs, for -stats: texture reads and hashes (the hashes are the only users of frac(float3))
+static thread_local long nTex, nHash;
+static inline void CountTex() { nTex++; }
 #define HL_MAP1(f) \
 inline float2 f(float2 a) { return float2(f(a.x), f(a.y)); } \
 inline float3 f(float3 a) { return float3(f(a.x), f(a.y), f(a.z)); }
-HL_MAP1(exp) HL_MAP1(sqrt) HL_MAP1(abs) HL_MAP1(floor) HL_MAP1(frac) HL_MAP1(cos) HL_MAP1(sin) HL_MAP1(saturate)
+HL_MAP1(exp) HL_MAP1(sqrt) HL_MAP1(abs) HL_MAP1(floor) HL_MAP1(cos) HL_MAP1(sin) HL_MAP1(saturate)
+inline float2 frac(float2 a) { return float2(frac(a.x), frac(a.y)); }
+inline float3 frac(float3 a) { nHash++; return float3(frac(a.x), frac(a.y), frac(a.z)); }
 #define HL_MAP2(f) \
 inline float2 f(float2 a, float2 b) { return float2(f(a.x, b.x), f(a.y, b.y)); } \
 inline float3 f(float3 a, float3 b) { return float3(f(a.x, b.x), f(a.y, b.y), f(a.z, b.z)); }
@@ -140,6 +146,6 @@ struct Tex
 
 #define TEXTURE2D(n) static hl::Tex n
 #define SAMPLER(n) static const int n = 0
-#define SAMPLE_TEXTURE2D_LOD(t, s, uv, l) t.Lod(uv, l)
-#define SAMPLE_TEXTURE2D_GRAD(t, s, uv, dx, dy) t.Grad(uv, dx, dy)
+#define SAMPLE_TEXTURE2D_LOD(t, s, uv, l) (CountTex(), t.Lod(uv, l))
+#define SAMPLE_TEXTURE2D_GRAD(t, s, uv, dx, dy) (CountTex(), t.Grad(uv, dx, dy))
 #define UNITY_BRANCH

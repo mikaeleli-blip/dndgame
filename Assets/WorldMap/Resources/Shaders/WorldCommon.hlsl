@@ -23,6 +23,7 @@ float _PatchQuads;          // quads per patch edge
 float _HazeDensity;
 float _PixelAngle;          // world size of one screen pixel per km of distance
 float _CamDistance;
+float _MapDetail;           // MapView.Detail: 2 = everything, 1 = no tree shadows, fewer octaves, 0 = no close-up ground
 
 float2 WorldUV(float2 xz) { return xz * _WorldSize.zw; }
 
@@ -50,6 +51,16 @@ float Hash21(float2 p)
     float3 p3 = frac(float3(p.xyx) * 0.1031);
     p3 += dot(p3, p3.yzx + 33.33);
     return frac((p3.x + p3.y) * p3.z);
+}
+
+// three random numbers for the price of one
+float3 Hash23(float2 p)
+{
+    p = p - 289.0 * floor(p / 289.0);
+    float3 a = frac(float3(p.x, p.y, p.x) * float3(0.1031, 0.1030, 0.0973));
+    a += dot(a, float3(a.y, a.x, a.z) + 33.33);
+    float3 b = float3(a.x + a.y, a.x + a.z, a.y + a.z) * float3(a.z, a.y, a.x);
+    return b - floor(b);
 }
 
 float VNoise(float2 p)
