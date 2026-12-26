@@ -33,6 +33,30 @@ float HeightM(float2 uv, float lod)
     return lerp(_WorldHeightRange.x, _WorldHeightRange.y, v);
 }
 
+// Height for the shape of the ground: a smooth curve through the 1 km steps (cubic B-spline from four filtered reads).
+// Straight lines between them fold the mountains into flat facets, which throw square-cornered shadows.
+// WorldData.DisplayY does the same on the CPU. Far patches are coarser than the map and read the plain mips.
+float ShapeM(float2 uv, float lod)
+{
+    float hM;
+    UNITY_BRANCH if (lod < 0.5)
+    {
+        float2 p = uv * _WorldHeightTexel.zw - 0.5;
+        float2 i = floor(p), f = p - i;
+        float2 f2 = f * f, f3 = f2 * f;
+        float2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+        float2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+        float2 w3 = f3 / 6.0;
+        float2 g0 = w0 + w1, g1 = 1.0 - g0;
+        float2 a = (i - 0.5 + w1 / g0) * _WorldHeightTexel.xy;
+        float2 b = (i + 1.5 + w3 / g1) * _WorldHeightTexel.xy;
+        hM = (HeightM(float2(a.x, a.y), 0.0) * g0.x + HeightM(float2(b.x, a.y), 0.0) * g1.x) * g0.y
+           + (HeightM(float2(a.x, b.y), 0.0) * g0.x + HeightM(float2(b.x, b.y), 0.0) * g1.x) * g1.y;
+    }
+    else hM = HeightM(uv, lod);
+    return hM;
+}
+
 // km inside the map border (negative outside)
 float EdgeKm(float2 xz) { float2 e = min(xz, _WorldSize.xy - xz); return min(e.x, e.y); }
 
@@ -101,7 +125,7 @@ float3 PatchWorld(float3 posOS, out float2 uv, out float hM)
     float kmPerTexel = _WorldSize.x * _WorldHeightTexel.x;
     float lod = max(0.0, log2(patchKm / _PatchQuads / kmPerTexel));
     uv = WorldUV(wp.xz);
-    hM = HeightM(uv, lod) * saturate(1.0 + EdgeKm(wp.xz) / 80.0);   // past the border the land sinks into the mist
+    hM = ShapeM(uv, lod) * saturate(1.0 + EdgeKm(wp.xz) / 80.0);   // past the border the land sinks into the mist
     wp.y = DisplayY(hM) - skirt * max(0.3, patchKm * 0.03);
     return wp;
 }

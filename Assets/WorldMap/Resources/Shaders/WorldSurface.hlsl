@@ -45,6 +45,15 @@ float Grey(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
 
 // ==================================================================== water
 
+// Foul water round the dark land (south-east) and the ash coast (west): two soft shapes in map km, moved about by noise.
+float FoulWater(float2 km)
+{
+    float n = (VNoise(km * 0.007 + 3.0) - 0.5) * 0.5;
+    float2 a = (km - float2(7900.0, 150.0)) / float2(1750.0, 1350.0);
+    float2 b = (km - float2(1250.0, 2350.0)) / float2(900.0, 640.0);
+    return 1.0 - smoothstep(0.45, 1.05, min(length(a), length(b)) + n);
+}
+
 float3 WaterColor(float depth, float cold)
 {
     // even steps of colour for every doubling of the depth
@@ -151,72 +160,121 @@ float3 Gullies(float2 km, float2 fall, float footKm, int octaves)
     return sum;
 }
 
-// Trees in a jittered grid; up.xy points away from the viewer, so a tree seen from the side stands up and is not a flat
-// disc: up.z = how much longer that way, up.w = how thin. x = height of the crown here (0 = open ground), yz = its slope, w = random.
-float4 Crowns(float2 p, float density, float4 up)
+// Trees are drawn as standing figures laid on the ground: seen at a slant, a tree covers the ground behind it for as long as
+// it is tall. q = this spot from the foot of the tree, in tree units; back = direction away from the viewer; tall = length of
+// the figure on the ground (0 = seen from straight above). kind 0 = leaf tree, 1 = conifer, 2 = dead.
+// x = covered 0..1, y = side -1..1, z = height in the tree 0..1
+float3 Figure(float2 q, float2 back, float tall, float r, float kind, float soft)
 {
-    float2 cell = floor(p), f = frac(p);
-    float4 best = float4(0, 0, 0, 0);
+    float u = dot(q, back), side = q.x * back.y - q.y * back.x;
+    float3 o;
+    if (kind < 0.5)
+    {
+        // leaf tree: a round crown on a short trunk
+        float len = r * (1.0 + 0.15 * tall);
+        float v = (u - tall * 0.45) / len;
+        float ragged = 1.0 + 0.14 * sin(side / r * 5.0 + v * 7.0 + r * 60.0);
+        float rr = sqrt(v * v + side * side / (r * r)) * ragged;
+        o = float3(saturate((1.0 - rr) * r / soft + 0.5), clamp(side / r, -1.0, 1.0), saturate(v * 0.5 + 0.5));
+    }
+    else
+    {
+        float z = saturate(u / max(tall, 0.001));
+        float w, sideways;
+        if (kind < 1.5)
+        {
+            // conifer: tiers of branches, narrower to the tip
+            float tier = frac(z * 4.0 + 0.15);
+            w = r * (1.0 - z) * (1.12 - 0.34 * tier);
+            sideways = length(float2(side, min(u, 0.0) * 2.2));
+        }
+        else
+        {
+            // dead tree: a bare trunk with a few broken branches
+            float twig = frac(z * 3.3 + r * 9.0);
+            w = r * (0.13 * (1.0 - 0.7 * z) + 0.42 * (1.0 - z) * saturate(1.0 - twig * 3.2) * step(0.22, z));
+            sideways = length(float2(side, min(u, 0.0) * 2.2));
+        }
+        float top = saturate((tall + soft - u) / soft);
+        o = float3(saturate((w - sideways) / soft + 0.5) * top * saturate(w / soft * 1.5 + 0.2), clamp(side / max(w, 0.001), -1.0, 1.0), z);
+    }
+    return o;
+}
+
+// One size of trees. x = brightness times cover, y = cover, z = shadow on the ground, w = height in the tree
+float4 Trees(float2 p, float soft, float density, float needle, float dead, float2 back, float slant, float2 sunXZ)
+{
+    float tallest = 1.55 * slant;
+    float4 o = float4(0, 0, 0, 0);
+    float best = -9.0;
+    float2 q0 = p - back * (tallest * 0.42);               // look at the trees between here and the viewer
+    float2 cell = floor(q0);
     for (int y = -1; y <= 1; y++)
         for (int x = -1; x <= 1; x++)
         {
-            float2 g = float2(x, y);
-            float3 r = Hash23(cell + g);
-            float2 d = f - g - float2(r.x, r.y);
-            float along = dot(d, up.xy);
-            d = (d - up.xy * along) * up.w + up.xy * (along * up.z);
-            // many small trees, a few old giants
-            float big = frac(r.x * 7.0 + r.y * 3.0);
-            float size = 0.34 + 0.50 * big * big + 0.12 * r.y;
-            // round old crowns between pointed young ones
-            float q = dot(d, d) / (size * size);
-            float hh = (1.0 - lerp(sqrt(q), q, big)) * (0.62 + 0.45 * r.y);
-            if (r.z < density && hh > best.x) best = float4(hh, -d.x / size, -d.y / size, r.x);
+            float2 id = cell + float2(x, y);
+            float3 r = Hash23(id);
+            if (r.z < density)
+            {
+                float2 d = p - id - float2(r.x, r.y);
+                float r4 = frac(r.x * 7.0 + r.y * 3.0), r5 = frac(r.x * 13.0 + r.z * 5.0);
+                float kind = r5 < dead ? 2.0 : (r4 < needle ? 1.0 : 0.0);
+                float big = 0.62 + 0.55 * r5 * r5 + 0.12 * r4;
+                float rad = (kind < 0.5 ? 0.52 : 0.33) * big;
+                float tall = (kind < 0.5 ? 0.62 : 1.45) * big * slant;
+                float3 t = Figure(d, back, tall, rad, kind, soft);
+                // sun from one side, darker towards the foot; conifers also between their tiers
+                float sunSide = dot(float2(back.y, -back.x), sunXZ) * t.y * 0.42;
+                float lum = kind < 0.5 ? 0.70 + 0.62 * t.z : 0.62 + 0.62 * t.z - 0.22 * frac(t.z * 4.0 + 0.15);
+                lum = (lum + sunSide) * (0.82 + 0.40 * r.y);
+                float nearer = dot(d, back);
+                if (nearer > best) { o.x = lerp(o.x, lum, t.x); o.w = lerp(o.w, t.z, t.x); }
+                else { o.x += lum * t.x * (1.0 - o.y); o.w += t.z * t.x * (1.0 - o.y); }
+                if (t.x > 0.3) best = max(best, nearer);
+                o.y = max(o.y, t.x);
+            }
         }
-    return best;
-}
-
-// Colour factor and slope of a forest seen from above: x = brightness, yz = slope, w = how much is tree (0..1)
-float4 CanopyLevel(float2 km, float freq, float density, float4 up, float2 sunXZ)
-{
-    float2 p = km * freq;
-    float3 ragged = VNoiseD(p * 2.3);
-    p += ragged.yz * 0.10;                                      // ragged outlines instead of perfect circles
-    float4 c = Crowns(p, density, up);
-    float tree = smoothstep(0.0, 0.30, c.x);
-    // branches and leaves: small lumps that break up every crown and the rim between two crowns
-    float3 leaf = VNoiseD(p * 5.3 + 9.0);
-    float hgt = c.x + (leaf.x - 0.5) * 0.30 + (ragged.x - 0.5) * 0.16;
-    float shade = 0.35 * (1.0 - tree);                          // without tree shadows the ground between is simply darker
+    // their shadows: the same figures laid down away from the sun
     UNITY_BRANCH if (_MapDetail > 1.5)
     {
-        float4 s = Crowns(p + sunXZ * 0.55, density, up);       // a taller crown towards the sun shades this spot
-        shade = saturate((s.x - hgt) * 1.6);
+        float2 away = -normalize(sunXZ);
+        float2 cs = floor(p - away * 0.62);
+        for (int j = -1; j <= 1; j++)
+            for (int i = -1; i <= 1; i++)
+            {
+                float2 id = cs + float2(i, j);
+                float3 r = Hash23(id);
+                if (r.z < density)
+                {
+                    float r4 = frac(r.x * 7.0 + r.y * 3.0), r5 = frac(r.x * 13.0 + r.z * 5.0);
+                    float kind = r5 < dead ? 2.0 : (r4 < needle ? 1.0 : 0.0);
+                    float big = 0.62 + 0.55 * r5 * r5 + 0.12 * r4;
+                    float3 t = Figure(p - id - float2(r.x, r.y), away, (kind < 0.5 ? 0.75 : 1.45) * big, (kind < 0.5 ? 0.52 : 0.33) * big, kind, soft * 1.6);
+                    o.z = max(o.z, t.x);
+                }
+            }
     }
-    float lum = lerp(lerp(1.0, 0.62, density), 0.66 + 0.78 * hgt + (c.w - 0.5) * 0.40, tree) * (1.0 - 0.60 * shade);
-    return float4(lum, (c.y - leaf.y * 0.14) * tree, (c.z - leaf.z * 0.14) * tree, tree);
+    else o.z = 0.4;
+    return o;
 }
 
-float4 Canopy(float2 km, float footKm, float density, float4 up, float2 sunXZ)
+// All trees have one size on the ground within a picture; zooming in, big ones make room for more and smaller ones.
+float4 Forest(float2 km, float footKm, float density, float needle, float dead, float3 V, float2 sunXZ)
 {
-    // crowns about 7 pixels wide: close by single groves and trees, further off clumps of forest
-    float lv = clamp(log2(0.145 / max(footKm, 1e-4)), -0.5, 6.0);
-    float l0 = floor(lv), t = smoothstep(0.25, 0.75, lv - l0);
-    // every second grid lies turned, so two neighbours never line up
-    float odd = step(0.25, frac(l0 * 0.5));
-    float4 a = float4(1, 0, 0, 0), b = float4(1, 0, 0, 0);
-    // only where one grid turns into the next are both of them needed
-    UNITY_BRANCH if (t < 0.999)
-    {
-        a = CanopyLevel(lerp(km, float2(km.y + 3.7, km.x), odd), exp2(l0), density, lerp(up, up.yxzw, odd), lerp(sunXZ, sunXZ.yx, odd));
-        a = lerp(a, float4(a.x, a.z, a.y, a.w), odd);
-    }
+    float lean = length(V.xz);
+    float2 back = -V.xz / max(lean, 0.05);
+    float slant = min(lean / max(V.y, 0.2), 1.35);
+    float lv = clamp(log2(0.095 / max(_CamDistance * _PixelAngle, 1e-4)), -1.0, 4.4);
+    float l0 = floor(lv), t = smoothstep(0.40, 1.0, lv - l0);
+    float freq = exp2(l0);
+    float4 a = Trees(km * freq, footKm * freq, density * (1.0 - t), needle, dead, back, slant, sunXZ);
     UNITY_BRANCH if (t > 0.001)
     {
-        b = CanopyLevel(lerp(float2(km.y + 3.7, km.x), km, odd), exp2(l0 + 1.0), density, lerp(up.yxzw, up, odd), lerp(sunXZ.yx, sunXZ, odd));
-        b = lerp(float4(b.x, b.z, b.y, b.w), b, odd);
+        float4 b = Trees(km * freq * 2.0 + 7.3, footKm * freq * 2.0, density * t, needle, dead, back, slant, sunXZ);
+        // the bigger tree stands in front
+        a = float4(a.x + b.x * (1.0 - a.y), a.y + b.y * (1.0 - a.y), max(a.z, b.z), a.w + b.w * (1.0 - a.y));
     }
-    return lerp(a, b, t);
+    return a;
 }
 
 // Dried mud: x = distance to the nearest crack (0 on it), yz = direction across the crack
@@ -272,11 +330,11 @@ float3 Dunes(float2 km, float freq, float2 dir, float bend)
     float ph = dot(km, dir) * freq + bend * n1.x + bend * 0.22 * n2.x;
     float2 grad = dir * freq + bend * 0.23 * freq * n1.yz + bend * 0.176 * freq * n2.yz;
     float p = frac(ph);
-    float up = 0.72;
+    float up = 0.66;
     float hgt = p < up ? smoothstep(0.0, up, p) : 1.0 - smoothstep(up, 1.0, p);
     float q = p < up ? p / up : (p - up) / (1.0 - up);
-    float d = 6.0 * q * (1.0 - q) * (p < up ? 1.0 / up : -1.0 / (1.0 - up));
-    float amp = 0.35 + 0.65 * n2.x;
+    float d = 6.0 * q * (1.0 - q) * (p < up ? 1.0 / up : -0.42 / (1.0 - up));      // lee side softened: sand glows in the shade
+    float amp = 0.55 + 0.45 * n2.x;
     return float3(hgt * amp, grad * (d * amp / freq));
 }
 
@@ -302,8 +360,9 @@ float3 PaperMap(float3 land, float2 xz, float2 uv, float2 gx, float2 gy, float e
     float grain = Fbm3(xz * 0.0065 + 3.0) * 0.8 + Fbm3(xz * 0.03) * 0.2;
     // when each spot turns: coasts early, the middle of the lands and seas late
     float turn = saturate(0.15 + 0.62 * grain + 0.38 * (1.0 - coast));
-    float ink = saturate((P * 1.9 - turn * 0.75) / 0.25);
-    float grow = smoothstep(-0.13, 0.13, P * 1.26 - 0.13 - turn * 0.95);
+    float front = P * 1.30 - 0.10 - turn * 0.95;        // passes zero where the sheet has arrived
+    float ink = smoothstep(-0.16, -0.05, front);        // the ink runs only a little ahead of it
+    float grow = smoothstep(-0.05, 0.05, front);
     // the drawn lines alone: the drawing against its own blurred tone
     float3 tone = SAMPLE_TEXTURE2D_LOD(_WorldParchment, sampler_WorldParchment, uv, 4.5).rgb;
     float lineDark = saturate(Grey(paper) / max(Grey(tone), 0.02) * 1.06);
@@ -318,7 +377,36 @@ float3 PaperMap(float3 land, float2 xz, float2 uv, float2 gx, float2 gy, float e
     return lerp(c, sheet, grow);
 }
 
-float3 MistColor() { return float3(0.30, 0.39, 0.46); }
+// (also the camera's background, see MapCamera)
+float3 MistColor() { return float3(0.36, 0.44, 0.51); }
+
+// How much of the border mist covers a spot. All the map's own coasts stay clear of it, only the dark land in the south-east
+// runs on over the border, so there it starts further in.
+float MistCover(float2 km, float edge)
+{
+    float bank = 75.0 * smoothstep(6300.0, 7100.0, km.x) * (1.0 - smoothstep(900.0, 1300.0, km.y));
+    // long bays and capes along the west and east side, where there is room for them
+    float sides = min(km.x, _WorldSize.x - km.x) - 110.0 * VNoise(km * 0.0055 + 11.0);
+    edge = min(edge, sides);
+    return 1.0 - smoothstep(28.0, 78.0, edge - bank + (VNoise(km * 0.012) - 0.5) * 34.0 + (Fbm3(km * 0.05) - 0.5) * 26.0);
+}
+
+// A sea of cloud, lit by the sun: billows of three sizes that drift slowly.
+float3 MistLight(float2 km, float footKm, float3 sunDir)
+{
+    float t = _Time.y;
+    float3 a = VNoiseD(km * 0.0052 + float2(t * 0.004, 0.0));
+    float2 k2 = float2(km.x * 0.8 - km.y * 0.6, km.x * 0.6 + km.y * 0.8), k3 = float2(km.x * 0.28 - km.y * 0.96, km.x * 0.96 + km.y * 0.28);   // turned, so no grid shows
+    float3 b = VNoiseD(k2 * 0.0140 + a.yz * 0.35 - float2(t * 0.006, t * 0.003));
+    float3 c = VNoiseD(k3 * 0.0390 + b.yz * 0.35 + float2(0.0, t * 0.009));
+    float f = saturate(1.5 - footKm * 0.08);
+    b = float3(b.x, b.y * 0.8 + b.z * 0.6, b.z * 0.8 - b.y * 0.6);
+    c = float3(c.x, c.y * 0.28 + c.z * 0.96, c.z * 0.28 - c.y * 0.96);
+    float hgt = a.x * 0.50 + b.x * 0.32 + c.x * 0.18 * f;
+    float2 sl = a.yz * 0.55 + b.yz * 0.60 + c.yz * 0.40 * f;
+    float lit = saturate(0.5 - dot(sl, normalize(sunDir.xz)) * 0.55);
+    return lerp(float3(0.20, 0.28, 0.37), float3(0.66, 0.69, 0.70), saturate(lit * 0.62 + (hgt - 0.5) * 0.75 + 0.14));
+}
 
 // ==================================================================== the whole surface
 
@@ -419,7 +507,9 @@ float3 SurfaceColor(SurfaceIn i)
                 alb *= lerp(1.0, 0.70 + 0.62 * bed, bedK);
             }
             // dead land (ash and the dark land): no green in the colour, and dark
-            float dead = smoothstep(0.0, 0.10, (alb.r - alb.g) / max(alb.r, 0.01)) * (1.0 - snow);
+            float hi = max(alb.r, max(alb.g, alb.b)), lo = min(alb.r, min(alb.g, alb.b));
+        float ashen = (1.0 - smoothstep(0.30, 0.48, (hi - lo) / max(hi, 0.01))) * (1.0 - smoothstep(0.12, 0.22, hi));
+        float dead = max(smoothstep(0.0, 0.10, (alb.r - alb.g) / max(alb.r, 0.01)), ashen) * (1.0 - snow);
             float burnt = dead * (1.0 - smoothstep(0.05, 0.12, Grey(alb))) * (1.0 - sand) * (1.0 - smoothstep(0.10, 0.35, slope)) * near01;
             UNITY_BRANCH if (burnt > 0.02)
             {
@@ -439,19 +529,44 @@ float3 SurfaceColor(SurfaceIn i)
                 bump += (d1.yz * (0.34 * big) + d2.yz * (0.15 * mid) + d3.yz * (0.07 * fine)) * (sand * near01);
                 alb *= 1.0 + ((d1.x - 0.4) * 0.16 * big + (d2.x - 0.4) * 0.08 * mid) * sand * near01;
             }
-            UNITY_BRANCH if (forest > 0.02)
-            {
-                // full forest closes its canopy, a little forest is scattered trees; on burnt ground they are bare and thin
-                float stand = Fbm3(km * 0.9 + 60.0);               // older and younger stands
-                float lean = length(V.xz);
-                float4 up = float4(V.xz / max(lean, 0.05), 1.0 - 0.38 * lean, lerp(1.0, 2.1, dead));
-                float4 c = Canopy(km, footKm, saturate(forest * (1.0 + 0.6 * stand)) * lerp(0.93, 0.75, dead), up, i.sunDir.xz);
-                c.x *= (0.80 + 0.40 * stand) * (1.0 + 0.4 * dead * c.w);     // bleached dead wood
-                float fw = saturate(forest * 3.0) * near01;
-                float3 leaf = alb * lerp(1.16, 1.0, forest);
-                alb = lerp(alb, leaf * c.x, fw);
-                bump = lerp(bump, bump * 0.5 + c.yz * float2(-0.62, -0.62), c.w * fw);
-            }
+            // open ground: tufts and tussocks a few pixels wide, sunny and shady patches, and a scatter of bushes
+        float open = (1.0 - bare) * (1.0 - snow) * (1.0 - sand) * (1.0 - forest) * (1.0 - dead) * near01;
+        float bush = 0.0;
+        UNITY_BRANCH if (open > 0.02)
+        {
+            float3 patchy = VNoiseD(km * 0.55 + 21.0);
+            float3 clump = VNoiseD(km * 2.7 + patchy.yz * 0.4);
+            float lvG = log2(0.30 / footKm), l0 = floor(lvG), tG = lvG - l0;
+            float tuft = lerp(VNoise(km * exp2(l0) * float2(1.0, 0.7) + 3.0), VNoise(km * exp2(l0 + 1.0) * float2(1.0, 0.7) + 3.0), tG);
+            alb *= 1.0 + open * ((tuft - 0.5) * 0.42 + (clump.x - 0.5) * 0.26 + (patchy.x - 0.5) * 0.22);
+            // dry straw on the rises, fresher green in the hollows
+            alb = lerp(alb, alb * float3(1.16, 1.03, 0.74), open * smoothstep(0.55, 0.85, clump.x) * 0.55);
+            bump += (clump.yz * 0.10 + patchy.yz * 0.05) * open;
+            bush = open * smoothstep(0.50, 0.80, patchy.x * 0.6 + clump.x * 0.4) * 0.30;
+        }
+        float wood = max(saturate(forest * 1.5) * near01, bush);
+        UNITY_BRANCH if (wood > 0.02)
+        {
+            // full forest closes its canopy, a little forest is scattered trees
+            float snowland = smoothstep(0.15, 0.40, SAMPLE_TEXTURE2D_LOD(_WorldSplat, sampler_WorldSplat, uv, 5.0).b);
+            dead *= 1.0 - snowland;
+            float stand = VNoise(km * 0.9 + 60.0);             // older and younger stands
+            float needle = saturate(1.0 - smoothstep(4.0, 8.5, tMean) + snow * 2.0 + smoothstep(900.0, 1500.0, h) + (stand - 0.62) * 0.8);
+            float thick = saturate(forest * (1.25 + 0.5 * stand)) * lerp(0.98, 0.72, dead);
+            float4 tr = Forest(km, footKm, max(thick * near01, bush), needle, dead, V, i.sunDir.xz);
+            // the forest floor is dark, open ground between bushes is not
+            float3 ground = alb * lerp(1.0, lerp(0.52, 0.80, dead), thick) * (1.0 - 0.55 * tr.z);
+            float3 leaf = alb * lerp(0.62, 1.08, saturate(forest * 2.0));
+            // in the snow: white ground, dark spruces with snow on their tops
+            float white = max(saturate(snow * 1.6), snowland);
+            ground = lerp(ground, float3(0.66, 0.73, 0.82) * (1.0 - 0.50 * tr.z), white * 0.85);
+            leaf = lerp(leaf, lerp(float3(0.040, 0.062, 0.055), float3(0.62, 0.68, 0.74), smoothstep(0.45, 1.0, tr.w) * 0.22), white * 0.9);
+            leaf = lerp(leaf, float3(0.150, 0.138, 0.125), dead * 0.75);          // bleached wood
+            float3 woods = lerp(ground, leaf * (tr.x / max(tr.y, 0.01)), tr.y);
+            alb = lerp(alb, woods, near01 * smoothstep(0.02, 0.12, wood));      // no hard rim where the woods begin
+            bump *= 1.0 - 0.6 * tr.y * near01;
+            snow *= 1.0 - tr.y * near01;
+        }
         }
 
         float2 allSlope = relief + bump;
@@ -499,13 +614,15 @@ float3 SurfaceColor(SurfaceIn i)
         depth = lerp(offKm * 4.0, max(depth, offKm * 2.0), smoothstep(0.5, 9.0, offKm));
         depth *= 0.75 + 0.5 * Fbm3(km * 0.045 + 13.0);            // drifting shades, no rings round the land
         float3 body = WaterColor(depth, cold);
+        float foul = FoulWater(km);
+        body = lerp(body, Grey(body) * float3(0.46, 0.66, 0.74) + float3(0.004, 0.012, 0.016), foul * 0.78) * (1.0 - 0.30 * foul);
         // shapes of the sea floor glimmer through
         float2 floorRise = float2(hr - hl, hu - hd) / (2000.0 * kmStep);
         float floorL = clamp(dot(floorRise, i.sunDir.xz) * -9.0, -1.0, 1.0);
         body *= 1.0 + 0.16 * floorL * (isLake ? 0.0 : 1.0) * saturate(offKm * 0.2);
         body *= 0.95 + 0.10 * VNoise(km * 0.006 + 7.0);
         // the bottom itself in the last metres
-        body = lerp(float3(0.42, 0.45, 0.31), body, saturate(depth / 4.0 + 0.45));
+        body = lerp(lerp(float3(0.42, 0.45, 0.31), float3(0.07, 0.075, 0.065), foul), body, saturate(depth / 4.0 + 0.45));
 
         // waves: drifting layers that cross each other, with gusts of rough and smooth water
         float t = _Time.y;
@@ -533,7 +650,7 @@ float3 SurfaceColor(SurfaceIn i)
             float foam = (1.0 - smoothstep(0.0, rimW, offKm + (foamN - 0.5) * 0.25 * nearF)) * lerp(0.35, 0.75, nearF * foamN);
             float roll = frac(offKm * 1.6 + t * 0.07 + foamN * 0.5);
             foam += smoothstep(0.80, 0.93, roll) * (1.0 - smoothstep(0.93, 1.0, roll)) * smoothstep(0.42, 0.62, foamN) * (1.0 - smoothstep(0.3, 1.3, offKm)) * saturate(1.4 - footKm * 9.0) * 0.6;
-            foam *= saturate(1.15 - footKm * 1.1) * (isLake ? 0.15 : 1.0);
+            foam *= saturate(1.15 - footKm * 1.1) * (isLake ? 0.15 : 1.0) * (1.0 - 0.55 * foul);
             wcol = lerp(wcol, float3(0.80, 0.86, 0.86) * (i.sunCol * (0.62 * i.shadow) + 0.32), saturate(foam));
         }
         // lake ice in hard winters
@@ -544,10 +661,10 @@ float3 SurfaceColor(SurfaceIn i)
 
     col = AddHaze(col, i.posWS, V, viewDist, i.sunDir);
     col = Shoulder(col);
-    UNITY_BRANCH if (edge < 175.0)
+    UNITY_BRANCH if (edge < 240.0)
     {
-        float mist = 1.0 - smoothstep(-70.0, 85.0, edge + (VNoise(km * 0.012) - 0.5) * 110.0 + (Fbm3(km * 0.045) - 0.5) * 60.0);
-        col = lerp(col, MistColor() * (0.94 + 0.12 * Fbm3(km * 0.008)), mist);
+        float mist = MistCover(km, edge);
+        UNITY_BRANCH if (mist > 0.0) col = lerp(col, MistLight(km, footKm, i.sunDir), mist);
     }
 
     UNITY_BRANCH if (_ParchmentBlend > 0.001) col = PaperMap(col, km, uv, gx, gy, edge);
@@ -563,7 +680,7 @@ RiverPoint RiverVertex(RiverIn v)
 {
     RiverPoint o;
     float3 c = float3(v.centre.x, 0, v.centre.y);
-    c.y = DisplayY(HeightM(WorldUV(v.centre), 0));
+    c.y = DisplayY(ShapeM(WorldUV(v.centre), 0));
     float dist = max(0.01, length(_WorldSpaceCameraPos - c));
     float pix = dist * _PixelAngle;                   // km per screen pixel here
     // rivers appear by size as you zoom in: a 1 km pixel shows rivers above ~60 m3/s
@@ -572,7 +689,7 @@ RiverPoint RiverVertex(RiverIn v)
     float minHalf = pix * lerp(0.5, 2.3, saturate(log10(max(v.q, 1.0)) / 3.8));
     float hw = max(v.halfKm * 2.0, minHalf) * 1.25;   // drawn twice as wide as real; the outer part is the soft bank
     float3 p = c + float3(v.side.x, 0, v.side.y) * (v.s * hw);
-    p.y = DisplayY(HeightM(WorldUV(p.xz), 0));
+    p.y = DisplayY(ShapeM(WorldUV(p.xz), 0));
     p.y = max(p.y, c.y) + dist * 0.0015 + 0.002;      // float just above the carved channel
     o.posWS = p;
     return o;
@@ -594,13 +711,18 @@ float4 RiverColor(float3 posWS, float side, float vis, float3 sunDir, float3 sun
     // the water takes on some of the land it runs through
     float3 ground = SAMPLE_TEXTURE2D_LOD(_WorldAlbedo, sampler_WorldAlbedo, WorldUV(posWS.xz), 2.0).rgb;
     body = lerp(body, ground * float3(0.40, 0.50, 0.56), 0.22);
+    // in the snow a river is pale ice with a dark seam of open water, between snowy banks
+    float frost = smoothstep(0.25, 0.6, SAMPLE_TEXTURE2D_LOD(_WorldSplat, sampler_WorldSplat, WorldUV(posWS.xz), 3.0).b);
+    float3 ice = lerp(float3(0.30, 0.43, 0.52), float3(0.50, 0.62, 0.70), saturate(s * 1.5 + (VNoise(posWS.xz * 0.7) - 0.5) * 0.7));
+    body = lerp(body, ice, frost * 0.9);
+    float3 bankCol = lerp(float3(0.045, 0.050, 0.030), float3(0.60, 0.68, 0.78), frost);
     float3 light = sunCol * (0.70 * shadow) + 0.30;
     float fres = 0.02 + 0.98 * pow(1.0 - saturate(V.y), 5.0);
     float glint = pow(saturate(normalize(sunDir + V).y), 60.0) * 0.05 * shadow;
     float3 col = lerp(body * light, float3(0.36, 0.52, 0.72), fres * 0.6) + sunCol * glint;
-    col = lerp(float3(0.045, 0.050, 0.030) * light, col, water);
+    col = lerp(bankCol * light, col, water);
     col = Shoulder(AddHaze(col, posWS, V, viewDist, sunDir));
-    float inside = smoothstep(60.0, 260.0, EdgeKm(posWS.xz));
+    float inside = 1.0 - MistCover(posWS.xz, EdgeKm(posWS.xz));
     return float4(col, lerp(bank * 0.45, 0.94, water) * vis * inside);
 }
 

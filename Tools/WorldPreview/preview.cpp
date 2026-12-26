@@ -183,7 +183,7 @@ static void LoadWorld(bool needPaper)
 struct View { float x, z, dist, yaw; std::string file; int w = 1600, h = 900; };
 static std::string optShow;
 static float optDetail = 2, optParchment = -1, optPitch = -1, optDay = 196, optTime = 3;
-static const float ParchmentStart = 2000, ParchmentEnd = 3900;
+static const float ParchmentStart = 2400, ParchmentEnd = 3300;
 
 static float PitchFor(float d)
 {
@@ -199,7 +199,7 @@ static float3 Background() { return lerp(MistColor(), SRGB(float3(0.11f, 0.095f,
 static float pixelAngle;
 // the terrain mesh gets coarser with distance (TerrainRenderer: patches of 64 quads, split nearer than 2.4 x their size)
 static float MeshLod(float dist) { return clamp(std::log2(std::max(dist, 1.0f) / 2.4f / 64.0f / 1.4f), 0, 9); }
-static float Ground(float x, float z, float lod) { return DisplayY(HeightM(float2(x / W, z / H), lod) * saturate(1.0f + EdgeKm(float2(x, z)) / 80.0f)); }
+static float Ground(float x, float z, float lod) { return DisplayY(ShapeM(float2(x / W, z / H), lod) * saturate(1.0f + EdgeKm(float2(x, z)) / 80.0f)); }
 
 static float Trace(float3 o, float3 d, float maxT)
 {
