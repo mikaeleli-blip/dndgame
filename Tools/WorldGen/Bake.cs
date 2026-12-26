@@ -142,8 +142,9 @@ public static partial class Bake
                     if (rw[RDark] > 0) Add(rw[RDark], DarkLandGround(nz, s), L(new(38, 36, 32), new(100, 91, 76), M.Clamp01(0.25f + 0.9f * s.Fine + 0.5f * s.Mid + 0.25f * s.Grain)), RDark);
                     if (rw[RCrater] > 0) { Add(rw[RCrater], CraterLand(nz, s, crater, out float sn), new(66, 70, 62), RCrater); ground += rw[RCrater] * sn; }
                     snow = ground;
-                    float thaw = 4f * rw[RSnow] * (rw[RTemp] + rw[RSteppe]);          // brown heath where the snow ends
-                    g = L(g, new(140, 134, 100), M.Clamp01(thaw * (0.5f + s.Fine)) * 0.75f);
+                    float thaw = M.Clamp01(M.Smooth(0.02f, 0.3f, mix[RSnow].Bilinear(x / 8f, y / 8f)) * (1f - rw[RSnow]));      // moor and bog where the snow ends
+                    g = L(g, L(new(112, 116, 78), new(126, 110, 84), M.Clamp01(0.4f + 1.4f * s.Mid + s.Fine)), thaw * (rw[RTemp] + rw[RSteppe]) * 0.75f);
+                    tree = L(tree, new(43, 62, 50), thaw * rw[RTemp] * 0.85f);
 
                     // ---- oases: palms and gardens round the water, thinning out along the dry valleys
                     float oasis = 0;
@@ -216,7 +217,7 @@ public static partial class Bake
                     float cav = (b3.D[i] - z) / 260f + (b12.Bilinear(qx, qy) - z) / 800f + (b40.Bilinear(qx, qy) - z) / 2600f;
                     col = Mul(col, 1f - 0.17f * M.Clamp01(cav) + 0.06f * M.Clamp01(-cav));
 
-                    bio = Classify(s, rw, fo, rock, snow, sand, salt, wet, beach, oasis);
+                    bio = Classify(s, rw, thaw, fo, rock, snow, sand, salt, wet, beach, oasis);
                 }
                 int p = i * 3;
                 // half a step of dither hides banding in the smooth sands and seas
@@ -329,8 +330,11 @@ public static partial class Bake
                 float hills = M.Smooth(0.025f, 0.12f, slope) * M.Smooth(2100f, 1300f, z);
                 float chance = 0.40f - 0.20f * M.Smooth(0.02f, 0.4f, ha) - 0.14f * M.Smooth(0.03f, 0.35f, fa) - 0.16f * hills - 0.10f * valley - 0.22f * nz.Fbm(x / 170f + 70f, y / 170f, 2);
                 float grove = M.Smooth(chance, chance + 0.14f, 0.62f * n1 + 0.55f * n2) * 0.85f;
+                float belt = M.Smooth(0.15f, 0.7f, 4f * rw[RSnow] * rw[RTemp] + M.Smooth(0.02f, 0.25f, mix[RSnow].Bilinear(x / 8f, y / 8f)) * rw[RTemp]);
                 float open = rw[RTemp] + 0.35f * rw[RSnow] + 0.3f * rw[RAsh] + 0.2f * rw[RIsles] + 0.35f * rw[RSteppe] + 0.5f * rw[RDark];
                 v = MathF.Max(v, grove * open);
+                // between the snow and the green land: spruce woods with moors between them
+                v = MathF.Max(v, belt * 0.92f * M.Smooth(-0.13f, 0.10f, n1 + 0.3f * n2 + 0.5f * nz.Fbm(x / 60f + 14f, y / 60f, 3)));
                 // the dark land is drawn as one wood: keep it, but broken up
                 if (rw[RDark] > 0) v = M.Lerp(v, M.Smooth(-0.12f, 0.14f, 1.2f * nz.Fbm(x / 75f, y / 75f + 50f, 4) + 0.35f * n1 + 0.15f * n2) * 0.85f, rw[RDark]);
                 // gallery woods along the rivers of the dry lands
@@ -591,7 +595,7 @@ public static partial class Bake
         }
     }
 
-    static Biome Classify(in Spot s, Span<float> rw, float forest, float rock, float snow, float sand, float salt, float wet, float beach, float oasis)
+    static Biome Classify(in Spot s, Span<float> rw, float thaw, float forest, float rock, float snow, float sand, float salt, float wet, float beach, float oasis)
     {
         int best = RTemp;
         for (int r = 1; r < rw.Length; r++) if (rw[r] > rw[best]) best = r;
@@ -615,7 +619,7 @@ public static partial class Bake
             case RDark: return wood ? Biome.DeadForest : Biome.Blackland;
             case RCrater: return snow > 0.6f ? Biome.Glacier : Biome.VolcanicRock;
         }
-        if (wood) return s.Cool > 0.55f || s.Z > 1100f ? Biome.BorealForest : Biome.TemperateForest;
-        return s.Z > 700f || s.Hue < -0.28f && s.Valley < 0.2f ? Biome.Moor : Biome.Grassland;
+        if (wood) return s.Cool > 0.55f || s.Z > 1100f || thaw > 0.4f ? Biome.BorealForest : Biome.TemperateForest;
+        return s.Z > 700f || thaw > 0.4f || s.Hue < -0.28f && s.Valley < 0.2f ? Biome.Moor : Biome.Grassland;
     }
 }
