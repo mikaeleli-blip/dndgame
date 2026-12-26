@@ -396,10 +396,23 @@ public static class Rivers
     {
         var res = new List<River>();
         foreach (var r in rivers)
-            if (whole.Contains(r)) res.Add(r);
+            if (whole.Contains(r)) { EndAtFirstWater(r, coast); res.Add(r); }
             else foreach (var p in SplitToLand(r, coast)) if (p.X.Count >= 2 && Length(p) >= 5f) res.Add(p);
         Log.Info($"Rivers clipped to the shore: {rivers.Count} → {res.Count} land stretches");
         return res.OrderByDescending(p => p.Q[^1]).ToList();
+    }
+
+    /// <summary>A delta arm that has reached the sea does not start again on a sandbar behind it.</summary>
+    static void EndAtFirstWater(River r, Coast c)
+    {
+        int n = r.X.Count;
+        for (int i = Math.Max(2, n - 40); i < n - 2; i++)
+        {
+            // the arms run through narrow creeks: only where the water is wide enough for the game to draw it does the sea begin
+            if (c.Sdf.Bilinear(r.X[i], r.Y[i]) > -0.17f || c.Sdf.Bilinear(r.X[i + 1], r.Y[i + 1]) > -0.17f) continue;
+            r.X.RemoveRange(i + 2, n - i - 2); r.Y.RemoveRange(i + 2, n - i - 2); r.Q.RemoveRange(i + 2, r.Q.Count - i - 2);
+            return;
+        }
     }
 
     static float Length(River r)

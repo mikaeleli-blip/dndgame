@@ -129,6 +129,7 @@ static std::vector<RiverLine> rivers;
 static int W = 8192, H = 4096;
 static float maxDisplay;
 
+static bool optNoRivers = false;
 static void LoadRivers()
 {
     std::string p = Find("StreamingAssets/World/rivers.json", false); if (p.empty()) return;
@@ -173,7 +174,7 @@ static void LoadWorld(bool needPaper)
     { Bytes b = ReadPng(Find("Textures/water.png"), w, h, 3); Make<uint8_t, 2>(_WorldWater, sWater, b.data(), w, h, 3, true, false, true); _WorldWater.load = LoadRG8; }
     { Bytes b = ReadAll(Find(sa + "climate_tsea.f32")); Make<float, 1>(_WorldClimT, sCT, (float *)b.data(), 1024, 512, 1, false, false, false); _WorldClimT.load = LoadF; }
     { Bytes b = ReadAll(Find(sa + "climate_tamp.f32")); Make<float, 1>(_WorldClimA, sCA, (float *)b.data(), 1024, 512, 1, false, false, false); _WorldClimA.load = LoadF; }
-    LoadRivers();
+    if (!optNoRivers) LoadRivers();
     _WorldSize = float4(W, H, 1.0f / W, 1.0f / H);
     _WorldHeightTexel = float4(1.0f / W, 1.0f / H, W, H);
     fprintf(stderr, "world loaded in %.1f s, %zu rivers\n", Now() - t0, rivers.size());
@@ -400,7 +401,7 @@ int main(int argc, char **argv)
     {
         std::string s = argv[i]; auto next = [&]() { if (i + 1 >= argc) Fail("no value after " + s); return std::string(argv[++i]); };
         if (s == "-batch") batch = next(); else if (s == "-base") dirB = next(); else if (s == "-parchment") optParchment = atof(next().c_str());
-        else if (s == "-day") optDay = atof(next().c_str()); else if (s == "-time") optTime = atof(next().c_str()); else if (s == "-show") optShow = next(); else if (s == "-detail") optDetail = atof(next().c_str()); else if (s == "-pitch") optPitch = atof(next().c_str());
+        else if (s == "-day") optDay = atof(next().c_str()); else if (s == "-time") optTime = atof(next().c_str()); else if (s == "-show") optShow = next(); else if (s == "-detail") optDetail = atof(next().c_str()); else if (s == "-norivers") rivers.clear(), optNoRivers = true; else if (s == "-pitch") optPitch = atof(next().c_str());
         else a.push_back(s);
     }
     std::vector<View> views;

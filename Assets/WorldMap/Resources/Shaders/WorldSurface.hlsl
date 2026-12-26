@@ -84,6 +84,17 @@ float2 ShoreKm(float2 uv, float2 gx, float2 gy, float footKm)
     return c;
 }
 
+// The shoreline as it is drawn: the same distances with a little sub-km wiggle up close. Land and rivers both use it,
+// so a river ends exactly where the water that you see begins.
+float2 DrawnShoreKm(float2 km, float2 shore, float footKm)
+{
+    float nearF = saturate(1.0 - footKm * 4.0);
+    float n = 0.0;
+    UNITY_BRANCH if (nearF > 0.0 && min(abs(shore.x), abs(shore.y)) < 5.0)
+        n = clamp((VNoise(km * 6.0) - 0.5) * 0.22 + (VNoise(km * 1.7 + 9.0) - 0.5) * 0.45, -0.07, 0.15) * nearF;      // a wider wiggle makes puddles in the beaches and closes the creeks (Rivers.EndAtFirstWater in WorldGen counts on 0.15)
+    return float2(shore.x + n, shore.y - n * 0.7);
+}
+
 // one layer of waves drifting along dir: its slope, gone before it is finer than the screen can show
 float2 Wave(float2 p, float2 dir, float freq, float t, float amp, float footKm)
 {
@@ -469,10 +480,8 @@ float3 SurfaceColor(SurfaceIn i)
     // ---- water: the shore comes from smooth distance fields (km), with a little sub-km wiggle up close
     float2 shore = ShoreKm(uv, gx, gy, footKm);
     float nearF = saturate(1.0 - footKm * 4.0);
-    float shoreN = 0.0;
-    UNITY_BRANCH if (nearF > 0.0 && min(abs(shore.x), abs(shore.y)) < 5.0)
-        shoreN = ((VNoise(km * 6.0) - 0.5) * 0.22 + (VNoise(km * 1.7 + 9.0) - 0.5) * 0.45) * nearF;
-    float coastKm = shore.x + shoreN, lakeKm = shore.y - shoreN * 0.7;
+    float2 drawn = DrawnShoreKm(km, shore, footKm);
+    float coastKm = drawn.x, lakeKm = drawn.y;
     float oceanMask = saturate(0.5 - coastKm / footKm);
     float lakeMask = saturate(0.5 + lakeKm / footKm);
     float waterMask = max(oceanMask, lakeMask);
@@ -738,7 +747,7 @@ RiverPoint RiverVertex(RiverIn v)
     float atWater = smoothstep(-6.0, -1.5, wet);
     float reach = 4.0 + hw * 2.0;
     o.mouth.x = atWater * (1.0 - smoothstep(0.0, reach, v.endKm));
-    o.mouth.y = lerp(1.0, smoothstep(0.0, clamp(hw * 1.2, 1.3, 5.0), v.endKm), atWater);
+    o.mouth.y = lerp(1.0, smoothstep(0.0, clamp(hw * 0.5, 0.3, 1.5), v.endKm), atWater);
     hw *= 1.0 + 1.6 * o.mouth.x * o.mouth.x;
     float3 p = c + float3(v.side.x, 0, v.side.y) * (v.s * hw);
     p.y = DisplayY(ShapeM(WorldUV(p.xz), 0));
@@ -756,7 +765,8 @@ float4 RiverColor(float3 posWS, float side, float vis, float2 mouth, float3 sunD
     float s = abs(side);
     // over open water the river melts into it: the colour of the shallows, no banks, soft sides, then nothing
     float2 ruv = WorldUV(posWS.xz), ddU = float2(_WorldHeightTexel.x, 0.0), ddV = float2(0.0, _WorldHeightTexel.y);
-    float wet = WetKm(ShoreKm(ruv, ddU, ddV, 0.0));
+    float footKm = viewDist * _PixelAngle / max(V.y, 0.25);
+    float wet = WetKm(DrawnShoreKm(posWS.xz, ShoreKm(ruv, ddU, ddV, footKm), footKm));
     float melt = max(mouth.x, smoothstep(-0.6, 0.3, wet));
     float water = 1.0 - smoothstep(lerp(0.50, 0.15, melt), lerp(0.80, 0.95, melt), s);
     float bank = (1.0 - smoothstep(0.70, 1.0, s)) * (1.0 - melt);
@@ -783,7 +793,7 @@ float4 RiverColor(float3 posWS, float side, float vis, float2 mouth, float3 sunD
     col = lerp(lerp(bankCol * light, col, melt), col, water);
     col = Shoulder(AddHaze(col, posWS, V, viewDist, sunDir));
     float inside = 1.0 - MistCover(posWS.xz, EdgeKm(posWS.xz));
-    float open = 1.0 - smoothstep(-0.05, 0.75, wet);
+    float open = 1.0 - smoothstep(-max(0.10, footKm), 0.02, wet);          // gone where the drawn water begins: never a line over the sea or its foam
     return float4(col, lerp(bank * 0.45, 0.94, water) * vis * inside * mouth.y * open);
 }
 
