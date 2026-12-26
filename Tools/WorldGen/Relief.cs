@@ -39,7 +39,7 @@ public static class Relief
                 float u = 0.010f + 0.012f * M.Clamp01(0.5f + 0.8f * nz.Fbm(X / 800f, Y / 800f, 3));
                 float knots = M.Clamp01(0.35f + 1.3f * nz.Fbm(X / 130f + 8f, Y / 130f - 3f, 4));
                 u += up * (0.018f + 0.085f * knots * knots);
-                u += pl * 0.17f + dark * (0.03f + 0.09f * knots) + ash * (0.02f + 0.05f * knots) + snow * 0.05f * knots;
+                u += pl * 0.17f + dark * (0.015f + 0.055f * knots * knots) + ash * (0.004f + 0.035f * knots * knots) + snow * 0.05f * knots;
                 u += 0.88f * g;
                 // the shore is low on most coasts, bold on rocky ones
                 float rocky = Coast.Rocky(lands.Layers, nz, X, Y);
@@ -50,8 +50,9 @@ public static class Relief
                 U.D[i] = lake ? 0.002f : u;
                 // rock hardness: broad provinces, and folded bands that become parallel ridges in the hills
                 float hard = 0.5f + 0.5f * nz.Fbm(X / 350f - 50f, Y / 350f + 80f, 4);
-                float fold = MathF.Sin((X * 0.55f + Y * 0.83f + 70f * nz.Fbm(X / 300f, Y / 300f, 3)) / 21f * 6.2832f);
-                K.D[i] = (1f / 1500f) * (0.55f + 0.9f * M.Clamp01(hard)) * (1f + 0.33f * fold * (1f - M.Smooth(0.35f, 0.7f, g))) * (1f + 0.5f * des) * (lake ? 8f : 1f);
+                float fold = 0, folded = M.Smooth(0.12f, 0.34f, nz.Fbm(X / 420f + 90f, Y / 420f + 15f, 3));
+                if (folded > 0) { float a = 1.5f * nz.Fbm(X / 1500f, Y / 1500f + 70f, 2); fold = folded * MathF.Sin((X * MathF.Sin(a) + Y * MathF.Cos(a) + 95f * nz.Fbm(X / 210f, Y / 210f, 3)) / 24f * 6.2832f); }
+                K.D[i] = (1f / 1500f) * (0.55f + 0.9f * M.Clamp01(hard)) * (1f + 0.20f * fold * (1f - M.Smooth(0.35f, 0.7f, g))) * (1f + 0.5f * des) * (lake ? 8f : 1f);
             }
         });
         return (U, K, outlet);
@@ -65,8 +66,8 @@ public static class Relief
         var lands = Lands.Build(layers, coast, seed);
         Grid h = null;
         int[] levels = { 1024, 2048, 4096 };
-        int[] iters = { 24, 9, 4 };
-        float[] jitter = { 14f, 8f, 4f };
+        int[] iters = { 70, 16, 5 };
+        float[] jitter = { 45f, 20f, 8f };
         for (int li = 0; li < levels.Length; li++)
         {
             int w = levels[li], hh = w / 2;
@@ -194,16 +195,20 @@ public static class Relief
                 {
                     // the young cone, with a crater of its own
                     float t = M.Clamp01(1f - (r + 2.5f * nz.Fbm(X / 9f, Y / 9f, 3)) / (ri + 2f));
-                    z = 1500f * MathF.Pow(t, 1.45f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
-                    float bowl = 6.5f; if (r < bowl + 2f) z = MathF.Min(z, 900f + 300f * MathF.Pow(r / bowl, 2f));
+                    z = 1900f * MathF.Pow(t, 1.35f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
+                    float bowl = 6.5f; if (r < bowl + 2f) z = MathF.Min(z, 1050f + 420f * MathF.Pow(r / bowl, 2f));
                     z *= 1f - MathF.Exp(-sdf / 4f) * 0.8f;
                 }
                 else
                 {
                     float crest = ro + 13f + 6f * nz.Fbm(cx * 2.2f + 9f, cy * 2.2f, 3);
-                    float top = 2050f * (1f + 0.55f * nz.Fbm(cx * 1.7f - 4f, cy * 1.7f + 8f, 3) + 0.16f * nz.Perlin(cx * 9f, cy * 9f));
+                    float top = 2050f * (1f + 0.75f * nz.Fbm(cx * 1.9f - 4f, cy * 1.9f + 8f, 3) + 0.22f * nz.Perlin(cx * 8f, cy * 8f));
                     float t = M.Clamp01((sh - r) / MathF.Max(20f, sh - crest));
                     float flank = 25f + top * MathF.Pow(t, 1.75f);
+                    // barrancos: deep ravines down the flanks, few at the rim and more lower down
+                    float bend = ang + 0.10f * nz.Fbm(X / 45f, Y / 45f, 3);
+                    float rav = MathF.Abs(nz.Perlin(MathF.Cos(bend) * 5.5f + 20f, MathF.Sin(bend) * 5.5f)) + 0.45f * MathF.Abs(nz.Perlin(MathF.Cos(bend) * 13f, MathF.Sin(bend) * 13f + 20f)) * (1f - t);
+                    flank *= 1f - 0.4f * M.Smooth(0.26f, 0.02f, rav) * M.Smooth(1.0f, 0.75f, t) * M.Smooth(0f, 0.2f, t);
                     float wall = top * MathF.Pow(M.Clamp01((r - ro + 3f) / (crest - ro + 3f)), 0.62f);
                     z = r < crest ? MathF.Min(wall, top) : flank;
                     z *= 1f - MathF.Exp(-sdf / 6f);

@@ -79,17 +79,17 @@ public sealed class Coast
                     float free = M.Smooth(5f, 17f, room.Bilinear((x + 0.5f) / 4f, (y + 0.5f) / 4f));
                     fine = 0.55f * nz.Fbm(x / 2.9f + 5.1f, y / 2.9f, 3) * (0.5f + 0.7f * rk);
                     coarse = 1.1f * (0.7f + 1.3f * rk) * nz.Fbm(x / 11f, y / 11f, 4) * (0.4f + 0.6f * free);
-                    float bays = (3.5f + 7.5f * rk) * nz.Fbm(x / 52f + 9f, y / 52f - 14f, 3) * free;
+                    float bays = (4.8f + 8.5f * rk) * nz.Fbm(x / 52f + 9f, y / 52f - 14f, 3) * free;
                     d += (fine + coarse) * (1f - M.Smooth(7f, 16f, ad)) + bays * (1f - M.Smooth(12f, 30f, ad));
 
                     // fjords and drowned valleys: thin winding inlets into the rocky coasts
-                    float fj = layers == null ? 0 : M.Clamp01(1.15f * layers.At(Region.Snow, x, y) + 0.6f * layers.At(Region.TundraIsles, x, y) + 0.45f * layers.At(Region.DarkLand, x, y) + 1.4f * (rk - 0.62f) * layers.At(Region.Temperate, x, y));
+                    float fj = layers == null ? 0 : M.Clamp01(1.15f * layers.At(Region.Snow, x, y) + 0.6f * layers.At(Region.TundraIsles, x, y) + 0.3f * layers.At(Region.DarkLand, x, y) + 1.4f * (rk - 0.62f) * layers.At(Region.Temperate, x, y));
                     if (fj > 0.02f && d0 > -8f && d0 < 34f)
                     {
                         float qx = x + 5f * nz.Fbm(x / 17f, y / 17f + 40f, 2), qy = y + 5f * nz.Fbm(x / 17f - 30f, y / 17f, 2);
                         float a = MathF.Abs(nz.Perlin(qx / 33f + 71f, qy / 33f - 19f)) * 33f;       // about km from the line where the noise is zero
                         float reach = 9f + 24f * M.Clamp01(0.5f + 0.9f * nz.Fbm(x / 70f - 60f, y / 70f, 2));
-                        float half = 3.6f * (1f - M.Smooth(0f, reach, d0));                          // narrower inland, then gone
+                        float half = 4.4f * (1f - M.Smooth(0f, reach, d0));                          // narrower inland, then gone
                         d = MathF.Min(d, M.Lerp(d, (a - half) * 0.8f, fj * free > 0.35f ? 1f : 0f));
                     }
                     if (d0 < -1.5f && d0 > -26f && free > 0.3f)
@@ -100,9 +100,9 @@ public sealed class Coast
                         if (swarm > 0.2f) d = MathF.Max(d, sk + (swarm - 1f) * 2f);
                         // bars and spits: thin strips of sand lying along the soft coasts, with gaps
                         float soft = M.Smooth(0.36f, 0.16f, rk) * free;
-                        float line = 6.5f + 2.5f * nz.Fbm(x / 90f + 8f, y / 90f + 61f, 2);
+                        float line = 8.5f + 2.5f * nz.Fbm(x / 90f + 8f, y / 90f + 61f, 2);
                         float gaps = nz.Fbm(x / 48f - 17f, y / 48f + 23f, 2) + 0.22f * nz.Perlin(x / 9f, y / 9f + 7f);
-                        float bar = 1.15f * M.Smooth(0.10f, 0.26f, gaps) - MathF.Abs(-d0 - line * (1f - 0.8f * M.Smooth(0.42f, 0.30f, gaps + 0.1f)));
+                        float bar = 1.7f * M.Smooth(0.10f, 0.26f, gaps) - MathF.Abs(-d0 - line * (1f - 0.8f * M.Smooth(0.42f, 0.30f, gaps + 0.1f)));
                         if (soft > 0.5f && gaps > 0.12f) d = MathF.Max(d, bar);
                     }
                 }
