@@ -1,42 +1,27 @@
 namespace WorldGen;
 
-/// <summary>Builds the elevation model: tectonic uplift → stream-power erosion (coarse to fine) → 8K detail.</summary>
+/// <summary>Builds the elevation model: uplift (ranges, uplands) → stream-power erosion, coarse to fine → the character of each land. The fine detail follows in Ground.</summary>
 public static class Relief
 {
     /// <summary>Uplift (U) and erodibility (K) fields at a given resolution.</summary>
-    public static (Grid U, Grid K, bool[] outlet) Fields(int w, int h, Coast coast, SourceMap src, Layers layers, int seed)
+    static (Grid U, Grid K, bool[] outlet) Fields(int w, int h, Coast coast, Lands lands, int seed)
     {
         float km = (float)Cfg.W / w;               // km per cell
         var nz = new Noise(seed + 7);
         int fac = Cfg.W / w;
-        // land fraction at this resolution
-        var landF = new Grid(w, h);
+        var outlet = new bool[w * h];
         Parallel.For(0, h, y =>
         {
             for (int x = 0; x < w; x++)
             {
                 int s = 0;
                 for (int j = 0; j < fac; j++) for (int i = 0; i < fac; i++) s += coast.Land[(y * fac + j) * Cfg.W + x * fac + i];
-                landF.D[y * w + x] = s / (float)(fac * fac);
+                // land on the map border drains off the edge of the known world
+                outlet[y * w + x] = s * 2 < fac * fac || x == 0 || y == 0 || x == w - 1 || y == h - 1;
             }
         });
-        var outlet = new bool[w * h];
-        var landB = new bool[w * h];
-        for (int i = 0; i < w * h; i++) { landB[i] = landF.D[i] >= 0.5f; outlet[i] = !landB[i]; }
-        // land on the map border drains off the edge of the known world
-        for (int x = 0; x < w; x++) { outlet[x] = true; outlet[(h - 1) * w + x] = true; }
-        for (int y = 0; y < h; y++) { outlet[y * w] = true; outlet[y * w + w - 1] = true; }
+        var distCoast = Edt.DistanceTo(outlet, w, h);   // cells
 
-        var sea = new bool[w * h];
-        for (int i = 0; i < w * h; i++) sea[i] = !landB[i];
-        var distCoast = Edt.DistanceTo(sea, w, h);   // cells
-
-        // inked mountain ranges from the source map → broad uplift envelope
-        var glyph = src.Glyph.Resample(w, h).GaussBlur(MathF.Max(1f, 9f / km));
-        float gmax = 0; foreach (var v in glyph.D) gmax = MathF.Max(gmax, v);
-        var broad = src.Glyph.Resample(w, h).GaussBlur(60f / km);   // foothills around the drawn ranges
-        float bmax = 0; foreach (var v in broad.D) bmax = MathF.Max(bmax, v);
-        var ridge = RangeField(w, h, layers);
         var U = new Grid(w, h);
         var K = new Grid(w, h);
         Parallel.For(0, h, y =>
@@ -44,83 +29,49 @@ public static class Relief
             for (int x = 0; x < w; x++)
             {
                 int i = y * w + x;
+                if (outlet[i]) { K.D[i] = 1f / 1500f; continue; }
                 float X = (x + 0.5f) * km, Y = (y + 0.5f) * km;   // km
                 float dc = distCoast.D[i] * km;
-                // base continental uplift: low plains, gently varying
-                float u = 0.016f * (0.5f + 1.0f * M.Clamp01(0.5f + 0.5f * nz.Fbm(X / 900f, Y / 900f, 3)));
-                // uplands / plateaus
-                // scattered uplands (Massif Central / Mittelgebirge-like), not whole plateaus
-                float hl = M.Smooth(0.25f, 0.6f, nz.Fbm(X / 900f + 40f, Y / 900f - 13f, 4));
-                u += 0.085f * hl;
-                // the drawn ranges
-                // the drawn ranges: narrow chains (Alps-like), only a light skirt of foothills
-                float g = ridge.D[i];
-                u += 0.85f * g;
-                
-                // procedural major ranges: sinuous belts where a low-frequency field crosses zero
-                float wx = 180f * nz.Fbm(X / 1500f + 3f, Y / 1500f, 3), wy = 180f * nz.Fbm(X / 1500f - 9f, Y / 1500f + 4f, 3);
-                float n1 = nz.Fbm((X + wx) / 2600f + 11f, (Y + wy) / 2600f - 7f, 4);
-                float belt1 = 1f - M.Smooth(0.0f, 0.05f, MathF.Abs(n1));
-                float act1 = M.Smooth(-0.05f, 0.35f, nz.Fbm(X / 1700f + 100f, Y / 1700f + 50f, 3));
-                float n2 = nz.Fbm((X - wy) / 1100f - 21f, (Y + wx) / 1100f + 5f, 4);
-                float belt2 = 1f - M.Smooth(0.0f, 0.045f, MathF.Abs(n2));
-                float act2 = M.Smooth(0.0f, 0.4f, nz.Fbm(X / 1200f - 70f, Y / 1200f + 20f, 3));
-                u += 0.05f * belt1 * act1 * (1f - 0.8f * g) + 0.03f * belt2 * act2 * (1f - 0.8f * g);
-                // coastal ranges on some coasts (active margins)
-                float cb = M.Smooth(30f, 110f, dc) * (1f - M.Smooth(140f, 320f, dc));
-                float cact = M.Smooth(0.15f, 0.45f, nz.Fbm(X / 1900f + 300f, Y / 1900f - 200f, 3));
-                u += 0.03f * cb * cact;
-                // coasts themselves stay low
-                u *= 0.35f + 0.65f * M.Smooth(0f, 70f, dc);
-                U.D[i] = outlet[i] ? 0 : u;
-                // rock hardness varies (harder rock → steeper, higher relief)
-                K.D[i] = (1f / 1500f) * (0.55f + 0.9f * M.Clamp01(0.5f + 0.5f * nz.Fbm(X / 350f - 50f, Y / 350f + 80f, 4)));
+                float bx = X + 9f * nz.Fbm(X / 40f, Y / 40f, 3), by = Y + 9f * nz.Fbm(X / 40f + 19f, Y / 40f - 7f, 3);
+                float g = Lands.On(lands.Ranges, bx, by), up = Lands.On(lands.Uplands, bx, by), pl = Lands.On(lands.Plateau, bx, by);
+                float dark = lands.At(Region.DarkLand, X, Y), ash = lands.At(Region.Ash, X, Y), snow = lands.At(Region.Snow, X, Y), des = lands.At(Region.Desert, X, Y);
+                // plains rise slowly from the sea; uplands are patchy, with knots of higher hills
+                float u = 0.010f + 0.012f * M.Clamp01(0.5f + 0.8f * nz.Fbm(X / 800f, Y / 800f, 3));
+                float knots = M.Clamp01(0.35f + 1.3f * nz.Fbm(X / 130f + 8f, Y / 130f - 3f, 4));
+                u += up * (0.018f + 0.085f * knots * knots);
+                u += pl * 0.17f + dark * (0.03f + 0.09f * knots) + ash * (0.02f + 0.05f * knots) + snow * 0.05f * knots;
+                u += 0.88f * g;
+                // the shore is low on most coasts, bold on rocky ones
+                float rocky = Coast.Rocky(lands.Layers, nz, X, Y);
+                float low = M.Lerp(75f, 14f, M.Smooth(0.35f, 0.8f, rocky));
+                u *= 0.30f + 0.70f * M.Smooth(0f, low, dc);
+                u += 0.05f * M.Smooth(0.55f, 0.9f, rocky) * (1f - M.Smooth(20f, 70f, dc)) * (1f - des);
+                bool lake = coast.Lake[(int)Y * Cfg.W + (int)X] != 0;      // lakes lie level
+                U.D[i] = lake ? 0.002f : u;
+                // rock hardness: broad provinces, and folded bands that become parallel ridges in the hills
+                float hard = 0.5f + 0.5f * nz.Fbm(X / 350f - 50f, Y / 350f + 80f, 4);
+                float fold = MathF.Sin((X * 0.55f + Y * 0.83f + 70f * nz.Fbm(X / 300f, Y / 300f, 3)) / 21f * 6.2832f);
+                K.D[i] = (1f / 1500f) * (0.55f + 0.9f * M.Clamp01(hard)) * (1f + 0.33f * fold * (1f - M.Smooth(0.35f, 0.7f, g))) * (1f + 0.5f * des) * (lake ? 8f : 1f);
             }
         });
         return (U, K, outlet);
     }
 
-    /// <summary>0..~1.1 along the traced ranges, falling off to the sides.</summary>
-    static Grid RangeField(int w, int h, Layers layers)
-    {
-        float km = (float)Cfg.W / w;
-        var g = new Grid(w, h);
-        Parallel.For(0, h, y =>
-        {
-            for (int x = 0; x < w; x++)
-            {
-                var (wx, wy) = World.Warp((x + 0.5f) * km, (y + 0.5f) * km);
-                float X = (x + 0.5f) * km + 2 * wx, Y = (y + 0.5f) * km + 2 * wy, best = 0;
-                foreach (var r in layers.Ranges)
-                    for (int k = 0; k + 1 < r.Pts.Length; k++)
-                    {
-                        var (ax, ay) = r.Pts[k]; var (bx, by) = r.Pts[k + 1];
-                        float vx = bx - ax, vy = by - ay, t = M.Clamp01(((X - ax) * vx + (Y - ay) * vy) / (vx * vx + vy * vy));
-                        float d = MathF.Sqrt((X - ax - vx * t) * (X - ax - vx * t) + (Y - ay - vy * t) * (Y - ay - vy * t));
-                        best = MathF.Max(best, r.Height * MathF.Exp(-d * d / (2 * 38f * 38f * r.Width * r.Width)));
-                    }
-                g.D[y * w + x] = best;
-            }
-        });
-        return g;
-    }
-
     /// <summary>Multi-resolution stream power. Returns the finest height grid (metres) and its drainage.</summary>
-    public static (Grid h, Drainage d, bool[] outlet) Macro(Coast coast, SourceMap src, Layers layers, int seed, int finest = 4096)
+    public static (Grid h, Lands lands) Macro(Coast coast, Layers layers, int seed)
     {
         var nz = new Noise(seed + 3);
+        Log.Info("Laying out lands and mountain systems");
+        var lands = Lands.Build(layers, coast, seed);
         Grid h = null;
-        Drainage d = null;
-        bool[] outlet = null;
-        int[] levels = finest >= 4096 ? new[] { 1024, 2048, 4096 } : new[] { 1024, 2048 };
-        int[] iters = finest >= 4096 ? new[] { 24, 10, 5 } : new[] { 24, 10 };
+        int[] levels = { 1024, 2048, 4096 };
+        int[] iters = { 24, 9, 4 };
         float[] jitter = { 14f, 8f, 4f };
         for (int li = 0; li < levels.Length; li++)
         {
             int w = levels[li], hh = w / 2;
             float km = (float)Cfg.W / w;
-            var (U, K, outl) = Fields(w, hh, coast, src, layers, seed);
-            outlet = outl;
+            var (U, K, outl) = Fields(w, hh, coast, lands, seed);
             if (h == null)
             {
                 h = new Grid(w, hh);
@@ -135,14 +86,157 @@ public static class Relief
             }
             DrawnRivers.Impose(h, coast, layers, warped: true);
             Log.Info($"Stream power {w}x{hh} ({km:F0} km cells), {iters[li]} iterations");
-            d = StreamPower.Solve(h, U, K, outl, km, iters[li], 0.45f, 1e6f, 800f, jitter[li]);
+            StreamPower.Solve(h, U, K, outl, km, iters[li], 0.45f, 1e6f, 800f, jitter[li]);
             var (mn, mx) = h.MinMax();
             Log.Info($"  height range {mn:F0} .. {mx:F0} m");
         }
-        // compress the highest relief (stream power over-builds big massifs): ~5 km for the great ranges, ~6 km max
+        // compress the highest relief (stream power over-builds big massifs)
         for (int i = 0; i < h.D.Length; i++) if (h.D[i] > 0) h.D[i] = 2000f * MathF.Asinh(h.D[i] / 2000f);
+        Character(h, coast, lands, seed);
         var (a, b) = h.MinMax();
-        Log.Info($"  compressed range {a:F0} .. {b:F0} m");
-        return (h, d, outlet);
+        Log.Info($"  final macro range {a:F0} .. {b:F0} m");
+        return (h, lands);
+    }
+
+    /// <summary>What ice, drought and fire made of the eroded land (2 km cells).</summary>
+    static void Character(Grid h, Coast coast, Lands lands, int seed)
+    {
+        int w = h.W, hh = h.H; const float km = 2f;
+        var nz = new Noise(seed + 17);
+        // ice: valleys widened to a U, sharp crests between them
+        var ice = Troughs(h, 55f, 5);
+        Parallel.For(0, hh, y =>
+        {
+            for (int x = 0; x < w; x++)
+            {
+                int i = y * w + x;
+                float X = (x + 0.5f) * km, Y = (y + 0.5f) * km, z = h.D[i];
+                if (coast.Land[(int)Y * Cfg.W + (int)X] == 0 || z <= 0) continue;
+                float cold = lands.At(Region.Snow, X, Y) + 0.7f * lands.At(Region.TundraIsles, X, Y);
+                float iw = M.Clamp01(cold * M.Smooth(60f, 500f, z) + 0.55f * M.Smooth(1400f, 2600f, z) * lands.At(Region.Temperate, X, Y));
+                z = M.Lerp(z, ice.D[i], iw);
+                // drought: hard flat caprock over cut-up edges; the canyons stay as the rivers made them
+                float pl = Lands.On(lands.Plateau, X, Y);
+                if (pl > 0.02f)
+                {
+                    float g = Lands.On(lands.Ranges, X, Y);
+                    float cap = 330f + 420f * M.Clamp01(0.5f + 0.9f * nz.Fbm(X / 420f + 4f, Y / 420f, 3)) + 60f * nz.Fbm(X / 60f, Y / 60f, 3);
+                    cap = M.Lerp(cap, MathF.Round(cap / 150f) * 150f + 12f * nz.Fbm(X / 30f, Y / 30f, 2), 0.75f);
+                    float over = z - cap;
+                    if (over > 0) z = M.Lerp(z, cap + 45f * MathF.Log(1f + over / 45f), pl * (1f - M.Smooth(0.16f, 0.34f, g)));
+                }
+                // the sand seas lie in wide shallow basins
+                float erg = Lands.On(lands.Erg, X, Y);
+                z = M.Lerp(z, 60f + 0.30f * z, 0.9f * erg);
+                h.D[i] = MathF.Max(0.8f, z);
+            }
+        });
+        foreach (var m in lands.Layers.Landmarks)
+        {
+            if (m.Kind == "oasis") Hollow(h, m.X, m.Y, nz);
+            if (m.Kind == "volcano-crater") CraterIsle(h, coast, m, nz);
+        }
+        BigVolcanoes(h, coast, lands, seed);
+    }
+
+    /// <summary>The lower envelope of parabolas (metres per km²) set on every cell: V valleys become U valleys.</summary>
+    static Grid Troughs(Grid h, float curve, int r)
+    {
+        var a = new Grid(h.W, h.H); var b = new Grid(h.W, h.H);
+        Parallel.For(0, h.H, y => { for (int x = 0; x < h.W; x++) { float m = h[x, y]; if (m > 0) for (int i = -r; i <= r; i++) { float v = h.At(x + i, y); if (v > 0 || i == 0) m = MathF.Min(m, v + curve * 4f * i * i); } a[x, y] = m; } });
+        Parallel.For(0, h.H, y => { for (int x = 0; x < h.W; x++) { float m = a[x, y]; if (m > 0) for (int i = -r; i <= r; i++) { float v = a.At(x, y + i); if (v > 0 || i == 0) m = MathF.Min(m, v + curve * 4f * i * i); } b[x, y] = m; } });
+        return b;
+    }
+
+    /// <summary>A desert depression with an oasis in it: a wind-scoured hollow, steep on the north side.</summary>
+    static void Hollow(Grid h, float ox, float oy, Noise nz)
+    {
+        for (int y = Math.Max(1, (int)(oy - 110) / 2); y < Math.Min(h.H - 1, (oy + 110) / 2); y++)
+            for (int x = Math.Max(1, (int)(ox - 130) / 2); x < Math.Min(h.W - 1, (ox + 130) / 2); x++)
+            {
+                float X = x * 2f + 1f, Y = y * 2f + 1f, dx = (X - ox) / 1.35f, dy = Y - oy;
+                float d = MathF.Sqrt(dx * dx + dy * dy) + 22f * nz.Fbm(X / 42f, Y / 42f, 4);
+                float edge = dy < 0 ? M.Smooth(34f, 46f, d) : M.Smooth(26f, 78f, d);   // scarp to the north, long ramp to the south
+                float floor = 22f + 0.35f * MathF.Max(0f, d) + 5f * nz.Fbm(X / 14f, Y / 14f, 3);
+                float z = h[x, y]; if (z <= 0) continue;
+                h[x, y] = M.Lerp(MathF.Min(z, floor), z, edge);
+            }
+    }
+
+    /// <summary>The volcano isle: ragged flanks up to a high rim, a wall down to the ring of sea, and the young cone in the middle.</summary>
+    static void CraterIsle(Grid h, Coast coast, Landmark m, Noise nz)
+    {
+        const int A = 720;
+        var shore = new float[A]; var ringIn = new float[A]; var ringOut = new float[A];
+        for (int a = 0; a < A; a++)
+        {
+            float ca = MathF.Cos(a * MathF.PI * 2 / A), sa = MathF.Sin(a * MathF.PI * 2 / A);
+            bool Land(float r) => coast.Sdf.Bilinear(m.X + ca * r, m.Y + sa * r) > 0;
+            float q = 4f; while (q < 80f && Land(q)) q += 1f; ringIn[a] = q;
+            while (q < 100f && !Land(q)) q += 1f; ringOut[a] = q > 92f ? -1 : q;         // -1: the channel
+            float s = MathF.Max(q, m.RingRadius + 22f); while (s < 260f && Land(s)) s += 1f; shore[a] = MathF.Min(s, m.RimRadius * 1.12f);
+        }
+        float ro = 0; int cnt = 0; foreach (var v in ringOut) if (v > 0) { ro += v; cnt++; } ro /= Math.Max(1, cnt);
+        float ri = ringIn.Where(v => v < 79f).DefaultIfEmpty(m.RingRadius * 0.6f).Average();
+        float[] Even(float[] f, int r) { var o = new float[A]; for (int a = 0; a < A; a++) { float s = 0; for (int k = -r; k <= r; k++) s += f[(a + k + A) % A]; o[a] = s / (2 * r + 1); } return o; }
+        shore = Even(shore, 18);
+        Log.Info($"  crater isle: inner island {ri:F0} km, water to {ro:F0} km");
+        int R = 270;
+        for (int y = Math.Max(1, (int)(m.Y - R) / 2); y < Math.Min(h.H - 1, (m.Y + R) / 2); y++)
+            for (int x = Math.Max(1, (int)(m.X - R) / 2); x < Math.Min(h.W - 1, (m.X + R) / 2); x++)
+            {
+                float X = x * 2f + 1f, Y = y * 2f + 1f, dx = X - m.X, dy = Y - m.Y, r = MathF.Sqrt(dx * dx + dy * dy);
+                float sdf = coast.Sdf.Bilinear(X, Y); if (sdf <= 0 || h[x, y] <= 0) continue;
+                float ang = MathF.Atan2(dy, dx), fa = (ang + MathF.PI * 2) % (MathF.PI * 2) / (MathF.PI * 2) * A; int a0 = (int)fa % A;
+                float sh = M.Lerp(shore[a0], shore[(a0 + 1) % A], fa - MathF.Floor(fa));
+                float cx = MathF.Cos(ang), cy = MathF.Sin(ang), z;
+                if (r < ro - 6f)
+                {
+                    // the young cone, with a crater of its own
+                    float t = M.Clamp01(1f - (r + 2.5f * nz.Fbm(X / 9f, Y / 9f, 3)) / (ri + 2f));
+                    z = 1500f * MathF.Pow(t, 1.45f) * (1f + 0.10f * nz.Fbm(cx * 3f, cy * 3f, 3));
+                    float bowl = 6.5f; if (r < bowl + 2f) z = MathF.Min(z, 900f + 300f * MathF.Pow(r / bowl, 2f));
+                    z *= 1f - MathF.Exp(-sdf / 4f) * 0.8f;
+                }
+                else
+                {
+                    float crest = ro + 13f + 6f * nz.Fbm(cx * 2.2f + 9f, cy * 2.2f, 3);
+                    float top = 2050f * (1f + 0.55f * nz.Fbm(cx * 1.7f - 4f, cy * 1.7f + 8f, 3) + 0.16f * nz.Perlin(cx * 9f, cy * 9f));
+                    float t = M.Clamp01((sh - r) / MathF.Max(20f, sh - crest));
+                    float flank = 25f + top * MathF.Pow(t, 1.75f);
+                    float wall = top * MathF.Pow(M.Clamp01((r - ro + 3f) / (crest - ro + 3f)), 0.62f);
+                    z = r < crest ? MathF.Min(wall, top) : flank;
+                    z *= 1f - MathF.Exp(-sdf / 6f);
+                    z = MathF.Max(z, h[x, y] * M.Smooth(0.2f, 0f, t));
+                }
+                h[x, y] = MathF.Max(2f, z);
+            }
+    }
+
+    /// <summary>Shield volcanoes with calderas in the ash land, standing on its ridges or alone in the lava fields.</summary>
+    static void BigVolcanoes(Grid h, Coast coast, Lands lands, int seed)
+    {
+        var rng = new Random(seed + 4242); var nz = new Noise(seed + 23);
+        var at = new List<(float x, float y)>();
+        for (int k = 0; k < 6000 && at.Count < 9; k++)
+        {
+            float x = 700f + 1500f * (float)rng.NextDouble(), y = 1300f + 1100f * (float)rng.NextDouble();
+            if (lands.Layers.At(Region.Ash, x, y) < 0.8f || coast.Sdf.Bilinear(x, y) < 38f || at.Any(p => (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) < 120f * 120f)) continue;
+            at.Add((x, y));
+            float size = at.Count <= 3 ? 1.35f : 0.65f + 0.45f * (float)rng.NextDouble(), R = 50f * size, rc = 9.5f * size, top = 1150f * size;
+            float ph = 10f * at.Count;
+            for (int j = Math.Max(1, (int)(y - 1.5f * R) / 2); j < Math.Min(h.H - 1, (y + 1.5f * R) / 2); j++)
+                for (int i = Math.Max(1, (int)(x - 1.5f * R) / 2); i < Math.Min(h.W - 1, (x + 1.5f * R) / 2); i++)
+                {
+                    if (h[i, j] <= 0) continue;
+                    float X = i * 2f + 1f - x, Y = j * 2f + 1f - y, r = MathF.Sqrt(X * X + Y * Y) + 1e-3f, cx = X / r, cy = Y / r;
+                    float rr = r * (1f + 0.35f * nz.Fbm(cx * 1.6f + ph, cy * 1.6f, 3)) + 3f * nz.Fbm((X + x) / 14f, (Y + y) / 14f, 3);
+                    float t = M.Clamp01(1f - rr / R), z = top * (0.45f * t + 0.55f * t * t * t);
+                    float rim = rc * (1f + 0.25f * nz.Fbm(cx * 2f, cy * 2f + ph, 2));
+                    if (r < rim) { float lip = top * (0.45f * (1f - rim / R) + 0.55f * MathF.Pow(1f - rim / R, 3f)); z = MathF.Min(z, lip * (0.52f + 0.48f * M.Smooth(0.62f, 1f, r / rim)) + (r < rim * 0.3f ? 170f * size * (1f - r / (rim * 0.3f)) : 0f)); }
+                    h[i, j] = (r < rim ? h[i, j] * M.Smooth(rim * 0.6f, rim, r) * 0.7f : h[i, j]) * (1f - 0.6f * t) + z;
+                }
+        }
+        Log.Info($"  {at.Count} volcanoes in the ash land");
     }
 }

@@ -142,6 +142,8 @@ public static class DrawnRivers
         var room = new float[bx0.Length];
         for (int i = 0; i < room.Length; i++) room[i] = M.Smooth(3f, 26f, coast.Sdf.Bilinear(bx0[i], by0[i])) * (r.FromLake ? M.Smooth(0f, 25f, i) : 0.35f + 0.65f * M.Smooth(0f, 60f, i));
         Curve.Wander(bx0, by0, room, 9f, seed);
+        // an estuary is a long quiet reach
+        if (!r.ToLake && KindOf(r.Id) == Mouth.Estuary) for (int i = 0; i < room.Length; i++) room[i] *= 0.12f + 0.88f * M.Smooth(45f, 95f, room.Length - 1 - i);
         var (mx, my) = Curve.Meander(bx0, by0, room, width: 0.9f + 0.6f * line.Size, belt: 5f + 6f * line.Size, steps: 300, seed + 1);
         var X = mx.ToList(); var Y = my.ToList();
 
@@ -238,10 +240,10 @@ public static class DrawnRivers
             }
             else if (kind == Mouth.Estuary)
             {
-                float L = 34f + 30f * size, wide = 3f + 3.4f * size;
+                float L = 34f + 30f * size, wide = 3f + 3.8f * size;
                 foreach (var (x, y, s) in Points(r, r.MouthS - L, r.MouthS + 6f))
                 {
-                    float t = M.Clamp01((s - r.MouthS + L) / L), half = 0.6f + wide * MathF.Pow(t, 1.8f);
+                    float t = M.Clamp01((s - r.MouthS + L) / L), half = 1.15f + wide * MathF.Pow(t, 1.6f);
                     int R = (int)(half + 9f);
                     for (int j = Math.Max(1, (int)y - R); j < Math.Min(Cfg.H - 1, y + R); j++)
                         for (int i = Math.Max(1, (int)x - R); i < Math.Min(Cfg.W - 1, x + R); i++)
@@ -301,6 +303,7 @@ public static class DrawnRivers
         }
 
         // ---- valleys
+        var nz = new Noise(616);
         foreach (var r in all)
         {
             int n = r.S.Length;
@@ -321,13 +324,12 @@ public static class DrawnRivers
                 bed[i] = MathF.Max(low, end + 0.03f * left);
                 if (r.FromLake) bed[i] = MathF.Min(bed[i], M.Lerp(end, level[r.LakeIn], M.Clamp01(left / r.MouthS)));
             }
-            var before = h.D.Length <= 4096 * 2048 ? h.Clone() : null;
             for (int i = 0; i < n; i += Math.Max(1, (int)(0.6f * km / 0.7f)))
             {
                 if (r.S[i] > r.MouthS + 2f) break;
                 float t = r.S[i] / r.MouthS;
                 float grow = 0.35f + 0.65f * M.Smooth(0f, 0.5f, r.FromLake ? 1f : t);
-                float floor = (1.2f + 1.9f * r.Size) * grow, reach = (14f + 15f * r.Size) * grow;
+                float floor = (1.2f + 1.9f * r.Size) * grow * (1f + 1.3f * nz.Fbm(r.S[i] / 24f, r.Size * 9f, 2)), reach = (14f + 15f * r.Size) * grow;
                 float steep = 3.5f + 0.022f * MathF.Min(bed[i], 1500f);
                 int R = (int)MathF.Ceiling(reach / km);
                 int cx = (int)gx[i], cy = (int)gy[i];
@@ -339,7 +341,7 @@ public static class DrawnRivers
                         float d = Dist(x + 0.5f, y + 0.5f, gx[i], gy[i]) * km;
                         if (d >= reach) continue;
                         float side = MathF.Max(0f, d - floor);
-                        float lim = bed[i] + steep * MathF.Pow(side, 1.25f);
+                        float lim = bed[i] + steep * MathF.Pow(side, 1.25f) + MathF.Min(0.8f * d, 3f) * (1f + 0.9f * nz.Perlin(x * km / 5f, y * km / 5f));   // levees, old channels
                         float e = d / reach;
                         lim += 1500f * e * e * e * e;           // the valley side runs out into the old ground
                         if (lim < h.D[k]) h.D[k] = lim;
@@ -509,7 +511,7 @@ public static class Curve
             (x, y, bx, by, rm) = (Pick(x), Pick(y), Pick(bx), Pick(by), Pick(rm));
         }
         Even();
-        Smooth(x, y, 0.9f);
+        Smooth(x, y, 1.9f);
         return (x, y);
     }
 }

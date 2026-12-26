@@ -21,14 +21,14 @@ public sealed class Climate
 
     /// <summary>What a land's weather is like: mean and half-range at sea level (°C), rain (mm), how strongly mountains change the rain,
     /// degrees gained per 1000 km southward, and the rainy season (strength, peak day).</summary>
-    readonly record struct Land(float T, float Amp, float Rain, float Oro, float South, float Season, float Peak);
+    readonly record struct Weather(float T, float Amp, float Rain, float Oro, float South, float Season, float Peak);
 
-    static readonly Land[] Lands = MakeLands();
-    static Land[] MakeLands()
+    static readonly Weather[] Weathers = MakeWeathers();
+    static Weather[] MakeWeathers()
     {
-        var l = new Land[Layers.Regions];
+        var l = new Weather[Layers.Regions];
         l[(int)Region.Snow] = new(-9.5f, 5.5f, 430, 0.5f, 0.8f, 0.2f, 330);
-        l[(int)Region.TundraIsles] = new(-2.6f, 4.4f, 400, 0.4f, 0.5f, 0.2f, 330);
+        l[(int)Region.TundraIsles] = new(-1.9f, 5.8f, 400, 0.4f, 0.5f, 0.2f, 330);
         l[(int)Region.CraterIsle] = new(-0.8f, 4.6f, 520, 0.4f, 0.5f, 0.25f, 330);
         l[(int)Region.Ash] = new(5.5f, 8.5f, 400, 0.5f, 1.0f, 0.2f, 300);
         l[(int)Region.Temperate] = new(11.2f, 8.4f, 900, 1f, 1.7f, 0.2f, 300);
@@ -38,18 +38,7 @@ public sealed class Climate
         return l;
     }
 
-    static readonly Noise border = new(4711);
-
-    /// <summary>Lookup point (km) for the land weights: pushed about so that borders wander, less where a sea lies between the lands.</summary>
-    public static (float x, float y) WarpLand(float x, float y, float landAround = 1f)
-    {
-        float a = 20f + 70f * M.Smooth(0.45f, 0.95f, landAround);
-        float wx = a * border.Fbm(x / 420f, y / 420f, 2) + 0.55f * a * border.Fbm(x / 110f + 9f, y / 110f, 3);
-        float wy = a * border.Fbm(x / 420f + 51f, y / 420f - 8f, 2) + 0.55f * a * border.Fbm(x / 110f, y / 110f - 33f, 3);
-        return (x + wx, y + wy);
-    }
-
-    public static Climate Build(Grid h, byte[] land8, int w, int hh, int seed, Layers layers)
+    public static Climate Build(Grid h, byte[] land8, int w, int hh, int seed, Lands lands)
     {
         var c = new Climate { W = w, H = hh, Km = (float)Cfg.W / w };
         float km = c.Km;
@@ -70,13 +59,17 @@ public sealed class Climate
             }
         });
         var coastKm = Edt.DistanceTo(sea, w, hh);
-        var near = landF.GaussBlur(60f / km);            // is there a sea between here and the neighbours?
         var wide = landF.GaussBlur(170f / km);           // how deep inside the continent
         var oro = Orography(elev, w, hh, km);
 
-        // the lands' weights once more softened: a belt of in-between country (boreal forest, dry woodland) along the borders
+        // the same wandering borders as the relief, softened: a belt of in-between country (boreal forest, dry woodland) along the borders
         var soft = new Grid[Layers.Regions];
-        for (int r = 1; r < Layers.Regions; r++) soft[r] = layers.Weight[r].GaussBlur(r == (int)Region.Snow || r == (int)Region.Temperate ? 5f : 3f);
+        for (int r = 1; r < Layers.Regions; r++)
+        {
+            var g = new Grid(Lands.W, Lands.H);
+            for (int y = 0; y < g.H; y++) for (int x = 0; x < g.W; x++) g[x, y] = lands.At((Region)r, (x + 0.5f) * 8f, (y + 0.5f) * 8f);
+            soft[r] = g.GaussBlur(r == (int)Region.Snow || r == (int)Region.Temperate ? 5f : 3f);
+        }
 
         c.TSea = new Grid(w, hh); c.TAmp = new Grid(w, hh); c.Precip = new Grid(w, hh); c.Ocean = new Grid(w, hh);
         c.Monsoon = new Grid(w, hh); c.MedWeight = new Grid(w, hh); c.PCos = new Grid(w, hh); c.PSin = new Grid(w, hh);
@@ -87,9 +80,8 @@ public sealed class Climate
             {
                 int i = y * w + x;
                 float X = (x + 0.5f) * km, Y = (y + 0.5f) * km;
-                var (lx, ly) = WarpLand(X, Y, near.D[i]);
                 float sum = 0;
-                for (int r = 1; r < Layers.Regions; r++) sum += wt[r] = soft[r].Bilinear(lx / 8f, ly / 8f);
+                for (int r = 1; r < Layers.Regions; r++) sum += wt[r] = soft[r].Bilinear(X / 8f, Y / 8f);
 
                 // the sea air comes with the westerlies: look a little upwind
                 float o = M.Clamp01(1.25f * (1f - wide.Bilinear((X - 90f) / km, Y / km)));
@@ -103,7 +95,7 @@ public sealed class Climate
                 {
                     float q = wt[r] / sum;
                     if (q <= 0.0005f) continue;
-                    var l = Lands[r];
+                    var l = Weathers[r];
                     t += q * (l.T + l.South * south);
                     a += q * l.Amp;
                     float rain = l.Rain * (1f + 0.13f * n2) * MathF.Exp(l.Oro * lift) * (1f + 0.16f * (o - 0.45f));
@@ -114,6 +106,8 @@ public sealed class Climate
                 float p = MathF.Exp(lp);
                 float cold = M.Smooth(-3f, -7f, t);          // the frozen land keeps its snow, coast or not
                 t += (0.7f * n1 + 0.5f * n3 + 0.6f * (o - 0.5f)) * (1f - 0.6f * cold);
+                float edge = wt[(int)Region.Snow] / sum; edge = 4f * edge * (1f - edge);
+                t += 3f * edge * nz.Fbm(X / 45f + 30f, Y / 45f, 3);                   // a ragged snow line
                 a = MathF.Max(3.5f, a + 2.6f * (inland - 0.5f) * (1f - 0.8f * cold));
 
                 // a narrow, milder strip along the desert's shores
@@ -134,7 +128,7 @@ public sealed class Climate
             for (int i = 0; i < w * hh; i++)
             {
                 if (sea[i]) continue;
-                float q = layers.At((Region)r, (i % w + 0.5f) * km, (i / w + 0.5f) * km);
+                float q = lands.At((Region)r, (i % w + 0.5f) * km, (i / w + 0.5f) * km);
                 if (q > 0.9f) { n++; t += c.TSea.D[i]; a += c.TAmp.D[i]; p += c.Precip.D[i]; }
             }
             if (n > 0) Log.Info($"Climate {(Region)r,-11}: {t / n,5:F1} °C ± {a / n:F1}, {p / n,5:F0} mm");

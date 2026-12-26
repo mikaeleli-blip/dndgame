@@ -1,0 +1,212 @@
+namespace WorldGen;
+
+/// <summary>The 1 km ground: gullies on every slope, terraces and dunes in the dry south, lava and cones in the ash land, broken blocks in the dark land, cliffs, and the sea bed.</summary>
+public static class Ground
+{
+    /// <summary>
+    /// Ripples whose crests run across (sx, sy), with a slowly varying direction and natural forks. One unit = one cell; freq = ripples per cell.
+    /// Returns cosine and sine of the ripple's phase, times 0..1 for how clear it is.
+    /// </summary>
+    static (float c, float s) Ripples(Noise n, float x, float y, float sx, float sy, float freq)
+    {
+        int xi = (int)MathF.Floor(x), yi = (int)MathF.Floor(y);
+        float c = 0, s = 0, ws = 0;
+        for (int j = -1; j <= 1; j++)
+            for (int i = -1; i <= 1; i++)
+            {
+                float dx = x - xi - i - 0.5f - 0.8f * (n.Rand(xi + i, yi + j) - 0.5f), dy = y - yi - j - 0.5f - 0.8f * (n.Rand(xi + i + 7919, yi + j - 104729) - 0.5f);
+                float w = 1f - (dx * dx + dy * dy) / 1.21f; if (w <= 0) continue;
+                w *= w * w;
+                var (ps, pc) = MathF.SinCos((dx * sx + dy * sy) * freq * 6.2832f);
+                c += w * pc; s += w * ps; ws += w;
+            }
+        float len = MathF.Sqrt(c * c + s * s), k = 1f / MathF.Max(len, 0.35f * ws + 1e-5f);
+        return (c * k, s * k);
+    }
+
+    /// <summary>Random broken blocks: tilted slabs with cracks between. Returns metres (about -1..1) and 0..1 crack.</summary>
+    static (float h, float crack) Blocks(Noise n, float x, float y)
+    {
+        int xi = (int)MathF.Floor(x), yi = (int)MathF.Floor(y);
+        float d1 = 9, d2 = 9, bx = 0, by = 0; int ix = 0, iy = 0;
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++)
+        {
+            float dx = x - xi - i - n.Rand(xi + i, yi + j), dy = y - yi - j - n.Rand(xi + i - 5501, yi + j + 991), d = MathF.Sqrt(dx * dx + dy * dy);
+            if (d < d1) { d2 = d1; d1 = d; bx = dx; by = dy; ix = xi + i; iy = yi + j; } else if (d < d2) d2 = d;
+        }
+        float a = 6.2832f * n.Rand(ix + 77, iy), t = 0.35f + 0.9f * n.Rand(ix, iy + 77);
+        return ((bx * MathF.Cos(a) + by * MathF.Sin(a)) * t + 0.6f * (n.Rand(ix - 33, iy) - 0.5f), M.Smooth(0.16f, 0.02f, d2 - d1));
+    }
+
+    public static Grid Build(Grid macro, Coast coast, Lands lands, int seed, out Grid sand)
+    {
+        int W = Cfg.W, H = Cfg.H;
+        var layers = lands.Layers;
+        var nz = new Noise(seed + 900); var cz = new Noise(seed + 101); var gz = new Noise(seed + 910); var dz = new Noise(seed + 515);
+        Log.Info("Sea floor");
+        var sea = new SeaFloor(coast, layers, seed);
+        Log.Info("Upsampling macro relief to 8K (domain-warped) and adding the ground of each land");
+        var hU = new Grid(W, H);
+        Parallel.For(0, H, y =>
+        {
+            for (int x = 0; x < W; x++)
+            {
+                if (coast.Land[y * W + x] == 0) continue;
+                var (wx, wy) = World.Warp(x + 0.5f, y + 0.5f);
+                hU.D[y * W + x] = MathF.Max(0f, macro.Bicubic((x + 0.5f + wx) / 2f, (y + 0.5f + wy) / 2f));   // macro grid is 2 km per cell
+            }
+        });
+        var cliffs = layers.Landmarks.Where(m => m.Kind == "cliffs").Select(m => (m.X, m.Y, R: layers.At(Region.Ash, m.X, m.Y) > 0.4f ? 215f : 105f)).ToArray();
+        float CliffAt(float x, float y)
+        {
+            float v = 0;
+            foreach (var (cx, cy, r) in cliffs) { float d2 = ((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (r * r); if (d2 < 3f) v = MathF.Max(v, MathF.Exp(-d2 * d2)); }
+            return v;
+        }
+        var h = new Grid(W, H); var sandG = new Grid(W, H);
+        Parallel.For(0, H, y =>
+        {
+            for (int x = 0; x < W; x++)
+            {
+                int i = y * W + x;
+                float sdf = coast.Sdf.D[i];
+                if (sdf <= 0) { h.D[i] = -sea.Depth(x, y, -sdf, CliffAt(x, y)); continue; }
+                float b = hU.D[i], z = b;
+                float snow = lands.At(Region.Snow, x, y), ash = lands.At(Region.Ash, x, y), des = lands.At(Region.Desert, x, y), ste = lands.At(Region.Steppe, x, y), dark = lands.At(Region.DarkLand, x, y);
+                float arid = M.Clamp01(des + 0.45f * ste);
+                float mtn = Lands.On(lands.Ranges, x, y);
+                float gx = (hU.At(x + 1, y) - hU.At(x - 1, y)) * 0.5f, gy = (hU.At(x, y + 1) - hU.At(x, y - 1)) * 0.5f;
+                float slope = MathF.Sqrt(gx * gx + gy * gy);
+
+                // ---- gullies and side ridges: they run down the slope and fork from scale to scale
+                float gain = 0.105f * (1f + 0.35f * ash + 0.6f * dark - 0.35f * snow - 0.1f * arid);
+                float lam = 8.5f, amp = 1f;
+                for (int o = 0; o < 3; o++)
+                {
+                    float sl = MathF.Sqrt(gx * gx + gy * gy);
+                    if (sl > 1.5f)
+                    {
+                        float sx = -gy / sl, sy = gx / sl, cell = lam * 1.35f;
+                        var (c, s) = Ripples(gz, x / cell + o * 19.3f, y / cell - o * 7.7f, sx, sy, 1.35f);
+                        float a = gain * amp * lam * MathF.Min(sl, 260f) * (sl / (sl + 9f));
+                        z += a * (c - 0.25f * c * c);
+                        float back = -s * a * 6.2832f / lam * 0.55f;
+                        gx += sx * back; gy += sy * back;
+                    }
+                    lam *= 0.52f; amp *= 0.92f;
+                }
+                // ---- plains: long low swells, and a little grain so nothing is dead flat
+                float plain = 1f - M.Smooth(8f, 60f, slope);
+                z += plain * (13f * nz.Fbm(x / 46f - 3f, y / 46f + 8f, 4) + 3.2f * nz.Eroded(x / 9f, y / 9f, 3, 0.5f, 1.4f)) * (1f - 0.5f * des);
+                // crags on high ground
+                float high = M.Smooth(900f, 2600f, b);
+                z += high * (60f + 40f * snow) * (nz.Ridged(x / 6.5f + 50f, y / 6.5f - 20f, 3) - 0.42f);
+
+                // ---- dry lands
+                if (arid > 0.05f)
+                {
+                    // hard and soft layers: steps on the slopes
+                    float step = M.Lerp(95f, 210f, M.Smooth(500f, 1500f, b));
+                    float v = (z + 34f * dz.Fbm(x / 70f, y / 70f, 3)) / step, fl = MathF.Floor(v), fr = v - fl;
+                    float t = (fl + 0.25f * fr + 0.75f * M.Smooth(0.60f, 0.92f, fr)) * step - 34f * dz.Fbm(x / 70f, y / 70f, 3);
+                    z = M.Lerp(z, t, arid * 0.8f * M.Smooth(60f, 170f, b));
+                }
+                float erg = Lands.On(lands.Erg, x, y);
+                if (des > 0.3f)
+                {
+                    float ragged = 0.30f * dz.Fbm(x / 34f, y / 34f, 4) + 0.10f * dz.Fbm(x / 9f, y / 9f, 2);
+                    erg = M.Smooth(0.30f, 0.62f, erg + ragged * (1f - MathF.Abs(2f * erg - 1f)));
+                    z = M.Lerp(z, b, 0.8f * erg);
+                    if (erg > 0.01f) z += erg * Dunes(dz, x, y);
+                    // thin sheets of sand on the lee of everything else
+                    float sheet = 0.42f * M.Smooth(0.0f, 0.4f, dz.Fbm(x / 95f + 20f, y / 60f, 4)) * M.Smooth(14f, 3f, slope) * des;
+                    sandG.D[i] = MathF.Max(erg, sheet) * M.Smooth(1f, 8f, sdf);
+                }
+
+                // ---- ash land: tongues of rough lava over the ash plain
+                if (ash > 0.05f)
+                {
+                    float q = nz.Fbm(x / 95f + 12f, y / 95f - 40f, 4) + 0.10f * nz.Fbm(x / 11f, y / 11f, 3);
+                    float lava = M.Smooth(0.03f, 0.075f, q), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
+                    z += ash * (1f - M.Smooth(0.25f, 0.6f, mtn)) * lava * (48f + 95f * M.Smooth(0.05f, 0.4f, q) + 46f * (crust * crust - 0.5f) + 22f * nz.Perlin(x / 2.6f, y / 2.6f));
+                    z += ash * 14f * nz.Eroded(x / 7f, y / 7f, 4, 0.55f, 0.8f);
+                }
+                // ---- dark land: the ground is broken into slabs
+                if (dark > 0.05f)
+                {
+                    float qx = x + 6f * nz.Fbm(x / 22f, y / 22f, 3), qy = y + 6f * nz.Fbm(x / 22f + 9f, y / 22f, 3);
+                    var (b1, c1) = Blocks(dz, qx / 34f, qy / 34f); var (b2, c2) = Blocks(gz, qx / 11f, qy / 11f);
+                    z += dark * (170f * b1 - 90f * c1 + 62f * b2 - 46f * c2 + 40f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
+                }
+
+                // ---- the shore
+                float fade = M.Smooth(0.3f, 10f, sdf);
+                z = M.Lerp(b, z, fade);
+                float rocky = Coast.Rocky(layers, cz, x, y);
+                float cl = CliffAt(x, y), face = cl * (300f + 260f * nz.Fbm(x / 34f, y / 34f, 3)) + (1f - cl) * 120f * M.Smooth(0.62f, 0.95f, rocky);
+                z += face * M.Smooth(0f, 1.7f, sdf) * MathF.Exp(-sdf / (18f + 34f * cl));
+                h.D[i] = Math.Clamp(MathF.Max(z, 0.6f + 2.5f * M.Smooth(0f, 4f, sdf)), 0.6f, Cfg.MaxH - 50f);
+            }
+        });
+        Cones(h, coast, lands, seed);
+        sand = sandG;
+        return h;
+    }
+
+    /// <summary>Metres of dune: long linear dunes, crescent ridges and star dunes, each in its own part of the sand sea.</summary>
+    static float Dunes(Noise n, float x, float y)
+    {
+        // the wind swings slowly round over the desert
+        float a = 0.55f + 0.9f * n.Fbm(x / 1100f + 3f, y / 1100f, 2), type = n.Fbm(x / 260f - 9f, y / 260f + 4f, 2);
+        float jx = x + 3.5f * n.Fbm(x / 28f, y / 28f, 2), jy = y + 3.5f * n.Fbm(x / 28f + 11f, y / 28f, 2);
+        float size = 0.65f + 0.55f * M.Clamp01(0.5f + n.Fbm(x / 120f + 40f, y / 120f, 2));
+        float sx = -MathF.Sin(a), sy = MathF.Cos(a), h = 0;
+        float line = M.Smooth(-0.02f, -0.12f, type) , star = M.Smooth(0.16f, 0.26f, type), cres = 1f - line - star;
+        if (line > 0)
+        {
+            var (c, _) = Ripples(n, jx / 17f, jy / 17f, sx, sy, 17f / 7.4f);
+            h += line * 105f * MathF.Pow(0.5f + 0.5f * c, 1.8f);
+        }
+        if (cres > 0)
+        {
+            // steep on the lee side; the crests swing and break into horns
+            var (c, s) = Ripples(n, jx / 15f + 90f, jy / 15f, MathF.Cos(a), MathF.Sin(a), 15f / 9.5f);
+            float t = MathF.Atan2(s, c) / 6.2832f + 0.5f, prof = t < 0.74f ? M.Smooth(0f, 1f, t / 0.74f) : 1f - (t - 0.74f) / 0.26f;
+            h += cres * 95f * MathF.Max(0f, prof) * (0.55f + 0.6f * n.Perlin(x / 8f, y / 8f + 60f)) * MathF.Min(1f, 1.4f * MathF.Sqrt(c * c + s * s));
+        }
+        if (star > 0)
+        {
+            var (c, _) = Ripples(n, jx / 20f + 50f, jy / 20f, sx, sy, 20f / 12f); var (d, _) = Ripples(n, jx / 20f - 50f, jy / 20f + 9f, MathF.Cos(a + 0.35f), MathF.Sin(a + 0.35f), 20f / 12f);
+            float p = 0.5f + 0.5f * c, q = 0.5f + 0.5f * d;
+            h += star * 185f * (0.35f * MathF.Max(p * p * p, q * q * q) + 0.65f * p * q);
+        }
+        return h * size;
+    }
+
+    /// <summary>Cinder cones: small steep hills with a dimple, in swarms and lines through the ash land, a few in the dark land.</summary>
+    static void Cones(Grid h, Coast coast, Lands lands, int seed)
+    {
+        var rng = new Random(seed + 991); int made = 0;
+        for (int k = 0; k < 420; k++)
+        {
+            bool darkSide = k % 6 == 5;
+            float x = darkSide ? 6700f + 1490f * (float)rng.NextDouble() : 780f + 1300f * (float)rng.NextDouble(), y = darkSide ? 3250f + 840f * (float)rng.NextDouble() : 1280f + 1000f * (float)rng.NextDouble();
+            float a = 6.2832f * (float)rng.NextDouble(); int n = rng.Next(1, 7);
+            if (coast.Sdf.Bilinear(x, y) < 12f || lands.At(darkSide ? Region.DarkLand : Region.Ash, x, y) < 0.7f) continue;
+            for (int j = 0; j < n; j++)
+            {
+                float r = 2.8f + 4.2f * MathF.Pow((float)rng.NextDouble(), 2f), top = r * (62f + 40f * (float)rng.NextDouble()), rim = r * 0.26f, ox = x, oy = y;
+                x += (9f + 12f * (float)rng.NextDouble()) * MathF.Cos(a); y += (9f + 12f * (float)rng.NextDouble()) * MathF.Sin(a); a += 0.6f * ((float)rng.NextDouble() - 0.5f);
+                if (coast.Sdf.Bilinear(ox, oy) < r + 3f) continue;
+                made++;
+                for (int v = Math.Max(0, (int)(oy - r - 1)); v <= Math.Min(h.H - 1, oy + r + 1); v++) for (int u = Math.Max(0, (int)(ox - r - 1)); u <= Math.Min(h.W - 1, ox + r + 1); u++)
+                {
+                    float d = MathF.Sqrt((u + 0.5f - ox) * (u + 0.5f - ox) + (v + 0.5f - oy) * (v + 0.5f - oy)); if (d >= r) continue;
+                    float t = 1f - d / r, z = top * MathF.Pow(t, 1.25f); if (d < rim) z = top * MathF.Pow(1f - rim / r, 1.25f) * (0.62f + 0.38f * d / rim);
+                    h[u, v] += z;
+                }
+            }
+        }
+        Log.Info($"  {made} cinder cones");
+    }
+}

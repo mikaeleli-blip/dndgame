@@ -27,12 +27,13 @@ World world;
 if (stage is "all" or "world")
 {
     var src = SourceMap.FromMask(Path.Combine(source, "land.png"));
-    var coast = Coast.Build(src, seed);
+    var coast = Coast.Build(src, seed, layers);
     DrawnRivers.OpenMouths(layers, coast);
     // --macro d: take the macro relief of an earlier run (quick, while working on climate and rivers)
-    var macro = macroDir != null ? IO.ReadFloats(Path.Combine(macroDir, "macro.f32"), 4096, 2048) : Relief.Macro(coast, src, layers, seed).h;
+    var (macro, lands) = macroDir == null ? Relief.Macro(coast, layers, seed)
+        : (IO.ReadFloats(Path.Combine(macroDir, "macro.f32"), 4096, 2048), Lands.Build(layers, coast, seed));
     Debug.Hillshade(Path.Combine(outDir, "debug_macro.png"), macro, 2f);
-    world = World.Build(src, coast, macro, seed, outDir, layers);
+    world = World.Build(src, coast, macro, seed, outDir, lands);
     world.Export(outDir, seed);
     world.Save(cache);
     Debug.Hillshade(Path.Combine(outDir, "debug_height.png"), world.Height.Downsample(2), 2f, 1.5f);

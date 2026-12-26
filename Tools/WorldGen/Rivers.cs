@@ -76,7 +76,7 @@ public static class Rivers
             if (r.LakeIn != 0) for (int i = 0; i < n; i++) if (lake[i] == r.LakeIn) z[i] = -7000f;
         }
 
-        var (rcv, order, dist) = Flood(z, outlet, forced, W, H);
+        var (rcv, order, dist, level) = Flood(z, outlet, forced, W, H);
 
         // ---------------------------------------------------------------- water
         float areaM2 = km * km * 1e6f;
@@ -138,7 +138,7 @@ public static class Rivers
                 float nat = (M.Lerp(qs[at], qs[Math.Min(at + 1, qs.Length - 1)], M.Clamp01((s - ss[at]) / MathF.Max(1e-3f, ss[Math.Min(at + 1, ss.Length - 1)] - ss[at]))) - q0) / (q1 - q0);
                 float g = 0.5f * nat + 0.5f * t;
                 rv.X.Add(r.X[i]); rv.Y.Add(r.Y[i]);
-                rv.Q.Add(r.MouthQ * (r.FromLake ? 0.86f + 0.14f * g : 0.045f + 0.955f * g));
+                rv.Q.Add(r.MouthQ * (r.FromLake ? 0.86f + 0.14f * g : 0.1f + 0.9f * g));
             }
             rivers.Add(rv);
             foreach (int c in cells) owner[c] = rv;
@@ -213,13 +213,21 @@ public static class Rivers
             var r = new River(); r.X.AddRange(x); r.Y.AddRange(y); r.Q.AddRange(q);
             if (parent != null)
             {
-                // end at the first touch, so that nothing crosses to the far bank
-                for (int i = Math.Max(1, r.X.Count - 70); i < r.X.Count; i++)
+                // stop a little before the greater river and swing into it downstream, so that nothing crosses to the far bank
+                for (int i = Math.Max(3, r.X.Count - 70); i < r.X.Count; i++)
                 {
-                    var (px, py, d) = Nearest(parent, r.X[i], r.Y[i]);
-                    if (d > 0.8f && i < r.X.Count - 1) continue;
+                    var (_, _, d) = Nearest(parent, r.X[i], r.Y[i], out int at);
+                    if (d > 3.2f && i < r.X.Count - 1) continue;
                     r.X.RemoveRange(i, r.X.Count - i); r.Y.RemoveRange(i, r.Y.Count - i); r.Q.RemoveRange(i, r.Q.Count - i);
-                    r.X.Add(px); r.Y.Add(py); r.Q.Add(r.Q[^1]);
+                    float ax = r.X[^1], ay = r.Y[^1], tx = ax - r.X[^3], ty = ay - r.Y[^3], tl = MathF.Sqrt(tx * tx + ty * ty) + 1e-6f;
+                    int to = Math.Min(parent.X.Count - 1, at + (int)(0.5f + d / 0.7f));
+                    float ex = parent.X[to], ey = parent.Y[to], reach = 0.45f * MathF.Sqrt(Sq(ex - ax) + Sq(ey - ay));
+                    float mx = ax + tx / tl * reach, my = ay + ty / tl * reach, last = r.Q[^1];
+                    for (int k = 1; k <= 6; k++)
+                    {
+                        float t = k / 6f, u = 1 - t;
+                        r.X.Add(u * u * ax + 2 * u * t * mx + t * t * ex); r.Y.Add(u * u * ay + 2 * u * t * my + t * t * ey); r.Q.Add(last);
+                    }
                     break;
                 }
             }
@@ -255,7 +263,7 @@ public static class Rivers
                 while (len < reach)
                 {
                     if (owner[c] != null || lake[c] != 0) { ok = false; break; }
-                    cells.Add(c); int r = rcv[c]; if (outlet[r] || r == c) break;
+                    cells.Add(c); int r = rcv[c]; if (outlet[r] || r == c || (len > 90f && level[c] > z[c] + 4f)) break;     // a hollow: the water ends in a pan
                     len += dist[c] * km; c = r;
                 }
                 if (!ok || len < 90f) continue;
@@ -271,8 +279,8 @@ public static class Rivers
         }
     }
 
-    /// <summary>Where the water of every cell goes: hollows are filled from the outlets inwards, then each cell takes its steepest way down.</summary>
-    static (int[] rcv, int[] order, float[] dist) Flood(float[] z, bool[] outlet, int[] forced, int W, int H)
+    /// <summary>Where the water of every cell goes, and the height it has to rise to there (key): hollows are filled from the outlets inwards, then each cell takes its steepest way down.</summary>
+    static (int[] rcv, int[] order, float[] dist, float[] key) Flood(float[] z, bool[] outlet, int[] forced, int W, int H)
     {
         int n = W * H;
         int[] dx = { -1, 0, 1, -1, 1, -1, 0, 1 }, dy = { -1, -1, -1, 0, 0, 1, 1, 1 };
@@ -317,7 +325,7 @@ public static class Rivers
             rcv[c] = best; dist[c] = best % W != x && best / W != y ? 1.41421356f : 1f;
         });
         // a drawn river may run against the flood order in tight bends, so the order is worked out anew
-        return (rcv, Downstream(rcv, ord), dist);
+        return (rcv, Downstream(rcv, ord), dist, key);
     }
 
     /// <summary>The same cells ordered so that a cell always comes after the one it flows into.</summary>
@@ -335,9 +343,10 @@ public static class Rivers
         return res;
     }
 
-    static (float x, float y, float d) Nearest(River r, float x, float y)
+    static (float x, float y, float d) Nearest(River r, float x, float y) => Nearest(r, x, y, out _);
+    static (float x, float y, float d) Nearest(River r, float x, float y, out int at)
     {
-        float best = float.MaxValue; int at = 0;
+        float best = float.MaxValue; at = 0;
         for (int i = 0; i < r.X.Count; i++) { float d = Sq(r.X[i] - x) + Sq(r.Y[i] - y); if (d < best) { best = d; at = i; } }
         return (r.X[at], r.Y[at], MathF.Sqrt(best));
     }
