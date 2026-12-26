@@ -80,9 +80,9 @@ public sealed class SeaFloor
         float broad = nz.Fbm(x / 430f + 4f, y / 430f, 4), mid = nz.Fbm(x / 95f - 6f, y / 95f + 3f, 4);
         float c = 0.62f * near.Bilinear(x / 8f, y / 8f) + 0.5f * wide.Bilinear(x / 8f, y / 8f) + 0.15f * broad + 0.05f * mid;
         float en = M.Smooth(0.50f, 0.80f, enclosed.Bilinear(x / 16f, y / 16f) + 0.05f * broad);
-        // canyons cut into the shelf edge
-        float edge = M.Smooth(0.10f, 0.20f, c) * (1f - M.Smooth(0.30f, 0.42f, c));
-        if (edge > 0) c -= edge * 0.075f * M.Smooth(0.60f, 0.95f, 1f - MathF.Abs(nz.Fbm(x / 58f + 80f, y / 58f, 3)) * 2.2f);
+        // the shelf edge is ragged
+        float edge = M.Smooth(0.08f, 0.18f, c) * (1f - M.Smooth(0.32f, 0.45f, c));
+        c += edge * 0.05f * nz.Eroded(x / 40f + 80f, y / 40f, 5, 0.55f, 0.6f);
         float shelf = 30f + 115f * M.Smooth(0.52f, 0.28f, c) + 45f * mid;
         float open = shelf + 1500f * M.Smooth(0.30f, 0.16f, c) + 2350f * M.Smooth(0.20f, 0.015f, c);
         float deep = M.Smooth(900f, 3200f, open);
@@ -96,6 +96,7 @@ public sealed class SeaFloor
         // the first kilometres: flat sands in some places, a quick drop in others
         float steep = MathF.Exp(1.25f + 2.6f * nz.Fbm(x / 150f + 21f, y / 150f, 3) + 0.7f * nz.Fbm(x / 22f, y / 22f, 2));
         steep = M.Lerp(steep, 60f, M.Clamp01(cliff));
+        d *= Math.Clamp(1f + 1.1f * nz.Fbm(x / 48f + 7f, y / 48f - 5f, 3), 0.45f, 1.8f);
         float ramp = 1.5f + steep * d + 0.35f * d * d;
         v = MathF.Max(3f, v);
         return MathF.Max(1.5f, v * ramp / (v + ramp));

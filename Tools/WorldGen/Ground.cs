@@ -79,7 +79,7 @@ public static class Ground
                 float slope = MathF.Sqrt(gx * gx + gy * gy);
 
                 // ---- gullies and side ridges: they run down the slope and fork from scale to scale
-                float gain = 0.105f * (1f + 0.35f * ash + 0.6f * dark - 0.35f * snow - 0.1f * arid);
+                float gain = 0.105f * (1f + 0.35f * ash + 0.15f * dark - 0.35f * snow - 0.1f * arid);
                 float lam = 8.5f, amp = 1f;
                 for (int o = 0; o < 3; o++)
                 {
@@ -111,11 +111,11 @@ public static class Ground
                     float t = (fl + 0.25f * fr + 0.75f * M.Smooth(0.60f, 0.92f, fr)) * step - 34f * dz.Fbm(x / 70f, y / 70f, 3);
                     z = M.Lerp(z, t, arid * 0.8f * M.Smooth(60f, 170f, b));
                 }
-                float erg = Lands.On(lands.Erg, x, y);
+                float erg = des < 0.3f ? 0 : Lands.On(lands.Erg, x + 46f * dz.Fbm(x / 80f + 5f, y / 80f, 5), y + 46f * dz.Fbm(x / 80f, y / 80f + 45f, 5));
                 if (des > 0.3f)
                 {
-                    float ragged = 0.30f * dz.Fbm(x / 34f, y / 34f, 4) + 0.10f * dz.Fbm(x / 9f, y / 9f, 2);
-                    erg = M.Smooth(0.30f, 0.62f, erg + ragged * (1f - MathF.Abs(2f * erg - 1f)));
+                    float ragged = 0.85f * dz.Fbm(x / 62f, y / 62f, 5) + 0.12f * dz.Fbm(x / 9f, y / 9f, 2);
+                    erg = M.Smooth(0.36f, 0.56f, erg + ragged * (1f - 0.9f * MathF.Abs(2f * erg - 1f)));
                     z = M.Lerp(z, b, 0.8f * erg);
                     if (erg > 0.01f) z += erg * Dunes(dz, x, y);
                     // thin sheets of sand on the lee of everything else
@@ -126,17 +126,17 @@ public static class Ground
                 // ---- ash land: tongues of rough lava over the ash plain
                 if (ash > 0.05f)
                 {
-                    float q = nz.Fbm(x / 95f + 12f, y / 95f - 40f, 4) + 0.10f * nz.Fbm(x / 11f, y / 11f, 3);
+                    float q = nz.Fbm(x / 150f + 12f, y / 150f - 40f, 5) + 0.06f * nz.Fbm(x / 11f, y / 11f, 3);
                     float lava = M.Smooth(0.03f, 0.075f, q), crust = 1f - MathF.Abs(nz.Perlin(x / 5.5f, y / 5.5f));
-                    z += ash * (1f - M.Smooth(0.25f, 0.6f, mtn)) * lava * (48f + 95f * M.Smooth(0.05f, 0.4f, q) + 46f * (crust * crust - 0.5f) + 22f * nz.Perlin(x / 2.6f, y / 2.6f));
-                    z += ash * 14f * nz.Eroded(x / 7f, y / 7f, 4, 0.55f, 0.8f);
+                    z += ash * (1f - M.Smooth(0.25f, 0.6f, mtn)) * lava * (80f + 170f * M.Smooth(0.05f, 0.4f, q) + 60f * (crust * crust - 0.5f) + 26f * nz.Perlin(x / 2.6f, y / 2.6f));
+                    z += ash * 7f * nz.Eroded(x / 7f, y / 7f, 4, 0.55f, 0.8f);
                 }
                 // ---- dark land: the ground is broken into slabs
                 if (dark > 0.05f)
                 {
                     float qx = x + 6f * nz.Fbm(x / 22f, y / 22f, 3), qy = y + 6f * nz.Fbm(x / 22f + 9f, y / 22f, 3);
                     var (b1, c1) = Blocks(dz, qx / 34f, qy / 34f); var (b2, c2) = Blocks(gz, qx / 11f, qy / 11f);
-                    z += dark * (170f * b1 - 90f * c1 + 62f * b2 - 46f * c2 + 40f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
+                    z += dark * (330f * b1 - 210f * c1 + 80f * b2 - 60f * c2 + 26f * nz.Eroded(x / 8f, y / 8f, 4, 0.55f, 0.7f));
                 }
 
                 // ---- the shore
@@ -159,7 +159,7 @@ public static class Ground
         // the wind swings slowly round over the desert
         float a = 0.55f + 0.9f * n.Fbm(x / 1100f + 3f, y / 1100f, 2), type = n.Fbm(x / 260f - 9f, y / 260f + 4f, 2);
         float jx = x + 3.5f * n.Fbm(x / 28f, y / 28f, 2), jy = y + 3.5f * n.Fbm(x / 28f + 11f, y / 28f, 2);
-        float size = 0.65f + 0.55f * M.Clamp01(0.5f + n.Fbm(x / 120f + 40f, y / 120f, 2));
+        float size = 0.25f + 0.95f * M.Clamp01(0.55f + 1.3f * n.Fbm(x / 130f + 40f, y / 130f, 3));
         float sx = -MathF.Sin(a), sy = MathF.Cos(a), h = 0;
         float line = M.Smooth(-0.02f, -0.12f, type) , star = M.Smooth(0.16f, 0.26f, type), cres = 1f - line - star;
         if (line > 0)
@@ -195,7 +195,7 @@ public static class Ground
             if (coast.Sdf.Bilinear(x, y) < 12f || lands.At(darkSide ? Region.DarkLand : Region.Ash, x, y) < 0.7f) continue;
             for (int j = 0; j < n; j++)
             {
-                float r = 2.8f + 4.2f * MathF.Pow((float)rng.NextDouble(), 2f), top = r * (62f + 40f * (float)rng.NextDouble()), rim = r * 0.26f, ox = x, oy = y;
+                float r = 3.4f + 5.6f * MathF.Pow((float)rng.NextDouble(), 2f), top = r * (62f + 40f * (float)rng.NextDouble()), rim = r * 0.26f, ox = x, oy = y;
                 x += (9f + 12f * (float)rng.NextDouble()) * MathF.Cos(a); y += (9f + 12f * (float)rng.NextDouble()) * MathF.Sin(a); a += 0.6f * ((float)rng.NextDouble() - 0.5f);
                 if (coast.Sdf.Bilinear(ox, oy) < r + 3f) continue;
                 made++;

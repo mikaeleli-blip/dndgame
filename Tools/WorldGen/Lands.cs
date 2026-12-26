@@ -48,7 +48,7 @@ public sealed class Lands
                 // rock plateaus and sand seas take turns; sand lies away from the mountains and the sea
                 float n = nz.Fbm(X / 620f + 3f, Y / 400f - 6f, 4) + 0.35f * rock - 0.42f * dunes + 1.1f * mt - 0.25f * oasis;
                 o.Plateau[x, y] = M.Smooth(0.02f, 0.20f, n) * M.Clamp01(des + 0.75f * st * M.Smooth(-0.05f, 0.25f, n)) * M.Smooth(10f, 60f, sdf);
-                o.Erg[x, y] = M.Smooth(0.03f, -0.10f, n) * M.Smooth(0.55f, 0.85f, des) * M.Smooth(14f, 60f, sdf) * (1f - M.Smooth(0.03f, 0.12f, mt)) * (1f - 0.8f * oasis);
+                o.Erg[x, y] = M.Smooth(0.10f, -0.16f, n) * M.Smooth(0.55f, 0.85f, des) * M.Smooth(14f, 60f, sdf) * (1f - M.Smooth(0.03f, 0.12f, mt)) * (1f - 0.8f * oasis);
                 float green = o.At(Region.Temperate, X, Y) + 0.7f * st + 0.8f * o.At(Region.Snow, X, Y) + 0.8f * o.At(Region.TundraIsles, X, Y) + 1.1f * o.At(Region.Ash, X, Y) + 1.2f * o.At(Region.DarkLand, X, Y);
                 o.Uplands[x, y] = M.Smooth(0.08f, 0.42f, nz.Fbm(X / 640f + 40f, Y / 640f - 13f, 4) + 0.10f - 0.22f * l.ForestAt(X, Y)) * green * M.Smooth(5f, 90f, sdf);
             }

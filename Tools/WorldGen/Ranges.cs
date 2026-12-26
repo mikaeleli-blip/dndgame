@@ -13,11 +13,11 @@ public static class Ranges
     /// <summary>How the mountains of one land are built.</summary>
     struct Style { public float Height, Sigma, SpurLen, SpurStep, SpurHeight, Parallel, Foothills, Rough; }
 
-    static readonly Style Alpine = new() { Height = 1.0f, Sigma = 15f, SpurLen = 82f, SpurStep = 30f, SpurHeight = 0.70f, Parallel = 0.8f, Foothills = 1.0f, Rough = 1.0f };
-    static readonly Style Frost = new() { Height = 1.05f, Sigma = 14f, SpurLen = 78f, SpurStep = 27f, SpurHeight = 0.78f, Parallel = 0.7f, Foothills = 0.7f, Rough = 1.2f };
-    static readonly Style Dry = new() { Height = 0.72f, Sigma = 14f, SpurLen = 60f, SpurStep = 38f, SpurHeight = 0.58f, Parallel = 1.3f, Foothills = 1.2f, Rough = 0.8f };
-    static readonly Style Sand = new() { Height = 0.66f, Sigma = 13f, SpurLen = 52f, SpurStep = 40f, SpurHeight = 0.55f, Parallel = 1.5f, Foothills = 1.4f, Rough = 0.8f };
-    static readonly Style Fire = new() { Height = 0.88f, Sigma = 10f, SpurLen = 56f, SpurStep = 21f, SpurHeight = 0.72f, Parallel = 0.6f, Foothills = 0.5f, Rough = 1.4f };
+    static readonly Style Alpine = new() { Height = 1.0f, Sigma = 17f, SpurLen = 108f, SpurStep = 36f, SpurHeight = 0.70f, Parallel = 1.25f, Foothills = 1.0f, Rough = 1.0f };
+    static readonly Style Frost = new() { Height = 1.05f, Sigma = 16f, SpurLen = 98f, SpurStep = 31f, SpurHeight = 0.78f, Parallel = 1.1f, Foothills = 0.7f, Rough = 1.2f };
+    static readonly Style Dry = new() { Height = 0.72f, Sigma = 19f, SpurLen = 100f, SpurStep = 38f, SpurHeight = 0.66f, Parallel = 1.5f, Foothills = 1.2f, Rough = 0.8f };
+    static readonly Style Sand = new() { Height = 0.66f, Sigma = 17f, SpurLen = 84f, SpurStep = 40f, SpurHeight = 0.62f, Parallel = 1.5f, Foothills = 1.4f, Rough = 0.8f };
+    static readonly Style Fire = new() { Height = 0.88f, Sigma = 13f, SpurLen = 88f, SpurStep = 21f, SpurHeight = 0.72f, Parallel = 0.9f, Foothills = 0.5f, Rough = 1.4f };
 
     struct P { public float X, Y, H, S; }      // point, crest height, half-width (sigma, km)
 
@@ -105,11 +105,11 @@ public static class Ranges
         for (int i = 0; i < n; i++)
         {
             float s = i * 6f; var st = At(l, c[i].x, c[i].y);
-            float h = 0.80f + 0.75f * nz.Fbm(s / 105f + 7.7f * id, 50f + id, 2);         // massifs and lower stretches
+            float h = 0.80f + 1.05f * nz.Fbm(s / 115f + 7.7f * id, 50f + id, 2);         // massifs and lower stretches
             foreach (var (at, deep, wide) in saddles) h *= 1f - deep * MathF.Exp(-(s - at) * (s - at) / (2 * wide * wide));
             float end = MathF.Min(s, total - s);
             h *= 0.3f + 0.7f * M.Smooth(0f, 70f, end);
-            float w = st.Sigma * r.Width * (0.85f + 0.8f * nz.Fbm(s / 75f - 3f * id, 90f + id, 2)) * (0.65f + 0.35f * M.Smooth(0f, 60f, end));
+            float w = st.Sigma * r.Width * (0.9f + 1.1f * nz.Fbm(s / 90f - 3f * id, 90f + id, 2)) * (0.65f + 0.35f * M.Smooth(0f, 60f, end));
             main[i] = new P { X = c[i].x, Y = c[i].y, H = Math.Clamp(h, 0.16f, 1.2f) * r.Height * st.Height, S = MathF.Max(5f, w) };
         }
         Ridge(sum, main);
@@ -142,14 +142,14 @@ public static class Ranges
             for (float s = 40f * R(rng); s < total - 50f;)
             {
                 int i = Math.Min(n - 1, (int)(s / 6f)); var st = At(l, c[i].x, c[i].y);
-                float len = 70f + 120f * R(rng), off = side * (36f + 24f * R(rng)) * (0.6f + 0.4f * r.Width) * (side == steep ? 0.85f : 1.1f), slant = 14f * F(rng);
+                float len = 70f + 120f * R(rng), off = side * (46f + 34f * R(rng)) * (0.6f + 0.4f * r.Width) * (side == steep ? 0.85f : 1.1f), slant = 14f * F(rng);
                 if (R(rng) < 0.62f * st.Parallel)
                 {
                     int m = Math.Min((int)(len / 6f), n - i);
                     if (m > 5)
                     {
                         var pr = new P[m];
-                        float hh = st.Height * r.Height * (0.34f + 0.34f * R(rng));
+                        float hh = st.Height * r.Height * (0.36f + 0.42f * R(rng));
                         for (int j = 0; j < m; j++)
                         {
                             float t = j / (float)(m - 1), a = Dir(i + j), o = off + slant * (t - 0.5f) * 2f + 7f * nz.Fbm(j / 7f + id, side * 9f + s, 2);
@@ -167,7 +167,7 @@ public static class Ranges
         for (int q = 0; q < hills; q++)
         {
             int i = rng.Next(n); float side = R(rng) < 0.6f ? -steep : steep;
-            float far = (48f + 85f * R(rng) * R(rng) + 10f * R(rng)) * (0.6f + 0.4f * r.Width), a = Dir(i) + 0.5f * F(rng);
+            float far = (60f + 95f * R(rng) * R(rng) + 10f * R(rng)) * (0.6f + 0.4f * r.Width), a = Dir(i) + 0.5f * F(rng);
             float h = r.Height * mid.Height * (0.06f + 0.20f * R(rng)) * (1f - 0.004f * far);
             Ridge(sum, Walk(nz, c[i].x - MathF.Sin(Dir(i)) * far * side, c[i].y + MathF.Cos(Dir(i)) * far * side, a, 18f + 38f * R(rng), h, h * 0.4f, 6.5f + 3f * R(rng), 6f, id * 97 + sub++));
         }
