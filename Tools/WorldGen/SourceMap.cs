@@ -13,6 +13,16 @@ public sealed class SourceMap
     public int[] LakeArea;       // source pixels per lake (index = id)
     public Grid Glyph;           // 0..1 density of inked mountain symbols (blurred)
 
+    /// <summary>From the traced land mask (white = land). There are no inked glyphs in it: the ranges are in Layers.</summary>
+    public static SourceMap FromMask(string path)
+    {
+        var (rgba, w, h) = PngReader.Read(path);
+        var s = new SourceMap { W = w, H = h, Land = new bool[w * h], Glyph = new Grid(w, h) };
+        for (int i = 0; i < w * h; i++) s.Land[i] = rgba[i * 4] > 127;
+        s.FindWaterBodies();
+        return s;
+    }
+
     public static SourceMap Load(string path)
     {
         var (rgba, w, h) = PngReader.Read(path);

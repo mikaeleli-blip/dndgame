@@ -4,7 +4,7 @@ namespace WorldGen;
 public static class Relief
 {
     /// <summary>Uplift (U) and erodibility (K) fields at a given resolution.</summary>
-    public static (Grid U, Grid K, bool[] outlet) Fields(int w, int h, Coast coast, SourceMap src, int seed)
+    public static (Grid U, Grid K, bool[] outlet) Fields(int w, int h, Coast coast, SourceMap src, Layers layers, int seed)
     {
         float km = (float)Cfg.W / w;               // km per cell
         var nz = new Noise(seed + 7);
@@ -36,6 +36,7 @@ public static class Relief
         float gmax = 0; foreach (var v in glyph.D) gmax = MathF.Max(gmax, v);
         var broad = src.Glyph.Resample(w, h).GaussBlur(60f / km);   // foothills around the drawn ranges
         float bmax = 0; foreach (var v in broad.D) bmax = MathF.Max(bmax, v);
+        var ridge = RangeField(w, h, layers);
         var U = new Grid(w, h);
         var K = new Grid(w, h);
         Parallel.For(0, h, y =>
@@ -53,10 +54,9 @@ public static class Relief
                 u += 0.085f * hl;
                 // the drawn ranges
                 // the drawn ranges: narrow chains (Alps-like), only a light skirt of foothills
-                float g = M.Clamp01(glyph.D[i] / (gmax * 0.55f));
-                g = MathF.Pow(g, 1.5f);
+                float g = ridge.D[i];
                 u += 0.85f * g;
-                u += 0.05f * M.Clamp01(broad.D[i] / (bmax * 0.5f));
+                
                 // procedural major ranges: sinuous belts where a low-frequency field crosses zero
                 float wx = 180f * nz.Fbm(X / 1500f + 3f, Y / 1500f, 3), wy = 180f * nz.Fbm(X / 1500f - 9f, Y / 1500f + 4f, 3);
                 float n1 = nz.Fbm((X + wx) / 2600f + 11f, (Y + wy) / 2600f - 7f, 4);
@@ -65,11 +65,11 @@ public static class Relief
                 float n2 = nz.Fbm((X - wy) / 1100f - 21f, (Y + wx) / 1100f + 5f, 4);
                 float belt2 = 1f - M.Smooth(0.0f, 0.045f, MathF.Abs(n2));
                 float act2 = M.Smooth(0.0f, 0.4f, nz.Fbm(X / 1200f - 70f, Y / 1200f + 20f, 3));
-                u += 0.36f * belt1 * act1 * (1f - 0.8f * g) + 0.12f * belt2 * act2 * (1f - 0.8f * g);
+                u += 0.05f * belt1 * act1 * (1f - 0.8f * g) + 0.03f * belt2 * act2 * (1f - 0.8f * g);
                 // coastal ranges on some coasts (active margins)
                 float cb = M.Smooth(30f, 110f, dc) * (1f - M.Smooth(140f, 320f, dc));
                 float cact = M.Smooth(0.15f, 0.45f, nz.Fbm(X / 1900f + 300f, Y / 1900f - 200f, 3));
-                u += 0.28f * cb * cact;
+                u += 0.03f * cb * cact;
                 // coasts themselves stay low
                 u *= 0.35f + 0.65f * M.Smooth(0f, 70f, dc);
                 U.D[i] = outlet[i] ? 0 : u;
@@ -80,8 +80,33 @@ public static class Relief
         return (U, K, outlet);
     }
 
+    /// <summary>0..~1.1 along the traced ranges, falling off to the sides.</summary>
+    static Grid RangeField(int w, int h, Layers layers)
+    {
+        float km = (float)Cfg.W / w;
+        var g = new Grid(w, h);
+        Parallel.For(0, h, y =>
+        {
+            for (int x = 0; x < w; x++)
+            {
+                var (wx, wy) = World.Warp((x + 0.5f) * km, (y + 0.5f) * km);
+                float X = (x + 0.5f) * km + 2 * wx, Y = (y + 0.5f) * km + 2 * wy, best = 0;
+                foreach (var r in layers.Ranges)
+                    for (int k = 0; k + 1 < r.Pts.Length; k++)
+                    {
+                        var (ax, ay) = r.Pts[k]; var (bx, by) = r.Pts[k + 1];
+                        float vx = bx - ax, vy = by - ay, t = M.Clamp01(((X - ax) * vx + (Y - ay) * vy) / (vx * vx + vy * vy));
+                        float d = MathF.Sqrt((X - ax - vx * t) * (X - ax - vx * t) + (Y - ay - vy * t) * (Y - ay - vy * t));
+                        best = MathF.Max(best, r.Height * MathF.Exp(-d * d / (2 * 38f * 38f * r.Width * r.Width)));
+                    }
+                g.D[y * w + x] = best;
+            }
+        });
+        return g;
+    }
+
     /// <summary>Multi-resolution stream power. Returns the finest height grid (metres) and its drainage.</summary>
-    public static (Grid h, Drainage d, bool[] outlet) Macro(Coast coast, SourceMap src, int seed, int finest = 4096)
+    public static (Grid h, Drainage d, bool[] outlet) Macro(Coast coast, SourceMap src, Layers layers, int seed, int finest = 4096)
     {
         var nz = new Noise(seed + 3);
         Grid h = null;
@@ -94,7 +119,7 @@ public static class Relief
         {
             int w = levels[li], hh = w / 2;
             float km = (float)Cfg.W / w;
-            var (U, K, outl) = Fields(w, hh, coast, src, seed);
+            var (U, K, outl) = Fields(w, hh, coast, src, layers, seed);
             outlet = outl;
             if (h == null)
             {

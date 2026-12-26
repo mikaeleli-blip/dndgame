@@ -14,10 +14,11 @@ public sealed class World
     public Grid RiverCover;
     public Grid Sand;                // 8K 0..1 sand-sea (erg) cover, shared by relief and colour
     public Grid Macro;
+    public Layers Layers;
 
-    public static World Build(SourceMap src, Coast coast, Grid macro, int seed, string outDir, Grid desertMask = null)
+    public static World Build(SourceMap src, Coast coast, Grid macro, int seed, string outDir, Layers layers, Grid desertMask = null)
     {
-        var w = new World { Coast = coast, Macro = macro };
+        var w = new World { Coast = coast, Macro = macro, Layers = layers };
         int W = Cfg.W, H = Cfg.H;
         var nz = new Noise(seed + 900);
 
@@ -215,6 +216,41 @@ public sealed class World
         for (int x = 0; x < w; x++) { outlet[x] = true; outlet[(hh - 1) * w + x] = true; }
         for (int y = 0; y < hh; y++) { outlet[y * w] = true; outlet[y * w + w - 1] = true; }
         return (Drainage.Build(macro.D, outlet, w, hh), outlet);
+    }
+
+    // ==================================================================== cache: the finished world, for the baking stages
+
+    public void Save(string dir)
+    {
+        Directory.CreateDirectory(dir);
+        void G(string n, Grid g) => IO.WriteFloats(Path.Combine(dir, n + ".f32"), g);
+        G("height", Height); G("lakedepth", LakeDepth); G("rivercover", RiverCover); G("sand", Sand); G("macro", Macro); G("sdf", Coast.Sdf);
+        File.WriteAllBytes(Path.Combine(dir, "land.u8"), Coast.Land); File.WriteAllBytes(Path.Combine(dir, "lake.u8"), Coast.Lake);
+        foreach (var (n, g) in Climate.All()) G("clim_" + n, g);
+        using var bw = new BinaryWriter(File.Create(Path.Combine(dir, "rivers.bin")));
+        bw.Write(LakeLevel.Length); foreach (var v in LakeLevel) bw.Write(v);
+        bw.Write(RiverList.Count);
+        foreach (var r in RiverList) { bw.Write(r.X.Count); for (int i = 0; i < r.X.Count; i++) { bw.Write(r.X[i]); bw.Write(r.Y[i]); bw.Write(r.Q[i]); } }
+    }
+
+    public static World Load(string dir, Layers layers)
+    {
+        int W = Cfg.W, H = Cfg.H;
+        Grid G(string n, int w, int h) => IO.ReadFloats(Path.Combine(dir, n + ".f32"), w, h);
+        var world = new World
+        {
+            Layers = layers, Height = G("height", W, H), LakeDepth = G("lakedepth", W, H), RiverCover = G("rivercover", W, H), Sand = G("sand", W, H), Macro = G("macro", 4096, 2048),
+            Coast = new Coast { Sdf = G("sdf", W, H), Land = File.ReadAllBytes(Path.Combine(dir, "land.u8")), Lake = File.ReadAllBytes(Path.Combine(dir, "lake.u8")) },
+            Climate = new Climate { W = 2048, H = 1024, Km = 4 }, RiverList = new List<River>(),
+        };
+        world.Climate.Fill(n => G("clim_" + n, 2048, 1024));
+        using var br = new BinaryReader(File.OpenRead(Path.Combine(dir, "rivers.bin")));
+        world.LakeLevel = new float[br.ReadInt32()]; for (int i = 0; i < world.LakeLevel.Length; i++) world.LakeLevel[i] = br.ReadSingle();
+        world.Coast.LakeCount = world.LakeLevel.Length - 1;
+        int n = br.ReadInt32();
+        for (int k = 0; k < n; k++) { var r = new River(); int m = br.ReadInt32(); for (int i = 0; i < m; i++) { r.X.Add(br.ReadSingle()); r.Y.Add(br.ReadSingle()); r.Q.Add(br.ReadSingle()); } world.RiverList.Add(r); }
+        Log.Info("World loaded from " + dir);
+        return world;
     }
 
     // ==================================================================== export

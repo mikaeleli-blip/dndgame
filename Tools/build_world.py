@@ -14,7 +14,7 @@ gen = os.path.join(root, "Tools", "WorldGen")
 out = os.path.join(gen, "out")
 seed = sys.argv[1] if len(sys.argv) > 1 else "1"
 
-subprocess.check_call(["dotnet", "run", "-c", "Release", "--", "--source", "source_map.png", "--out", "out", "--seed", seed], cwd=gen)
+subprocess.check_call(["dotnet", "run", "-c", "Release", "--", "--source", "source", "--out", "out", "--seed", seed], cwd=gen)
 subprocess.check_call([sys.executable, os.path.join(root, "Tools", "scripts", "encode_textures.py"), out])
 
 tex_dst = os.path.join(root, "Assets", "WorldMap", "Resources", "World")

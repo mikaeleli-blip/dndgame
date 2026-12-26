@@ -16,6 +16,9 @@ public sealed class Climate
     public Grid MedWeight;      // 0..1 painted North-African/Mediterranean regime (winter rain)
     public Grid PCos, PSin;     // rainy season vector: rain factor = 1 + PCos·cos(2πd/365) + PSin·sin(2πd/365)
 
+    public IEnumerable<(string name, Grid g)> All() => new[] { ("tsea", TSea), ("tamp", TAmp), ("precip", Precip), ("ocean", Ocean), ("monsoon", Monsoon), ("med", MedWeight), ("pcos", PCos), ("psin", PSin) };
+    public void Fill(Func<string, Grid> read) { TSea = read("tsea"); TAmp = read("tamp"); Precip = read("precip"); Ocean = read("ocean"); Monsoon = read("monsoon"); MedWeight = read("med"); PCos = read("pcos"); PSin = read("psin"); }
+
     public static Climate Build(Grid h, byte[] land8, int w, int hh, int seed, Grid desertMask = null)
     {
         var c = new Climate { W = w, H = hh, Km = (float)Cfg.W / w };

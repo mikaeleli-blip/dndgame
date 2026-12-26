@@ -1,8 +1,11 @@
 using WorldGen;
 
-string source = "source_map.png", outDir = "out";
+// dotnet run -c Release -- --source source --out out --stage all | world | colour | parchment
+//   world:     coast, relief, climate, rivers, lakes → out/StreamingAssets and out/cache
+//   colour:    from the cache: albedo, splat, biomes        parchment: from the cache: the hand-drawn map
+//   --cache d  reads the finished world from another folder (colour and parchment only)
+string source = "source", outDir = "out", stage = "all", cache = null;
 int seed = 1;
-string stage = "all";
 for (int i = 0; i < args.Length; i++)
 {
     switch (args[i])
@@ -11,36 +14,27 @@ for (int i = 0; i < args.Length; i++)
         case "--out": outDir = args[++i]; break;
         case "--seed": seed = int.Parse(args[++i]); break;
         case "--stage": stage = args[++i]; break;
+        case "--cache": cache = args[++i]; break;
     }
 }
 Directory.CreateDirectory(outDir);
-Log.Info($"WorldGen: source={source} out={outDir} seed={seed}");
+cache ??= Path.Combine(outDir, "cache");
+Log.Info($"WorldGen: source={source} out={outDir} seed={seed} stage={stage}");
 
-var src = SourceMap.Load(source);
-var coast = Coast.Build(src, seed);
-string cache = Path.Combine(outDir, "cache_macro.f32");
-Grid macro;
-if (stage != "detail" || !File.Exists(cache))
+var layers = Layers.Load(source);
+World world;
+if (stage is "all" or "world")
 {
-    var (h, d, outlet) = Relief.Macro(coast, src, seed);
-    macro = h;
-    IO.WriteFloats(cache, macro);
+    var src = SourceMap.FromMask(Path.Combine(source, "land.png"));
+    var coast = Coast.Build(src, seed);
+    var (macro, _, _) = Relief.Macro(coast, src, layers, seed);
+    Debug.Hillshade(Path.Combine(outDir, "debug_macro.png"), macro, 2f);
+    world = World.Build(src, coast, macro, seed, outDir, layers);
+    world.Export(outDir, seed);
+    world.Save(cache);
+    Debug.Hillshade(Path.Combine(outDir, "debug_height.png"), world.Height.Downsample(2), 2f, 1.5f);
 }
-else macro = IO.ReadFloats(cache, 4096, 2048);
-Debug.Hillshade(Path.Combine(outDir, "debug_macro.png"), macro, 2f);
-if (stage == "macro") return;
-
-// optional painted climate regions (white = inside), world-aligned images of any size
-Grid desert = null;
-string desertPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(source)) ?? ".", "regions", "desert.png");
-if (File.Exists(desertPath))
-{
-    var (rgba, dw, dh) = PngReader.Read(desertPath);
-    desert = new Grid(dw, dh);
-    for (int i = 0; i < dw * dh; i++) desert.D[i] = rgba[i * 4] / 255f;
-    Log.Info($"Desert region mask {dw}x{dh}");
-}
-var world = World.Build(src, coast, macro, seed, outDir, desert);
-world.Export(outDir, seed);
-Bake.Run(world, outDir, seed);
+else world = World.Load(cache, layers);
+if (stage is "all" or "colour") Bake.Run(world, outDir, seed);
+if (stage is "all" or "parchment") Bake.Parchment(world, outDir, seed);
 Log.Info("Done.");
