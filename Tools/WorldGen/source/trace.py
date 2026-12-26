@@ -42,7 +42,34 @@ for i in range(1,n):   # islands that are all ink
 cv2.circle(LM:=np.zeros((H,W),np.uint8),(338,158),14,1,6);cv2.line(LM,(292,150),(324,155),1,4);land[LM>0]=False
 land=cv2.medianBlur(land.astype(np.uint8)*255,3)>0
 land=cv2.dilate(land.astype(np.uint8),np.ones((1,1)))>0
-cv2.fillPoly(l8:=land.astype(np.uint8),[np.array([[930,650],[962,645],[960,668],[945,690],[950,710],[915,705],[918,680],[935,672]])],1);land=l8>0
+l8=land.astype(np.uint8)
+def shape(v,*pts): cv2.fillPoly(l8,[np.array(pts,np.int32)],v)
+def dot(v,x,y,r): cv2.circle(l8,(x,y),r,v,-1)
+# --- places where the paint fooled the tracing, by hand from the drawing (1 = land, 0 = water)
+# lake at the mouth of the great steppe river, with land north of it
+shape(1,(1088,742),(1120,739),(1121,727),(1165,727),(1170,785),(1107,785),(1098,770),(1092,752))
+shape(0,(1114,756),(1120,750),(1130,750),(1140,753),(1148,750),(1155,753),(1153,757),(1158,765),(1160,774),(1163,780),(1150,780),(1140,775),(1130,770),(1126,766),(1127,758),(1121,755))
+# strait between the pale isle and the ash land, with a small isle in it
+shape(0,(312,372),(318,361),(323,354),(332,355),(342,352),(347,345),(360,350),(375,350),(366,372),(357,368),(352,375),(347,380),(337,386),(328,382),(326,379),(322,383),(312,384))
+shape(1,(324,361),(330,358),(337,361),(345,358),(349,363),(347,371),(340,374),(335,372),(337,369),(332,372),(326,373),(325,366))
+# lagoon on the desert shore
+shape(0,(745,822),(760,815),(790,828),(790,842),(783,843),(776,841),(775,848),(772,850),(765,849),(756,844),(753,840),(755,833),(750,829))
+shape(1,(759,820),(766,821),(776,824),(784,831),(783,835),(778,835),(774,831),(774,837),(770,838),(764,830));shape(1,(776,842),(785,843),(781,847),(778,849));dot(1,763,838,2)
+# neck and north shore of the forest isle
+l8[640:688,905:976]=0
+shape(1,(938,638),(939,650),(940,655),(936,662),(928,665),(917,666),(920,672),(918,680),(912,688),(946,688),(948,683),(956,672),(965,665),(961,655),(960,642),(966,636))
+shape(1,(955,755),(966,757),(969,766),(962,770),(955,766))
+# straight shore beside the river mouth
+shape(1,(1515,507),(1524,507),(1540,504),(1550,497),(1560,522),(1530,524),(1520,512))
+# crater isle: a wide ring round a small cone; the isle beside it hangs on by a neck
+dot(1,338,159,19);dot(0,338,159,15);dot(1,338,160,6);cv2.line(l8,(295,150),(326,155),0,4);cv2.line(l8,(304,204),(301,217),1,3)
+# islets
+for x,y,r in [(341,48,2),(583,630,2),(591,629,2),(550,721,2),(488,803,2),(1765,726,3),(1713,993,3),(1738,989,2),(464,364,2)]: dot(1,x,y,r)
+# no ponds in the dark land
+q=l8[860:,1640:];n,lb,st,_=cv2.connectedComponentsWithStats(1-q)
+for i in range(1,n):
+  if st[i,4]<400: q[lb==i]=1
+land=l8>0
 F=json.load(open('features.json'))
 S=4096/1080;OX=(8192-1920*S)/2;OW,OH=4096,2048
 A=np.array([[S/2,0,OX/2],[0,S/2,0]],np.float32)
@@ -82,7 +109,10 @@ R[(xx>770)&(yy<300)&(R==1)]=4
 R[(xx<440)&(yy>338)&(yy<420)]=3
 R[(xx<460)&(yy>780)]=6;R[(xx>640)&(xx<900)&(yy>950)]=6;R[(xx>480)&(xx<520)&(yy>735)]=6;R[(xx>430)&(xx<530)&(yy>735)&(yy<830)]=6;R[(xx>725)&(xx<800)&(yy>815)]=6
 R[(xx>430)&(xx<560)&(yy<80)]=1
-R[(xx<400)&(yy>215)&(yy<250)]=2
+R[(xx<400)&(yy>215)&(yy<250)]=8
+R[(xx>722)&(xx<800)&(yy>222)&(yy<300)&(R==1)]=4
+R[(xx>485)&(xx<522)&(yy>285)&(yy<322)]=1
+R[(xx>585)&(xx<705)&(yy>612)&(yy<700)&(R==4)&(cv2.distanceTransform(land.astype(np.uint8),cv2.DIST_L2,5)>15)]=5
 _,parts=cv2.connectedComponents(land.astype(np.uint8));sep=land.astype(np.uint8).copy();cv2.line(sep,(318,356),(372,360),0,7)
 _,parts=cv2.connectedComponents(sep);R[parts==parts[290,340]]=2
 m=R.copy();best=np.zeros((H,W),np.float32)            # soften the corners of the rules above
@@ -96,14 +126,18 @@ for r in F['ranges']: cv2.polylines(rk,[np.array(r['pts'],np.int32)],False,1,int
 lum=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32)
 dark=((cv2.GaussianBlur(lum,(0,0),16)-lum>14)&(cv2.erode(land.astype(np.uint8),np.ones((13,13)))>0)&(line|(lum<60)|(R<=3)|True)).astype(np.float32)
 dd=cv2.GaussianBlur(dark,(0,0),5);fo=np.clip((dd-0.2)/0.22,0,1)
-for x,y in F['hills']: cv2.circle(fo,(x,y),24,0,-1)
+for x,y in F['hills']: cv2.circle(fo,(x,y),24 if y>690 else 11,0,-1)
 fo[(R==6)]=0;fo[(xx>1165)&(xx<1310)&(yy>770)&(yy<870)]=0
 rm=cv2.dilate(rk,np.ones((3,3)));fo2=fo*(rm==0)
 fo2[R==7]=1
 n,lb,st,_=cv2.connectedComponentsWithStats((fo2>0.35).astype(np.uint8))
 for i in range(1,n):
   if st[i,4]<130: fo2[lb==i]=0
-fo2=cv2.GaussianBlur(fo2.astype(np.float32),(0,0),2)
+# drawn coast shading that is no forest, and trees lost beside ranges and hills: middle and half axes
+def oval(v,x,y,a,b,t=0): cv2.ellipse(fo2,(x,y),(a,b),t,0,360,v,-1)
+for o in [(505,432,20,20),(592,604,20,20),(586,662,20,34),(702,695,18,30),(895,407,14,12),(1820,351,16,20),(1675,791,18,18)]: oval(0,*o)
+for o in [(612,118,20,14),(640,124,17,16),(690,120,16,22),(705,152,12,14),(152,655,12,18),(178,650,14,12),(190,672,11,14),(245,613,10,9),(130,625,8,8),(278,300,12,7),(352,272,20,10),(378,285,9,8)]: oval(0.85,*o)
+fo2=cv2.GaussianBlur(fo2.astype(np.float32),(0,0),2.2)
 # --- to the world grid
 def warp(a,f): return cv2.warpAffine(a,A,(OW,OH),flags=f,borderMode=cv2.BORDER_CONSTANT)
 sd=cv2.distanceTransform(land.astype(np.uint8),cv2.DIST_L2,5)-cv2.distanceTransform((~land).astype(np.uint8),cv2.DIST_L2,5)

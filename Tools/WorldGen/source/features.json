@@ -29,13 +29,13 @@
   {"id":"central","from":"mountains","to":"sea","size":0.9,"pts":[[1190,595],[1155,600],[1145,625],[1135,640],[1100,664]]},
   {"id":"east-arc-north","from":"mountains","to":"sea","size":0.6,"pts":[[1522,553],[1533,532],[1520,505]]},
   {"id":"east-arc-south","from":"mountains","to":"sea","size":0.8,"pts":[[1440,722],[1447,745],[1445,780],[1445,822]]},
-  {"id":"great-steppe-river","from":"mountains","to":"sea","size":1.4,"pts":[[1300,848],[1270,848],[1240,840],[1220,810],[1190,795],[1158,778]]},
+  {"id":"great-steppe-river","from":"mountains","to":"lake","size":1.4,"pts":[[1300,848],[1270,848],[1240,840],[1220,810],[1190,795],[1158,778]]},
   {"id":"west","from":"mountains","to":"sea","size":0.9,"pts":[[210,590],[185,625],[155,640],[140,670],[128,694]]},
   {"id":"west-inland","from":"mountains","to":"sea","size":0.7,"pts":[[347,608],[375,602],[404,615]]}
  ],
  "landmarks": [
   {"id":"south-town","kind":"town","at":[879,1037]},
-  {"id":"crater","kind":"volcano-crater","at":[338,158],"ringRadius":14,"rimRadius":40},
+  {"id":"crater","kind":"volcano-crater","at":[338,158],"ringRadius":10.5,"rimRadius":40},
   {"id":"oasis-west","kind":"oasis","at":[333,870]},
   {"id":"oasis-mid","kind":"oasis","at":[513,906]},
   {"id":"oasis-east","kind":"oasis","at":[1118,853]},
