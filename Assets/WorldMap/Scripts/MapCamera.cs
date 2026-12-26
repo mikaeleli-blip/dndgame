@@ -20,10 +20,10 @@ namespace WorldMap
         public float Yaw;
         public MapMode Mode = MapMode.Auto;
 
-        /// <summary>The opening view and the Home key: the whole continent.</summary>
-        public static readonly Vector2 HomeFocus = new Vector2(4000, 2080);
-        public const float HomeDistance = 5900f;
-        public const float MinDistance = 5f, MaxDistance = 7800f;
+        /// <summary>The opening view and the Home key: the whole map with its frame.</summary>
+        public static readonly Vector2 HomeFocus = new Vector2(4096, 2048);
+        public const float HomeDistance = 6900f;          // at 16:9; the camera works out its own, see FitDistance
+        public const float MinDistance = 5f, MaxDistance = 10000f;
         /// <summary>Camera distance from its focus this frame (km), for other systems.</summary>
         public static float CurrentDistance = HomeDistance;
         public const float ParchmentStart = 2000f, ParchmentEnd = 3900f;
@@ -54,13 +54,29 @@ namespace WorldMap
             targetDistance = Distance;
         }
 
-        void Start() { world = WorldData.Current; Apply(true); }
+        void Start()
+        {
+            world = WorldData.Current;
+            // open on the whole map, unless somebody has already asked for another view
+            if (Focus == HomeFocus && targetDistance == HomeDistance) { fitted = FitDistance(cam.aspect); Distance = targetDistance = fitted; }
+            ClampFocus();
+            Apply(true);
+        }
+
+        float fitted;   // distance of the whole-map view while it is on, so it can follow a resized window
+
+        /// <summary>Distance that shows the whole paper map, torn rim included, for a screen width / height.</summary>
+        public static float FitDistance(float aspect)
+        {
+            const float sheetW = 8192f + 2f * 300f, sheetH = 4096f + 2f * 300f;   // rim as drawn by PaperMap in WorldSurface.hlsl
+            return Mathf.Clamp(Mathf.Max(sheetH, sheetW / Mathf.Max(0.1f, aspect)) / (2f * Mathf.Tan(20f * Mathf.Deg2Rad)), HomeDistance * 0.5f, MaxDistance);
+        }
 
         public void ShowWholeWorld()
         {
             if (world == null) return;
             Focus = HomeFocus;
-            targetDistance = HomeDistance; Yaw = 0;
+            targetDistance = fitted = FitDistance(cam.aspect); Yaw = 0;
         }
 
         public void LookAt(Vector2 km, float distance)
@@ -74,6 +90,10 @@ namespace WorldMap
             float dt = Time.unscaledDeltaTime;
             bool overUI = PointerBlocked != null && PointerBlocked(Input.mousePosition);
 
+            float fit = FitDistance(cam.aspect);
+            if (targetDistance == fitted && fit != fitted) targetDistance = Distance = fitted = fit;     // the window was resized
+            float farthest = Mathf.Min(MaxDistance, fit * 1.08f);
+
             // ---------------- zoom (towards the point under the cursor)
             float wheel = Input.mouseScrollDelta.y;
             if (Input.GetKey(KeyCode.Equals) || Input.GetKey(KeyCode.Plus) || Input.GetKey(KeyCode.KeypadPlus) || Input.GetKey(KeyCode.PageUp)) wheel += 6f * dt;
@@ -81,7 +101,7 @@ namespace WorldMap
             if (Mathf.Abs(wheel) > 0.0001f && !overUI)
             {
                 bool haveAnchor = MouseGround(out Vector3 before);
-                targetDistance = Mathf.Clamp(targetDistance * Mathf.Exp(-wheel * 0.18f), MinDistance, MaxDistance);
+                targetDistance = Mathf.Clamp(targetDistance * Mathf.Exp(-wheel * 0.18f), MinDistance, farthest);
                 Distance = targetDistance;     // apply immediately so the cursor anchor stays put
                 Apply(false);
                 if (haveAnchor && MouseGround(out Vector3 after))
@@ -182,6 +202,7 @@ namespace WorldMap
             Shader.SetGlobalFloat("_PixelAngle", 2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height));
             Shader.SetGlobalFloat("_HazeDensity", 0.27f);      // per camera distance beyond the focus
             Shader.SetGlobalFloat("_CamDistance", Distance);
+            Shader.SetGlobalFloat("_MapDetail", MapView.Detail);
             CurrentDistance = Distance;
             cam.backgroundColor = Color.Lerp(MistColor, TableColor, parchment);
 
